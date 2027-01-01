@@ -192,11 +192,31 @@ let introDone = Promise.resolve();
 
   // A different mix every time: a name page, then a diagram page, and so on
   const shuffle = (list) => list.map((item) => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
-  const EACH = light ? 10 : 11;
+  const EACH = 11;
   const names = shuffle(PAGE_PICTURES.names).slice(0, EACH), inside = shuffle(PAGE_PICTURES.inside).slice(0, EACH);
   const files = names.flatMap((id, i) => (inside[i] ? [id, inside[i] + "-inside"] : [id]));
 
   if (light) words.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, fill: "both" }); // the words come first
+
+  // On a phone all 22 pictures come in one small file (notes-tools/phone_sheets.py), so none is missing
+  // when the internet is slow. The twist starts as soon as it is there.
+  if (light) {
+    const sheet = Object.assign(new Image(), { fetchPriority: "high", src: `pages/phone/${siteMode() === "light" ? "light/" : ""}${Math.floor(Math.random() * 6)}.webp` });
+    Promise.race([sheet.decode(), new Promise((_, late) => setTimeout(late, 5000))]).then(() => {
+      if (over || opening !== null) return;
+      pages = Array.from({ length: EACH * 2 }, (_, i) => {
+        const page = document.createElement("div"), picture = document.createElement("i");
+        picture.style.background = `url("${sheet.src}") ${Math.floor(i / 2) * 100 / (EACH - 1)}% ${i % 2 * 100}% / ${EACH * 100}% 200%`;
+        page.append(picture);
+        return page;
+      });
+      stage.append(...pages);
+      intro.classList.add("light-work");
+      setTimeout(end, 6000);
+      requestAnimationFrame(twistLight);
+    }, end);
+    return;
+  }
 
   // Wait for the pictures, but never for long. One that doesn't arrive is left out.
   const ready = [];
@@ -206,12 +226,11 @@ let introDone = Promise.resolve();
     ready[i] = document.createElement("div");
     ready[i].append(picture);
   });
-  Promise.race([Promise.all(loading), new Promise((done) => setTimeout(done, light ? 2000 : 2500))]).then(() => {
+  Promise.race([Promise.all(loading), new Promise((done) => setTimeout(done, 2500))]).then(() => {
     if (over) return;
     pages = ready.filter(Boolean);
     if (!pages.length) return end();
     stage.append(...pages);
-    if (light) { intro.classList.add("light-work"); setTimeout(end, 6000); return opening === null ? requestAnimationFrame(twistLight) : undefined; }
     before = performance.now();
     requestAnimationFrame(step);
     setTimeout(end, 12000); // in case the browser stops drawing, the main page must still open

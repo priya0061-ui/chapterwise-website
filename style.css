@@ -299,3 +299,4 @@ html { -webkit-tap-highlight-color: transparent; }
 /* The opening on a phone: no shadows, they are slow to draw while the pages move */
 .light-work .intro-pages div { box-shadow: none; outline: 0; }
 .light-work { will-change: opacity; }
+.light-work .intro-pages i { display: block; width: 100%; height: 100%; border-radius: inherit; }
