@@ -91,11 +91,12 @@ let introDone = Promise.resolve();
   // Works out the way from each word in the middle to the same word in the heading of the main page
   function planFlights() {
     const spans = [...words.children], before = spans.map((word) => lettersAt(word.firstChild, 0, word.textContent.length));
-    document.documentElement.classList.remove("intro-on");
+    if (!light) document.documentElement.classList.remove("intro-on"); // a phone does this at the end, because it is heavy work
     const title = document.querySelector("#welcome h1");
     const text = title?.firstChild;
     if (!title?.offsetWidth || text.textContent !== words.textContent) { words.remove(); return; } // nothing to turn into
     heading = title;
+    if (light) words.classList.add("calm");
     words.setAttribute("aria-hidden", "true");
     document.body.append(words); // out of the opening, so that the growing window doesn't cut the words
     words.classList.add("flying");
@@ -150,14 +151,16 @@ let introDone = Promise.resolve();
       page.animate(frames, { duration: (FLOW + OPEN) * 1000, fill: "both" });
     });
     clock = 0;
+    setTimeout(() => { if (opening === null) intro.style.opacity = .999; }, FLOW * 400); // not fully solid: now the phone draws the main page behind it in good time
     setTimeout(startOpening, FLOW * 1000);
   }
 
   function openLight() {
     const time = { duration: OPEN * 1000, easing: "ease-in-out", fill: "both" };
-    intro.animate([{ opacity: 1 }, { opacity: 0 }], time);
+    intro.animate([{ opacity: .999 }, { opacity: 0 }], { duration: OPEN * 600, easing: "ease-in", fill: "both" }); // the pages are gone before the words land
     flights.forEach(({ word, from, to }) => word.animate([{ transform: `translate(${from.x}px, ${from.y}px) scale(1)` }, { transform: `translate(${to.x}px, ${to.y}px) scale(${to.size})` }], time));
     setTimeout(() => heading?.parentElement.classList.remove("waiting"), OPEN * 700);
+    setTimeout(() => { intro.style.display = "none"; }, OPEN * 620); // from here on only the words move
     setTimeout(end, OPEN * 1000);
   }
 
@@ -165,6 +168,7 @@ let introDone = Promise.resolve();
     if (over) return;
     over = true;
     startOpening();
+    document.documentElement.classList.remove("intro-on");
     intro.remove();
     words.remove();
     if (heading) { heading.style.visibility = ""; heading.parentElement.classList.remove("waiting"); }

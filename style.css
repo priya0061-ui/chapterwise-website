@@ -300,3 +300,5 @@ html { -webkit-tap-highlight-color: transparent; }
 .light-work .intro-pages div { box-shadow: none; outline: 0; }
 .light-work { will-change: opacity; }
 .light-work .intro-pages i { display: block; width: 100%; height: 100%; border-radius: inherit; }
+/* On phones the flying words have no shadow and no change of colour: painting them again and again made the flight jerky */
+#intro-words.calm.calm { transition: none; text-shadow: none; }
