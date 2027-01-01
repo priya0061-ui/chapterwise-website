@@ -509,6 +509,7 @@ const showPage = () => {
   draw();
   window.scrollTo({ top: goingBack ? leftAt[to] || 0 : 0, behavior: "instant" });
   shown = to;
+  countVisit(whereAmI());
 };
 let stepping = false; // true while the code itself is going back
 window.onhashchange = () => { if (!stepping) showPage(); };
@@ -550,6 +551,7 @@ openStorage().then(async (opened) => {
   db = opened;
   await loadNotes();
   draw();
+  countVisit(whereAmI());
 }).catch(() => {
   $("page").replaceChildren(make("p", { className: "empty" }, "This browser is blocking storage, so notes can't be saved. Try a normal window instead of a private one."));
 });
