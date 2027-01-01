@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="modes.js?v=37"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Respiration in Plants Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..600&family=Nunito:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a kind tutor teaching a first-timer; plain sentences, everything explained.
+   IDEA: a colourful study notebook where every process is a little working machine.
+   PICTURE: animated diagrams of glycolysis, Krebs cycle, ETS, scale for RQ.
+   COLOUR and TYPE: leaf green ground, each stage has its own colour; Fredoka + Nunito.
+   LAYOUT: one long notebook, section cards, quick checks after each topic, PYQs at the end. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f9f1,#0d1611);--card:light-dark(#ffffff,#152219);--ink:light-dark(#1b2820,#ecf5ee);--soft:light-dark(#56685c,#a7bcad);--line:light-dark(#dce8de,#2a3e31);
+--leaf:#2a9d55;--sun:#ffc33d;--berry:#e0457b;--sky:#2b7bd6;--grape:#8757d1;--orange:#ef8a1f;--teal:#13a1a1;
+--hl:light-dark(#fff0a0,#6a5600);--tint:light-dark(#ffffff,#1b2b21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Fredoka",Nunito,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,7vw,60px);font-weight:800}
+h2{font-size:clamp(28px,4.4vw,38px);font-weight:800}
+h3{font-size:22px;font-weight:700;margin:26px 0 8px;color:var(--c)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-inline-start:22px}li{margin:4px 0}
+mark{background:linear-gradient(transparent 38%,var(--hl) 38%);color:inherit;padding:0 2px;font-weight:700}
+b{font-weight:800}
+.hero{background:var(--leaf);color:#fff;padding:clamp(28px,5vw,60px) max(5vw,16px) 36px}
+.hero-in{max-width:1040px;margin:0 auto;display:grid;gap:22px}
+.hero .tag{font-weight:800;opacity:.9;margin:0}
+.hero .lead{font-size:19px;max-width:60ch;margin:0}
+.heroart{background:#fff;border-radius:24px;padding:10px;box-shadow:0 10px 30px #0003}
+.heroart svg{display:block;width:100%;height:auto}
+.cap{font-size:15px;color:var(--soft);margin:8px 2px 0}
+.hero .cap{color:#e9fbef}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:14px;padding:9px 14px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--leaf)) 16%,var(--card));min-height:40px;display:inline-flex;align-items:center}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.scroll{overflow-x:auto}
+main{padding:28px max(4vw,12px) 60px}
+.sec{max-width:1000px;margin:0 auto 30px;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 2px 0 var(--line)}
+.sec>header{background:var(--c);color:#fff;padding:22px clamp(18px,4vw,40px)}
+.sec>header p{margin:6px 0 0;font-weight:700;opacity:.95}
+.body{padding:clamp(18px,4vw,40px)}
+html{scroll-padding-top:72px}
+.box{border-radius:18px;padding:14px 18px;margin:16px 0;background:color-mix(in srgb,var(--bc) 13%,var(--card));border:2px solid color-mix(in srgb,var(--bc) 40%,transparent)}
+.box>strong:first-child{display:block;font-family:"Fredoka",sans-serif;font-size:18px;color:var(--bc);margin-bottom:2px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.word{--bc:var(--leaf)}.key{--bc:var(--berry)}.eg{--bc:var(--sky)}.think{--bc:var(--orange)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.legend span{font-size:14px;font-weight:800;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--bc) 18%,var(--card))}
+.eq{font-family:"Fredoka",sans-serif;font-size:clamp(17px,2.6vw,22px);font-weight:700;background:color-mix(in srgb,var(--c) 10%,var(--card));border-radius:14px;padding:12px 16px;margin:14px 0;overflow-wrap:anywhere}
+.art{background:var(--tint);border:2px solid var(--line);border-radius:20px;padding:12px;margin:18px 0}
+.art svg{display:block;width:100%;height:auto}
+.t{fill:var(--ink);font:800 13px Nunito,sans-serif}.ts{fill:var(--soft);font:700 11.5px Nunito,sans-serif}.fixed .t{fill:#1b2820}.tw{fill:#fff;font:800 13px Nunito,sans-serif}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:800 15px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:14px;border:2px solid var(--c,var(--leaf));background:var(--card);color:var(--ink);cursor:pointer}
+button.on,button:hover{background:var(--c,var(--leaf));color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:start;vertical-align:top}
+th{background:color-mix(in srgb,var(--c) 14%,var(--card));font-weight:800}
+td.n,th.n{text-align:right;white-space:nowrap}
+/* glycolysis stepper */
+.gly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+#gList{list-style:none;padding:0;margin:0;counter-reset:s -1}
+#gList li{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:12px;cursor:pointer;font-weight:700;font-size:15px;border-left:4px solid transparent;transition:.3s}
+#gList li.on{background:color-mix(in srgb,var(--orange) 20%,var(--card));border-left-color:var(--orange)}
+#gList li small{color:var(--soft);font-weight:800;white-space:nowrap}
+.gpanel{background:color-mix(in srgb,var(--orange) 9%,var(--card));border-radius:18px;padding:16px}
+.gpanel h4{font:800 22px "Fredoka",sans-serif;margin:0}
+.mols{display:flex;gap:18px;flex-wrap:wrap;min-height:58px;margin:12px 0}
+.mol{display:flex;align-items:center;gap:3px;padding:8px;border-radius:30px;background:var(--card);border:2px dashed var(--orange)}
+.mol .b{width:20px;height:20px;border-radius:50%;background:#3b3b3b;animation:pop .5s backwards}
+.mol .p{width:22px;height:22px;border-radius:50%;background:var(--sun);color:#000;font:800 11px/22px Nunito,sans-serif,sans-serif;text-align:center;font-style:normal;margin-inline-start:4px;display:inline-block;animation:pop .5s .2s backwards}
+@keyframes pop{from{transform:scale(0)}}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.count div{background:var(--card);border-radius:14px;padding:8px;text-align:center;font-size:13px;font-weight:700}
+.count b{display:block;font:800 26px "Fredoka",sans-serif}
+/* quiz */
+.quiz{margin-top:24px;border-radius:20px;padding:16px;background:color-mix(in srgb,var(--sun) 16%,var(--card))}
+.quiz>h3{margin-top:0;color:var(--ink)}
+.qq{margin:14px 0 6px;font-weight:800}
+.opts{display:grid;gap:6px}
+.opts button{text-align:start;border-color:var(--line);font-weight:700}
+.opts button.right{background:#2a9d55;border-color:#2a9d55;color:#fff}
+.opts button.wrong{background:#d63b5c;border-color:#d63b5c;color:#fff}
+.why{display:none;font-size:15px;margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--card)}
+.why.show{display:block}
+.score{font-weight:800;font-size:18px}.yr{display:inline-block;background:var(--berry);color:#fff;font:800 13px Nunito,sans-serif;padding:3px 10px;border-radius:99px;margin-bottom:4px}
+details{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:800;min-height:28px}
+details[open] summary{margin-bottom:8px;color:var(--c)}
+.stack2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.bars{margin:16px 0}
+.bar{display:flex;height:46px;border-radius:14px;overflow:hidden;background:var(--line)}
+.bar i{display:flex;align-items:center;justify-content:center;color:#fff;font:800 14px Nunito,sans-serif;width:0;transition:width 1.4s ease;white-space:nowrap;overflow:hidden;font-style:normal}
+.big38{font:800 clamp(48px,10vw,80px)/1 "Fredoka",sans-serif;color:var(--leaf)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.nums div{background:color-mix(in srgb,var(--c) 10%,var(--card));border-radius:16px;padding:12px;font-size:15px}
+.nums b{display:block;font:800 28px/1.1 "Fredoka",sans-serif;color:var(--c)}
+/* animations */
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .35s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.12) scaleX(.94)}}
+.coin{animation:coin 6s infinite backwards;opacity:0}
+@keyframes coin{0%{opacity:0;transform:translateY(8px)}4%{opacity:1;transform:translateY(0)}13%{opacity:1;transform:translateY(-10px)}17%,100%{opacity:0;transform:translateY(-14px)}}
+.heat{animation:heat 1.6s ease-in-out infinite}
+@keyframes heat{0%{opacity:0;transform:translateY(8px)}50%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.gin{animation:gin 3s linear infinite}.gout{animation:gout 3s linear infinite}
+@keyframes gin{0%{opacity:0;transform:translateX(-40px)}20%,70%{opacity:1}100%{opacity:0;transform:translateX(0)}}
+@keyframes gout{0%{opacity:0;transform:translateX(0)}20%,70%{opacity:1}100%{opacity:0;transform:translateX(40px)}}
+.flow{stroke-dasharray:7 6;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-13}}
+.ana .flow{animation-direction:reverse;marker-end:none;marker-start:url(#ahB)}
+.bub{animation:bub 2.6s ease-in infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
+.lactic .bub{display:none}
+.hup{animation:hup 3s linear infinite}.hdn{animation:hdn 2.4s linear infinite}
+@keyframes hup{0%{transform:translateY(0);opacity:0}15%,80%{opacity:1}100%{transform:translateY(-150px);opacity:0}}
+@keyframes hdn{0%{transform:translateY(0);opacity:0}15%,80%{opacity:1}100%{transform:translateY(160px);opacity:0}}
+.rotor{transform-box:view-box;transform-origin:570px 252px;animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.atppop{animation:atp 2.4s ease-out infinite}
+@keyframes atp{0%{opacity:0;transform:translateX(0)}20%,70%{opacity:1}100%{opacity:0;transform:translateX(40px)}}
+.glow{animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.55}}
+#kdot{transform-box:view-box;transform-origin:280px 260px;transition:transform 1.1s ease-in-out}
+.kpill rect{transition:.4s}.kpill.on rect{fill:var(--berry)}.kpill.on text{fill:#fff}
+.kpop{animation:kpop 1.7s ease-out forwards}
+@keyframes kpop{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.1)}80%{opacity:1;transform:scale(1)}100%{opacity:0}}
+#beam,.pan{transform-box:view-box;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+#beam{transform-origin:210px 50px}
+
+.say{display:inline-flex;align-items:center;gap:8px;margin:4px 0 10px;border-color:var(--c,var(--leaf));background:color-mix(in srgb,var(--c,var(--leaf)) 12%,var(--card))}
+.say svg{width:22px;height:22px}.say.playing{background:var(--c,var(--leaf));color:#fff}
+.hero .say{justify-self:start;--c:#fff;background:#ffffff22;color:#fff;border-color:#fff}.hero .say.playing{background:#fff;color:#1b6e3a}
+.saymsg{font-size:14px;color:var(--soft);margin:-4px 0 10px}
+#pengLayer{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#pengLayer.off{display:none}
+.pg{position:absolute;left:0;top:0;width:26px;pointer-events:auto;cursor:pointer;transition-property:left,top;transition-timing-function:linear;filter:drop-shadow(0 4px 3px #0003)}
+.pg .face{transition:scale .25s}.pg.left .face{scale:-1 1}
+.pg svg{display:block;width:100%;height:auto;transform-origin:50% 100%}
+.pg.moving svg{animation:waddle .28s ease-in-out infinite alternate}
+@keyframes waddle{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.pg.hop .face{animation:hop .45s ease-out}
+@keyframes hop{30%{transform:translateY(-14px) scale(1.15)}60%{transform:translateY(0) scale(.95)}}
+#pengBtn{position:fixed;right:14px;bottom:14px;z-index:41;background:#fff;color:#123f78;border:2px solid #2b7bd6;box-shadow:0 4px 14px #0003;border-radius:99px;padding:8px 16px}
+#pengBtn:hover{background:#2b7bd6;color:#fff}
+}
+.peng.off .ice{display:none}
+@media(max-width:700px){.gly{grid-template-columns:minmax(0,1fr)}.count{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.coin{opacity:1}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>/* words of the drawings: clear in Dark */
+html:not(.lt) svg .onbg{fill:#ffd479!important}
+svg .onpale{fill:#22352a!important}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="hero-in">
+<p class="tag">NCERT Biology, Class 11, Chapter 12 · full notes for a first-time reader</p>
+<h1>Respiration in Plants</h1>
+<p class="lead">How a cell takes the energy locked inside food and turns it into tiny energy coins called ATP. Read it like a story, from top to bottom. Every new word is explained when it first appears, and there are small quizzes after each topic.</p>
+<div class="heroart">
+<svg id="heroSvg" viewBox="0 0 560 280" role="img" aria-label="Burning releases energy at once as heat; respiration releases it step by step as ATP">
+<rect x="8" y="8" width="256" height="264" rx="18" fill="#fff1e2"/>
+<text x="136" y="36" text-anchor="middle" style="font:800 15px Nunito,sans-serif;fill:#b4560a">Burning (combustion)</text>
+<text x="136" y="54" text-anchor="middle" style="font:700 12px Nunito,sans-serif;fill:#8a5a30">one big jump</text>
+<g>
+<circle r="17" fill="#ffc33d" stroke="#ef8a1f" stroke-width="3"/>
+<text y="4" text-anchor="middle" style="font:800 10px Nunito,sans-serif;fill:#5a3500">food</text>
+<animateMotion dur="6s" repeatCount="indefinite" path="M136 78 L136 172" keyPoints="0;1;1" keyTimes="0;0.18;1" calcMode="linear"/>
+<animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.18;0.26;1"/>
+</g>
+<path class="flame" d="M136 168 C112 198 106 214 117 236 C124 250 148 250 155 236 C166 214 160 196 136 168Z" fill="#ef8a1f"/>
+<path class="flame" d="M136 196 C124 214 122 224 128 236 C132 243 140 243 144 236 C150 224 148 212 136 196Z" fill="#ffd34d"/>
+<text class="heat" x="78" y="196" style="font:800 13px Nunito,sans-serif;fill:#d4541a">heat</text>
+<text class="heat" x="170" y="186" style="font:800 13px Nunito,sans-serif;fill:#d4541a;animation-delay:.8s">heat</text>
+<text x="136" y="264" text-anchor="middle" style="font:800 12.5px Nunito,sans-serif;fill:#8a3d0a">energy wasted as heat and light</text>
+<rect x="276" y="8" width="276" height="264" rx="18" fill="#e3f6e8"/>
+<text x="414" y="36" text-anchor="middle" style="font:800 15px Nunito,sans-serif;fill:#1b7a40">Respiration</text>
+<text x="414" y="54" text-anchor="middle" style="font:700 12px Nunito,sans-serif;fill:#3d7a52">many small steps</text>
+<path d="M300 80 H340 V110 H380 V140 H420 V170 H460 V200 H500 V230 H540 V246 H300 Z" fill="#2a9d55"/>
+<g>
+<circle r="10" fill="#ffc33d" stroke="#ef8a1f" stroke-width="2.5"/>
+<animateMotion dur="6s" repeatCount="indefinite" path="M310 70 H330 L350 100 H370 L390 130 H410 L430 160 H450 L470 190 H490 L510 220 H530"/>
+</g>
+<g style="font:800 7.5px Nunito,sans-serif">
+<g class="coin" style="animation-delay:0s"><circle cx="320" cy="46" r="11" fill="#ffc33d" stroke="#c98a00" stroke-width="2"/><text x="320" y="49" text-anchor="middle" fill="#5a3500">ATP</text></g>
+<g class="coin" style="animation-delay:1s"><circle cx="360" cy="76" r="11" fill="#ffc33d" stroke="#c98a00" stroke-width="2"/><text x="360" y="79" text-anchor="middle" fill="#5a3500">ATP</text></g>
+<g class="coin" style="animation-delay:2s"><circle cx="400" cy="106" r="11" fill="#ffc33d" stroke="#c98a00" stroke-width="2"/><text x="400" y="109" text-anchor="middle" fill="#5a3500">ATP</text></g>
+<g class="coin" style="animation-delay:3s"><circle cx="440" cy="136" r="11" fill="#ffc33d" stroke="#c98a00" stroke-width="2"/><text x="440" y="139" text-anchor="middle" fill="#5a3500">ATP</text></g>
+<g class="coin" style="animation-delay:4s"><circle cx="480" cy="166" r="11" fill="#ffc33d" stroke="#c98a00" stroke-width="2"/><text x="480" y="169" text-anchor="middle" fill="#5a3500">ATP</text></g>
+<g class="coin" style="animation-delay:5s"><circle cx="520" cy="196" r="11" fill="#ffc33d" stroke="#c98a00" stroke-width="2"/><text x="520" y="199" text-anchor="middle" fill="#5a3500">ATP</text></g>
+</g>
+<text x="414" y="264" text-anchor="middle" style="font:800 12.5px Nunito,sans-serif;fill:#1b5e34">energy caught as ATP at each step</text>
+</svg>
+</div>
+<button type="button" class="say" data-say="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Listen to this diagram</span></button>
+<p class="cap">This one picture is the whole chapter in short. Burning food lets out all its energy in one go, so it is lost as heat. A cell breaks food down in many small steps, so it can catch the energy at each step and store it as ATP.</p>
+<div class="legend">
+<span style="--bc:#fff;background:#ffffff33">How to read the colours:</span>
+<span style="--bc:#fff;background:#fff0a0;color:#000">yellow highlight = must remember</span>
+<span style="background:#ffe1ec;color:#7a1238">pink box = NEET favourite</span>
+<span style="background:#e2f5e8;color:#145c31">green box = new word</span>
+<span style="background:#e1edfb;color:#123f78">blue box = simple example</span>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#start" style="--c:var(--leaf)">Start here</a>
+<a href="#breathe" style="--c:var(--teal)">Do plants breathe?</a>
+<a href="#steps" style="--c:var(--orange)">Why small steps</a>
+<a href="#glycolysis" style="--c:var(--orange)">Glycolysis</a>
+<a href="#ferment" style="--c:var(--grape)">Fermentation</a>
+<a href="#aerobic" style="--c:var(--berry)">Aerobic respiration</a>
+<a href="#krebs" style="--c:var(--berry)">Krebs cycle</a>
+<a href="#ets" style="--c:var(--sky)">ETS</a>
+<a href="#balance" style="--c:var(--leaf)">ATP count</a>
+<a href="#amphi" style="--c:var(--teal)">Amphibolic</a>
+<a href="#rq" style="--c:var(--orange)">RQ</a>
+<a href="#summary" style="--c:var(--leaf)">Summary</a>
+<a href="#ncert" style="--c:var(--grape)">NCERT questions</a>
+<a href="#pyq" style="--c:var(--berry)">NEET PYQs 2011–2026</a>
+</nav>
+
+<main>
+
+<!-- 1 START -->
+<section class="sec" id="start" style="--c:var(--leaf)">
+<header><h2>Start here: what is respiration?</h2><p>The basic idea and the basic words</p></header>
+<div class="body">
+<p>Every living thing needs energy to do its daily work: absorbing water, moving things around inside the body, growing, making babies, and even breathing. We know that we get this energy from food. But how exactly does food give energy? That is what this chapter answers.</p>
+<p>Green plants (and cyanobacteria) make their own food by <b>photosynthesis</b>. They catch light energy and store it as chemical energy inside the bonds of carbohydrates like <b>glucose, sucrose and starch</b>. But not every part of a plant can do photosynthesis. Only cells with chloroplasts can, and these are mostly in the outer layers of leaves. Roots, the inside of stems and other non-green parts cannot make food. So food is carried to them. They break it down there for energy.</p>
+<p>Animals cannot make food. They are <b>heterotrophs</b>: they eat plants directly (herbivores) or eat animals that ate plants (carnivores). Fungi are <b>saprophytes</b>: they feed on dead and rotting matter. So if you trace it back, <mark>all the food that is respired by any living thing comes from photosynthesis</mark>.</p>
+
+<div class="box word"><strong>New words, explained simply</strong>
+<ul>
+<li><b>Molecule:</b> a tiny particle made of atoms joined together. Glucose is one molecule made of 6 carbon, 12 hydrogen and 6 oxygen atoms (C₆H₁₂O₆).</li>
+<li><b>"6C", "3C" and so on:</b> this just tells you how many carbon atoms a molecule has. Glucose is 6C. Pyruvic acid is 3C. Counting carbons helps you follow the story.</li>
+<li><b>Bond:</b> the "glue" holding atoms together. Energy is stored in bonds, especially C–C bonds (carbon joined to carbon).</li>
+<li><b>Oxidation:</b> in this chapter, oxidation mostly means <i>removing hydrogen</i> (or electrons) from a molecule. When food is oxidised, it is being broken down and its energy comes out.</li>
+<li><b>Respiration (cellular respiration):</b> <mark>breaking the C–C bonds of complex food molecules by oxidation inside cells, so that a lot of energy is released</mark>.</li>
+<li><b>Respiratory substrate:</b> the food that gets broken down in respiration. <mark>Usually carbohydrates</mark> (glucose is the favourite), but proteins, fats and even organic acids can be used in some plants under some conditions.</li>
+<li><b>Enzyme:</b> a helper protein that makes a particular reaction happen quickly. Each step of respiration has its own enzyme.</li>
+<li><b>Pathway:</b> a chain of reactions one after another, where the product of one step is the starting material of the next.</li>
+</ul></div>
+
+<h3>ATP: the energy coin</h3>
+<p>The energy released from food is <b>not used directly</b>. It is released slowly, step by step, and each time it is used to make a molecule called <b>ATP</b> (adenosine triphosphate). Later, whenever and wherever the cell needs energy, it breaks ATP and uses that energy. That is why <mark>ATP is called the energy currency of the cell</mark>.</p>
+<div class="box eg"><strong>Simple example</strong>
+<p>Think of food as a ₹2000 note. You cannot buy a ₹5 pen with it easily. So you break it into many ₹10 coins (ATP). Now you can spend exactly what you need, wherever you are. When ATP gives away energy, it becomes ADP (adenosine <i>di</i>phosphate), which can be "recharged" into ATP again.</p></div>
+<p>Respiration gives one more gift: the <b>carbon skeletons</b> (leftover carbon pieces) made during respiration are used as raw material to build other molecules in the cell. Remember this, it comes back in the amphibolic pathway section.</p>
+
+<h3>Where does it happen?</h3>
+<p>Photosynthesis happens in <b>chloroplasts</b>. Breaking down food for energy happens in the <mark>cytoplasm and in the mitochondria</mark> (mitochondria are found only in eukaryotes, which are cells with a proper nucleus).</p>
+
+<h3>The full journey of glucose, in one map</h3>
+<div class="art">
+<svg viewBox="0 0 640 250" role="img" aria-label="Map: glucose to pyruvic acid by glycolysis, then fermentation without oxygen or aerobic respiration with oxygen">
+<defs><marker id="ahA" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#7b8a80"/></marker></defs>
+<path class="flow" d="M132 125 H186" stroke="#ef8a1f" stroke-width="4" fill="none" marker-end="url(#ahA)"/>
+<path class="flow" d="M312 112 C350 70 370 60 404 60" stroke="#8757d1" stroke-width="4" fill="none" marker-end="url(#ahA)"/>
+<path class="flow" d="M312 138 C350 180 370 190 404 190" stroke="#e0457b" stroke-width="4" fill="none" marker-end="url(#ahA)"/>
+<rect x="10" y="103" width="120" height="44" rx="22" fill="#ffc33d"/><text x="70" y="123" text-anchor="middle" style="font:800 14px Nunito,sans-serif;fill:#3b2600">Glucose</text><text x="70" y="139" text-anchor="middle" style="font:700 11px Nunito,sans-serif;fill:#3b2600">6C</text>
+<text x="160" y="96" text-anchor="middle" class="t">glycolysis</text><text x="160" y="160" text-anchor="middle" class="ts">in cytoplasm</text>
+<rect x="190" y="103" width="120" height="44" rx="22" fill="#ef8a1f"/><text x="250" y="123" text-anchor="middle" class="tw">2 Pyruvic acid</text><text x="250" y="139" text-anchor="middle" style="font:700 11px Nunito,sans-serif;fill:#fff">3C each</text>
+<text x="350" y="62" text-anchor="end" class="t">no O₂</text>
+<text x="350" y="200" text-anchor="end" class="t">O₂ present</text>
+<rect x="408" y="38" width="200" height="44" rx="22" fill="#8757d1"/><text x="508" y="65" text-anchor="middle" class="tw">Fermentation</text>
+<text x="508" y="102" text-anchor="middle" class="ts">ethanol + CO₂ (yeast), or lactic acid</text>
+<text x="508" y="118" text-anchor="middle" class="ts">only 2 ATP in total</text>
+<rect x="408" y="168" width="200" height="44" rx="22" fill="#e0457b"/><text x="508" y="188" text-anchor="middle" class="tw">Aerobic respiration</text><text x="508" y="204" text-anchor="middle" style="font:700 11px Nunito,sans-serif;fill:#fff">in mitochondria</text>
+<text x="508" y="230" text-anchor="middle" class="ts">Krebs cycle + ETS → CO₂ + H₂O</text>
+<text x="508" y="246" text-anchor="middle" class="ts">38 ATP in total</text>
+</svg>
+</div>
+<button type="button" class="say" data-say="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Listen to this diagram</span></button>
+<p>Keep this map in your head. Everything below is just zooming into one part of it.</p>
+<div class="quiz" data-q="start"><h3>Quick check</h3></div>
+</div>
+</section>
+
+<!-- 2 BREATHE -->
+<section class="sec" id="breathe" style="--c:var(--teal)">
+<header><h2>12.1 Do plants breathe?</h2><p>Yes, but without lungs or gills</p></header>
+<div class="body">
+<p>The answer is not a simple yes or no. Plants <b>do need oxygen (O₂)</b> for respiration and they <b>do give out carbon dioxide (CO₂)</b>. So they must have some way to get oxygen. But <mark>plants have no special organs for gas exchange</mark> like our lungs. Instead they use small openings: <mark>stomata</mark> (tiny pores, mostly on leaves) and <mark>lenticels</mark> (small openings on woody stems and bark). Gases move in and out by simple <b>diffusion</b>, which means moving from where there is more of a gas to where there is less.</p>
+<div class="art">
+<svg viewBox="0 0 560 200" role="img" aria-label="Oxygen enters and carbon dioxide leaves through stomata on a leaf and lenticels on a stem">
+<path d="M30 110 C80 30 210 30 250 110 C210 190 80 190 30 110Z" fill="#2a9d55"/>
+<path d="M30 110 H250" stroke="#1b6e3a" stroke-width="3"/>
+<ellipse cx="100" cy="80" rx="9" ry="5" fill="#d8f5e0"/><ellipse cx="170" cy="80" rx="9" ry="5" fill="#d8f5e0"/><ellipse cx="135" cy="145" rx="9" ry="5" fill="#d8f5e0"/>
+<text x="140" y="190" text-anchor="middle" class="t">Leaf: stomata (pores)</text>
+<g style="font:800 12px Nunito,sans-serif">
+<text class="gin" x="58" y="62" style="fill:#2b7bd6">O₂</text>
+<text class="gout onbg" x="180" y="62" style="fill:#6b7b70;animation-delay:1.4s">CO₂</text>
+<text class="gin" x="95" y="160" style="fill:#2b7bd6;animation-delay:.7s">O₂</text>
+</g>
+<rect x="360" y="20" width="70" height="160" rx="12" fill="#8a5a33"/>
+<ellipse cx="395" cy="55" rx="6" ry="12" fill="#e7c9a6"/><ellipse cx="395" cy="105" rx="6" ry="12" fill="#e7c9a6"/><ellipse cx="395" cy="150" rx="6" ry="12" fill="#e7c9a6"/>
+<text x="395" y="196" text-anchor="middle" class="t">Woody stem: lenticels</text>
+<g style="font:800 12px Nunito,sans-serif">
+<text class="gin" x="330" y="60" style="fill:#2b7bd6">O₂</text>
+<text class="gout onbg" x="440" y="110" style="fill:#6b7b70;animation-delay:1s">CO₂</text>
+<text class="gin" x="330" y="155" style="fill:#2b7bd6;animation-delay:1.8s">O₂</text>
+</g>
+</svg>
+</div>
+<button type="button" class="say" data-say="breathe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Listen to this diagram</span></button>
+<h3>Why can plants manage without breathing organs? Three reasons</h3>
+<ol>
+<li><b>Each part takes care of itself.</b> Roots, stems and leaves each do their own gas exchange. Very little gas is carried from one part of the plant to another.</li>
+<li><b>Plants do not need much gas exchange.</b> Roots, stems and leaves respire much more slowly than animals do. Large amounts of gas are exchanged only during photosynthesis, and each leaf is well built to handle its own needs then. Also, during photosynthesis, oxygen is produced inside the cell itself, so getting oxygen is no problem at that time.</li>
+<li><b>Gases do not have to travel far.</b> Even in big, bulky plants, every living cell is quite close to the surface. In thick stems, the living cells are arranged in <b>thin layers inside and just under the bark</b>, and the bark has lenticels. The cells deep inside the stem are <b>dead</b> and only give mechanical support, so they do not need oxygen.</li>
+</ol>
+<p>On top of this, <mark>parenchyma cells in leaves, stems and roots are loosely packed</mark>, leaving air spaces between them that join up into one connected network. So almost every cell has at least part of its surface touching air.</p>
+<div class="box key"><strong>NEET favourite</strong><p>Plants have no special respiratory organs. Gas exchange happens by diffusion through stomata and lenticels, helped by intercellular air spaces between loosely packed parenchyma cells.</p></div>
+<div class="quiz" data-q="breathe"><h3>Quick check</h3></div>
+</div>
+</section>
+
+<!-- 3 STEPS -->
+<section class="sec" id="steps" style="--c:var(--orange)">
+<header><h2>Why break food in small steps?</h2><p>Burning vs respiration, and life with or without oxygen</p></header>
+<div class="body">
+<p>If you burn glucose completely, you get carbon dioxide, water and energy:</p>
+<div class="eq">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy</div>
+<p>But when glucose burns (<b>combustion</b>), most of this energy comes out as <b>heat</b>. Heat is useless to the cell; it cannot use heat to build the molecules it needs. So the plant cell uses a clever trick: <mark>it oxidises glucose not in one step but in many small steps</mark>. Some of these steps release just the right amount of energy to make one ATP. This is shown in the picture at the top of the page. In short, this trick is the whole story of respiration.</p>
+<p>The release happens through <b>slow, step-by-step reactions, each controlled by an enzyme</b>, and the energy is trapped as ATP.</p>
+
+<table class="stack" style="--c:var(--orange)">
+<thead><tr><th>Point</th><th>Respiration</th><th>Combustion (burning)</th></tr></thead>
+<tbody>
+<tr><td>Where</td><td>Inside living cells</td><td>Outside cells, anywhere</td></tr>
+<tr><td>How fast</td><td>Slow, in many small steps</td><td>Fast, all at once</td></tr>
+<tr><td>Enzymes</td><td>Every step is controlled by an enzyme</td><td>No enzymes</td></tr>
+<tr><td>Energy</td><td>Much of it is trapped as ATP</td><td>Released as heat and light</td></tr>
+<tr><td>Temperature</td><td>Happens at body temperature</td><td>Needs high temperature</td></tr>
+</tbody></table>
+
+<h3>What if there is no oxygen?</h3>
+<p>Respiration normally uses oxygen. But some cells live where oxygen may or may not be present (think of mud, deep water, or inside a fruit). Scientists believe <mark>the first cells on Earth lived in an atmosphere without oxygen</mark>. Even today, many organisms are adapted to live without oxygen (anaerobic conditions):</p>
+<ul>
+<li><b>Facultative anaerobes</b> can live with or without oxygen. ("Facultative" = optional.)</li>
+<li><b>Obligate anaerobes</b> must live without oxygen. ("Obligate" = compulsory.)</li>
+</ul>
+<p>Here is the important part: <mark>all living organisms keep the enzyme machinery to partly oxidise glucose without oxygen</mark>. This oxygen-free breakdown of glucose into pyruvic acid is called <b>glycolysis</b>. Let's open it up.</p>
+<div class="quiz" data-q="steps"><h3>Quick check</h3></div>
+</div>
+</section>
+
+<!-- 4 GLYCOLYSIS -->
+<section class="sec" id="glycolysis" style="--c:var(--orange)">
+<header><h2>12.2 Glycolysis</h2><p>Cutting one glucose (6C) into two pyruvic acids (3C)</p></header><!--first-time--><div class="card read"><h3><span>Start here: cut the sugar in two</span></h3><p>You have a long stick of sugar cane. Before you can eat it, you cut it. The cell does the same. Glucose has 6 carbons, and it is cut into two pieces with 3 carbons each. The pieces are called <b>pyruvic acid</b>.</p><p>First the cell must pay a little: it spends <b>2 ATP</b>. Then it earns <b>4 ATP</b> and 2 NADH. So the direct gain is 2 ATP. No oxygen is needed.</p><ul><li><b>ATP:</b> the battery of the cell. It gives energy for work.</li><li><b>NADH:</b> a truck that carries hydrogen and electrons to a later step.</li></ul></div><!--/first-time-->
+<div class="body">
+<div class="box word"><strong>The name</strong><p>Glycolysis comes from two Greek words: <b>glycos</b> = sugar and <b>lysis</b> = splitting. So glycolysis literally means "sugar splitting".</p></div>
+<ul>
+<li>The scheme of glycolysis was given by <mark>Gustav Embden, Otto Meyerhof and J. Parnas</mark>, so it is also called the <mark>EMP pathway</mark>.</li>
+<li>It happens in the <mark>cytoplasm</mark> of the cell.</li>
+<li>It is present in <b>all living organisms</b>.</li>
+<li>In <b>anaerobic organisms</b>, it is the <b>only process</b> of respiration.</li>
+<li>Glucose is <b>partly oxidised</b> to form <mark>two molecules of pyruvic acid</mark>.</li>
+<li>It has a chain of <mark>ten reactions</mark>, each controlled by a different enzyme.</li>
+</ul>
+<h3>Where does the glucose come from in plants?</h3>
+<p>From <b>sucrose</b> (the end product of photosynthesis) or from stored carbohydrates like starch. The enzyme <mark>invertase</mark> splits sucrose into <b>glucose and fructose</b>. Both of these simple sugars can enter glycolysis. The enzyme <mark>hexokinase</mark> adds a phosphate to them (this is called <b>phosphorylation</b>). After that, the steps for glucose and fructose are the same.</p>
+
+<h3>Watch it happen, step by step</h3>
+<p>Press <b>Next</b> or <b>Play</b>. Black beads are carbon atoms; yellow "P" tags are phosphate groups. Watch the counters for ATP and NADH.</p>
+<div class="gly">
+<ol id="gList"></ol>
+<div class="gpanel">
+<p class="ts" id="gStep" style="margin:0;font-size:13px;fill:none;color:var(--soft)">Start</p>
+<h4 id="gName">Glucose</h4>
+<p style="margin:0;font-weight:800;color:var(--orange)" id="gC">6C</p>
+<div class="mols" id="gBeads"></div>
+<div class="count">
+<div>ATP spent<b id="gUsed">0</b></div>
+<div>ATP made<b id="gMade">0</b></div>
+<div>Net ATP<b id="gNet">0</b></div>
+<div>NADH made<b id="gNad">0</b></div>
+</div>
+<div class="btns"><button id="gPrev" type="button">Back</button><button id="gNext" type="button">Next</button><button id="gPlay" type="button">Play</button></div>
+<p id="gText" style="font-size:16px"></p>
+</div>
+</div>
+
+<button type="button" class="say" data-say="gly"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Listen to this diagram</span></button>
+<div class="box word"><strong>What is NAD⁺ and NADH?</strong>
+<p>NAD⁺ is like an empty taxi for hydrogen. When a molecule is oxidised, its hydrogen climbs into the taxi, and it becomes <b>NADH + H⁺</b> (a full taxi). Later, in the electron transport system, the taxi drops off the hydrogen and that is how lots of ATP gets made. FAD is a second, smaller taxi; when full it is called FADH₂.</p></div>
+
+<div class="box key"><strong>Remember these glycolysis points (asked again and again)</strong>
+<ul>
+<li><b>ATP is used at two steps:</b> glucose → glucose-6-phosphate, and fructose-6-phosphate → fructose-1,6-bisphosphate.</li>
+<li>Fructose-1,6-bisphosphate is split into <b>dihydroxyacetone phosphate (DHAP)</b> and <b>3-phosphoglyceraldehyde (PGAL)</b>.</li>
+<li><b>NADH + H⁺ is made at one step:</b> PGAL → 1,3-bisphosphoglycerate (BPGA). Two hydrogen atoms (called two "redox equivalents") are taken from PGAL and given to NAD⁺. PGAL is oxidised and joins with inorganic phosphate to become BPGA.</li>
+<li><b>ATP is made at two steps:</b> BPGA → 3-phosphoglyceric acid (PGA), and PEP → pyruvic acid.</li>
+<li>Since every step after the split happens twice: <mark>ATP made directly = 4, ATP used = 2, net gain = 2 ATP, plus 2 NADH</mark> per glucose.</li>
+</ul></div>
+
+<div class="box think"><strong>The book asks you</strong><p><b>How many ATP molecules are directly made in glycolysis from one glucose?</b> Answer: <b>4</b> (2 at BPGA → PGA and 2 at PEP → pyruvate). But 2 were spent at the start, so the <b>net gain is 2</b>.</p></div>
+
+<h3>What happens to pyruvic acid next?</h3>
+<p>Pyruvic acid is the key product of glycolysis. What happens to it depends on what the cell needs. There are <mark>three main ways</mark>:</p>
+<ol>
+<li><b>Lactic acid fermentation</b> (no oxygen)</li>
+<li><b>Alcoholic fermentation</b> (no oxygen)</li>
+<li><b>Aerobic respiration</b> (with oxygen): complete oxidation to CO₂ and H₂O through the Krebs cycle</li>
+</ol>
+<p>Fermentation happens without oxygen in many prokaryotes and unicellular eukaryotes. For complete oxidation of glucose, organisms use the Krebs cycle, which needs O₂.</p>
+<div class="quiz" data-q="gly"><h3>Quick check</h3></div>
+</div>
+</section>
+
+<!-- 5 FERMENT -->
+<section class="sec" id="ferment" style="--c:var(--grape)">
+<header><h2>12.3 Fermentation</h2><p>What cells do with pyruvic acid when there is no oxygen</p></header><!--first-time--><div class="card read"><h3><span>Start here: no oxygen, what now?</span></h3><p>In glycolysis the empty trucks (NAD⁺) get loaded and become NADH. If nobody unloads them, there are soon no empty trucks, and glycolysis stops.</p><p>With oxygen they are unloaded later. Without oxygen the cell needs another way: it puts the load back on pyruvic acid. This is <b>fermentation</b>. Yeast makes alcohol and CO₂. Some bacteria and your tired muscles make lactic acid.</p></div><!--/first-time-->
+<div class="body">
+<p>In fermentation, glucose is <b>incompletely (partly) oxidised</b> without oxygen. Tap the buttons to see the two kinds.</p>
+<div class="btns" id="fBtns"><button type="button" class="on" data-f="yeast">Alcoholic (yeast)</button><button type="button" data-f="lactic">Lactic acid (muscles, bacteria)</button></div>
+<div class="stack2">
+<div class="art" style="margin:0">
+<svg id="flask" viewBox="0 0 300 250" role="img" aria-label="Fermentation flask">
+<path d="M120 20 H180 V90 L250 215 C256 228 248 238 234 238 H66 C52 238 44 228 50 215 L120 90Z" fill="none" stroke="#8757d1" stroke-width="5" stroke-linejoin="round"/>
+<path id="liquid" d="M95 135 H205 L250 215 C256 228 248 238 234 238 H66 C52 238 44 228 50 215Z" fill="#f6d77a" style="transition:fill .6s"/>
+<g style="fill:#ffffff">
+<circle class="bub" cx="110" cy="220" r="6"/><circle class="bub" cx="150" cy="225" r="8" style="animation-delay:.6s"/><circle class="bub" cx="190" cy="220" r="5" style="animation-delay:1.2s"/><circle class="bub" cx="130" cy="228" r="4" style="animation-delay:1.8s"/><circle class="bub" cx="170" cy="230" r="6" style="animation-delay:2.2s"/>
+</g>
+<text class="bub onbg" x="150" y="150" text-anchor="middle" style="font:800 14px Nunito,sans-serif;fill:#5a3fa0;animation-delay:.9s">CO₂</text>
+<text id="fLabel" x="150" y="205" text-anchor="middle" style="font:800 15px Nunito,sans-serif;fill:#3b2a00">ethanol + CO₂</text>
+</svg>
+</div>
+<div id="fChain"></div>
+</div>
+
+<button type="button" class="say" data-say="ferm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Listen to this diagram</span></button>
+<h3>Alcoholic fermentation (for example, in yeast)</h3>
+<p>Pyruvic acid is changed into <b>CO₂ and ethanol</b> (alcohol). Two enzymes do this: <mark>pyruvic acid decarboxylase</mark> (removes CO₂ and makes acetaldehyde) and <mark>alcohol dehydrogenase</mark> (turns acetaldehyde into ethanol).</p>
+<h3>Lactic acid fermentation (some bacteria, and our muscles)</h3>
+<p>Some bacteria turn pyruvic acid into <b>lactic acid</b>. Our <b>muscle cells</b> also do this during hard exercise, when oxygen is not enough: pyruvic acid is <b>reduced</b> to lactic acid by the enzyme <mark>lactate dehydrogenase</mark>. (That tired, aching feeling after running is linked to this.)</p>
+<div class="box key"><strong>NEET favourite</strong>
+<ul>
+<li>In both types, the reducing agent is <b>NADH + H⁺</b>, which is turned back into <b>NAD⁺</b>. This matters because glycolysis needs NAD⁺ to keep going.</li>
+<li><mark>Less than 7% of the energy in glucose</mark> is released, and not all of it is trapped as ATP.</li>
+<li>The processes are <b>hazardous</b> (harmful): either acid or alcohol is produced.</li>
+<li><mark>Net ATP from fermenting one glucose = 2</mark> (all from glycolysis; fermentation steps make no extra ATP).</li>
+<li><mark>Yeasts poison themselves to death when alcohol reaches about 13%</mark>.</li>
+</ul></div>
+<div class="box think"><strong>The book asks you</strong>
+<p><b>Maximum alcohol in naturally fermented drinks?</b> About 13%, because the yeast dies after that.<br><b>How are stronger drinks made?</b> By <b>distillation</b>: heating the fermented liquid and collecting the alcohol vapour, which concentrates it.</p></div>
+<p>So fermentation gives very little energy. How do organisms completely break glucose and get a lot more ATP? In eukaryotes this happens inside <b>mitochondria</b> and needs <b>O₂</b>. That is aerobic respiration.</p>
+<div class="quiz" data-q="ferm"><h3>Quick check</h3></div>
+</div>
+</section>
+
+<!-- 6 AEROBIC -->
+<section class="sec" id="aerobic" style="--c:var(--berry)">
+<header><h2>12.4 Aerobic respiration</h2><p>Complete breakdown with oxygen, inside the mitochondria</p></header><!--first-time--><div class="card read"><h3><span>Start here: with oxygen we get much more</span></h3><p>Fermentation leaves most of the energy inside the alcohol or the acid. With oxygen the cell can take the food apart completely, until only CO₂ and water are left. This happens in the <b>mitochondria</b>.</p><p>First each pyruvic acid (3 carbons) loses one carbon as CO₂. The rest, with 2 carbons, joins a helper called CoA. Now it is <b>acetyl CoA</b>, and it is the ticket for the next step.</p></div><!--/first-time-->
+<div class="body">
+<p><b>Aerobic respiration</b> is the <mark>complete oxidation of food in the presence of oxygen, releasing CO₂, water and a large amount of energy</mark>. It is the most common type in higher organisms. First, pyruvate made in the cytoplasm is <b>carried into the mitochondria</b>.</p>
+<h3>Meet the mitochondrion</h3>
+<div class="art">
+<svg viewBox="0 0 620 300" role="img" aria-label="Mitochondrion with outer membrane, inner membrane with cristae, intermembrane space and matrix">
+<ellipse cx="310" cy="150" rx="220" ry="112" fill="#ffd3e1" stroke="#e0457b" stroke-width="6"/>
+<ellipse cx="310" cy="150" rx="202" ry="95" fill="#fff6f9" stroke="none"/>
+<g fill="#ffd3e1" stroke="#e0457b" stroke-width="4">
+<rect x="170" y="50" width="22" height="92" rx="11"/><rect x="240" y="158" width="22" height="92" rx="11"/><rect x="310" y="50" width="22" height="92" rx="11"/><rect x="380" y="158" width="22" height="92" rx="11"/><rect x="450" y="58" width="22" height="84" rx="11"/>
+</g>
+<ellipse class="glow" cx="310" cy="150" rx="202" ry="95" fill="none" stroke="#e0457b" stroke-width="4"/>
+<g fill="#e0457b"><circle cx="220" cy="120" r="5" class="glow"/><circle cx="290" cy="200" r="5" class="glow" style="animation-delay:.8s"/><circle cx="360" cy="110" r="5" class="glow" style="animation-delay:1.6s"/><circle cx="430" cy="190" r="5" class="glow" style="animation-delay:.4s"/></g>
+<text x="210" y="196" text-anchor="middle" class="t" style="fill:#7a1238">matrix</text><text x="350" y="153" text-anchor="middle" class="ts" style="fill:#9a1b48">(Krebs cycle here)</text>
+<path d="M135 72 L70 40" stroke="#7b8a80" stroke-width="2"/><text x="66" y="34" class="t" text-anchor="middle">outer membrane</text>
+<path d="M500 110 L560 60" stroke="#7b8a80" stroke-width="2"/><text x="560" y="40" text-anchor="middle" class="t">inner membrane</text><text x="560" y="55" text-anchor="middle" class="ts">(ETS here)</text>
+<path d="M465 230 L540 262" stroke="#7b8a80" stroke-width="2"/><text x="545" y="282" text-anchor="middle" class="t">cristae (folds)</text>
+<path d="M106 190 L60 250" stroke="#7b8a80" stroke-width="2"/><text x="70" y="270" text-anchor="middle" class="t">intermembrane space</text>
+</svg>
+</div>
+<button type="button" class="say" data-say="mito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Listen to this diagram</span></button>
+<p>A mitochondrion has two coverings. The <b>outer membrane</b> is smooth. The <b>inner membrane</b> is folded into finger-like <b>cristae</b> (folds give more space for machines). The gap between the two membranes is the <b>intermembrane space</b>. The jelly-like inside is the <b>matrix</b>.</p>
+
+<h3>The two big events of aerobic respiration</h3>
+<table class="stack" style="--c:var(--berry)">
+<thead><tr><th>Event</th><th>What happens</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>1. Complete oxidation of pyruvate</td><td>All hydrogen atoms are removed step by step, leaving <b>three molecules of CO₂</b> per pyruvate</td><td><mark>Matrix</mark></td></tr>
+<tr><td>2. Electrons go to oxygen</td><td>The electrons removed with the hydrogen are passed to O₂, and ATP is made at the same time</td><td><mark>Inner membrane</mark></td></tr>
+</tbody></table>
+
+<h3>The link reaction: pyruvate becomes acetyl CoA</h3>
+<p>When pyruvate enters the matrix, it undergoes <mark>oxidative decarboxylation</mark>. Break that big word: <b>oxidative</b> = hydrogen is removed, <b>decarboxylation</b> = one carbon is removed as CO₂. So pyruvate (3C) loses one carbon as CO₂ and becomes <b>acetyl CoA (2C)</b>.</p>
+<p>The enzyme is <mark>pyruvic dehydrogenase (pyruvate dehydrogenase)</mark>. It needs several helpers (coenzymes), including <b>NAD⁺</b> and <b>Coenzyme A</b>, and also <b>Mg²⁺</b>.</p>
+<div class="eq">Pyruvic acid + CoA + NAD⁺ —(Mg²⁺, pyruvate dehydrogenase)→ Acetyl CoA + CO₂ + NADH + H⁺</div>
+<p>One glucose gave two pyruvic acids, so <mark>this step makes 2 NADH and 2 CO₂ per glucose</mark>. Acetyl CoA now enters a cycle: the Krebs cycle.</p>
+<div class="quiz" data-q="aer"><h3>Quick check</h3></div>
+</div>
+</section>
+
+<!-- 7 KREBS -->
+<section class="sec" id="krebs" style="--c:var(--berry)">
+<header><h2>12.4.1 The Krebs cycle (TCA cycle)</h2><p>A merry-go-round in the matrix that strips out CO₂ and loads the hydrogen taxis</p></header><!--first-time--><div class="card read"><h3><span>Start here: a round trip</span></h3><p>A bus drives in a circle. At one stop a passenger with <b>2 carbons</b> (acetyl CoA) gets on. The bus itself has <b>4 carbons</b> (OAA). Together they are <b>6</b> (citric acid). On the way two carbons get off as CO₂. The bus has 4 carbons again and is ready for the next passenger.</p><p>What does the cell get? In every round it loads <b>3 NADH and 1 FADH₂</b> and makes 1 GTP (as good as one ATP). One glucose gives two acetyl CoA, so there are <b>two rounds</b>.</p></div><!--/first-time-->
+<div class="body">
+<p>This cycle is called the <b>tricarboxylic acid (TCA) cycle</b>, or the <b>Krebs cycle</b> after <mark>Hans Krebs</mark>, who first worked it out. It is also called the <b>citric acid cycle</b>, because citric acid is the first molecule made. It happens in the <mark>mitochondrial matrix</mark>.</p>
+<p>Watch the dot go round. Each stop shows the molecule and its carbon count. Things that pop out are what that step produces. The counters add up two turns, because <b>one glucose gives two acetyl CoA, so the cycle turns twice</b>.</p>
+<div class="art">
+<svg id="kSvg" viewBox="0 0 560 480" role="img" aria-label="Animated Krebs cycle">
+<circle cx="280" cy="260" r="140" fill="none" stroke="#f3b3c8" stroke-width="10"/>
+<circle class="flow" cx="280" cy="260" r="140" fill="none" stroke="#e0457b" stroke-width="3"/>
+<path d="M280 66 V114" stroke="#e0457b" stroke-width="4" marker-end="url(#ahA)"/>
+<rect x="222" y="26" width="116" height="40" rx="20" fill="#e0457b"/><text x="280" y="44" text-anchor="middle" class="tw">Acetyl CoA</text><text x="280" y="59" text-anchor="middle" style="font:700 11px Nunito,sans-serif;fill:#fff">2C</text>
+<text x="346" y="44" class="ts">from pyruvate</text><text x="346" y="58" class="ts">(link reaction)</text>
+<text x="280" y="250" text-anchor="middle" style="font:800 18px 'Fredoka',sans-serif;fill:var(--berry)">Krebs cycle</text>
+<text x="280" y="272" text-anchor="middle" class="ts" id="kTurn">turn 1 of 2</text>
+<g id="kPills"></g>
+<g id="kdot"><circle cx="280" cy="164" r="10" fill="#ffc33d" stroke="#fff" stroke-width="3"/></g>
+<g id="kPops"></g>
+</svg>
+</div>
+<div class="count" style="max-width:560px">
+<div>CO₂<b id="kCO2">0</b></div><div>NADH<b id="kNADH">0</b></div><div>FADH₂<b id="kFAD">0</b></div><div>ATP<b id="kATP">0</b></div>
+</div>
+<div class="btns"><button type="button" id="kPlay" class="on">Pause</button><button type="button" id="kStep">Next step</button></div>
+<p id="kText" style="font-weight:700;min-height:52px"></p>
+<button type="button" class="say" data-say="krebs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Listen to this diagram</span></button>
+<p class="cap">Some bigger textbooks show one more stop, fumaric acid, between succinic acid and malic acid. NCERT skips it, so you can skip it for NEET too.</p>
+
+<h3>The steps in words</h3>
+<ol>
+<li><b>Acetyl group (2C) + oxaloacetic acid (OAA, 4C) + water → citric acid (6C).</b> Enzyme: <mark>citrate synthase</mark>. One CoA is released.</li>
+<li><b>Citric acid → isocitrate</b> (isomerisation: rearranged into a new shape, still 6C).</li>
+<li><b>Two decarboxylations one after another:</b> isocitrate → <b>α-ketoglutaric acid (5C)</b> → <b>succinyl CoA (4C)</b>. Each step removes one CO₂ and makes one NADH.</li>
+<li><b>Succinyl CoA → succinic acid:</b> one <b>GTP</b> is made. This is <mark>substrate-level phosphorylation</mark>. GTP then gives its phosphate to ADP, making <b>ATP</b> (a "coupled reaction").</li>
+<li><b>Succinic acid → malic acid:</b> FAD⁺ is reduced to <b>FADH₂</b>.</li>
+<li><b>Malic acid → OAA:</b> NAD⁺ is reduced to <b>NADH</b>. OAA is back, so the cycle can go on.</li>
+</ol>
+<div class="box key"><strong>NEET favourite: per turn of the cycle</strong>
+<ul>
+<li><mark>3 points</mark> where NAD⁺ → NADH + H⁺</li>
+<li><mark>1 point</mark> where FAD⁺ → FADH₂</li>
+<li><mark>1</mark> substrate-level phosphorylation (GTP → ATP), at succinyl CoA → succinic acid</li>
+<li>2 CO₂ released in the cycle (plus 1 CO₂ in the link reaction = 3 CO₂ per pyruvate)</li>
+<li>To keep going, the cycle needs <b>OAA to be continuously refilled</b>, and <b>NAD⁺ and FAD⁺ to be regenerated</b> from NADH and FADH₂.</li>
+</ul></div>
+<p>The book's summary equation for this phase (from one pyruvic acid, including the link reaction):</p>
+<div class="eq">Pyruvic acid + 4NAD⁺ + FAD⁺ + 2H₂O + ADP + Pi → 3CO₂ + 4NADH + 4H⁺ + FADH₂ + ATP</div>
+<p>So far, from one glucose we have made <b>8 NADH + H⁺</b> (2 in the link reaction + 6 in two turns of the cycle), <b>2 FADH₂</b>, and only <b>2 ATP</b> in the TCA cycle. You might wonder: where is the oxygen, and where are the many ATP we were promised? The answer is the next step. All those full "hydrogen taxis" are about to be cashed in.</p>
+<div class="quiz" data-q="krebs"><h3>Quick check</h3></div>
+</div>
+</section>
+
+<!-- 8 ETS -->
+<section class="sec" id="ets" style="--c:var(--sky)">
+<header><h2>12.4.2 Electron transport system and oxidative phosphorylation</h2><p>Where oxygen finally comes in, and most of the ATP is made</p></header><!--first-time--><div class="card read"><h3><span>Start here: unload the trucks</span></h3><p>Till now we have made only a few ATP, but many loaded trucks: NADH and FADH₂. Here they are unloaded.</p><p>The electrons are passed from hand to hand along a chain in the inner membrane of the mitochondrion. At each step some energy comes out. It is used to push protons (H⁺) to the other side. The protons flow back through <b>ATP synthase</b>, like water through the wheel of a dam, and ATP is made.</p><p>At the end of the chain <b>oxygen</b> takes the electrons and becomes water. This is why we need to breathe.</p></div><!--/first-time-->
+<div class="body">
+<p>Now the energy stored in NADH + H⁺ and FADH₂ is released and used. They are oxidised (their hydrogen and electrons are taken away) and the <b>electrons are passed from one carrier to the next until they reach O₂</b>, forming water. This chain of carriers is the <mark>electron transport system (ETS)</mark>, and it sits in the <mark>inner mitochondrial membrane</mark>.</p>
+<div class="art">
+<svg class="fixed" viewBox="0 0 660 340" role="img" aria-label="Animated electron transport system with complexes I to V">
+<rect x="0" y="0" width="660" height="120" fill="#e0ecfb"/>
+<rect x="0" y="120" width="660" height="55" fill="#fff0c2"/>
+<path d="M0 132 H660 M0 163 H660" stroke="#e2c36c" stroke-width="2" stroke-dasharray="3 5"/>
+<rect x="0" y="175" width="660" height="165" fill="#ffe4ec"/>
+<text x="10" y="22" class="t" style="fill:#1d4f8f">Intermembrane space (H⁺ crowd up here)</text>
+<text x="10" y="152" class="t" style="font-size:12px;fill:#7a5a00">Inner membrane</text>
+<text x="10" y="328" class="t" style="fill:#9a1b48">Matrix</text>
+<g style="font:800 12px Nunito,sans-serif;fill:#2b7bd6">
+<text x="200" y="60">H⁺</text><text x="250" y="88">H⁺</text><text x="370" y="56">H⁺</text><text x="420" y="84">H⁺</text><text x="480" y="50">H⁺</text><text x="500" y="92">H⁺</text>
+</g>
+<rect x="120" y="104" width="60" height="88" rx="14" fill="#2b7bd6"/><text x="150" y="154" text-anchor="middle" style="font:800 20px 'Fredoka',sans-serif;fill:#fff">I</text>
+<rect x="198" y="140" width="48" height="50" rx="12" fill="#5b9be6"/><text x="222" y="171" text-anchor="middle" style="font:800 18px 'Fredoka',sans-serif;fill:#fff">II</text>
+<circle cx="268" cy="147" r="13" fill="#ef8a1f"/><text x="268" y="152" text-anchor="middle" style="font:800 13px Nunito,sans-serif;fill:#fff">Q</text>
+<rect x="290" y="104" width="60" height="88" rx="14" fill="#2b7bd6"/><text x="320" y="154" text-anchor="middle" style="font:800 20px 'Fredoka',sans-serif;fill:#fff">III</text>
+<circle cx="378" cy="108" r="13" fill="#d63b5c"/><text x="378" y="113" text-anchor="middle" style="font:800 13px Nunito,sans-serif;fill:#fff">c</text>
+<rect x="405" y="104" width="60" height="88" rx="14" fill="#2b7bd6"/><text x="435" y="154" text-anchor="middle" style="font:800 20px 'Fredoka',sans-serif;fill:#fff">IV</text>
+<rect x="545" y="118" width="50" height="58" rx="10" fill="#8757d1"/><text x="570" y="152" text-anchor="middle" style="font:800 14px Nunito,sans-serif;fill:#fff">F₀</text>
+<rect x="563" y="176" width="14" height="44" fill="#a98ae0"/>
+<circle cx="570" cy="252" r="34" fill="#cbb8f0" stroke="#8757d1" stroke-width="4"/>
+<g class="rotor"><circle cx="570" cy="230" r="7" fill="#8757d1"/><circle cx="589" cy="263" r="7" fill="#8757d1"/><circle cx="551" cy="263" r="7" fill="#8757d1"/></g>
+<text x="570" y="257" text-anchor="middle" style="font:800 13px Nunito,sans-serif;fill:#3d1f7a">F₁</text>
+<text x="570" y="306" text-anchor="middle" class="t" style="font-size:12px">ADP + Pi → ATP</text>
+<text class="atppop" x="610" y="250" style="font:800 14px Nunito,sans-serif;fill:#c98a00">ATP</text>
+<text x="150" y="214" text-anchor="middle" class="t" style="font-size:12px">NADH → NAD⁺</text>
+<text x="222" y="240" text-anchor="middle" class="t" style="font-size:12px">FADH₂ → FAD</text>
+<text x="435" y="214" text-anchor="middle" class="t" style="font-size:12px">½O₂ + 2H⁺ → H₂O</text>
+<text x="570" y="326" text-anchor="middle" class="ts" style="fill:#5a3fa0">ATP synthase (V)</text>
+<g style="font:800 11px Nunito,sans-serif;fill:#2b7bd6">
+<text class="hup" x="143" y="200">H⁺</text><text class="hup" x="313" y="200" style="animation-delay:1s">H⁺</text><text class="hup" x="428" y="200" style="animation-delay:2s">H⁺</text>
+<text class="hdn" x="586" y="40">H⁺</text><text class="hdn" x="586" y="40" style="animation-delay:1.2s">H⁺</text>
+</g>
+<g><circle r="7" fill="#ffc33d" stroke="#c98a00" stroke-width="2"/><text y="3" text-anchor="middle" style="font:800 7px Nunito,sans-serif;fill:#5a3500">e⁻</text>
+<animateMotion dur="5s" repeatCount="indefinite" path="M150 226 L150 150 L268 147 L320 150 L378 108 L435 150 L435 226"/></g>
+<g><circle r="7" fill="#ffc33d" stroke="#c98a00" stroke-width="2"/><text y="3" text-anchor="middle" style="font:800 7px Nunito,sans-serif;fill:#5a3500">e⁻</text>
+<animateMotion dur="5s" begin="2.5s" repeatCount="indefinite" path="M222 226 L222 165 L268 147 L320 150 L378 108 L435 150 L435 226"/></g>
+</svg>
+</div>
+<p class="cap">Yellow dots are electrons hopping from carrier to carrier. Blue H⁺ are protons: they are pushed up into the intermembrane space by complexes I, III and IV, then rush back down through ATP synthase, which spins and makes ATP.</p>
+
+<button type="button" class="say" data-say="ets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Listen to this diagram</span></button>
+<h3>Follow one electron, carrier by carrier</h3>
+<table class="stack" style="--c:var(--sky)">
+<thead><tr><th>Carrier</th><th>Its job</th></tr></thead>
+<tbody>
+<tr><td>Complex I</td><td><b>NADH dehydrogenase.</b> Takes electrons from NADH (made in the matrix during the citric acid cycle) and passes them to ubiquinone.</td></tr>
+<tr><td>Complex II</td><td>Passes electrons from <b>FADH₂</b> (made when succinate is oxidised in the Krebs cycle) to ubiquinone.</td></tr>
+<tr><td>Ubiquinone (Q)</td><td>Sits inside the inner membrane and collects electrons from both I and II. When it is loaded, it is called <b>ubiquinol</b>.</td></tr>
+<tr><td>Complex III</td><td><b>Cytochrome bc₁ complex.</b> Takes electrons from ubiquinol and passes them to cytochrome c.</td></tr>
+<tr><td>Cytochrome c</td><td>A small protein on the <b>outer surface of the inner membrane</b>. It is a <mark>mobile carrier</mark> between complex III and complex IV.</td></tr>
+<tr><td>Complex IV</td><td><b>Cytochrome c oxidase</b>, containing <mark>cytochromes a and a₃ and two copper centres</mark>. Hands electrons to oxygen.</td></tr>
+<tr><td>Complex V</td><td><b>ATP synthase.</b> Makes ATP from ADP and inorganic phosphate (Pi).</td></tr>
+</tbody></table>
+
+<div class="box key"><strong>NEET favourite: the numbers</strong>
+<ul>
+<li><mark>1 NADH → 3 ATP</mark></li>
+<li><mark>1 FADH₂ → 2 ATP</mark> (FADH₂ joins the chain later, at ubiquinone, so it gives less)</li>
+<li><mark>Oxygen is the final hydrogen acceptor</mark>. It gets reduced to water.</li>
+<li>The number of ATP made depends on the <b>electron donor</b> (NADH or FADH₂).</li>
+</ul></div>
+
+<h3>Why is oxygen so important if it only acts at the end?</h3>
+<p>Oxygen works only at the very last step. But without it, electrons have nowhere to go, the chain gets jammed, and the whole process stops. <mark>Oxygen drives the whole process by removing hydrogen from the system.</mark></p>
+<div class="box eg"><strong>Simple example</strong><p>Think of a line of people passing buckets. If the last person (oxygen) is missing, buckets pile up and everyone stops. Oxygen is the one who empties the bucket at the end.</p></div>
+
+<h3>Oxidative phosphorylation</h3>
+<p>Making ATP using energy from <b>oxidation-reduction (redox) reactions</b> of the ETS is called <mark>oxidative phosphorylation</mark>. Compare it with photosynthesis:</p>
+<table class="stack" style="--c:var(--sky)">
+<thead><tr><th>Point</th><th>Photophosphorylation</th><th>Oxidative phosphorylation</th></tr></thead>
+<tbody><tr><td>Energy used to make the proton gradient</td><td>Light energy</td><td>Energy of oxidation-reduction</td></tr>
+<tr><td>Where</td><td>Chloroplast (thylakoid)</td><td>Mitochondria (inner membrane)</td></tr></tbody></table>
+
+<h3>How ATP synthase works (chemiosmosis)</h3>
+<p>You met the <b>chemiosmotic hypothesis</b> in the photosynthesis chapter. Same idea here: energy from the ETS pumps H⁺ into the intermembrane space, so H⁺ becomes crowded there. H⁺ then flows back to the matrix through ATP synthase, and that flow makes ATP. ATP synthase has two parts:</p>
+<ul>
+<li><mark>F₁ headpiece</mark>: a <b>peripheral</b> membrane protein complex (sticks out into the matrix). It has the <b>site where ATP is made</b> from ADP and Pi.</li>
+<li><mark>F₀</mark>: an <b>integral</b> membrane protein complex (goes through the membrane). It forms the <b>channel through which protons cross</b> the inner membrane.</li>
+<li>The passage of protons through F₀ is linked to the catalytic site of F₁, which makes ATP.</li>
+<li><mark>For each ATP made, 4 H⁺ pass through F₀</mark>, from the intermembrane space into the matrix, down the proton gradient.</li>
+</ul>
+<div class="box eg"><strong>Simple example</strong><p>It is like a dam. The ETS pumps water (H⁺) up behind the dam. When the water rushes down through the turbine (F₀), the turbine spins and the generator (F₁) makes electricity (ATP).</p></div>
+<div class="quiz" data-q="ets"><h3>Quick check</h3></div>
+</div>
+</section>
+
+<!-- 9 BALANCE -->
+<section class="sec" id="balance" style="--c:var(--leaf)">
+<header><h2>12.5 The respiratory balance sheet</h2><p>Counting how many ATP one glucose can give</p></header><!--first-time--><div class="card read"><h3><span>Start here: count the money</span></h3><p>Think of a shop. At the end of the day you add up everything you earned. Here we count the ATP from one glucose. Some ATP is made directly. Most of it comes from the trucks.</p><p>The number is only a calculation on paper. In a real cell the steps run at the same time, and some molecules are taken away for other work.</p></div><!--/first-time-->
+<div class="body">
+<p>We can calculate the net ATP gain from one glucose, but in real life this is only a <b>theoretical exercise</b>. It works only if we assume these four things:</p>
+<ol>
+<li>The pathway runs in a neat, orderly sequence: glycolysis, then TCA cycle, then ETS, one after another, with one substrate forming the next.</li>
+<li>The NADH made in glycolysis is carried into the mitochondria and goes through oxidative phosphorylation.</li>
+<li>None of the in-between molecules (intermediates) are taken away to make other compounds.</li>
+<li>Only glucose is being respired; no other substrates enter the pathway midway.</li>
+</ol>
+<p>In a living cell these assumptions are not really true: all pathways run at the same time, substrates go in and come out as needed, ATP is used whenever needed, and enzyme speeds are controlled in many ways. Still, the exercise shows how efficient living things are at taking out and storing energy.</p>
+<h3>Let's count</h3>
+<div class="scroll"><table style="--c:var(--leaf)">
+<thead><tr><th>Stage</th><th class="n">ATP made directly</th><th class="n">NADH</th><th class="n">FADH₂</th><th class="n">ATP value</th></tr></thead>
+<tbody>
+<tr><td>Glycolysis</td><td class="n">2 (net)</td><td class="n">2 × 3 = 6</td><td class="n">0</td><td class="n"><b>8</b></td></tr>
+<tr><td>Link reaction (pyruvate → acetyl CoA), × 2</td><td class="n">0</td><td class="n">2 × 3 = 6</td><td class="n">0</td><td class="n"><b>6</b></td></tr>
+<tr><td>Krebs cycle, 2 turns</td><td class="n">2</td><td class="n">6 × 3 = 18</td><td class="n">2 × 2 = 4</td><td class="n"><b>24</b></td></tr>
+<tr><td><b>Total</b></td><td class="n">4</td><td class="n">10 NADH = 30</td><td class="n">2 FADH₂ = 4</td><td class="n"><b>38</b></td></tr>
+</tbody></table></div>
+<div class="bars" id="atpBars">
+<div class="bar"><i style="background:#ef8a1f" data-w="21">Glycolysis 8</i><i style="background:#e0457b" data-w="16">Link 6</i><i style="background:#2b7bd6" data-w="63">Krebs + ETS 24</i></div>
+</div>
+<p style="text-align:center;margin:0"><span class="big38" id="atpCount">0</span><br><b>ATP from one glucose (net gain in aerobic respiration)</b></p>
+<button type="button" class="say" data-say="bal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Listen to this diagram</span></button>
+<div class="box key"><strong>NEET answer</strong><p>As per NCERT, <mark>there can be a net gain of 38 ATP</mark> from aerobic respiration of one glucose molecule. (Some reference books say 36, because moving glycolysis NADH into mitochondria can cost energy. For NEET, go with NCERT: 38.)</p></div>
+
+<h3>Fermentation vs aerobic respiration</h3>
+<table class="stack" style="--c:var(--leaf)">
+<thead><tr><th>Point</th><th>Fermentation</th><th>Aerobic respiration</th></tr></thead>
+<tbody>
+<tr><td>Breakdown of glucose</td><td>Only partial</td><td>Complete, to CO₂ and H₂O</td></tr>
+<tr><td>ATP per glucose</td><td>Net 2 only</td><td>Many more (38)</td></tr>
+<tr><td>NADH → NAD⁺</td><td>Rather slow</td><td>Very vigorous (fast)</td></tr>
+<tr><td>Oxygen</td><td>Not needed</td><td>Needed</td></tr>
+<tr><td>Where</td><td>Cytoplasm</td><td>Cytoplasm + mitochondria</td></tr>
+</tbody></table>
+<div class="quiz" data-q="bal"><h3>Quick check</h3></div>
+</div>
+</section>
+
+<!-- 10 AMPHIBOLIC -->
+<section class="sec" id="amphi" style="--c:var(--teal)">
+<header><h2>12.6 Amphibolic pathway</h2><p>The same road is used for breaking down and for building up</p></header><!--first-time--><div class="card read"><h3><span>Start here: a road with traffic in both directions</span></h3><p>A road can take bricks away from an old house. The same road can bring bricks to a new one. The pathway of respiration is such a road.</p><ul><li><b>Breaking down (catabolism):</b> fats and proteins also enter it and give energy.</li><li><b>Building up (anabolism):</b> the cell takes molecules out of it to make new things.</li></ul><p>Because it does both, it is called <mark>amphibolic</mark>. "Amphi" means both.</p></div><!--/first-time-->
+<div class="body">
+<p><b>Glucose is the favourite substrate</b> for respiration, and other carbohydrates are usually first changed into glucose. Fats and proteins can also be respired, but they <b>do not enter at the first step</b>. They join the pathway at different points:</p>
+<ul>
+<li><b>Fats</b> are first broken into <b>glycerol and fatty acids</b>. Fatty acids are broken down to <mark>acetyl CoA</mark> and enter there. Glycerol is changed into <mark>PGAL</mark> and enters there.</li>
+<li><b>Proteins</b> are broken by <b>proteases</b> into amino acids. After <b>deamination</b> (removing the nitrogen part), each amino acid, depending on its structure, enters as <mark>pyruvate, acetyl CoA, or somewhere inside the Krebs cycle</mark>.</li>
+</ul>
+<div class="btns" id="aBtns"><button type="button" class="on" data-a="cat">Breaking down (catabolism)</button><button type="button" data-a="ana">Building up (anabolism)</button></div>
+<div class="art">
+<svg id="aSvg" viewBox="0 0 620 470" role="img" aria-label="Entry points of fats, carbohydrates and proteins into the respiratory pathway">
+<defs><marker id="ahB" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#13a1a1"/></marker></defs>
+<g fill="none" stroke="#13a1a1" stroke-width="3.5" marker-end="url(#ahB)">
+<path class="flow" d="M95 47 L68 86"/><path class="flow" d="M125 47 L165 86"/><path class="flow" d="M310 47 V86"/><path class="flow" d="M510 47 V86"/>
+<path class="flow" d="M310 122 V166"/><path class="flow" d="M185 122 C190 160 215 185 243 185"/>
+<path class="flow" d="M310 202 V241"/><path class="flow" d="M310 277 V316"/><path class="flow" d="M310 352 V381"/>
+<path class="flow" d="M45 122 C35 300 150 335 243 335"/>
+<path class="flow" d="M520 122 C540 220 440 260 377 260"/>
+<path class="flow" d="M545 122 C590 280 460 335 377 335"/>
+<path class="flow" d="M570 122 C615 360 420 410 345 405"/>
+</g>
+<path d="M278 415 H226" stroke="#7b8a80" stroke-width="3" marker-end="url(#ahA)"/>
+<text x="218" y="420" text-anchor="end" class="t">CO₂ + H₂O</text>
+<g>
+<rect x="45" y="13" width="130" height="34" rx="17" fill="#ef8a1f"/><text x="110" y="35" text-anchor="middle" class="tw">Fats</text>
+<rect x="245" y="13" width="130" height="34" rx="17" fill="#2a9d55"/><text x="310" y="35" text-anchor="middle" class="tw">Carbohydrates</text>
+<rect x="445" y="13" width="130" height="34" rx="17" fill="#8757d1"/><text x="510" y="35" text-anchor="middle" class="tw">Proteins</text>
+<rect x="5" y="88" width="110" height="34" rx="17" fill="#ffd9ad"/><text x="60" y="110" text-anchor="middle" class="t" style="fill:#5a3000">Fatty acids</text>
+<rect x="125" y="88" width="100" height="34" rx="17" fill="#ffd9ad"/><text x="175" y="110" text-anchor="middle" class="t" style="fill:#5a3000">Glycerol</text>
+<rect x="250" y="88" width="120" height="34" rx="17" fill="#bfe8cd"/><text x="310" y="110" text-anchor="middle" class="t" style="fill:#124a28">Glucose</text>
+<rect x="450" y="88" width="120" height="34" rx="17" fill="#dccdf6"/><text x="510" y="110" text-anchor="middle" class="t" style="fill:#33186a">Amino acids</text>
+<text x="322" y="150" class="ts">glycolysis</text>
+<rect x="245" y="168" width="130" height="34" rx="17" fill="#13a1a1"/><text x="310" y="190" text-anchor="middle" class="tw">PGAL</text>
+<rect x="245" y="243" width="130" height="34" rx="17" fill="#13a1a1"/><text x="310" y="265" text-anchor="middle" class="tw">Pyruvic acid</text>
+<rect x="245" y="318" width="130" height="34" rx="17" fill="#13a1a1"/><text x="310" y="340" text-anchor="middle" class="tw">Acetyl CoA</text>
+<circle cx="310" cy="415" r="33" fill="#e0457b"/><text x="310" y="412" text-anchor="middle" style="font:800 12px Nunito,sans-serif;fill:#fff">Krebs</text><text x="310" y="427" text-anchor="middle" style="font:800 12px Nunito,sans-serif;fill:#fff">cycle</text>
+</g>
+</svg>
+</div>
+<p id="aText" style="font-weight:700"></p>
+<button type="button" class="say" data-say="amphi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Listen to this diagram</span></button>
+<h3>So why "amphibolic"?</h3>
+<p>Breaking down is called <b>catabolism</b>. Building up is called <b>anabolism</b>. Because respiration breaks down food, people traditionally called it a catabolic pathway. But look carefully: <mark>the same molecules where substrates enter the pathway are also taken out of the pathway to build those substrates</mark>.</p>
+<p>For example, when fatty acids are respired, they are broken to acetyl CoA. But when the plant needs to <b>make</b> fatty acids, it takes acetyl CoA <b>out</b> of the respiratory pathway to build them. The same happens with proteins. So the respiratory pathway is used in both breaking down and building up.</p>
+<div class="box key"><strong>NEET favourite</strong><p>Because the respiratory pathway is involved in <b>both anabolism and catabolism</b>, it is better called an <mark>amphibolic pathway</mark> ("amphi" = both). <mark>Acetyl CoA</mark> is the molecule common to the breakdown of carbohydrates, fats and proteins.</p></div>
+<div class="quiz" data-q="amphi"><h3>Quick check</h3></div>
+</div>
+</section>
+
+<!-- 11 RQ -->
+<section class="sec" id="rq" style="--c:var(--orange)">
+<header><h2>12.7 Respiratory quotient (RQ)</h2><p>Comparing CO₂ given out with O₂ taken in</p></header>
+<div class="body">
+<p>In aerobic respiration, O₂ is used up and CO₂ is released. The <mark>ratio of the volume of CO₂ released to the volume of O₂ used</mark> is called the <b>respiratory quotient (RQ)</b> or respiratory ratio.</p>
+<div class="eq">RQ = volume of CO₂ evolved ÷ volume of O₂ consumed</div>
+<p>RQ <b>depends on the type of substrate</b> being respired. Tap a food to see the balance tip.</p>
+<div class="btns" id="rBtns"><button type="button" class="on" data-r="carb">Carbohydrate</button><button type="button" data-r="fat">Fat (tripalmitin)</button><button type="button" data-r="pro">Protein</button></div>
+<div class="stack2">
+<div class="art" style="margin:0">
+<svg viewBox="0 0 420 250" role="img" aria-label="Balance comparing carbon dioxide out and oxygen in">
+<rect x="150" y="214" width="120" height="16" rx="8" fill="#8a5a33"/>
+<rect x="204" y="50" width="12" height="166" fill="#b07a4a"/>
+<g id="beam"><rect x="58" y="45" width="304" height="10" rx="5" fill="#ef8a1f"/></g>
+<circle cx="210" cy="50" r="9" fill="#ffc33d" stroke="#8a5a33" stroke-width="3"/>
+<g class="pan" id="panL"><path d="M60 50 L30 108 M60 50 L90 108" stroke="#7b8a80" stroke-width="2"/><path d="M15 108 Q60 148 105 108Z" fill="#d7dde2"/><text id="rL" x="60" y="124" text-anchor="middle" style="font:800 14px Nunito,sans-serif;fill:#333">6 CO₂</text></g>
+<g class="pan" id="panR"><path d="M360 50 L330 108 M360 50 L390 108" stroke="#7b8a80" stroke-width="2"/><path d="M315 108 Q360 148 405 108Z" fill="#cfe2fa"/><text id="rR" x="360" y="124" text-anchor="middle" style="font:800 14px Nunito,sans-serif;fill:#123f78">6 O₂</text></g>
+</svg>
+<p class="cap" style="text-align:center">Left pan: CO₂ given out. Right pan: O₂ taken in.</p>
+</div>
+<div>
+<p style="margin:0">RQ</p><p class="big38" id="rVal" style="color:var(--orange)">1.0</p>
+<div class="eq" id="rEq" style="white-space:normal"></div>
+<p id="rWhy"></p>
+</div>
+</div>
+<button type="button" class="say" data-say="rq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Listen to this diagram</span></button>
+<table class="stack" style="--c:var(--orange)">
+<thead><tr><th>Substrate</th><th>RQ</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Carbohydrates</td><td><mark>1</mark></td><td>Equal amounts of CO₂ released and O₂ used: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy, so RQ = 6/6 = 1.0</td></tr>
+<tr><td>Fats</td><td><mark>less than 1 (tripalmitin = 0.7)</mark></td><td>2(C₅₁H₉₈O₆) + 145O₂ → 102CO₂ + 98H₂O + energy, so RQ = 102/145 = 0.7. Fats have little oxygen inside them, so they need more O₂ from outside.</td></tr>
+<tr><td>Proteins</td><td><mark>about 0.9</mark></td><td>Somewhere between carbohydrates and fats</td></tr>
+</tbody></table>
+<div class="box key"><strong>NEET favourite</strong><p>In real living organisms, <b>more than one substrate</b> is usually respired at the same time. <mark>Pure proteins or fats are never used as respiratory substrates.</mark></p></div>
+<div class="quiz" data-q="rq"><h3>Quick check</h3></div>
+</div>
+</section>
+
+<!-- 12 SUMMARY -->
+<section class="sec" id="summary" style="--c:var(--leaf)">
+<header><h2>Summary: the whole chapter on one page</h2><p>Read this the night before the exam</p></header>
+<div class="body">
+<ul>
+<li>Plants have <b>no special breathing organs</b>. <b>Stomata and lenticels</b> allow gas exchange by diffusion, and almost every living cell touches air.</li>
+<li><b>Cellular respiration</b> = breaking C–C bonds of complex molecules by oxidation to release energy. <b>Glucose</b> is the favourite substrate; fats and proteins can also be used.</li>
+<li><b>Glycolysis</b> (EMP pathway) happens in the <b>cytoplasm</b>: one glucose → two pyruvic acid, through 10 enzyme-controlled steps.</li>
+<li>The fate of pyruvate depends on oxygen and the organism. Without oxygen: <b>lactic acid</b> or <b>alcoholic fermentation</b> (in many prokaryotes, unicellular eukaryotes and germinating seeds).</li>
+<li>With oxygen (in eukaryotes): pyruvic acid enters mitochondria → <b>acetyl CoA + CO₂</b> → <b>Krebs cycle</b> in the <b>matrix</b>, making NADH + H⁺ and FADH₂.</li>
+<li>The energy in these (and in the NADH from glycolysis) is used to make ATP through the <b>ETS</b> on the <b>inner mitochondrial membrane</b>. This is <b>oxidative phosphorylation</b>. <b>O₂ is the final electron acceptor</b> and becomes water.</li>
+<li>The respiratory pathway is <b>amphibolic</b>: used in both catabolism and anabolism.</li>
+<li><b>RQ</b> depends on the type of substrate used.</li>
+</ul>
+<h3>Number sheet: every number in the chapter</h3>
+<div class="nums">
+<div><b>10</b>reactions in glycolysis</div>
+<div><b>2 / 4 / 2</b>ATP used / made / net in glycolysis</div>
+<div><b>2</b>NADH from glycolysis</div>
+<div><b>2 + 2</b>NADH and CO₂ from link reaction (per glucose)</div>
+<div><b>3 · 1 · 1</b>NADH, FADH₂, GTP per Krebs turn</div>
+<div><b>3 · 2</b>ATP per NADH · per FADH₂</div>
+<div><b>4 H⁺</b>through F₀ per ATP</div>
+<div><b>38</b>net ATP per glucose (aerobic)</div>
+<div><b>&lt; 7%</b>energy released in fermentation</div>
+<div><b>13%</b>alcohol that kills yeast</div>
+<div><b>1 · 0.7 · 0.9</b>RQ of carbs · fats · proteins</div>
+<div><b>a, a₃, 2 Cu</b>inside complex IV</div>
+</div>
+</div>
+</section>
+
+<!-- 13 NCERT -->
+<section class="sec" id="ncert" style="--c:var(--grape)">
+<header><h2>NCERT exercise questions, with answers</h2><p>Try answering in your head first, then tap to check</p></header>
+<div class="body" id="ncertList"></div>
+</section>
+
+<!-- 14 PYQ -->
+<section class="sec" id="pyq" style="--c:var(--berry)">
+<header><h2>NEET PYQs, 2026 back to 2011</h2><p>Real questions from this chapter, newest first, plus older AIPMT classics</p></header>
+<div class="body">
+<p class="cap" style="margin-top:0">Questions and years are from NEET/AIPMT papers. For a few match-type and statement questions, the original option wording wasn't available, so the options are written in the same exam style.</p>
+<div class="box key"><strong>What NEET keeps asking from this chapter</strong><ul>
+<li><b>ETS complexes</b> and where things happen (asked in 2026, 2025, 2024, 2024 re-exam, 2019).</li>
+<li><b>Krebs cycle counts:</b> decarboxylations, substrate-level phosphorylation, which step is not oxidation (2024, 2023, 2022, 2020, 2017).</li>
+<li><b>RQ of tripalmitin = 0.7</b> (2026, 2019).</li>
+<li><b>Acetyl CoA</b> as the common link for fats, carbs and proteins (2023, 2016, 2013).</li>
+</ul></div>
+<div class="quiz" data-q="pyq"></div>
+</div>
+</section>
+
+
+
+</main>
+<div id="pengLayer" aria-hidden="true"><div class="pg" style="width:28px"><div class="face"><svg viewBox="0 0 60 70" aria-hidden="true"><ellipse cx="30" cy="40" rx="22" ry="27" fill="#1f2a36"/><ellipse cx="30" cy="45" rx="15" ry="20" fill="#fff"/><ellipse cx="30" cy="22" rx="16" ry="14" fill="#1f2a36"/><ellipse cx="24" cy="23" rx="5" ry="6" fill="#fff"/><ellipse cx="36" cy="23" rx="5" ry="6" fill="#fff"/><circle cx="25" cy="24" r="2.4" fill="#111"/><circle cx="35" cy="24" r="2.4" fill="#111"/><path d="M26 29 L34 29 L30 34Z" fill="#ffb02e"/><ellipse cx="20" cy="31" rx="3" ry="2" fill="#ff9db5" opacity=".8"/><ellipse cx="40" cy="31" rx="3" ry="2" fill="#ff9db5" opacity=".8"/><path d="M9 38 C3 46 5 54 10 56" stroke="#1f2a36" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M51 38 C57 46 55 54 50 56" stroke="#1f2a36" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="67" rx="7" ry="3" fill="#ffb02e"/><ellipse cx="38" cy="67" rx="7" ry="3" fill="#ffb02e"/></svg></div></div><div class="pg" style="width:22px"><div class="face"><svg viewBox="0 0 60 70" aria-hidden="true"><ellipse cx="30" cy="40" rx="22" ry="27" fill="#1f2a36"/><ellipse cx="30" cy="45" rx="15" ry="20" fill="#fff"/><ellipse cx="30" cy="22" rx="16" ry="14" fill="#1f2a36"/><ellipse cx="24" cy="23" rx="5" ry="6" fill="#fff"/><ellipse cx="36" cy="23" rx="5" ry="6" fill="#fff"/><circle cx="25" cy="24" r="2.4" fill="#111"/><circle cx="35" cy="24" r="2.4" fill="#111"/><path d="M26 29 L34 29 L30 34Z" fill="#ffb02e"/><ellipse cx="20" cy="31" rx="3" ry="2" fill="#ff9db5" opacity=".8"/><ellipse cx="40" cy="31" rx="3" ry="2" fill="#ff9db5" opacity=".8"/><path d="M9 38 C3 46 5 54 10 56" stroke="#1f2a36" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M51 38 C57 46 55 54 50 56" stroke="#1f2a36" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="67" rx="7" ry="3" fill="#ffb02e"/><ellipse cx="38" cy="67" rx="7" ry="3" fill="#ffb02e"/></svg></div></div><div class="pg" style="width:26px"><div class="face"><svg viewBox="0 0 60 70" aria-hidden="true"><ellipse cx="30" cy="40" rx="22" ry="27" fill="#1f2a36"/><ellipse cx="30" cy="45" rx="15" ry="20" fill="#fff"/><ellipse cx="30" cy="22" rx="16" ry="14" fill="#1f2a36"/><ellipse cx="24" cy="23" rx="5" ry="6" fill="#fff"/><ellipse cx="36" cy="23" rx="5" ry="6" fill="#fff"/><circle cx="25" cy="24" r="2.4" fill="#111"/><circle cx="35" cy="24" r="2.4" fill="#111"/><path d="M26 29 L34 29 L30 34Z" fill="#ffb02e"/><ellipse cx="20" cy="31" rx="3" ry="2" fill="#ff9db5" opacity=".8"/><ellipse cx="40" cy="31" rx="3" ry="2" fill="#ff9db5" opacity=".8"/><path d="M9 38 C3 46 5 54 10 56" stroke="#1f2a36" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M51 38 C57 46 55 54 50 56" stroke="#1f2a36" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="67" rx="7" ry="3" fill="#ffb02e"/><ellipse cx="38" cy="67" rx="7" ry="3" fill="#ffb02e"/></svg></div></div><div class="pg" style="width:20px"><div class="face"><svg viewBox="0 0 60 70" aria-hidden="true"><ellipse cx="30" cy="40" rx="22" ry="27" fill="#1f2a36"/><ellipse cx="30" cy="45" rx="15" ry="20" fill="#fff"/><ellipse cx="30" cy="22" rx="16" ry="14" fill="#1f2a36"/><ellipse cx="24" cy="23" rx="5" ry="6" fill="#fff"/><ellipse cx="36" cy="23" rx="5" ry="6" fill="#fff"/><circle cx="25" cy="24" r="2.4" fill="#111"/><circle cx="35" cy="24" r="2.4" fill="#111"/><path d="M26 29 L34 29 L30 34Z" fill="#ffb02e"/><ellipse cx="20" cy="31" rx="3" ry="2" fill="#ff9db5" opacity=".8"/><ellipse cx="40" cy="31" rx="3" ry="2" fill="#ff9db5" opacity=".8"/><path d="M9 38 C3 46 5 54 10 56" stroke="#1f2a36" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M51 38 C57 46 55 54 50 56" stroke="#1f2a36" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="67" rx="7" ry="3" fill="#ffb02e"/><ellipse cx="38" cy="67" rx="7" ry="3" fill="#ffb02e"/></svg></div></div><div class="pg" style="width:24px"><div class="face"><svg viewBox="0 0 60 70" aria-hidden="true"><ellipse cx="30" cy="40" rx="22" ry="27" fill="#1f2a36"/><ellipse cx="30" cy="45" rx="15" ry="20" fill="#fff"/><ellipse cx="30" cy="22" rx="16" ry="14" fill="#1f2a36"/><ellipse cx="24" cy="23" rx="5" ry="6" fill="#fff"/><ellipse cx="36" cy="23" rx="5" ry="6" fill="#fff"/><circle cx="25" cy="24" r="2.4" fill="#111"/><circle cx="35" cy="24" r="2.4" fill="#111"/><path d="M26 29 L34 29 L30 34Z" fill="#ffb02e"/><ellipse cx="20" cy="31" rx="3" ry="2" fill="#ff9db5" opacity=".8"/><ellipse cx="40" cy="31" rx="3" ry="2" fill="#ff9db5" opacity=".8"/><path d="M9 38 C3 46 5 54 10 56" stroke="#1f2a36" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M51 38 C57 46 55 54 50 56" stroke="#1f2a36" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="67" rx="7" ry="3" fill="#ffb02e"/><ellipse cx="38" cy="67" rx="7" ry="3" fill="#ffb02e"/></svg></div></div></div>
+<button type="button" id="pengBtn">Hide penguins</button>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)document.querySelectorAll('svg').forEach(s=>{try{s.pauseAnimations()}catch(e){}});
+
+/* ---------- glycolysis ---------- */
+const G=[
+{m:'Glucose',c:'6C',g:[[6,0]],t:'Start. Glucose is a sugar with 6 carbons. In plants it comes from sucrose (split by <b>invertase</b> into glucose + fructose) or from stored starch.'},
+{m:'Glucose-6-phosphate',c:'6C',g:[[6,1]],u:1,t:'<b>Hexokinase</b> sticks a phosphate (P) onto glucose. The P comes from ATP, so <b>1 ATP is spent</b>. Think of it as paying an entry ticket.'},
+{m:'Fructose-6-phosphate',c:'6C',g:[[6,1]],t:'The molecule rearranges into fructose-6-phosphate (isomerisation: same atoms, new shape). From here, glucose and fructose follow the same road.'},
+{m:'Fructose-1,6-bisphosphate',c:'6C',g:[[6,2]],u:1,t:'A second phosphate is added using a <b>second ATP</b>. "Bis" means two, so now it carries two P tags. ATP spent so far: 2.'},
+{m:'DHAP + PGAL',c:'3C + 3C',g:[[3,1],[3,1]],t:'The 6C molecule is <b>cut into two 3C halves</b>: dihydroxyacetone phosphate (DHAP) and 3-phosphoglyceraldehyde (PGAL). This is the "lysis" (splitting) of glycolysis.'},
+{m:'2 × PGAL',c:'3C each',g:[[3,1],[3,1]],t:'DHAP turns into PGAL, so now there are <b>two PGAL</b>. Every step after this happens twice, once for each half. That is why the book writes "2 ×".'},
+{m:'2 × BPGA (1,3-bisphosphoglycerate)',c:'3C each',g:[[3,2],[3,2]],n:2,t:'PGAL is <b>oxidised</b>: two hydrogen atoms go into the NAD⁺ taxi, making <b>NADH + H⁺</b>. A free phosphate (Pi) is added. Two halves give <b>2 NADH</b>. This is the only NADH step in glycolysis.'},
+{m:'2 × PGA (3-phosphoglyceric acid)',c:'3C each',g:[[3,1],[3,1]],m2:2,t:'BPGA gives one phosphate to ADP, making ATP. Two halves give <b>2 ATP made</b>. Making ATP straight from a molecule like this is called <b>substrate-level phosphorylation</b>.'},
+{m:'2 × 2-phosphoglycerate',c:'3C each',g:[[3,1],[3,1]],t:'The phosphate moves from carbon number 3 to carbon number 2. Just a small rearrangement, no ATP or NADH here.'},
+{m:'2 × PEP (phosphoenolpyruvate)',c:'3C each',g:[[3,1],[3,1]],t:'One <b>water molecule is removed</b>. This makes the phosphate bond high-energy, ready to be given away.'},
+{m:'2 × Pyruvic acid',c:'3C each',g:[[3,0],[3,0]],m2:2,t:'PEP gives its phosphate to ADP, so <b>2 more ATP</b> are made. Done! Spent 2, made 4, so <b>net gain = 2 ATP</b>, plus <b>2 NADH</b>.'}
+];
+let gi=0,gt=null;
+$('gList').innerHTML=G.map((s,i)=>`<li data-i="${i}"><small>${i===0?'start':'step '+i}</small>${s.m}</li>`).join('');
+function gRender(){
+ const s=G[gi];let u=0,m=0,n=0;
+ for(let i=0;i<=gi;i++){u+=G[i].u||0;m+=G[i].m2||0;n+=G[i].n||0}
+ $('gStep').textContent=gi===0?'Start':'Step '+gi+' of 10';
+ $('gName').textContent=s.m;$('gC').textContent=s.c;$('gText').innerHTML=s.t;
+ $('gUsed').textContent=u;$('gMade').textContent=m;$('gNet').textContent=m-u;$('gNad').textContent=n;
+ $('gBeads').innerHTML=s.g.map(([c,p])=>`<div class="mol">${'<i class="b"></i>'.repeat(c)}${'<i class="p">P</i>'.repeat(p)}</div>`).join('');
+ document.querySelectorAll('#gList li').forEach((li,i)=>li.classList.toggle('on',i===gi));
+}
+function gStop(){clearInterval(gt);gt=null;$('gPlay').textContent='Play';$('gPlay').classList.remove('on')}
+$('gNext').addEventListener('click',()=>{gStop();gi=Math.min(10,gi+1);gRender()});
+$('gPrev').addEventListener('click',()=>{gStop();gi=Math.max(0,gi-1);gRender()});
+$('gPlay').addEventListener('click',()=>{
+ if(gt){gStop();return}
+ if(gi===10)gi=0;gRender();
+ $('gPlay').textContent='Pause';$('gPlay').classList.add('on');
+ gt=setInterval(()=>{if(gi>=10){gStop();return}gi++;gRender()},2800);
+});
+$('gList').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;gStop();gi=+li.dataset.i;gRender()});
+gRender();
+
+/* ---------- fermentation ---------- */
+const F={
+yeast:{lab:'ethanol + CO₂',col:'#f6d77a',html:'<h3 style="margin-top:0">Alcoholic fermentation</h3><div class="eq" style="white-space:normal">Pyruvic acid (3C)<br>↓ pyruvic acid decarboxylase, CO₂ leaves<br>Acetaldehyde (2C)<br>↓ alcohol dehydrogenase, NADH + H⁺ → NAD⁺<br>Ethanol (2C)</div><p>Seen in <b>yeast</b>. The CO₂ bubbles are what make dough rise.</p>'},
+lactic:{lab:'lactic acid',col:'#f7b3c6',html:'<h3 style="margin-top:0">Lactic acid fermentation</h3><div class="eq" style="white-space:normal">Pyruvic acid (3C)<br>↓ lactate dehydrogenase, NADH + H⁺ → NAD⁺<br>Lactic acid (3C)</div><p>Seen in <b>some bacteria</b> (like those that make curd) and in our <b>muscles</b> during hard exercise. No CO₂ is released.</p>'}
+};
+function fSet(k){const f=F[k];$('fLabel').textContent=f.lab;$('liquid').style.fill=f.col;$('flask').classList.toggle('lactic',k==='lactic');$('fChain').innerHTML=f.html;
+ document.querySelectorAll('#fBtns button').forEach(b=>b.classList.toggle('on',b.dataset.f===k))}
+$('fBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)fSet(b.dataset.f)});
+fSet('yeast');
+
+/* ---------- krebs ---------- */
+const NS='http://www.w3.org/2000/svg';
+const K=[
+{n:'Citric acid',c:'6C',a:-64,o:['CoA out'],t:'Acetyl CoA (2C) joins oxaloacetic acid (4C) and water to make citric acid (6C). Enzyme: citrate synthase. CoA is set free.'},
+{n:'Isocitrate',c:'6C',a:-12.6,o:[],t:'Citric acid rearranges into isocitrate (isomerisation). Same 6 carbons, new shape.'},
+{n:'α-Ketoglutaric',c:'acid · 5C',a:38.8,o:['CO₂','NADH'],t:'First decarboxylation: one carbon leaves as CO₂. NAD⁺ is reduced to NADH + H⁺. Now 5C.'},
+{n:'Succinyl CoA',c:'4C',a:90.2,o:['CO₂','NADH'],t:'Second decarboxylation: another CO₂ leaves and another NADH is made. Now 4C.'},
+{n:'Succinic acid',c:'4C',a:141.6,o:['GTP → ATP'],t:'GTP is made (substrate-level phosphorylation). GTP turns ADP into ATP.'},
+{n:'Malic acid',c:'4C',a:193,o:['FADH₂'],t:'FAD⁺ is reduced to FADH₂.'},
+{n:'Oxaloacetic',c:'acid (OAA) · 4C',a:244.4,o:['NADH'],t:'NAD⁺ is reduced to NADH. OAA is back, ready to catch the next acetyl CoA. One turn complete!'}
+];
+const CX=280,CY=260,R=140;
+const pos=(a,r)=>[CX+r*Math.cos(a*Math.PI/180),CY+r*Math.sin(a*Math.PI/180)];
+$('kPills').innerHTML=K.map((s,i)=>{const[x,y]=pos(s.a,R);return `<g class="kpill" id="kp${i}"><rect x="${x-54}" y="${y-21}" width="108" height="42" rx="21" fill="#ffe1ec" stroke="#e0457b" stroke-width="2"/><text x="${x}" y="${y-3}" text-anchor="middle" style="font:800 12px Nunito,sans-serif;fill:#7a1238">${s.n}</text><text x="${x}" y="${y+13}" text-anchor="middle" style="font:700 11px Nunito,sans-serif;fill:#7a1238">${s.c}</text></g>`}).join('');
+let kk=6,kAng=244.4,kTurn=1,kc={co2:0,nadh:0,fad:0,atp:0},kt=null;
+function kShow(){
+ const s=K[kk];
+ let d=((s.a-kAng)%360+360)%360;kAng+=d;
+ $('kdot').style.transform=`rotate(${kAng+90}deg)`;
+ document.querySelectorAll('.kpill').forEach((p,i)=>p.classList.toggle('on',i===kk));
+ $('kText').innerHTML=`<span style="color:var(--berry)">${s.n} ${s.c.replace('acid · ','acid, ')}:</span> ${s.t}`;
+ const mid=s.a-25.7;
+ s.o.forEach((o,j)=>{const[x,y]=kk===0?[420,100]:pos(mid,205);const t=document.createElementNS(NS,'text');
+  t.setAttribute('x',x);t.setAttribute('y',y+j*18);t.setAttribute('text-anchor','middle');t.setAttribute('class','kpop');
+  t.setAttribute('style',`font:800 14px Nunito,sans-serif;fill:${o.includes('CO')&&!o.includes('CoA')?'#6b7b70':o.includes('ATP')?'#c98a00':'#2b7bd6'};transform-box:fill-box;transform-origin:center`);
+  t.textContent=o;$('kPops').appendChild(t);setTimeout(()=>t.remove(),1800)});
+ o2c(s.o);
+}
+function o2c(o){o.forEach(x=>{if(x==='CO₂')kc.co2++;if(x==='NADH')kc.nadh++;if(x==='FADH₂')kc.fad++;if(x.includes('ATP'))kc.atp++});
+ $('kCO2').textContent=kc.co2;$('kNADH').textContent=kc.nadh;$('kFAD').textContent=kc.fad;$('kATP').textContent=kc.atp;$('kTurn').textContent='turn '+kTurn+' of 2'}
+function kNext(){
+ kk=(kk+1)%7;
+ if(kk===0){if(kTurn===2&&kc.nadh>=6){kTurn=1;kc={co2:0,nadh:0,fad:0,atp:0}}else if(kc.nadh>=3){kTurn=2}}
+ kShow();
+}
+function kPlay(){if(kt)return;kt=setInterval(kNext,2000);$('kPlay').textContent='Pause';$('kPlay').classList.add('on')}
+function kPause(){clearInterval(kt);kt=null;$('kPlay').textContent='Play';$('kPlay').classList.remove('on')}
+$('kPlay').addEventListener('click',()=>kt?kPause():kPlay());
+$('kStep').addEventListener('click',()=>{kPause();kNext()});
+$('kText').textContent='Press Play or Next step. The dot starts at oxaloacetic acid, waiting for acetyl CoA.';
+$('kdot').style.transform=`rotate(${kAng+90}deg)`;
+o2c([]);
+kPause();
+if(!reduce&&'IntersectionObserver' in window){const kio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!kt&&!kio.done){kio.done=true;kPlay()}})},{threshold:.4});kio.observe($('kSvg'))}
+
+/* ---------- balance bars ---------- */
+let barDone=false;
+function runBars(){if(barDone)return;barDone=true;
+ document.querySelectorAll('#atpBars i').forEach(i=>i.style.width=i.dataset.w+'%');
+ let n=0;const el=$('atpCount');if(reduce){el.textContent=38;return}
+ const ti=setInterval(()=>{n++;el.textContent=n;if(n>=38)clearInterval(ti)},40)}
+if('IntersectionObserver' in window){const bio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)runBars()})},{threshold:.5});bio.observe($('atpBars'))}else runBars();
+
+/* ---------- amphibolic ---------- */
+const AT={cat:'Breaking down: big molecules (fats, carbohydrates, proteins) are broken into small ones that enter the respiratory pathway and are finally oxidised to CO₂ and H₂O. Energy is released.',
+ana:'Building up: the arrows reverse. The cell pulls molecules like acetyl CoA, PGAL and pyruvic acid out of the pathway and uses them to build fatty acids, glycerol, sugars and amino acids. Same road, other direction.'};
+function aSet(k){$('aSvg').classList.toggle('ana',k==='ana');$('aText').textContent=AT[k];document.querySelectorAll('#aBtns button').forEach(b=>b.classList.toggle('on',b.dataset.a===k))}
+$('aBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)aSet(b.dataset.a)});
+aSet('cat');
+
+/* ---------- RQ ---------- */
+const RQ={
+carb:{v:1.0,l:'6 CO₂',r:'6 O₂',eq:'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy<br>RQ = 6 CO₂ ÷ 6 O₂ = <b>1.0</b>',w:'Carbohydrates: equal CO₂ out and O₂ in, so the balance stays level.'},
+fat:{v:0.7,l:'102 CO₂',r:'145 O₂',eq:'2(C₅₁H₉₈O₆) + 145O₂ → 102CO₂ + 98H₂O + energy<br>RQ = 102 ÷ 145 = <b>0.7</b>',w:'Fats need much more O₂ than the CO₂ they give out, so the O₂ side goes down. RQ is less than 1.'},
+pro:{v:0.9,l:'CO₂',r:'more O₂',eq:'RQ of proteins ≈ <b>0.9</b>',w:'Proteins: a little more O₂ is used than CO₂ is given out. RQ is about 0.9, between fats and carbohydrates.'}
+};
+function rSet(k){const q=RQ[k];const th=(1-q.v)*60,rad=th*Math.PI/180,c=Math.cos(rad),s=Math.sin(rad);
+ $('beam').style.transform=`rotate(${th}deg)`;
+ $('panL').style.transform=`translate(${150-150*c}px,${-150*s}px)`;
+ $('panR').style.transform=`translate(${150*c-150}px,${150*s}px)`;
+ $('rL').textContent=q.l;$('rR').textContent=q.r;$('rVal').textContent=q.v.toFixed(1);$('rEq').innerHTML=q.eq;$('rWhy').textContent=q.w;
+ document.querySelectorAll('#rBtns button').forEach(b=>b.classList.toggle('on',b.dataset.r===k))}
+$('rBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)rSet(b.dataset.r)});
+rSet('carb');
+
+/* ---------- quizzes ---------- */
+const Q={
+start:[
+{q:'Why is ATP called the "energy currency" of the cell?',o:['It is made of gold-coloured atoms','Energy from food is stored in it and spent wherever needed','It is the food that cells eat','It only exists in chloroplasts'],a:1,w:'Food energy is used to make ATP, and ATP is broken whenever and wherever the cell needs energy, just like coins you carry and spend.'},
+{q:'Where does breakdown of food for energy happen in a eukaryotic cell?',o:['Only in chloroplasts','In the nucleus','In the cytoplasm and mitochondria','In the cell wall'],a:2,w:'Glycolysis is in the cytoplasm; the rest of aerobic respiration is in the mitochondria.'},
+{q:'The most common respiratory substrate is:',o:['Protein','Fat','Carbohydrate (glucose)','Organic acids'],a:2,w:'Carbohydrates, especially glucose, are the favoured substrate.'},
+{q:"During cellular respiration, energy is released by breaking which bonds of food molecules?",o:["Hydrogen bonds", "C–C bonds", "Peptide bonds only", "Bonds in water"],a:1,w:"Breaking these bonds by oxidation releases a good amount of energy."},
+{q:"All the food that is respired by living things comes in the end from:",o:["photosynthesis", "fermentation", "soil", "digestion"],a:0,w:"Green plants make the food, and animals get it from plants directly or indirectly."}],
+breathe:[
+{q:'Gas exchange in a woody stem mainly happens through:',o:['Stomata','Lenticels','Root hairs','Xylem'],a:1,w:'Lenticels are openings in the bark of woody stems.'},
+{q:'Why don\'t the inner cells of a thick stem need oxygen?',o:['They photosynthesise','They are dead and only give support','They use nitrogen instead','They get oxygen from xylem'],a:1,w:'The cells deep in the stem are dead; living cells are in thin layers under the bark.'},
+{q:"Plants can manage without special breathing organs because:",o:["they store oxygen in the bark", "they never need oxygen", "roots breathe for the whole plant", "each part takes care of its own gas exchange"],a:3,w:"Very little gas is carried from one part of a plant to another."},
+{q:"Compared with animals, the rate of respiration in roots, stems and leaves is:",o:["much higher", "exactly the same", "zero", "much lower"],a:3,w:"So plants need much less gas exchange than animals do."},
+{q:"During photosynthesis, leaf cells easily get oxygen because:",o:["roots send it up", "it is stored in the vacuole", "it is released inside the same cells", "lenticels pump it in"],a:2,w:"The chloroplasts of those cells release oxygen."}],
+steps:[
+{q:'Why does the cell break glucose in many small steps?',o:['To make more heat','So energy can be trapped as ATP instead of lost as heat','Because glucose is too big to move','To avoid using enzymes'],a:1,w:'Small steps release small amounts of energy that can be coupled to ATP synthesis.'},
+{q:'An organism that can live with or without oxygen is called:',o:['Obligate anaerobe','Facultative anaerobe','Obligate aerobe','Autotroph'],a:1,w:'Facultative = optional. Obligate anaerobes must have no oxygen.'},
+{q:"If glucose is burnt in one go, most of its energy is given out as:",o:["heat", "ATP", "starch", "sound"],a:0,w:"A cell could not use that much heat, so it breaks glucose slowly in steps."},
+{q:"When glucose is completely oxidised, the end products are:",o:["lactic acid", "ethanol and CO₂", "pyruvic acid and O₂", "CO₂ and H₂O"],a:3,w:"The energy released is used partly to make ATP."},
+{q:"The first cells on Earth probably lived in air that had no:",o:["nitrogen", "water vapour", "carbon dioxide", "oxygen"],a:3,w:"That is why all living things still have the enzymes to partly oxidise glucose without oxygen."}],
+gly:[
+{q:'Glycolysis takes place in:',o:['Mitochondrial matrix','Inner mitochondrial membrane','Cytoplasm','Chloroplast'],a:2,w:'Glycolysis is cytoplasmic and found in all living organisms.'},
+{q:'NADH + H⁺ is formed in glycolysis when:',o:['Glucose → glucose-6-phosphate','PGAL → BPGA','PEP → pyruvic acid','F-6-P → F-1,6-BP'],a:1,w:'PGAL (3-phosphoglyceraldehyde) is oxidised to BPGA, and NAD⁺ picks up the hydrogen.'},
+{q:'The enzyme that converts sucrose into glucose and fructose is:',o:['Hexokinase','Invertase','Citrate synthase','Lactate dehydrogenase'],a:1,w:'Invertase splits sucrose; hexokinase then phosphorylates the sugars.'},
+{q:"The net gain of ATP in glycolysis per glucose is:",o:["2", "4", "8", "36"],a:0,w:"4 made − 2 used = 2 (plus 2 NADH)."},
+{q:"In glycolysis, ATP is consumed during:",o:["PGAL → BPGA and PEP → pyruvate", "Glucose → G-6-P and F-6-P → F-1,6-BP", "BPGA → PGA only", "2-PGA → PEP"],a:1,w:"The two \"investment\" steps at the start."},
+{q:"The EMP pathway is named after:",o:["Embden, Meyerhof and Parnas", "Emerson, Melvin and Pauling", "Engelmann, Mendel and Priestley", "Embden, Mitchell and Peter"],a:0,w:"Gustav Embden, Otto Meyerhof and J. Parnas."},
+{q:"Glycolysis is the only process of respiration in:",o:["Aerobic organisms", "Anaerobic organisms", "Green plants only", "Mammals"],a:1,w:"In anaerobic organisms glycolysis is the only respiratory process."}],
+ferm:[
+{q:'In alcoholic fermentation, pyruvic acid is converted to:',o:['Lactic acid','Ethanol and CO₂','Acetyl CoA','Citric acid'],a:1,w:'Pyruvic acid decarboxylase and alcohol dehydrogenase make CO₂ and ethanol.'},
+{q:'Net ATP when one glucose is fermented to lactic acid:',o:['0','2','4','38'],a:1,w:'All the ATP comes from glycolysis: 4 made − 2 used = 2.'},
+{q:'In our muscles during heavy exercise, pyruvic acid is reduced to lactic acid by:',o:['Alcohol dehydrogenase','Pyruvate dehydrogenase','Lactate dehydrogenase','Invertase'],a:2,w:'Lactate dehydrogenase, using NADH + H⁺ as the reducing agent.'},
+{q:"In alcoholic fermentation, the enzymes involved are:",o:["Lactate dehydrogenase only", "Pyruvic acid decarboxylase and alcohol dehydrogenase", "Pyruvate dehydrogenase and citrate synthase", "Hexokinase and invertase"],a:1,w:"Decarboxylase removes CO₂; alcohol dehydrogenase makes ethanol using NADH."},
+{q:"Yeast cells die when alcohol concentration reaches about:",o:["5%", "13%", "25%", "50%"],a:1,w:"Yeasts poison themselves at about 13% alcohol."},
+{q:"In fermentation, the percentage of energy in glucose that is released is:",o:["Less than 7%", "About 40%", "About 50%", "100%"],a:0,w:"Less than 7%, and not all of it is trapped as ATP."}],
+aer:[
+{q:'The complete oxidation of pyruvate (removal of all hydrogens) takes place in the:',o:['Inner membrane','Matrix','Cytoplasm','Outer membrane'],a:1,w:'Event 1 in the matrix, event 2 (electrons to O₂) on the inner membrane.'},
+{q:'Pyruvate → acetyl CoA is called:',o:['Isomerisation','Oxidative decarboxylation','Photophosphorylation','Glycolysis'],a:1,w:'Hydrogen is removed (oxidation) and CO₂ is removed (decarboxylation), by pyruvate dehydrogenase with Mg²⁺, NAD⁺ and CoA.'},
+{q:"Oxidative decarboxylation of pyruvic acid in the mitochondrial matrix is catalysed by:",o:["Pyruvate decarboxylase", "Pyruvate dehydrogenase", "Lactate dehydrogenase", "Citrate synthase"],a:1,w:"Pyruvate (pyruvic) dehydrogenase, with Mg²⁺, NAD⁺ and CoA. Do not mix it up with pyruvic acid decarboxylase from yeast fermentation."},
+{q:"In the link reaction, how many CO₂ are released from the two pyruvic acids made from one glucose?",o:["1", "2", "6", "4"],a:1,w:"Each pyruvic acid (3 carbons) loses one CO₂ and becomes acetyl CoA (2 carbons)."},
+{q:"Along with acetyl CoA and CO₂, the link reaction also makes:",o:["ethanol", "NADH", "FADH₂", "GTP"],a:1,w:"NAD⁺ takes the hydrogen, so 2 NADH form for each glucose."}],
+krebs:[
+{q:'The first molecule formed in the Krebs cycle is:',o:['Oxaloacetic acid','Citric acid','Succinic acid','Malic acid'],a:1,w:'Acetyl group + OAA + water → citric acid (citrate synthase).'},
+{q:'Substrate-level phosphorylation in the Krebs cycle happens at:',o:['Citric acid → isocitrate','Succinyl CoA → succinic acid','Malic acid → OAA','Isocitrate → α-KG'],a:1,w:'GTP is made here and is used to make ATP.'},
+{q:'How many NADH are made in one turn of the Krebs cycle?',o:['1','2','3','4'],a:2,w:'Three points reduce NAD⁺; one point reduces FAD⁺.'},
+{q:"To start the cycle, acetyl CoA joins with water and:",o:["oxaloacetic acid (OAA)", "pyruvic acid", "lactic acid", "malic acid"],a:0,w:"A 2-carbon group joins the 4-carbon OAA to make 6-carbon citric acid."},
+{q:"How many turns of the Krebs cycle are needed for one glucose?",o:["6", "1", "2", "3"],a:2,w:"One glucose gives two acetyl CoA, and each one needs a turn."}],
+ets:[
+{q:'The final acceptor of electrons (and hydrogen) in aerobic respiration is:',o:['NAD⁺','Cytochrome c','Oxygen','FAD'],a:2,w:'O₂ accepts electrons and H⁺ and becomes water.'},
+{q:'Which is a mobile electron carrier between complex III and IV?',o:['Ubiquinone','Cytochrome c','F₁','NADH'],a:1,w:'Cytochrome c is a small protein on the outer surface of the inner membrane.'},
+{q:'How many ATP from one FADH₂?',o:['1','2','3','4'],a:1,w:'NADH gives 3, FADH₂ gives 2.'},
+{q:"Complex IV of the mitochondrial ETS contains:",o:["Cytochromes b and c₁", "Cytochromes a, a₃ and two copper centres", "Ubiquinone and FAD", "NADH dehydrogenase"],a:1,w:"Complex IV = cytochrome c oxidase with cyt a, a₃ and two copper centres."},
+{q:"The site of ATP synthesis in ATP synthase is:",o:["F₀", "F₁ headpiece", "Cytochrome c", "Ubiquinone"],a:1,w:"F₁ (peripheral) makes ATP; F₀ (integral) is the proton channel."},
+{q:"For each ATP produced, how many H⁺ pass through F₀ from the intermembrane space to the matrix?",o:["2", "3", "4", "6"],a:2,w:"NCERT: 4H⁺ per ATP."}],
+bal:[
+{q:'Net ATP from aerobic respiration of one glucose (NCERT):',o:['2','8','36','38'],a:3,w:'8 (glycolysis) + 6 (link) + 24 (Krebs + ETS) = 38.'},
+{q:'Which is NOT one of the assumptions of the balance sheet?',o:['Only glucose is respired','Intermediates are not used for other compounds','All pathways run at the same time','Glycolysis NADH enters mitochondria'],a:2,w:'The assumption is the opposite: that pathways run one after another. In real cells they run at the same time.'},
+{q:"In aerobic respiration, how many ATP are produced from one NADH via ETS (as per NCERT)?",o:["1", "2", "3", "4"],a:2,w:"NADH → 3 ATP; FADH₂ → 2 ATP."},
+{q:"Compared with aerobic respiration, fermentation breaks glucose:",o:["into CO₂ and water", "completely", "only partly", "with more ATP"],a:2,w:"In aerobic respiration glucose is fully broken down to CO₂ and H₂O."},
+{q:"In fermentation, NADH is oxidised to NAD⁺:",o:["only in the ETS", "rather slowly", "very vigorously", "only with oxygen"],a:1,w:"In aerobic respiration this reaction is very vigorous."}],
+amphi:[
+{q:'Glycerol enters the respiratory pathway as:',o:['Acetyl CoA','PGAL','Pyruvic acid','OAA'],a:1,w:'Glycerol → PGAL; fatty acids → acetyl CoA.'},
+{q:'Respiration is called amphibolic because:',o:['It happens in amphibians','It involves both breakdown and synthesis','It uses both O₂ and CO₂','It happens in two organelles'],a:1,w:'"Amphi" = both: catabolism and anabolism.'},
+{q:"Before proteins can be respired, they are broken down into:",o:["nucleotides", "glycerol", "fatty acids", "amino acids"],a:3,w:"The amino acids lose their amino group and then enter the pathway at different points."},
+{q:"When a plant needs to make fatty acids, which molecule is taken out of the respiratory pathway?",o:["Citric acid", "ATP", "Acetyl CoA", "Lactic acid"],a:2,w:"So acetyl CoA is used both when fats are broken and when they are made."},
+{q:"The building of large molecules from small ones is called:",o:["fermentation", "glycolysis", "anabolism", "catabolism"],a:2,w:"Breaking down is catabolism. Respiration is linked with both."}],
+rq:[
+{q:'RQ of tripalmitin (a fat) is:',o:['1.0','0.9','0.7','1.3'],a:2,w:'102 CO₂ ÷ 145 O₂ ≈ 0.7.'},
+{q:'When carbohydrates are completely oxidised, RQ is:',o:['0.7','0.9','1','0'],a:2,w:'6 CO₂ ÷ 6 O₂ = 1.'},
+{q:"RQ of proteins is about:",o:["1.0", "0.9", "0.7", "4.0"],a:1,w:"Carbohydrate 1, protein ~0.9, fat ~0.7."},
+{q:"The respiratory quotient is:",o:["ATP made ÷ O₂ used", "CO₂ given out ÷ O₂ used", "O₂ used ÷ CO₂ given out", "CO₂ given out × O₂ used"],a:1,w:"Both are measured as volumes in the same time."},
+{q:"The RQ of fats is less than 1 because fats need:",o:["more O₂ than the CO₂ they give out", "no O₂", "only water", "less O₂ than the CO₂ they give out"],a:0,w:"Fats have little oxygen of their own, so more O₂ is needed to oxidise them."}],
+pyq:[
+{y:'Re-NEET 2026',q:'How many molecules of pyruvic acid are produced at the end of glycolysis from 206 molecules of glucose?',o:['103','206','412','824'],a:2,w:'One glucose gives 2 pyruvic acid, so 206 × 2 = 412.'},
+{y:'NEET 2026',q:'The RQ of a biomolecule used for respiration, as per the equation 2(C₅₁H₉₈O₆) + 145O₂ → 102CO₂ + 98H₂O + energy, would be:',o:['Between 0.5 and 0.95','Less than 0.5','1.0','Between 1.25 and 2'],a:0,w:'102 ÷ 145 ≈ 0.7 (tripalmitin, a fat), which lies between 0.5 and 0.95.'},
+{y:'NEET 2026',q:'Match List I (process) with List II (location): A. Glycolysis, B. ETS, C. Accumulation of protons, D. Krebs\' cycle | I. Inner mitochondrial membrane, II. Mitochondrial matrix, III. Cytoplasm, IV. Intermembrane space',o:['A-III, B-I, C-IV, D-II','A-III, B-IV, C-I, D-II','A-II, B-I, C-IV, D-III','A-I, B-III, C-II, D-IV'],a:0,w:'Glycolysis: cytoplasm. ETS: inner membrane. Protons pile up in the intermembrane space. Krebs: matrix.'},
+{y:'NEET 2025',q:'The complex II of mitochondrial electron transport chain is also known as:',o:['NADH dehydrogenase','Cytochrome bc₁','Succinate dehydrogenase','Cytochrome c oxidase'],a:2,w:'Complex II takes electrons from FADH₂ made when succinate is oxidised, so it is succinate dehydrogenase.'},
+{y:'NEET 2024 (Re-exam)',q:'Match the ETS complexes: A. Complex I, B. Complex II, C. Complex III, D. Complex IV | I. NADH dehydrogenase, II. Cytochrome bc₁, III. Cytochrome c oxidase, IV. Succinate dehydrogenase',o:['A-I, B-IV, C-II, D-III','A-I, B-II, C-III, D-IV','A-IV, B-I, C-II, D-III','A-I, B-IV, C-III, D-II'],a:0,w:'I = NADH dehydrogenase, II = succinate dehydrogenase, III = cytochrome bc₁, IV = cytochrome c oxidase.'},
+{y:'NEET 2024 (Re-exam)',q:'Which are correct about cellular respiration? A. It is breaking of C–C bonds of complex organic molecules by oxidation. B. The entire cellular respiration takes place in mitochondria. C. Fermentation takes place under anaerobic conditions in germinating seeds. D. The fate of pyruvate formed in glycolysis also depends on the type of organism. E. Water is formed as a result of O₂ accepting electrons and getting reduced.',o:['A, B and C only','A, C, D and E only','B, D and E only','A, B, C, D and E'],a:1,w:'B is wrong: glycolysis happens in the cytoplasm, not in mitochondria. All the others are straight from the NCERT summary.'},
+{y:'NEET 2024',q:'Match List I with List II: A. Citric acid cycle, B. Glycolysis, C. Electron transport system, D. Proton gradient | I. Cytoplasm, II. Mitochondrial matrix, III. Intermembrane space of mitochondria, IV. Inner mitochondrial membrane',o:['A-II, B-I, C-IV, D-III','A-I, B-II, C-III, D-IV','A-II, B-I, C-III, D-IV','A-IV, B-I, C-II, D-III'],a:0,w:'Citric acid cycle in matrix, glycolysis in cytoplasm, ETS on inner membrane, proton gradient built in the intermembrane space.'},
+{y:'NEET 2024',q:'Identify the step in tricarboxylic acid cycle which does not involve oxidation of substrate.',o:['Succinic acid → Malic acid','Succinyl CoA → Succinic acid','Isocitrate → α-ketoglutaric acid','Malic acid → Oxaloacetic acid'],a:1,w:'Succinyl CoA → succinic acid is the substrate-level phosphorylation step (GTP made); no hydrogen is removed. All the other steps make NADH or FADH₂.'},
+{y:'NEET 2023 (Manipur)',q:'How many times does decarboxylation occur during each TCA cycle?',o:['Thrice','Many','Once','Twice'],a:3,w:'Isocitrate → α-ketoglutaric acid and α-ketoglutaric acid → succinyl CoA. (The third CO₂ of a pyruvate comes in the link reaction, which is not part of the cycle.)'},
+{y:'NEET 2023 (Manipur)',q:'Fatty acids are connected with the respiratory pathway through:',o:['Acetyl CoA','α-Ketoglutaric acid','Dihydroxyacetone phosphate','Pyruvic acid'],a:0,w:'Fatty acids are broken down to acetyl CoA, which enters the Krebs cycle. Glycerol enters as PGAL.'},
+{y:'NEET 2023',q:'Assertion A: ATP is used at two steps in glycolysis. Reason R: First ATP is used in converting glucose into glucose-6-phosphate and second ATP is used in conversion of fructose-6-phosphate into fructose-1,6-diphosphate.',o:['A is true but R is false','A is false but R is true','Both A and R are true but R is not the correct explanation of A','Both A and R are true and R is the correct explanation of A'],a:3,w:'Both are NCERT lines, and R names exactly the two steps that A talks about.'},
+{y:'NEET 2023',q:'Which of the following combinations is required for chemiosmosis?',o:['NADP⁺, light, proton pump, ATP synthase','Membrane, proton pump, proton gradient, NADP synthase','Proton pump, electron gradient, ATP synthase','Membrane, proton pump, proton gradient, ATP synthase'],a:3,w:'Chemiosmosis needs a membrane, a proton pump, a proton gradient and ATP synthase (the channel + catalytic site).'},
+{y:'NEET 2023',q:'Match: A. Oxidative decarboxylation, B. Glycolysis, C. Oxidative phosphorylation, D. Tricarboxylic acid cycle | I. Citrate synthase, II. Pyruvate dehydrogenase, III. Electron transport system, IV. EMP pathway',o:['A-II, B-IV, C-I, D-III','A-III, B-IV, C-II, D-I','A-II, B-IV, C-III, D-I','A-III, B-I, C-II, D-IV'],a:2,w:'Pyruvate → acetyl CoA uses pyruvate dehydrogenase; glycolysis = EMP; oxidative phosphorylation = ETS; TCA starts with citrate synthase.'},
+{y:'NEET 2023',q:'Malonate inhibits the growth of pathogenic bacteria by inhibiting the activity of:',o:['Lipase','Dinitrogenase','Amylase','Succinic dehydrogenase'],a:3,w:'Malonate looks like succinate and blocks succinic dehydrogenase (competitive inhibition). This links to complex II.'},
+{y:'NEET 2022 (Phase 2)',q:'The number of time(s) decarboxylation of isocitrate occurs during a single TCA cycle is:',o:['Two','Three','Once','Zero'],a:2,w:'Isocitrate → α-ketoglutaric acid happens once per turn, releasing one CO₂.'},
+{y:'NEET 2022 (Phase 2)',q:'Which of the following is the 5-carbon compound formed in the TCA cycle?',o:['Oxaloacetic acid','Succinic acid','α-Ketoglutaric acid','Citric acid'],a:2,w:'Citric acid 6C → α-ketoglutaric acid 5C → succinyl CoA 4C.'},
+{y:'NEET 2022 (Phase 1)',q:'What is the net gain of ATP when each molecule of glucose is converted to two molecules of pyruvic acid?',o:['Six','Four','Two','Eight'],a:2,w:'Glycolysis: 4 made − 2 used = 2.'},
+{y:'NEET 2022 (Phase 1)',q:'What amount of energy is released from glucose during lactic acid fermentation?',o:['About 10%','Approximately 15%','More than 18%','Less than 7%'],a:3,w:'NCERT: less than 7% of the energy in glucose is released in fermentation.'},
+{y:'NEET 2021',q:'Which of the following statements is incorrect?',o:['During aerobic respiration, role of oxygen is limited to the terminal stage','In ETC, one molecule of NADH + H⁺ gives rise to 2 ATP and one FADH₂ gives rise to 3 ATP','ATP is synthesised through complex V','Oxidation-reduction reactions produce proton gradient in respiration'],a:1,w:'The numbers are swapped. NADH gives 3 ATP and FADH₂ gives 2 ATP.'},
+{y:'NEET 2020 (Phase 2)',q:'The number of substrate-level phosphorylations in one turn of the citric acid cycle is:',o:['One','Two','Three','Zero'],a:0,w:'Only succinyl CoA → succinic acid (GTP).'},
+{y:'NEET 2020 (Phase 2, Oct)',q:'Pyruvate dehydrogenase activity during aerobic respiration requires:',o:['Calcium','Iron','Cobalt','Magnesium'],a:3,w:'NCERT shows Mg²⁺ over the arrow of pyruvic acid → acetyl CoA.'},
+{y:'NEET 2019 (Odisha)',q:'Where is respiratory electron transport system (ETS) located in plants?',o:['Mitochondrial matrix','Outer mitochondrial membrane','Inner mitochondrial membrane','Intermembrane space'],a:2,w:'ETS is in the inner mitochondrial membrane.'},
+{y:'NEET 2019',q:'Conversion of glucose to glucose-6-phosphate, the first irreversible reaction of glycolysis, is catalysed by:',o:['Hexokinase','Enolase','Phosphofructokinase','Aldolase'],a:0,w:'Hexokinase phosphorylates glucose using 1 ATP.'},
+{y:'NEET 2019',q:'Respiratory Quotient (RQ) value of tripalmitin is:',o:['0.7','0.07','0.09','0.9'],a:0,w:'102 CO₂ ÷ 145 O₂ = 0.7.'},
+{y:'NEET 2018',q:'Which of these statements is incorrect?',o:['Glycolysis operates as long as it is supplied with NAD that can pick up hydrogen atoms','Glycolysis occurs in cytosol','Enzymes of TCA cycle are present in mitochondrial matrix','Oxidative phosphorylation takes place in outer mitochondrial membrane'],a:3,w:'Oxidative phosphorylation happens on the INNER mitochondrial membrane.'},
+{y:'NEET 2018',q:'What is the role of NAD⁺ in cellular respiration?',o:['It is a nucleotide source for ATP synthesis','It functions as an electron carrier','It functions as an enzyme','It is the final electron acceptor for anaerobic respiration'],a:1,w:'NAD⁺ is the "hydrogen taxi": it carries electrons (as NADH) to the ETS.'},
+{y:'NEET 2017',q:'Which statement is wrong for Krebs\' cycle?',o:['There are three points in the cycle where NAD⁺ is reduced to NADH + H⁺','There is one point in the cycle where FAD⁺ is reduced to FADH₂','During conversion of succinyl CoA to succinic acid, a molecule of GTP is synthesised','The cycle starts with condensation of acetyl group (acetyl CoA) with pyruvic acid to yield citric acid'],a:3,w:'The acetyl group condenses with oxaloacetic acid, not pyruvic acid.'},
+{y:'NEET 2016 (Phase 2)',q:'Oxidative phosphorylation is:',o:['Formation of ATP by transfer of phosphate group from a substrate to ADP','Oxidation of phosphate group in ATP','Addition of phosphate group to ATP','Formation of ATP by energy released from electrons removed during substrate oxidation'],a:3,w:'ATP made using energy from electrons passing through the ETS. Option A describes substrate-level phosphorylation. (Some answer books print A here, but D matches NCERT.)'},
+{y:'NEET 2016 (Phase 2)',q:'Which of the following biomolecules is common to respiration-mediated breakdown of fats, carbohydrates and proteins?',o:['Glucose-6-phosphate','Fructose-1,6-bisphosphate','Pyruvic acid','Acetyl CoA'],a:3,w:'All three can be broken down to acetyl CoA. (The same question came in NEET 2013 too.)'},
+{y:'AIPMT 2015',q:'Cytochromes are found in:',o:['Matrix of mitochondria','Outer wall of mitochondria','Cristae of mitochondria','Lysosomes'],a:2,w:'Cytochromes are part of the ETS on the inner membrane, which is folded into cristae.'},
+{y:'AIPMT 2014',q:'In which one of the following processes is CO₂ not released?',o:['Aerobic respiration in plants','Aerobic respiration in animals','Alcoholic fermentation','Lactate fermentation'],a:3,w:'Pyruvic acid → lactic acid keeps all 3 carbons, so no CO₂ comes out.'},
+{y:'AIPMT 2011 (Mains)',q:'In mitochondria, protons accumulate in the:',o:['Outer membrane','Inner membrane','Intermembrane space','Matrix'],a:2,w:'Complexes I, III and IV pump H⁺ into the intermembrane space.'},
+{y:'AIPMT 2010 & 2008',q:'The energy-releasing metabolic process in which substrate is oxidised without an external electron acceptor is called:',o:['Glycolysis','Fermentation','Aerobic respiration','Photorespiration'],a:1,w:'In fermentation, NADH passes hydrogen to an internal molecule (acetaldehyde or pyruvic acid), not to O₂.'},
+{y:'AIPMT 2009',q:'Aerobic respiratory pathway is appropriately termed:',o:['Catabolic','Parabolic','Amphibolic','Anabolic'],a:2,w:'It takes part in both catabolism and anabolism.'},
+{y:'AIPMT 2008',q:'The chemiosmotic coupling hypothesis of oxidative phosphorylation proposes that ATP is formed because:',o:['High energy bonds are formed in mitochondrial proteins','ADP is pumped out of the matrix into the intermembrane space','A proton gradient forms across the inner membrane','There is a change in the permeability of the inner membrane toward ADP'],a:2,w:'H⁺ gradient across the inner membrane drives ATP synthase.'},
+{y:'AIPMT 2007',q:'All enzymes of TCA cycle are in the mitochondrial matrix except one, which is in the inner mitochondrial membrane in eukaryotes and in cytosol in prokaryotes. This enzyme is:',o:['Lactate dehydrogenase','Isocitrate dehydrogenase','Malate dehydrogenase','Succinate dehydrogenase'],a:3,w:'Succinate dehydrogenase is complex II, sitting in the inner membrane.'},
+{y:'AIPMT 2007',q:'The overall goal of glycolysis, Krebs\' cycle and the electron transport system is the formation of:',o:['ATP in small stepwise units','ATP in one large oxidation reaction','Sugars','Nucleic acids'],a:0,w:'Step-wise release so energy can be trapped as ATP.'},
+{y:'AIPMT 2006',q:'How many ATP could maximally be generated from one glucose, if complete oxidation of one mole of glucose yields 686 kcal and one mole of ATP holds 12 kcal of useful energy?',o:['30','57','1','2'],a:1,w:'686 ÷ 12 ≈ 57.'},
+{y:'AIPMT 2005',q:'During which stage in the complete oxidation of glucose are the greatest number of ATP molecules formed from ADP?',o:['Glycolysis','Krebs\' cycle','Conversion of pyruvic acid to acetyl CoA','Electron transport chain'],a:3,w:'Most ATP (34 of 38) comes from the ETS.'},
+{y:'AIPMT 2004',q:'In glycolysis, during oxidation, electrons are removed by:',o:['ATP','Glyceraldehyde-3-phosphate','NAD⁺','Molecular oxygen'],a:2,w:'At PGAL → BPGA, NAD⁺ takes the hydrogen and becomes NADH.'},
+{y:'AIPMT 2003',q:'In alcohol fermentation:',o:['Oxygen is the electron acceptor','Triose phosphate is the electron donor while acetaldehyde is the electron acceptor','Triose phosphate is the electron donor while pyruvic acid is the electron acceptor','There is no electron donor'],a:1,w:'PGAL (a triose phosphate) gives hydrogen to NAD⁺; later NADH gives it to acetaldehyde, making ethanol.'},
+{y:'AIPMT 2003',q:'In which one of the following do the two names refer to one and the same thing?',o:['Tricarboxylic acid cycle and urea cycle','Krebs\' cycle and Calvin cycle','Tricarboxylic acid cycle and citric acid cycle','Citric acid cycle and Calvin cycle'],a:2,w:'TCA cycle = citric acid cycle = Krebs cycle.'},
+{y:'AIPMT 2002',q:'How many ATP molecules are produced by aerobic oxidation of one molecule of glucose?',o:['2','4','38','34'],a:2,w:'NCERT: 38.'}
+]};
+function renderQuiz(box){
+ const key=box.dataset.q;
+ const h=box.querySelector('h3');
+ box.innerHTML=(h?h.outerHTML:'')+Q[key].map((x,i)=>`<div class="qi" data-k="${key}" data-i="${i}"><p class="qq">${x.y?'<span class="yr">'+x.y+'</span><br>':''}${key==='pyq'?'Q'+(i+1)+'. ':''}${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div><p class="why"></p></div>`).join('');
+}
+document.querySelectorAll('.quiz').forEach(renderQuiz);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.opts button');if(!b)return;
+ const qi=b.closest('.qi');if(qi.dataset.done)return;qi.dataset.done=1;
+ const x=Q[qi.dataset.k][+qi.dataset.i],j=+b.dataset.j,ok=j===x.a;
+ qi.querySelectorAll('button').forEach((bb,k)=>{if(k===x.a)bb.classList.add('right')});
+ if(!ok)b.classList.add('wrong');
+ const w=qi.querySelector('.why');w.innerHTML=(ok?'<b style="color:#2a9d55">Correct!</b> ':'<b style="color:#d63b5c">Not quite.</b> The answer is '+String.fromCharCode(65+x.a)+'. ')+x.w;w.classList.add('show');
+});
+
+/* ---------- NCERT answers ---------- */
+const N=[
+['1(a). Differentiate between respiration and combustion.','Respiration happens inside living cells, slowly, in many enzyme-controlled steps, at normal body temperature, and much of the energy is trapped as ATP. Combustion is a fast, one-step, non-enzymatic burning that needs high temperature, and its energy is released as heat and light.'],
+['1(b). Differentiate between glycolysis and Krebs cycle.','Glycolysis happens in the cytoplasm, in all organisms, with or without oxygen. It breaks glucose (6C) into two pyruvic acid (3C), giving net 2 ATP and 2 NADH, and no CO₂ is released. The Krebs cycle happens in the mitochondrial matrix, only in aerobic respiration. It completely oxidises acetyl CoA, releasing CO₂, and per turn makes 3 NADH, 1 FADH₂ and 1 ATP (through GTP). Glycolysis is a straight (linear) chain; Krebs is a cycle that starts and ends with OAA.'],
+['1(c). Differentiate between aerobic respiration and fermentation.','Aerobic respiration needs oxygen, completely breaks glucose into CO₂ and H₂O, happens in cytoplasm plus mitochondria, and gives about 38 ATP. Fermentation happens without oxygen, breaks glucose only partly into ethanol + CO₂ or lactic acid, happens in the cytoplasm, gives only 2 ATP (less than 7% of the energy), and NADH is reoxidised slowly.'],
+['2. What are respiratory substrates? Name the most common one.','Respiratory substrates are the organic compounds that are oxidised in respiration to release energy, such as carbohydrates, fats, proteins and organic acids. The most common respiratory substrate is carbohydrate, especially glucose.'],
+['3. Give the schematic representation of glycolysis.','Glucose → (ATP used) glucose-6-phosphate → fructose-6-phosphate → (ATP used) fructose-1,6-bisphosphate → splits into DHAP + PGAL (DHAP changes to PGAL) → 2 PGAL → (2 NADH formed) 2 BPGA → (2 ATP formed) 2 PGA → 2 × 2-phosphoglycerate → (water removed) 2 PEP → (2 ATP formed) 2 pyruvic acid. Draw it as a vertical flow chart like the step-by-step animation above.'],
+['4. What are the main steps in aerobic respiration? Where does it take place?','(1) Glycolysis in the cytoplasm: glucose → 2 pyruvic acid. (2) Link reaction in the mitochondrial matrix: pyruvic acid → acetyl CoA + CO₂ + NADH. (3) Krebs cycle in the matrix: acetyl CoA is fully oxidised, releasing CO₂ and making NADH, FADH₂ and ATP. (4) Electron transport system and oxidative phosphorylation on the inner mitochondrial membrane: electrons go to O₂, forming water, and ATP is made. Aerobic respiration as a whole takes place in the mitochondria (after glycolysis in the cytoplasm).'],
+['5. Give the schematic representation of an overall view of Krebs cycle.','Acetyl CoA (2C) + OAA (4C) + H₂O → citric acid (6C) → isocitrate (6C) → α-ketoglutaric acid (5C) [CO₂, NADH] → succinyl CoA (4C) [CO₂, NADH] → succinic acid (4C) [GTP → ATP] → malic acid (4C) [FADH₂] → OAA (4C) [NADH] → back to the start. Draw it as a circle like the animation above.'],
+['6. Explain ETS.','The electron transport system is a chain of electron carriers in the inner mitochondrial membrane. Complex I (NADH dehydrogenase) takes electrons from NADH and passes them to ubiquinone; complex II passes electrons from FADH₂ to ubiquinone. Reduced ubiquinone (ubiquinol) passes electrons through complex III (cytochrome bc₁) to cytochrome c, a mobile carrier, which passes them to complex IV (cytochrome c oxidase, with cytochromes a, a₃ and two copper centres). Finally electrons reach O₂, which accepts hydrogen and forms water. As electrons move, H⁺ is pumped into the intermembrane space; H⁺ flows back through ATP synthase (complex V: F₀ + F₁), making ATP. One NADH gives 3 ATP and one FADH₂ gives 2 ATP.'],
+['7(a). Distinguish between aerobic and anaerobic respiration.','Aerobic respiration uses oxygen, completely oxidises food to CO₂ and H₂O, and gives a lot of energy (38 ATP). Anaerobic respiration happens without oxygen, partly oxidises food to products like ethanol + CO₂ or lactic acid, and gives little energy (2 ATP).'],
+['7(b). Distinguish between glycolysis and fermentation.','Glycolysis is the breakdown of glucose to pyruvic acid; it is the first step of both aerobic and anaerobic respiration and makes 2 NADH. Fermentation is what happens to pyruvic acid after glycolysis when oxygen is absent: it is converted to ethanol + CO₂ or lactic acid, and NADH is used up (reoxidised to NAD⁺). Fermentation as a whole includes glycolysis.'],
+['7(c). Distinguish between glycolysis and citric acid cycle.','Same as 1(b): glycolysis is in the cytoplasm, linear, and works without oxygen; the citric acid cycle is in the matrix, cyclic, part of aerobic respiration only, and releases CO₂.'],
+['8. What are the assumptions made during the calculation of net gain of ATP?','(1) The pathway runs in an orderly sequence: glycolysis, then TCA cycle, then ETS. (2) NADH made in glycolysis enters the mitochondria and undergoes oxidative phosphorylation. (3) No intermediate is used to make another compound. (4) Only glucose is respired; no other substrate enters midway.'],
+['9. Discuss "The respiratory pathway is an amphibolic pathway."','Fats, proteins and carbohydrates enter the respiratory pathway at different points (fatty acids as acetyl CoA, glycerol as PGAL, amino acids as pyruvate, acetyl CoA or Krebs intermediates). When the cell needs to build these molecules, the same intermediates are withdrawn from the pathway. For example, acetyl CoA is taken out to make fatty acids. Since the pathway is used both for breaking down (catabolism) and building up (anabolism), it is called amphibolic.'],
+['10. Define RQ. What is its value for fats?','RQ (respiratory quotient) is the ratio of the volume of CO₂ evolved to the volume of O₂ consumed in respiration. For fats it is less than 1; for tripalmitin it is 102/145 = 0.7.'],
+['11. What is oxidative phosphorylation?','It is the synthesis of ATP using the energy released by oxidation-reduction reactions when electrons from NADH and FADH₂ pass through the ETS to oxygen. It happens on the inner mitochondrial membrane with the help of ATP synthase.'],
+['12. What is the significance of step-wise release of energy in respiration?','If all the energy were released at once, most would be lost as heat and could not be used. Releasing it slowly, in small enzyme-controlled steps, lets the cell trap the energy as ATP. The step-wise process also creates intermediates (carbon skeletons) that the cell can use to build other molecules.']
+];
+$('ncertList').innerHTML=N.map(([q,a])=>`<details><summary>${q}</summary><p style="margin:0">${a}</p></details>`).join('');
+
+/* ---------- wandering penguins (whole page) ---------- */
+const pb=$('pengBtn'),pw=$('pengLayer'),pgs=[...pw.querySelectorAll('.pg')],pt=[];
+const box=()=>[window.innerWidth||800,window.innerHeight||600];
+function place(pg,x,y){pg.style.left=x+'px';pg.style.top=y+'px';pg.style.zIndex=Math.round(y)}
+function wander(pg,i){
+ if(pw.classList.contains('off')){pt[i]=setTimeout(()=>wander(pg,i),1500);return}
+ const[W,H]=box(),w=pg.offsetWidth||26,h=w*1.2;
+ const cx=parseFloat(pg.style.left)||0,cy=parseFloat(pg.style.top)||0;
+ if(Math.random()<.3){pg.classList.remove('moving');pt[i]=setTimeout(()=>wander(pg,i),1000+Math.random()*2500);return}
+ const nx=Math.max(4,Math.min(W-w-4,cx+(Math.random()-.5)*W*.6)),ny=Math.max(60,Math.min(H-h-70,cy+(Math.random()-.5)*H*.5));
+ const d=Math.hypot(nx-cx,ny-cy),t=Math.max(.8,d/(50+Math.random()*35));
+ pg.classList.toggle('left',nx<cx);pg.classList.add('moving');pg.style.transitionDuration=t+'s';place(pg,nx,ny);
+ pt[i]=setTimeout(()=>wander(pg,i),t*1000);
+}
+{const[W,H]=box();pgs.forEach((pg,i)=>{pg.style.transitionDuration='0s';
+ place(pg,Math.max(4,Math.min(W-70,W*(.06+i*.2))),Math.max(60,Math.min(H-140,H*(.25+((i*37)%55)/100))));
+ if(!reduce)pt[i]=setTimeout(()=>wander(pg,i),300+i*400)})}
+window.addEventListener('resize',()=>{const[W,H]=box();pgs.forEach(pg=>{const x=parseFloat(pg.style.left),y=parseFloat(pg.style.top);if(x>W-60||y>H-80){pg.style.transitionDuration='0s';place(pg,Math.min(x,W-70),Math.min(y,H-140))}})});
+function pSet(off){pw.classList.toggle('off',off);pb.textContent=off?'Show penguins':'Hide penguins';try{localStorage.setItem('pengOff',off?'1':'0')}catch(e){}}
+let pOff=false;try{pOff=localStorage.getItem('pengOff')==='1'}catch(e){}
+pSet(pOff);
+pb.addEventListener('click',()=>pSet(!pw.classList.contains('off')));
+/* penguin squeak */
+let actx=null;
+function squeak(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+ const t=actx.currentTime,base=700+Math.random()*500;
+ [0,.13].forEach((d,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';
+  o.frequency.setValueAtTime(base*(k?1.25:1),t+d);o.frequency.exponentialRampToValueAtTime(base*(k?1.9:1.6),t+d+.09);
+  g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.25,t+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d+.11);
+  o.connect(g);g.connect(actx.destination);o.start(t+d);o.stop(t+d+.12)})}catch(e){}}
+pgs.forEach(pg=>pg.addEventListener('click',()=>{squeak();pg.classList.remove('hop');void pg.offsetWidth;pg.classList.add('hop')}));
+
+
+/* ---------- listen buttons ---------- */
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+const SAY={
+hero:'This picture shows the whole chapter. On the left, food is burned. All its energy comes out in one big jump, as heat and light, and the cell cannot use it. On the right is respiration. The food goes down a staircase, one small step at a time. At each step a little energy is caught and stored as an energy coin called ATP. That is why cells break food in many small steps.',
+map:'This map shows the journey of glucose. First, glucose, which has six carbons, is split into two pyruvic acids, each with three carbons. This is glycolysis, and it happens in the cytoplasm. Then there are two roads. If there is no oxygen, pyruvic acid goes to fermentation, making ethanol and carbon dioxide in yeast, or lactic acid in muscles, and only two A T P in total. If oxygen is present, pyruvic acid goes into the mitochondria for aerobic respiration: the Krebs cycle and the electron transport system. This breaks it completely into carbon dioxide and water, and gives thirty eight A T P.',
+breathe:'Plants do not have lungs. On the left is a leaf with tiny pores called stomata. On the right is a woody stem with small openings called lenticels. Watch the blue O 2 going in and the grey C O 2 coming out. Gases move by simple diffusion. Each part of the plant handles its own gas exchange, plants respire slowly, and every living cell is close to the surface, so no special breathing organ is needed.',
+gly:()=>'Glycolysis, '+(gi===0?'start':'step '+gi+' of 10')+'. '+G[gi].m+'. '+strip(G[gi].t)+' Press Next, then press listen again to hear the next step.',
+ferm:()=>$('flask').classList.contains('lactic')?'This flask shows lactic acid fermentation, in some bacteria and in our muscles during hard exercise. Pyruvic acid is reduced to lactic acid by the enzyme lactate dehydrogenase. N A D H gives its hydrogen and turns back into N A D plus. No carbon dioxide is released, so there are no bubbles.':'This flask shows alcoholic fermentation in yeast. Pyruvic acid loses carbon dioxide, which you can see as bubbles, and becomes acetaldehyde. The enzyme is pyruvic acid decarboxylase. Then alcohol dehydrogenase turns acetaldehyde into ethanol, using N A D H. Fermentation releases less than seven percent of the energy in glucose, and yeast dies when alcohol reaches about thirteen percent.',
+mito:'This is a mitochondrion, the power house of the cell. It has a smooth outer membrane, and an inner membrane folded into finger-like cristae. The gap between them is the intermembrane space. The jelly inside is the matrix. The Krebs cycle happens in the matrix. The electron transport system sits on the inner membrane.',
+krebs:'This is the Krebs cycle, in the mitochondrial matrix. Acetyl Co A, with two carbons, joins oxaloacetic acid, with four carbons, to make citric acid, with six carbons. Citric acid becomes isocitrate. Then carbon is removed twice as carbon dioxide, making alpha ketoglutaric acid with five carbons, and then succinyl Co A with four carbons. Each of these steps also makes one N A D H. Succinyl Co A becomes succinic acid, and one G T P is made, which gives one A T P. Succinic acid becomes malic acid, making F A D H 2. Malic acid becomes oxaloacetic acid again, making one more N A D H. So each turn gives two carbon dioxide, three N A D H, one F A D H 2 and one A T P. The cycle turns twice for every glucose.',
+ets:'This is the electron transport system on the inner mitochondrial membrane. The yellow dots are electrons. N A D H gives electrons to complex one. F A D H 2 gives electrons to complex two. Both pass them to ubiquinone, Q. Then they go to complex three, then to cytochrome c, a small mobile carrier, then to complex four, which has cytochromes a and a 3 and two copper centres. Finally oxygen accepts the electrons and hydrogen, and becomes water. While this happens, protons, the blue H plus, are pushed up into the intermembrane space. They rush back down through A T P synthase, complex five, which spins like a turbine and makes A T P. Four protons pass for each A T P. One N A D H gives three A T P, and one F A D H 2 gives two.',
+bal:'This bar adds up all the A T P from one glucose. Glycolysis gives eight: two A T P directly, plus two N A D H worth six. The link reaction gives six, from two N A D H. The Krebs cycle and electron transport give twenty four: two A T P, six N A D H worth eighteen, and two F A D H 2 worth four. Eight plus six plus twenty four makes thirty eight A T P.',
+amphi:()=>($('aSvg').classList.contains('ana')?'Now the arrows are flowing upward. This is building up, or anabolism. The cell takes acetyl Co A, P G A L and pyruvic acid out of the pathway, and uses them to make fatty acids, glycerol, sugars and amino acids. ':'The arrows now flow downward. This is breaking down, or catabolism. Carbohydrates become glucose and enter at the top. Fats split into glycerol, which enters as P G A L, and fatty acids, which enter as acetyl Co A. Proteins become amino acids, which enter as pyruvic acid, acetyl Co A, or inside the Krebs cycle. Everything finally becomes carbon dioxide and water. ')+'Because the same pathway is used for both breaking down and building up, it is called amphibolic.',
+rq:()=>{const v=$('rVal').textContent;return 'This balance compares carbon dioxide given out, on the left, with oxygen taken in, on the right. R Q equals carbon dioxide divided by oxygen. Right now the R Q is '+v+'. '+$('rWhy').textContent+' For carbohydrates R Q is one, for fats like tripalmitin it is zero point seven, and for proteins it is about zero point nine.'}
+};
+const synth=window.speechSynthesis;let cur=null;
+function voice(){try{const v=synth.getVoices();return v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))}catch(e){return null}}
+function stopSay(){try{synth&&synth.cancel()}catch(e){}if(cur){cur.classList.remove('playing');cur.querySelector('span').textContent='Listen to this diagram';cur=null}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.say');if(!b)return;
+ if(cur===b){stopSay();return}
+ stopSay();
+ if(!synth||!window.SpeechSynthesisUtterance){if(!b.nextElementSibling||!b.nextElementSibling.classList.contains('saymsg'))b.insertAdjacentHTML('afterend','<p class="saymsg">Your browser has no reading voice here. Try opening the page in Chrome or on your phone.</p>');return}
+ const t=SAY[b.dataset.say];const u=new SpeechSynthesisUtterance(typeof t==='function'?t():t);
+ const v=voice();if(v)u.voice=v;u.rate=.92;u.pitch=1.05;
+ u.onend=u.onerror=()=>{if(cur===b)stopSay()};
+ cur=b;b.classList.add('playing');b.querySelector('span').textContent='Stop';
+ try{synth.speak(u)}catch(err){stopSay()}
+});
+}
+</script>
+<script src="my-score.js?v=2"></script>
+<link rel="stylesheet" href="same-format.css?v=11">
+<script src="same-format.js?v=26"></script>
+<script src="keep.js?v=8"></script>
+</body>
+</html>

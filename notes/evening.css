@@ -1,0 +1,33 @@
+/* Dark mode: the evening colours of the main page, the same in every chapter. modes.js adds this file.
+   Only these colours are used: deep purple, three lighter purples, cream, and one warm yellow. Green and red stay for right and wrong answers.
+   The drawings keep their own colours, because the colours in them teach something. */
+html:not(.lt):not(.lt):not(.lt){
+  --bg:#1a1a3a; --surface:#262343; --ink:#fff3e2; --muted:#d3c4d6; --line:#3b2f5a; --line-strong:#7b6596; --on-c:#2b2140;
+  --hl:#54406f; --mark:#54406f; --hl-y:#54406f; --marker:#54406f; --c:#ffe1a6; --c-soft:#3b2f5a;
+}
+html:not(.lt):not(.lt):not(.lt) :is(section,nav a,.hero-art,.cc-art,.lu,.pu,.pr,.vi,.pb):not(svg *){--c:#ffe1a6;--c-soft:#3b2f5a}
+html:not(.lt):not(.lt):not(.lt) body{background:var(--bg);color:var(--ink)}
+html:not(.lt):not(.lt):not(.lt) :is(.hero,.cc-hero) h1 *{background:none;color:#ffe1a6;-webkit-text-fill-color:#ffe1a6}
+html:not(.lt):not(.lt):not(.lt) .cc-art.dark{background:#262343;color:#fff3e2}
+html:not(.lt):not(.lt):not(.lt) :is(.pyqgo,.cc-pyqgo,nav.toc a.pyqs,.cc-toc a.pyqs){background:#ffe1a6;color:#2b2140}
+
+/* The older chapters have their own names for the same things */
+html:not(.lt):not(.lt):not(.lt){--ind:#ffe1a6;--brand:#ffe1a6;--grey:#3b2f5a;--lim:#ffe1a6;--con:#ffe1a6;--dif:#ffe1a6;--limbg:#3b2f5a;--conbg:#3b2f5a;--difbg:#3b2f5a;--teal-soft:#3b2f5a;--amb-soft:#3b2f5a;--vio-soft:#3b2f5a;--grn-soft:#3b2f5a}
+html:not(.lt):not(.lt):not(.lt) :is(section,div,li,p,b,table,ol,ul,details):is(.am,.gr,.ng,.ps,.tl,.vi):not(svg *){--c:#ffe1a6;--c-soft:#3b2f5a}
+html:not(.lt):not(.lt):not(.lt) :is(.t0,span.on):not(svg *){background:#ffe1a6!important;color:#2b2140!important}
+html:not(.lt):not(.lt):not(.lt) .tr em{background:#54406f;color:#fff3e2}
+html:not(.lt):not(.lt):not(.lt) :is(nav.toc,.cc-toc) a:not(.pyqs){color:#fff3e2}
+html:not(.lt):not(.lt):not(.lt) section.band{background:none!important}
+html:not(.lt):not(.lt):not(.lt) :is(.tip,.btn2):not(svg *){background:#3b2f5a!important;color:#fff3e2}
+html:not(.lt):not(.lt):not(.lt) .swatches{display:none}
+/* A little lighter, so that these words can be read on purple */
+html:not(.lt):not(.lt):not(.lt){--C:#78a6ff;--U:#c992ff;--T:#ff8286;--nuc:#b0a0ff}
+
+/* Clear steps, as in Light (the chapter's name and the headings looked the same).
+   The chapter's name and the topic names have the round letters of the title. Headings inside a topic have the letters of the text, only bolder. */
+html:not(.lt):not(.lt):not(.lt) :is(.hero,.cc-hero) h1{font-size:clamp(40px,6.6vw,60px);line-height:1.08}
+html:not(.lt):not(.lt):not(.lt) :is(.sh,.cc-sh) h2{font-size:clamp(27px,4vw,32px);line-height:1.2}
+html:not(.lt):not(.lt):not(.lt) :is(.card,.cc-card,.cc-grid>*,.cc-stack)>:is(h3,h4){font:800 19px/1.35 var(--body)}
+html:not(.lt):not(.lt):not(.lt) :is(.ph,.cc-ph) h3{font:800 20px/1.35 var(--body)}
+html:not(.lt):not(.lt):not(.lt) :is(.cc-box>:first-child:is(b,strong,.lbl),.term>b,.mini>b:first-child,.figtop b,.exm>b,.der>b,.box b.t){font-family:var(--body);font-size:17px;font-weight:800}
+html:not(.lt):not(.lt):not(.lt) section th{font-size:14px;font-weight:700}

@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="modes.js?v=37"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molecular Basis of Inheritance</title>
+<meta name="claude:search" content="Interactive study notes for NCERT Class 12 Biology Chapter 5, Molecular Basis of Inheritance, written for a first-time reader. Colourful diagrams with animations and listen buttons cover DNA structure, packaging, the search for genetic material, replication, transcription, genetic code, translation, lac operon, Human Genome Project and DNA fingerprinting. Includes quizzes, NCERT exercise answers and NEET previous year questions, with small wandering penguins that squeak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..600&family=Nunito:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm teacher's notebook, serious and clear, every point in full sentences.
+   IDEA: a lab notebook where the four DNA bases are the colour code for everything.
+   PICTURE: a live, turning double helix; every mechanism is drawn and can be played.
+   COLOUR and TYPE: white page, deep indigo ink, A green, T red, G amber, C blue, U purple; Fredoka headings, Nunito body.
+   LAYOUT: one reading column up to 1000px, wide figures, coloured section bands, sticky chapter links. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13131d);--ink:light-dark(#1d1b3a,#ecebff);--soft:light-dark(#5b5880,#b5b3d6);--card:light-dark(#f6f4ff,#1d1d2c);--line:light-dark(#dcd8f5,#34344a);--ind:light-dark(#4b3fd1,#a99fff);--A:#22a45d;--T:#e5484d;--G:#f0a020;--C:#3b7bf6;--U:#a855f7;--hl:light-dark(#fff1a8,#5a4b00);--ok:light-dark(#e3f8ea,#173826);--bad:light-dark(#ffe6e6,#43191b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;line-height:1.15;text-wrap:balance;margin:1.2em 0 .45em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:24px;color:var(--ind)}h4{font-size:19px}
+p{margin:.55em 0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(20px,4vw,52px) 0}
+mark{background:var(--hl);color:inherit;padding:0 .2em;border-radius:4px}
+b.k{color:var(--ind)}
+.A{color:var(--A);font-weight:800}.T{color:var(--T);font-weight:800}.G{color:var(--G);font-weight:800}.C{color:var(--C);font-weight:800}.U{color:var(--U);font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:16px 0}
+.note{border-left:6px solid var(--G);background:light-dark(#fff8e8,#2a2414);border-radius:12px;padding:12px 16px;margin:14px 0}
+.tip{border-left:6px solid var(--A);background:light-dark(#ecfbf2,#152a1f);border-radius:12px;padding:12px 16px;margin:14px 0}
+.why{border-left:6px solid var(--C);background:light-dark(#eef4ff,#161f33);border-radius:12px;padding:12px 16px;margin:14px 0}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:18px 0}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:14px;color:var(--soft);margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+button,.btn{font:700 15px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--ind);background:var(--bg);color:var(--ind);cursor:pointer}
+button:hover{background:var(--ind);color:var(--bg)}button:focus-visible,input:focus-visible{outline:3px solid var(--G);outline-offset:2px}
+button.on{background:var(--ind);color:var(--bg)}
+.say{border-color:var(--U);color:var(--U);min-height:38px;padding:4px 12px;font-size:14px}.say:hover{background:var(--U);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--card);font-family:Fredoka,sans-serif;font-weight:500}
+.scroll{overflow-x:auto}
+input[type=text]{font:16px/1.4 ui-monospace,Menlo,monospace;width:100%;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.mono{font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.qz{margin:18px 0;padding:16px 18px;border-radius:18px;border:2px dashed var(--U);background:light-dark(#faf5ff,#1f1830)}
+.qz h4{margin-top:0;color:var(--U)}
+.q{margin:14px 0 6px;font-weight:700}.q small{font-weight:600;color:var(--soft)}
+.opts{display:grid;gap:6px}.opts button{text-align:left;border-width:1px;border-color:var(--line);color:var(--ink);font-weight:600}
+.opts button.r{background:var(--ok);border-color:var(--A);color:var(--ink)}.opts button.w{background:var(--bad);border-color:var(--T);color:var(--ink)}
+.ex{font-size:15px;padding:8px 12px;border-radius:10px;background:var(--card);margin-top:6px;display:none}.ex.s{display:block}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:10px 0}summary{cursor:pointer;font-weight:800;min-height:28px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);background:light-dark(#ffffffee,#13131dee);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);z-index:20}
+.nav a{flex:none;text-decoration:none;color:var(--ind);font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(circle at 80% 30%,light-dark(#e9e4ff,#272150),transparent 60%),light-dark(#f8f6ff,#171628);padding:clamp(24px,5vw,60px) 0 20px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,5.5vw,56px);margin:.1em 0 .3em}
+.hero .ch{font:600 16px Fredoka,sans-serif;color:var(--U)}
+.helix{position:relative;height:340px}.helix canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;font-size:15px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.helix{height:240px;order:-1}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <div class="ch">NCERT Biology Class 12 · Chapter 5</div>
+   <h1>Molecular Basis of Inheritance</h1>
+   <p>In Mendel's time, nobody knew what the "factors" of inheritance actually were. Over the next hundred years scientists found out that these factors are made of <mark><b>DNA (deoxyribonucleic acid)</b></mark>, which is the genetic material in most organisms. In this chapter you will learn what DNA looks like, how it copies itself, how it makes RNA, how RNA makes proteins, how genes are switched on and off, and how DNA is used to identify people.</p>
+   <div class="legend"><span><i style="background:var(--A)"></i>Adenine</span><span><i style="background:var(--T)"></i>Thymine</span><span><i style="background:var(--G)"></i>Guanine</span><span><i style="background:var(--C)"></i>Cytosine</span><span><i style="background:var(--U)"></i>Uracil</span></div>
+   <p style="font-size:14px;color:var(--soft)">These five colours are used for the bases everywhere in these notes. Purple "Listen" buttons read a diagram's explanation aloud.</p>
+  </div>
+  <div class="helix"><canvas id="helix" aria-label="Rotating DNA double helix"></canvas></div>
+ </div>
+</header>
+<nav class="nav scroll" aria-label="Chapter sections">
+ <a href="#dna">5.1 DNA</a><a href="#pack">Packaging</a><a href="#search">5.2 Genetic material</a><a href="#props">DNA vs RNA</a><a href="#rnaworld">5.3 RNA world</a><a href="#rep">5.4 Replication</a><a href="#tx">5.5 Transcription</a><a href="#code">5.6 Genetic code</a><a href="#trna">tRNA</a><a href="#tl">5.7 Translation</a><a href="#lac">5.8 Lac operon</a><a href="#hgp">5.9 HGP</a><a href="#fp">5.10 Fingerprinting</a><a href="#summary">Summary</a><a href="#exer">Exercises</a><a href="#practice">More practice</a><a href="#pyqcuet">CUET PYQs</a><a href="#pyq">NEET PYQs</a>
+</nav>
+
+<main>
+<section class="band" id="dna"><div class="wrap">
+<h2>5.1 The DNA</h2><!--first-time--><div class="card read"><h3><span>Start here: a book with only four letters</span></h3><p>Everything your body builds is written down inside your cells. The book is <b>DNA</b>, and it is written with only four letters: A, T, G and C.</p><p>DNA looks like a twisted ladder. The two sides are made of sugar and phosphate. Each step is a pair of letters. <b>A always sits with T, and G always sits with C.</b> So if you know one side, you know the other.</p></div><div class="card read"><h3><span>New words, explained simply</span></h3><ul><li><b>Base:</b> one letter: A, T, G or C. RNA has U in place of T.</li><li><b>Nucleotide:</b> base + sugar + phosphate, one link of the chain.</li><li><b>Base pair (bp):</b> two letters that sit together, one step of the ladder.</li><li><b>5′ and 3′ ends:</b> the names of the two ends of a strand. The two strands run in opposite directions.</li></ul></div><!--/first-time-->
+<p>There are two types of <b class="k">nucleic acids</b> in living things: <b>DNA</b> (deoxyribonucleic acid) and <b>RNA</b> (ribonucleic acid). Both are <b>polymers</b>, which means long chains made by joining many small repeating units. The small unit is called a <b class="k">nucleotide</b>. So DNA is a long polymer of <b>deoxyribonucleotides</b>.</p>
+<p>DNA acts as the genetic material in most organisms. RNA is the genetic material in some viruses, but mostly RNA works as a <b>messenger</b>. RNA also has other jobs: it works as an <b>adapter</b> (tRNA), as a <b>structural</b> molecule (rRNA in ribosomes), and in some cases as a <b>catalyst</b> (an RNA that speeds up a reaction, like an enzyme).</p>
+<p>The <b>length of DNA</b> is measured as the number of nucleotides, or the number of <b>base pairs (bp)</b> when it is double-stranded. This length is a characteristic of each organism:</p>
+<div class="scroll"><table>
+<tr><th>Organism</th><th>Length of DNA</th></tr>
+<tr><td>Bacteriophage φ×174 (a virus that infects bacteria)</td><td><b>5386 nucleotides</b></td></tr>
+<tr><td>Bacteriophage lambda (λ)</td><td><b>48,502 bp</b></td></tr>
+<tr><td><i>Escherichia coli</i> (E. coli, a bacterium)</td><td><b>4.6 × 10⁶ bp</b></td></tr>
+<tr><td>Human (haploid content, that is, one set of chromosomes)</td><td><b>3.3 × 10⁹ bp</b></td></tr>
+</table></div>
+<div class="note"><b>Remember:</b> φ×174 is given in <i>nucleotides</i> (not bp) because its DNA is single-stranded. The other values are in base pairs.</div>
+
+<h3>5.1.1 Structure of a polynucleotide chain</h3>
+<p>A <b class="k">nucleotide</b> has three parts:</p>
+<ol>
+<li>A <b>nitrogenous base</b> (a ring-shaped molecule containing nitrogen).</li>
+<li>A <b>pentose sugar</b> (a sugar with 5 carbon atoms). In RNA the sugar is <b>ribose</b>; in DNA it is <b>deoxyribose</b> ("deoxy" means one oxygen less).</li>
+<li>A <b>phosphate group</b>.</li>
+</ol>
+<p>The nitrogenous bases are of two types:</p>
+<div class="two">
+<div class="card"><h4 style="margin-top:0">Purines (two rings, bigger)</h4><p><span class="A">Adenine (A)</span> and <span class="G">Guanine (G)</span>. Both are found in DNA and RNA.</p><p style="font-size:14px;color:var(--soft)">Memory trick: "<b>Pure As Gold</b>" — Purines are A and G.</p></div>
+<div class="card"><h4 style="margin-top:0">Pyrimidines (one ring, smaller)</h4><p><span class="C">Cytosine (C)</span>, <span class="U">Uracil (U)</span> and <span class="T">Thymine (T)</span>. Cytosine is in both DNA and RNA. Thymine is only in DNA. Uracil is only in RNA, in the place of thymine.</p><p style="font-size:14px;color:var(--soft)">Memory trick: "<b>CUT the Py</b>" — C, U, T are pyrimidines.</p></div>
+</div>
+
+<h4>How the parts join together (step by step)</h4>
+<p><b>Step 1 — Base + sugar = nucleoside.</b> The nitrogenous base is joined to the OH group on carbon number 1′ (read "one prime") of the sugar. This bond is called an <mark><b>N-glycosidic linkage</b></mark>. The product, base + sugar, is called a <b class="k">nucleoside</b>.</p>
+<div class="scroll"><table>
+<tr><th>Base</th><th>Nucleoside with ribose (RNA)</th><th>Nucleoside with deoxyribose (DNA)</th></tr>
+<tr><td class="A">Adenine</td><td>Adenosine</td><td>Deoxyadenosine</td></tr>
+<tr><td class="G">Guanine</td><td>Guanosine</td><td>Deoxyguanosine</td></tr>
+<tr><td class="C">Cytosine</td><td>Cytidine</td><td>Deoxycytidine</td></tr>
+<tr><td><span class="U">Uracil</span> / <span class="T">Thymine</span></td><td>Uridine</td><td>Deoxythymidine</td></tr>
+</table></div>
+<p><b>Step 2 — Nucleoside + phosphate = nucleotide.</b> A phosphate group joins the OH of carbon 5′ of the nucleoside through a <mark><b>phosphoester linkage</b></mark>. Now it is a <b class="k">nucleotide</b> (or deoxynucleotide, if the sugar is deoxyribose).</p>
+<p><b>Step 3 — Nucleotide + nucleotide = dinucleotide.</b> Two nucleotides join through a <mark><b>3′–5′ phosphodiester linkage</b></mark>: the phosphate on the 5′ carbon of one sugar links to the 3′ carbon of the next sugar. More nucleotides join in the same way to make a <b>polynucleotide chain</b>.</p>
+<div class="tip"><b>Easy formula:</b> Nucleoside = Base + Sugar. Nucleotide = Base + Sugar + Phosphate. (The word "nucleo<b>t</b>ide" has a <b>t</b>, think "<b>t</b>hree parts".)</div>
+
+<div class="fig">
+<svg viewBox="0 0 640 380" role="img" aria-label="Polynucleotide chain with sugar phosphate backbone and bases">
+ <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+ <g font-family="Nunito" font-size="14" fill="currentColor">
+ <text x="120" y="28" font-weight="800" fill="var(--ind)">5′ end (free phosphate)</text>
+ <g id="unit">
+ </g>
+ </g>
+ <g id="chain"></g>
+ <text x="120" y="368" font-family="Nunito" font-size="14" font-weight="800" fill="var(--ind)">3′ end (free OH on 3′ carbon)</text>
+ <g font-family="Nunito" font-size="13" fill="currentColor">
+  <path d="M468 182 Q 300 196 222 160" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)" opacity=".7"/>
+  <text x="474" y="180">N-glycosidic linkage</text><text x="474" y="196">(base to 1′C of sugar)</text>
+  <path d="M70 176 L164 110" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)" opacity=".7"/>
+  <text x="2" y="190">3′–5′</text><text x="2" y="206">phosphodiester</text><text x="2" y="222">linkage</text>
+  <text x="474" y="262" font-weight="800">Bases point outward</text><text x="474" y="278">from the backbone</text>
+  <text x="2" y="300" font-weight="800">Backbone =</text><text x="2" y="316">sugar + phosphate</text>
+ </g>
+</svg>
+<div class="cap"><span>Figure 5.1 · A polynucleotide chain (redrawn). Yellow circles are phosphates, pentagons are sugars, coloured blocks are bases.</span><button class="say" data-say="This is a polynucleotide chain. The backbone is made of sugar and phosphate joined one after another. The yellow circles are phosphate groups and the pentagons are sugars. Each base is attached to the one prime carbon of the sugar by an N-glycosidic linkage, and the bases point outward from the backbone. Neighbouring nucleotides are joined by a three prime to five prime phosphodiester linkage. The top end has a free phosphate on the five prime carbon, so it is called the five prime end. The bottom end has a free OH group on the three prime carbon, so it is called the three prime end.">🔊 Listen</button></div>
+</div>
+<p>So a polynucleotide chain has two different ends:</p>
+<ul>
+<li>The <b>5′ end</b> has a free phosphate on the 5′ carbon of the sugar.</li>
+<li>The <b>3′ end</b> has a free OH group on the 3′ carbon of the sugar.</li>
+</ul>
+<p>The <b>backbone</b> of the chain is made of sugar and phosphate. The nitrogenous bases are attached to the sugars and project (stick out) from the backbone.</p>
+<div class="why"><b>Two chemical differences in RNA:</b> (1) Every nucleotide in RNA has an extra <b>–OH group at the 2′ position</b> of ribose. (2) RNA has <span class="U">uracil</span> in place of <span class="T">thymine</span>. Thymine's chemical name is <b>5-methyl uracil</b>, meaning thymine is uracil with one extra methyl (–CH₃) group at position 5.</div>
+
+<h3>History: how the structure of DNA was found</h3>
+<div class="scroll"><table>
+<tr><th>Year</th><th>Scientist(s)</th><th>What they did</th></tr>
+<tr><td>1869</td><td><b>Friedrich Miescher</b></td><td>First identified DNA as an acidic substance in the nucleus and named it <b>"Nuclein"</b>.</td></tr>
+<tr><td>—</td><td><b>Erwin Chargaff</b></td><td>Observed that in double-stranded DNA, the ratio A : T = 1 and G : C = 1 (<b>Chargaff's rule</b>).</td></tr>
+<tr><td>—</td><td><b>Maurice Wilkins</b> and <b>Rosalind Franklin</b></td><td>Produced the <b>X-ray diffraction</b> data (pictures of DNA made with X-rays).</td></tr>
+<tr><td>1953</td><td><b>James Watson</b> and <b>Francis Crick</b></td><td>Used this data to propose the famous <mark><b>Double Helix model</b></mark> of DNA. A hallmark of their model was <b>base pairing</b> between the two strands.</td></tr>
+</table></div>
+<p>Because of base pairing, the two strands are <b class="k">complementary</b> to each other: if you know the sequence of one strand, you can predict the other. Also, if each strand of a parental DNA acts as a template for a new strand, the two daughter DNAs formed will be identical to the parent. This is why the structure immediately explained how genetic information could be copied.</p>
+
+<h3>Salient features of the double helix</h3>
+<ol>
+<li>It is made of <b>two polynucleotide chains</b>. The backbone is sugar-phosphate, and the <b>bases project inside</b>.</li>
+<li>The two chains have <mark><b>anti-parallel polarity</b></mark>: if one chain runs 5′→3′, the other runs 3′→5′.</li>
+<li>The bases of the two strands pair through <b>hydrogen bonds (H-bonds)</b> forming base pairs: <span class="A">A</span> = <span class="T">T</span> with <b>two</b> H-bonds, and <span class="G">G</span> ≡ <span class="C">C</span> with <b>three</b> H-bonds. So <b>a purine always comes opposite a pyrimidine</b>, which keeps the distance between the two strands almost the same all along the helix.</li>
+<li>The two chains are coiled in a <b>right-handed</b> fashion. The <b>pitch</b> of the helix (length of one full turn) is <mark><b>3.4 nm</b></mark> and there are roughly <b>10 bp per turn</b>. So the distance between two neighbouring base pairs is about <mark><b>0.34 nm</b></mark>. (1 nm = 10⁻⁹ m, one billionth of a metre.)</li>
+<li>The plane of one base pair <b>stacks</b> over the next. This stacking, together with the H-bonds, gives the helix its stability.</li>
+</ol>
+<div class="fig">
+<svg id="bpsvg" viewBox="0 0 640 300" role="img" aria-label="Base pairs between two antiparallel strands"></svg>
+<div class="cap"><span>Figure 5.2 · Two anti-parallel strands. Purines are long blocks, pyrimidines short blocks; lines in the middle are hydrogen bonds.</span><button class="say" data-say="Here the left strand runs from five prime at the top to three prime at the bottom, and the right strand runs the opposite way, from three prime to five prime. This is anti-parallel polarity. Adenine pairs with thymine using two hydrogen bonds. Guanine pairs with cytosine using three hydrogen bonds. Look at the sizes: a long purine block always meets a short pyrimidine block, so every rung of the ladder has the same total width. That is why the distance between the two strands stays constant.">🔊 Listen</button></div>
+</div>
+<div class="why"><b>NCERT asks: Why does the distance between the two chains stay almost constant?</b><br>A purine has two rings and a pyrimidine has one ring. Since a purine always pairs with a pyrimidine, every base pair has three rings in total. So every "rung" of the ladder has the same width, and the gap between the two backbones stays almost constant. (If two purines paired, the rung would be too wide; if two pyrimidines paired, it would be too narrow.)</div>
+
+<h3>Central dogma</h3>
+<p>Soon after the double helix, <b>Francis Crick</b> proposed the <mark><b>Central Dogma</b></mark> of molecular biology: genetic information flows from <b>DNA → RNA → Protein</b>.</p>
+<div class="fig">
+<svg viewBox="0 0 640 200" role="img" aria-label="Central dogma DNA to RNA to protein">
+ <g font-family="Fredoka" font-size="22" text-anchor="middle">
+ <rect x="30" y="70" width="140" height="60" rx="16" fill="var(--C)"/><text x="100" y="108" fill="#fff">DNA</text>
+ <rect x="250" y="70" width="140" height="60" rx="16" fill="var(--U)"/><text x="320" y="108" fill="#fff">RNA</text>
+ <rect x="470" y="70" width="140" height="60" rx="16" fill="var(--A)"/><text x="540" y="108" fill="#fff">Protein</text>
+ </g>
+ <g fill="none" stroke="currentColor" stroke-width="2.5">
+ <path d="M172 92 L246 92" marker-end="url(#ar)"/><path d="M392 100 L466 100" marker-end="url(#ar)"/>
+ <path d="M70 68 C 50 10, 150 10, 130 66" marker-end="url(#ar)"/>
+ <path d="M248 116 L176 116" stroke-dasharray="6 5" marker-end="url(#ar)" stroke="var(--T)"/>
+ </g>
+ <g font-family="Nunito" font-size="14" text-anchor="middle" fill="currentColor">
+ <text x="100" y="22">Replication</text><text x="210" y="84">Transcription</text><text x="430" y="92">Translation</text>
+ <text x="212" y="150" fill="var(--T)" font-weight="800">Reverse transcription</text><text x="212" y="168" fill="var(--T)">(some viruses)</text>
+ </g>
+</svg>
+<div class="cap"><span>Central dogma. The dashed red arrow is the reverse flow seen in some viruses.</span><button class="say" data-say="The central dogma says that genetic information flows from DNA to RNA to protein. DNA copies itself by replication. DNA is copied into RNA by transcription. RNA is used to make protein by translation. In some viruses, such as retroviruses, information flows backwards from RNA to DNA. This is called reverse transcription.">🔊 Listen</button></div>
+</div>
+<div class="why"><b>NCERT asks: In some viruses information flows from RNA to DNA. Can you name the process?</b><br>It is called <b>reverse transcription</b>. The enzyme that does it is <b>reverse transcriptase</b> (an RNA-dependent DNA polymerase). Example: HIV, a retrovirus.</div>
+<div class="qz" data-set="s1"></div>
+</div></section>
+
+<section class="band" id="pack" style="background:light-dark(#f5fbff,#141c26)"><div class="wrap">
+<h2>5.1.2 Packaging of the DNA helix</h2><!--first-time--><div class="card read"><h3><span>Start here: two metres in a tiny dot</span></h3><p>The DNA of one of your cells is about 2 metres long. The nucleus is so small that you cannot see it. How does the DNA fit? In the same way as a long thread: you wind it round reels.</p><p>The reels are proteins called <b>histones</b>. DNA is negative and histones are positive, so they hold on to each other. One reel with its DNA is a <b>nucleosome</b>. Many of them look like beads on a string.</p></div><!--/first-time-->
+<p>Let us calculate how long the DNA in one human (mammalian) cell would be if stretched out. A typical diploid mammalian cell has <b>6.6 × 10⁹ bp</b>, and each base pair takes <b>0.34 nm = 0.34 × 10⁻⁹ m</b>.</p>
+<div class="card mono" style="font-size:16px">Length = number of bp × distance per bp<br>= 6.6 × 10⁹ bp × 0.34 × 10⁻⁹ m/bp<br>= <mark><b>≈ 2.2 metres</b></mark></div>
+<p>But a typical nucleus is only about <b>10⁻⁶ m</b> across. So 2.2 metres of DNA must be folded very tightly to fit. How is this done?</p>
+<div class="why"><b>NCERT asks: If the length of E. coli DNA is 1.36 mm, how many base pairs does it have?</b><br>Number of bp = length ÷ distance per bp = (1.36 × 10⁻³ m) ÷ (0.34 × 10⁻⁹ m) = <b>4 × 10⁶ bp</b>.</div>
+<h3>In prokaryotes (e.g. E. coli)</h3>
+<p>Prokaryotes have no defined nucleus, but their DNA is not scattered through the cell either. DNA is <b>negatively charged</b> (because of its phosphate groups). It is held by some <b>positively charged proteins</b> in a region called the <mark><b>nucleoid</b></mark>. Here the DNA is organised in large <b>loops</b> held by proteins.</p>
+<h3>In eukaryotes</h3>
+<p>The organisation is much more complex. Eukaryotes have a set of <b>positively charged, basic proteins</b> called <mark><b>histones</b></mark>. A protein gets its charge from the amino acids it contains. Histones are rich in the basic amino acids <b>lysine</b> and <b>arginine</b>, which carry positive charges on their side chains.</p>
+<ul>
+<li>Eight histone molecules form a unit called the <b class="k">histone octamer</b>.</li>
+<li>The negatively charged DNA wraps around the positively charged octamer to form a <mark><b>nucleosome</b></mark>. A typical nucleosome contains <b>200 bp</b> of DNA.</li>
+<li>Nucleosomes are the repeating units of <b class="k">chromatin</b>, the thread-like coloured (stained) bodies seen in the nucleus.</li>
+<li>Under an electron microscope (EM), chromatin looks like <b>"beads-on-string"</b>: the beads are nucleosomes and the string is DNA.</li>
+<li>The beads-on-string is packed into <b>chromatin fibres</b>, which coil and condense further at the <b>metaphase</b> stage of cell division to form <b>chromosomes</b>.</li>
+<li>This higher-level packing needs another set of proteins called <mark><b>Non-Histone Chromosomal (NHC) proteins</b></mark>.</li>
+</ul>
+<div class="fig">
+<svg id="packsvg" viewBox="0 0 640 260" role="img" aria-label="Stages of DNA packaging"></svg>
+<div class="row" id="packbtn"></div>
+<div class="cap"><span>Press each stage to see how DNA is packed step by step (Figure 5.4).</span><button class="say" data-say="DNA packaging in eukaryotes happens in stages. First, the long double helix wraps around a histone octamer, which is a group of eight positively charged histone proteins. One octamer with about two hundred base pairs of DNA wrapped around it is called a nucleosome. Many nucleosomes in a row look like beads on a string under the electron microscope. This beads on string structure coils into a chromatin fibre. At metaphase, the chromatin fibre condenses further into a chromosome. Higher level packing needs non histone chromosomal proteins.">🔊 Listen</button></div>
+</div>
+<div class="why"><b>NCERT asks: Theoretically, how many nucleosomes are in a mammalian cell?</b><br>Total bp ÷ bp per nucleosome = 6.6 × 10⁹ ÷ 200 = <b>3.3 × 10⁷ nucleosomes</b>.</div>
+<h3>Euchromatin and heterochromatin</h3>
+<div class="scroll"><table>
+<tr><th>Euchromatin</th><th>Heterochromatin</th></tr>
+<tr><td>Loosely packed</td><td>Densely packed</td></tr>
+<tr><td>Stains light</td><td>Stains dark</td></tr>
+<tr><td><b>Transcriptionally active</b> (genes here can be read)</td><td><b>Transcriptionally inactive</b></td></tr>
+</table></div>
+<div class="tip"><b>Trick:</b> <b>Eu</b>chromatin = "<b>Eu</b> = true/good" → open, light, working. <b>Hetero</b>chromatin = tightly packed, dark, sleeping.</div>
+<div class="qz" data-set="s2"></div>
+</div></section>
+
+<section class="band" id="search"><div class="wrap">
+<h2>5.2 The search for genetic material</h2><!--first-time--><div class="card read"><h3><span>Start here: which molecule carries the message?</span></h3><p>A child looks like its parents, so something must be passed on. Chromosomes have protein and DNA. Which of the two is it? For a long time most people thought it was protein.</p><p>Three famous experiments gave the answer:</p><ol><li><b>Griffith:</b> something from dead bacteria can change living bacteria.</li><li><b>Avery, MacLeod and McCarty:</b> that something is DNA.</li><li><b>Hershey and Chase:</b> viruses send DNA into bacteria, not protein. This was the clear proof.</li></ol></div><!--/first-time-->
+<p>Miescher discovered nuclein in 1869, at almost the same time as Mendel gave his principles of inheritance. But it took a long time to prove that DNA is the genetic material. By <b>1926</b>, the work of <b>Gregor Mendel, Walter Sutton, Thomas Hunt Morgan</b> and many others had narrowed the search down to the <b>chromosomes</b> in the nucleus. But which molecule in the chromosomes carried the genes was still unknown. Three famous experiments answered this.</p>
+
+<h3>1. Transforming principle — Frederick Griffith (1928)</h3>
+<p>Griffith worked with <b><i>Streptococcus pneumoniae</i></b> (pneumococcus), the bacterium that causes pneumonia. It has two strains:</p>
+<div class="two">
+<div class="card"><h4 style="margin-top:0;color:var(--A)">S strain (Smooth)</h4><p>Forms smooth, shiny colonies because it has a <b>mucous (polysaccharide) coat</b>. It is <b>virulent</b>: mice infected with it die of pneumonia.</p></div>
+<div class="card"><h4 style="margin-top:0;color:var(--T)">R strain (Rough)</h4><p>Forms rough colonies because it has <b>no</b> polysaccharide coat. It is <b>non-virulent</b>: mice infected with it do not get pneumonia.</p></div>
+</div>
+<p>Griffith could kill bacteria by <b>heating</b> them. Press each experiment to see what happened:</p>
+<div class="fig">
+<div class="row" id="grbtn"></div>
+<svg id="grsvg" viewBox="0 0 640 220" role="img" aria-label="Griffith experiment result"></svg>
+<div class="cap"><span>Griffith's four experiments. Press each one.</span><button class="say" data-say="Griffith did four experiments. One: live S strain injected into mice, the mice died. Two: live R strain injected, the mice lived. Three: heat killed S strain injected, the mice lived, because the bacteria were dead. Four: a mixture of heat killed S strain and live R strain injected, and surprisingly the mice died. Griffith also recovered living S bacteria from these dead mice. He concluded that something, which he called the transforming principle, passed from the dead S bacteria to the live R bacteria and transformed them into S bacteria with a smooth coat.">🔊 Listen</button></div>
+</div>
+<p><b>Conclusion:</b> The R strain bacteria had been <mark><b>transformed</b></mark> by the heat-killed S strain. Some <b>"transforming principle"</b> passed from the dead S bacteria and enabled R bacteria to make a smooth polysaccharide coat and become virulent. This must be due to transfer of genetic material. <b>But Griffith could not tell what chemical this principle was.</b></p>
+
+<h3>2. Biochemical nature of the transforming principle — Avery, MacLeod and McCarty (1933–44)</h3>
+<p>Before their work, most scientists thought the genetic material was a <b>protein</b>. Oswald Avery, Colin MacLeod and Maclyn McCarty took heat-killed S cells. They separated the proteins, DNA, RNA and other substances. Then they checked which one could change live R cells into S cells.</p>
+<div class="scroll"><table>
+<tr><th>What was added to the S-strain extract</th><th>Did transformation happen?</th><th>What it tells us</th></tr>
+<tr><td>Nothing (DNA alone from S cells)</td><td style="color:var(--A);font-weight:800">Yes</td><td>DNA can transform</td></tr>
+<tr><td>Protease (enzyme that digests protein)</td><td style="color:var(--A);font-weight:800">Yes</td><td>Not protein</td></tr>
+<tr><td>RNase (enzyme that digests RNA)</td><td style="color:var(--A);font-weight:800">Yes</td><td>Not RNA</td></tr>
+<tr><td>DNase (enzyme that digests DNA)</td><td style="color:var(--T);font-weight:800">No</td><td><b>DNA is the transforming principle</b></td></tr>
+</table></div>
+<p>They concluded that <mark><b>DNA is the hereditary material</b></mark>, but not all biologists were convinced.</p>
+<div class="why"><b>NCERT asks: What is the difference between DNAs and DNase?</b><br><b>DNAs</b> is simply the plural of DNA (many DNA molecules); it is the genetic material. <b>DNase</b> is an <b>enzyme</b> (a protein) that breaks down (digests) DNA. The ending "-ase" usually means enzyme.</div>
+
+<h3>5.2.1 The genetic material is DNA — Hershey and Chase (1952)</h3>
+<p>The <b>unequivocal (final, no-doubt) proof</b> came from <b>Alfred Hershey and Martha Chase</b>. They used <b>bacteriophages</b> (viruses that infect bacteria). A phage attaches to a bacterium and injects its genetic material inside; the bacterium then treats it as its own and makes new virus particles. The question was: does the <b>protein</b> or the <b>DNA</b> of the virus enter the bacterium?</p>
+<ol>
+<li>Some viruses were grown on a medium with <b>radioactive phosphorus (³²P)</b>. DNA contains phosphorus but protein does not, so these viruses had <b>radioactive DNA</b>.</li>
+<li>Other viruses were grown on <b>radioactive sulfur (³⁵S)</b>. Protein contains sulfur but DNA does not, so these viruses had <b>radioactive protein</b>.</li>
+<li>Both kinds of phages were allowed to infect <i>E. coli</i>.</li>
+<li><b>Blending:</b> the viral coats were removed from the bacteria by shaking in a <b>blender</b>.</li>
+<li><b>Centrifugation:</b> spinning separated the light virus particles (in the liquid, called supernatant) from the heavier bacteria (in the pellet at the bottom).</li>
+</ol>
+<div class="fig">
+<div class="row" id="hcbtn"></div>
+<svg id="hcsvg" viewBox="0 0 640 250" role="img" aria-label="Hershey Chase experiment animation"></svg>
+<div class="cap"><span>Figure 5.5 · Hershey–Chase. Choose a label and press play. Glowing parts are radioactive.</span><button class="say" data-say="In the Hershey and Chase experiment, when the virus DNA was made radioactive with phosphorus thirty two, the radioactivity entered the bacteria and was found in the bacterial pellet after centrifugation. When the virus protein coat was made radioactive with sulfur thirty five, the radioactivity stayed outside the bacteria and was found in the supernatant with the empty viral coats. So only DNA enters the bacteria. DNA is therefore the genetic material passed from virus to bacteria.">🔊 Listen</button></div>
+</div>
+<p><b>Result:</b> Bacteria infected with phages having radioactive DNA became <b>radioactive</b>. Bacteria infected with phages having radioactive protein were <b>not radioactive</b>. So DNA, not protein, passed from the virus into the bacteria. <mark><b>DNA is the genetic material.</b></mark></p>
+<div class="qz" data-set="s3"></div>
+</div></section>
+
+<section class="band" id="props" style="background:light-dark(#fffaf0,#211d14)"><div class="wrap">
+<h2>5.2.2 Properties of genetic material (DNA versus RNA)</h2><!--first-time--><div class="card read"><h3><span>Start here: what must a good message carrier do?</span></h3><p>Think of an important document. You want paper that lasts, that you can copy, and that nobody changes easily. The genetic material has four such jobs:</p><ol><li>It can make a copy of itself.</li><li>It is stable.</li><li>It can change slowly, so that evolution is possible.</li><li>It can show itself as characters.</li></ol><p>DNA is more stable, so it is better for keeping the message. RNA changes easily, so it is good for quick jobs.</p></div><!--/first-time-->
+<p>After Hershey–Chase, it was established that DNA is the genetic material. But later it was found that in some viruses, <b>RNA</b> is the genetic material, for example <b>Tobacco Mosaic Virus (TMV)</b> and <b>QB bacteriophage</b>. So why is DNA the main genetic material, while RNA does dynamic jobs like messenger and adapter? The answer lies in their chemical differences.</p>
+<div class="why"><b>NCERT asks: Recall the two chemical differences between DNA and RNA.</b><br>(1) Sugar: DNA has <b>deoxyribose</b>; RNA has <b>ribose</b>, which has an extra 2′–OH group. (2) Base: DNA has <span class="T">thymine</span>; RNA has <span class="U">uracil</span>.</div>
+<p>A molecule that can act as genetic material must meet <b>four criteria</b>:</p>
+<div class="scroll"><table>
+<tr><th>Criterion</th><th>DNA</th><th>RNA</th></tr>
+<tr><td>1. It should be able to make its own copy (<b>replication</b>).</td><td>Yes — because of base pairing and complementarity.</td><td>Yes — same reason. (Proteins fail this first test itself.)</td></tr>
+<tr><td>2. It should be <b>chemically and structurally stable</b>.</td><td><b>More stable.</b> Its two complementary strands can separate on heating and join again when conditions are right. Thymine also gives extra stability.</td><td><b>Less stable.</b> The 2′–OH group on every nucleotide is reactive, so RNA is labile (easily changed) and easily degraded. RNA is also catalytic, so reactive.</td></tr>
+<tr><td>3. It should allow <b>slow changes (mutation)</b> needed for evolution.</td><td>Yes, mutates slowly.</td><td>Mutates <b>faster</b> because it is unstable. So RNA viruses, with a short life span, mutate and evolve faster.</td></tr>
+<tr><td>4. It should be able to <b>express itself</b> as "Mendelian characters".</td><td>Depends on RNA to make proteins.</td><td><b>Can directly code</b> for proteins, so expresses characters easily. The protein-making machinery evolved around RNA.</td></tr>
+</table></div>
+<p>Griffith's experiment itself showed stability: the heat that killed the bacteria did not destroy the genetic material.</p>
+<div class="tip"><b>Final verdict:</b> Both DNA and RNA can work as genetic material. <mark>DNA, being more stable, is better for <b>storing</b> genetic information. RNA is better for <b>transmitting</b> (passing on and expressing) genetic information.</mark></div>
+</div></section>
+
+<section class="band" id="rnaworld"><div class="wrap">
+<h2>5.3 RNA world</h2><!--first-time--><div class="card read"><h3><span>Start here: which came first?</span></h3><p>DNA needs proteins (enzymes) to be copied. But proteins are made with the help of DNA. So which one was first? It looks like the question of the hen and the egg.</p><p>The answer is <b>RNA</b>. It can do both jobs: carry a message and also work like an enzyme. Later DNA, which is more stable, took over the keeping of the message.</p></div><!--/first-time-->
+<p>Which was the first genetic material? <mark><b>RNA was the first genetic material.</b></mark> There is enough evidence that essential life processes such as <b>metabolism, translation and splicing</b> evolved around RNA.</p>
+<ul>
+<li>RNA used to act as <b>both</b> genetic material and a <b>catalyst</b>. Even today, some important biochemical reactions are catalysed by RNA catalysts, not protein enzymes.</li>
+<li>But being a catalyst, RNA was reactive and therefore <b>unstable</b>.</li>
+<li>So <b>DNA evolved from RNA</b> with chemical modifications that made it more stable.</li>
+<li>Because DNA is double-stranded with a complementary strand, it also <b>resists changes</b> by evolving a process of <b>repair</b>.</li>
+</ul>
+<div class="qz" data-set="s4"></div>
+</div></section>
+
+<section class="band" id="rep" style="background:light-dark(#f3fff7,#13201a)"><div class="wrap">
+<h2>5.4 Replication</h2><!--first-time--><div class="card read"><h3><span>Start here: open the zip</span></h3><p>When a cell divides, both new cells need the full book. So the DNA must be copied first.</p><p>Open the ladder like a zip. Now each side shows its letters. New letters come and sit at their partners: A at T, G at C. At the end there are two ladders. <b>Each one has one old side and one new side.</b> This is why we call it <mark>semiconservative</mark>: half is kept.</p></div><div class="card read"><h3><span>New words, explained simply</span></h3><ul><li><b>Template:</b> the old strand that shows which letter comes next.</li><li><b>Replication fork:</b> the place where the zip is open, shaped like a Y.</li><li><b>DNA polymerase:</b> the enzyme that joins the new letters. It works only in the direction 5′ to 3′.</li><li><b>Ligase:</b> the enzyme that joins small pieces, like glue.</li></ul></div><!--/first-time-->
+<p>Replication means making a copy of DNA. While proposing the double helix, Watson and Crick also proposed how DNA could copy itself. Their famous line was: <i>"It has not escaped our notice that the specific pairing we have postulated immediately suggests a possible copying mechanism for the genetic material."</i> (1953)</p>
+<p>Their scheme: the two strands <b>separate</b>, and <b>each strand acts as a template</b> for making a new complementary strand. After replication, each DNA molecule has <b>one parental (old) strand and one newly made strand</b>. This is called <mark><b>semiconservative replication</b></mark> ("semi" = half; half of the old DNA is conserved in each new molecule).</p>
+
+<h3>5.4.1 The experimental proof — Meselson and Stahl (1958)</h3>
+<p>It was proved first in <i>E. coli</i> and later in plants and human cells.</p>
+<ol>
+<li>They grew <i>E. coli</i> for many generations in a medium with <b>¹⁵NH₄Cl</b> (ammonium chloride containing <b>¹⁵N</b>, the <b>heavy isotope</b> of nitrogen) as the only nitrogen source. So all new DNA had heavy ¹⁵N. This heavy DNA can be told apart from normal DNA by <b>centrifugation in a caesium chloride (CsCl) density gradient</b>. <br><span style="color:var(--T);font-weight:700">Note: ¹⁵N is NOT radioactive. It is separated from ¹⁴N only by density.</span></li>
+<li>Then they moved the cells into a medium with normal <b>¹⁴NH₄Cl</b> and took samples at fixed time intervals. DNA was extracted and its density measured on CsCl gradients.</li>
+<li><i>E. coli</i> divides every <b>20 minutes</b>.</li>
+</ol>
+<div class="fig">
+<svg id="mssvg" viewBox="0 0 640 270" role="img" aria-label="Meselson Stahl density bands"></svg>
+<div class="row" style="align-items:center"><label for="msr" style="font-weight:800">Generation:</label><input id="msr" type="range" min="0" max="4" value="0" style="flex:1;min-height:44px"><span id="msl" style="font-weight:800;min-width:9em"></span></div>
+<div class="cap"><span>Figure 5.7 · Slide through generations. Red = heavy ¹⁵N strand, blue = light ¹⁴N strand.</span><button class="say" data-say="At generation zero, all DNA is heavy, with both strands containing nitrogen fifteen, so there is one band low in the tube. After one generation, twenty minutes, every DNA molecule has one heavy old strand and one light new strand, so all DNA is hybrid and forms one band in the middle. After two generations, forty minutes, half the DNA is hybrid and half is light, so there are two equal bands. After that, the light band keeps growing while there are always only two hybrid molecules, because the two original heavy strands are never broken.">🔊 Listen</button></div>
+</div>
+<div class="scroll"><table>
+<tr><th>Time</th><th>Generation</th><th>DNA found</th></tr>
+<tr><td>0 min</td><td>0</td><td>All heavy (¹⁵N/¹⁵N)</td></tr>
+<tr><td>20 min</td><td>I</td><td>All <b>hybrid</b> (intermediate density, ¹⁵N/¹⁴N)</td></tr>
+<tr><td>40 min</td><td>II</td><td><b>Equal amounts</b> of hybrid and light</td></tr>
+<tr><td>60 min</td><td>III</td><td>Hybrid 1 : Light 3 (25% hybrid)</td></tr>
+<tr><td>80 min</td><td>IV</td><td>Hybrid 1 : Light 7 (12.5% hybrid)</td></tr>
+</table></div>
+<div class="why"><b>NCERT asks: If E. coli grows for 80 minutes, what are the proportions of light and hybrid DNA?</b><br>80 min = 4 generations. One DNA becomes 2⁴ = 16 molecules. Only 2 of them still carry an old heavy strand, so 2 are hybrid and 14 are light. <b>Hybrid : Light = 2 : 14 = 1 : 7</b>, that is, <b>12.5% hybrid and 87.5% light</b>.</div>
+<div class="why"><b>NCERT asks: Why does a heavier molecule sediment faster?</b><br>In a centrifuge, spinning creates a <b>centrifugal force</b> that pushes things outward (towards the bottom of the tube). A molecule with more mass/density feels a larger force and is pushed through the liquid faster, so it settles lower in the CsCl gradient.</div>
+<p><b>Taylor and colleagues (1958)</b> did similar experiments on <mark><b><i>Vicia faba</i> (faba beans)</b></mark> using <b>radioactive thymidine</b> to track new DNA in chromosomes. They proved that DNA in <b>chromosomes</b> also replicates semiconservatively.</p>
+
+<h3>5.4.2 The machinery and the enzymes</h3>
+<p>The main enzyme is <mark><b>DNA-dependent DNA polymerase</b></mark>. The name tells you what it does: it uses a <b>DNA template</b> ("DNA-dependent") to join deoxynucleotides into a new <b>DNA</b> chain ("DNA polymerase").</p>
+<ul>
+<li><b>It is very fast.</b> <i>E. coli</i> has 4.6 × 10⁶ bp (humans have 6.6 × 10⁹ bp diploid) and finishes replication in <b>18 minutes</b>, so the average speed is about <mark><b>2000 bp per second</b></mark>.</li>
+<li><b>It is very accurate.</b> Any mistake would cause a <b>mutation</b>.</li>
+<li><b>Replication costs a lot of energy.</b> <b>Deoxyribonucleoside triphosphates</b> (dNTPs) serve a <b>dual purpose</b>: they are the <b>substrates</b> (building blocks) and they also give <b>energy</b> (their two terminal phosphates are high-energy bonds, as in ATP).</li>
+</ul>
+<h4>The replication fork</h4>
+<p>For long DNA, the two strands cannot be separated along their whole length at once (that needs too much energy). So replication happens in a small opening of the helix called the <mark><b>replication fork</b></mark>.</p>
+<p>DNA polymerase can add nucleotides <b>only in the 5′→3′ direction</b>. This creates a problem at the fork, because the two template strands run in opposite directions:</p>
+<ul>
+<li>On the template with polarity <b>3′→5′</b>, the new strand is made <b>continuously</b> (often called the <b>leading strand</b>).</li>
+<li>On the template with polarity <b>5′→3′</b>, the new strand is made <b>discontinuously</b>, in short pieces (the <b>lagging strand</b>; the pieces are commonly called <b>Okazaki fragments</b>).</li>
+<li>The discontinuous pieces are later joined by the enzyme <mark><b>DNA ligase</b></mark>.</li>
+</ul>
+<div class="fig">
+<svg id="forksvg" viewBox="0 0 640 260" role="img" aria-label="Replication fork animation"></svg>
+<div class="row"><button id="forkplay">▶ Play fork</button></div>
+<div class="cap"><span>Figure 5.8 · Replicating fork. Green = continuous strand; orange pieces = discontinuous fragments joined by ligase.</span><button class="say" data-say="At the replication fork, the parent DNA opens up like a zip. The DNA polymerase can only build in the five prime to three prime direction. On the template running three prime to five prime, the new strand is built smoothly and continuously towards the fork. On the other template, running five prime to three prime, the new strand has to be built backwards in short pieces, away from the fork. These short pieces are later sealed together by the enzyme DNA ligase.">🔊 Listen</button></div>
+</div>
+<h4>Origin of replication</h4>
+<p>DNA polymerase <b>cannot start</b> replication on its own, and replication does not start at random places. It starts at a definite region called the <mark><b>origin of replication (ori)</b></mark>. That is why, in recombinant DNA work, a piece of DNA that needs to be copied must be put into a <b>vector</b>: the vector provides the origin of replication.</p>
+<ul>
+<li>In eukaryotes, DNA replication takes place in the <b>S-phase</b> of the cell cycle.</li>
+<li>DNA replication and cell division must be highly coordinated. If the cell fails to divide after DNA replication, it leads to <b>polyploidy</b> (a chromosomal anomaly, more than two sets of chromosomes).</li>
+</ul>
+<div class="qz" data-set="s5"></div>
+</div></section>
+
+<section class="band" id="tx"><div class="wrap">
+<h2>5.5 Transcription</h2><!--first-time--><div class="card read"><h3><span>Start here: copy one recipe</span></h3><p>A big cookbook must stay in the library. You need only one recipe, so you copy that page and take the copy to the kitchen. The cookbook is <b>DNA</b>, and the copy is <b>mRNA</b>. Making the copy is <b>transcription</b>.</p><p>Only one gene is copied, and only from one strand. In RNA the letter <b>U</b> stands in place of T.</p></div><div class="card read"><h3><span>New words, explained simply</span></h3><ul><li><b>Promoter:</b> the place where copying starts.</li><li><b>Terminator:</b> the place where copying stops.</li><li><b>RNA polymerase:</b> the enzyme that makes the RNA copy.</li><li><b>Exon:</b> a part of the message that is kept.</li><li><b>Intron:</b> a part that is cut out. The cutting and joining is called splicing.</li></ul></div><!--/first-time-->
+<p><mark><b>Transcription</b></mark> is the process of copying genetic information from <b>one strand of DNA into RNA</b>. It also follows complementarity, except that <span class="A">adenine</span> now pairs with <span class="U">uracil</span> instead of thymine.</p>
+<p>In replication, once it starts, the <b>whole DNA</b> of the organism is copied. In transcription, <b>only a segment of DNA</b> and <b>only one of its strands</b> is copied. So there must be clear boundaries marking which region and which strand is copied.</p>
+<div class="why"><b>Why are both strands not copied?</b><br>(1) The two strands are complementary, not identical. If both were copied, they would give two different RNAs, and if both made proteins, the amino acid sequences would differ. One DNA segment would then code for two different proteins, which would confuse the system.<br>(2) The two RNAs, if made at the same time, would be complementary to each other and would stick together as <b>double-stranded RNA</b>. This RNA could not be translated into protein, so transcription would be useless.</div>
+
+<h3>5.5.1 Transcription unit</h3>
+<p>A transcription unit in DNA has <b>three regions</b>: (i) a <b>Promoter</b>, (ii) the <b>Structural gene</b>, (iii) a <b>Terminator</b>.</p>
+<p>The enzyme here is <mark><b>DNA-dependent RNA polymerase</b></mark>, which also builds only in the <b>5′→3′</b> direction. So:</p>
+<div class="two">
+<div class="card"><h4 style="margin-top:0">Template strand</h4><p>Has polarity <b>3′→5′</b>. It is the strand that is actually <b>read</b> (used as template) to make RNA.</p></div>
+<div class="card"><h4 style="margin-top:0">Coding strand</h4><p>Has polarity <b>5′→3′</b> and the <b>same sequence as the RNA</b> (except T instead of U). It is displaced during transcription. Strangely, it does not code for anything. Still it is called the coding strand. When we say where a part of a transcription unit lies, we always use this strand.</p></div>
+</div>
+<div class="fig">
+<svg viewBox="0 0 640 210" role="img" aria-label="Transcription unit with promoter, structural gene and terminator">
+ <g font-family="Nunito" font-size="14" fill="currentColor">
+ <text x="10" y="66" font-weight="800">3′</text><text x="612" y="66" font-weight="800">5′</text>
+ <text x="10" y="126" font-weight="800">5′</text><text x="612" y="126" font-weight="800">3′</text>
+ <rect x="40" y="52" width="560" height="18" rx="6" fill="var(--C)" opacity=".35"/>
+ <rect x="40" y="112" width="560" height="18" rx="6" fill="var(--A)" opacity=".35"/>
+ <rect x="60" y="40" width="120" height="102" rx="10" fill="var(--G)" opacity=".55"/>
+ <rect x="190" y="40" width="270" height="102" rx="10" fill="var(--U)" opacity=".25"/>
+ <rect x="470" y="40" width="110" height="102" rx="10" fill="var(--T)" opacity=".45"/>
+ <text x="120" y="30" text-anchor="middle" font-weight="800">Promoter</text>
+ <text x="325" y="30" text-anchor="middle" font-weight="800">Structural gene</text>
+ <text x="525" y="30" text-anchor="middle" font-weight="800">Terminator</text>
+ <text x="325" y="66" text-anchor="middle">Template strand (3′→5′)</text>
+ <text x="325" y="126" text-anchor="middle">Coding strand (5′→3′)</text>
+ <text x="120" y="168" text-anchor="middle">Upstream (5′ side)</text>
+ <text x="525" y="168" text-anchor="middle">Downstream (3′ side)</text>
+ <text x="325" y="196" text-anchor="middle" fill="var(--soft)">Direction of transcription →</text>
+ </g>
+</svg>
+<div class="cap"><span>Figure 5.9 · Schematic structure of a transcription unit.</span><button class="say" data-say="A transcription unit has three parts. The promoter is on the upstream side, that is the five prime side of the coding strand. It is the binding site for RNA polymerase. The structural gene is in the middle and is the part that is copied. The terminator is on the downstream side, the three prime side of the coding strand, and it marks the end of transcription. The template strand runs three prime to five prime and is read by the enzyme. The coding strand runs five prime to three prime and has the same sequence as the RNA.">🔊 Listen</button></div>
+</div>
+<ul>
+<li>The <b>promoter</b> is towards the <b>5′ end (upstream)</b> of the structural gene (with respect to the coding strand). It is the DNA sequence that gives the <b>binding site for RNA polymerase</b>. The position of the promoter is what <b>decides which strand is template and which is coding</b>. If you swapped the promoter and terminator, the definitions would reverse.</li>
+<li>The <b>terminator</b> is towards the <b>3′ end (downstream)</b> of the coding strand and usually marks the end of transcription.</li>
+<li>Extra <b>regulatory sequences</b> may be present further upstream or downstream of the promoter.</li>
+</ul>
+<div class="card">
+<h4 style="margin-top:0">Try it: from DNA to mRNA</h4>
+<p>NCERT example. Type or edit the <b>coding strand</b> (5′→3′), and see the template strand and mRNA.</p>
+<input type="text" id="txin" value="TACGTACGTACGTACGTACGTACG" aria-label="Coding strand sequence">
+<div id="txout" class="mono" style="margin-top:10px;font-size:15px;line-height:1.9"></div>
+<p style="font-size:14px;color:var(--soft)">Rule: mRNA = coding strand with T changed to U. mRNA is also complementary to the template strand.</p>
+</div>
+<div class="why"><b>NCERT asks: Write the RNA transcribed from 3′-ATGCATGC…-5′ (template) / 5′-TACGTACG…-3′ (coding).</b><br>RNA = <span class="mono">5′-UACGUACGUACGUACGUACGUACG-3′</span>.</div>
+
+<h3>5.5.2 Transcription unit and the gene</h3>
+<p>A <b class="k">gene</b> is the <b>functional unit of inheritance</b>. Genes are on DNA, but it is hard to define a gene exactly as a DNA sequence. For example, DNA coding for tRNA or rRNA is also a gene.</p>
+<ul>
+<li>A <mark><b>cistron</b></mark> is a segment of DNA coding for a <b>polypeptide</b>.</li>
+<li>The structural gene can be <b>monocistronic</b> (one cistron; mostly in <b>eukaryotes</b>) or <b>polycistronic</b> (many cistrons; mostly in <b>bacteria/prokaryotes</b>).</li>
+<li>In eukaryotes, the monocistronic genes are <b>split genes</b>: their coding sequences are interrupted.
+ <ul><li><mark><b>Exons</b></mark> = coding or <b>expressed</b> sequences. They <b>appear</b> in the mature (processed) RNA.</li>
+ <li><mark><b>Introns</b></mark> = <b>intervening</b> sequences that interrupt exons. They <b>do not appear</b> in mature RNA.</li></ul></li>
+<li>Inheritance of a character is also affected by the promoter and regulatory sequences. So these are sometimes loosely called <b>regulatory genes</b>, even though they do not code for any RNA or protein.</li>
+</ul>
+<div class="tip"><b>Trick:</b> <b>Ex</b>ons <b>ex</b>press and <b>ex</b>it the nucleus in mRNA; <b>In</b>trons stay <b>in</b> and are removed.</div>
+
+<h3>5.5.3 Types of RNA and the process of transcription</h3>
+<p>In bacteria there are three major RNAs, and all three are needed to make a protein:</p>
+<div class="scroll"><table>
+<tr><th>RNA</th><th>Job</th></tr>
+<tr><td><b>mRNA</b> (messenger RNA)</td><td>Provides the <b>template</b> (the message to be read).</td></tr>
+<tr><td><b>tRNA</b> (transfer RNA)</td><td><b>Brings amino acids</b> and <b>reads the genetic code</b>.</td></tr>
+<tr><td><b>rRNA</b> (ribosomal RNA)</td><td>Plays <b>structural and catalytic</b> roles during translation.</td></tr>
+</table></div>
+<h4>Transcription in bacteria</h4>
+<p>Bacteria have a <b>single DNA-dependent RNA polymerase</b> that makes all types of RNA. Transcription has three steps:</p>
+<ol>
+<li><b>Initiation:</b> RNA polymerase binds to the promoter and starts transcription. It uses <b>nucleoside triphosphates</b> as substrates.</li>
+<li><b>Elongation:</b> It adds nucleotides following complementarity. It also helps <b>open the helix</b>. Only a short stretch of RNA stays bound to the enzyme.</li>
+<li><b>Termination:</b> When it reaches the terminator, the newly made (nascent) RNA falls off, and so does the RNA polymerase.</li>
+</ol>
+<p>But RNA polymerase by itself can only do <b>elongation</b>. It joins <b>temporarily</b> with the <mark><b>initiation factor σ (sigma)</b></mark> to start, and with the <mark><b>termination factor ρ (rho)</b></mark> to stop. These factors change the specificity of the enzyme.</p>
+<div class="fig">
+<svg id="bactx" viewBox="0 0 640 200" role="img" aria-label="Bacterial transcription animation"></svg>
+<div class="row"><button id="bacplay">▶ Play transcription</button></div>
+<div class="cap"><span>Figure 5.10 · Transcription in bacteria: σ joins to start, ρ joins to stop.</span><button class="say" data-say="In bacteria, RNA polymerase joins with the sigma factor and binds to the promoter. This is initiation. Then sigma leaves and the polymerase moves along the DNA, opening the helix and making RNA. This is elongation. When it reaches the terminator, the rho factor joins, and both the RNA and the polymerase fall off the DNA. This is termination.">🔊 Listen</button></div>
+</div>
+<p>In bacteria, mRNA <b>needs no processing</b>, and there is no separation between nucleus and cytoplasm. So translation can start even before the mRNA is fully made. That is why <mark><b>transcription and translation are coupled</b></mark> in bacteria.</p>
+
+<h4>Transcription in eukaryotes — two extra complexities</h4>
+<p><b>(i) Three RNA polymerases in the nucleus</b> (plus another in the organelles), with a clear division of labour:</p>
+<div class="scroll"><table>
+<tr><th>Enzyme</th><th>Makes</th></tr>
+<tr><td><b>RNA polymerase I</b></td><td>rRNAs: <b>28S, 18S and 5.8S</b></td></tr>
+<tr><td><b>RNA polymerase II</b></td><td>Precursor of mRNA, called <b>hnRNA</b> (heterogeneous nuclear RNA)</td></tr>
+<tr><td><b>RNA polymerase III</b></td><td><b>tRNA, 5S rRNA, and snRNAs</b> (small nuclear RNAs)</td></tr>
+</table></div>
+<div class="tip"><b>Trick:</b> "<b>1-2-3 = R-M-T</b>": Pol <b>I</b> → <b>r</b>RNA, Pol <b>II</b> → <b>m</b>RNA (hnRNA), Pol <b>III</b> → <b>t</b>RNA (+5S rRNA, snRNA).</div>
+<p><b>(ii) Processing of the primary transcript.</b> The first RNA made (hnRNA) contains both exons and introns and is <b>non-functional</b>. It is processed in three ways:</p>
+<ul>
+<li><mark><b>Splicing:</b></mark> introns are removed and exons are joined in a defined order.</li>
+<li><mark><b>Capping:</b></mark> an unusual nucleotide, <b>methyl guanosine triphosphate</b>, is added to the <b>5′ end</b>.</li>
+<li><mark><b>Tailing:</b></mark> <b>200–300 adenylate residues</b> (a poly-A tail) are added to the <b>3′ end</b> in a <b>template-independent</b> manner (no DNA template is used).</li>
+</ul>
+<p>The fully processed hnRNA, now called <b>mRNA</b>, is transported out of the nucleus for translation.</p>
+<div class="fig">
+<svg id="splsvg" viewBox="0 0 640 220" role="img" aria-label="hnRNA processing animation"></svg>
+<div class="row"><button id="splbtn">▶ Process the hnRNA</button></div>
+<div class="cap"><span>Figure 5.11 · hnRNA → capping, tailing, splicing → mature mRNA.</span><button class="say" data-say="The primary transcript in eukaryotes, called hnRNA, has exons in colour and introns in grey. A methyl guanosine triphosphate cap is added to the five prime end. A tail of two hundred to three hundred adenylate residues is added to the three prime end without any template. The introns are cut out and the exons are joined together in order. This is splicing. The finished molecule is mature mRNA, which leaves the nucleus.">🔊 Listen</button></div>
+</div>
+<p><b>Significance:</b> The split-gene arrangement is probably an <b>ancient feature</b> of the genome. The presence of introns reminds us of antiquity, and splicing shows the dominance of the <b>RNA world</b>.</p>
+<div class="qz" data-set="s6"></div>
+</div></section>
+
+<section class="band" id="code" style="background:light-dark(#fbf5ff,#1d1628)"><div class="wrap">
+<h2>5.6 Genetic code</h2><!--first-time--><div class="card read"><h3><span>Start here: how four letters name twenty amino acids</span></h3><p>RNA has 4 letters. Proteins have 20 kinds of amino acids. One letter cannot name 20 things. Two letters give 4 × 4 = 16, which is still too few. Three letters give 4 × 4 × 4 = 64. That is enough.</p><p>So <b>three letters are one word</b>. The word is called a <b>codon</b>, and it names one amino acid. AUG means methionine, and it is also the start sign. UAA, UAG and UGA mean stop.</p></div><!--/first-time-->
+<p>Replication and transcription copy one nucleic acid into another, which is easy to understand through complementarity. But translation turns a <b>chain of nucleotides</b> into a <b>chain of amino acids</b>, and there is no complementarity between nucleotides and amino acids. Still, it was known that changes in nucleic acids caused changes in proteins. This led to the idea of a <mark><b>genetic code</b></mark> that directs the order of amino acids.</p>
+<h3>Who cracked it</h3>
+<div class="scroll"><table>
+<tr><th>Scientist</th><th>Contribution</th></tr>
+<tr><td><b>George Gamow</b> (a physicist)</td><td>Argued that 4 bases must code for 20 amino acids, so the code must be a <b>combination of three bases (triplet)</b>. 4³ = 4 × 4 × 4 = <b>64 codons</b> — more than needed. (A doublet would give only 4² = 16, too few.)</td></tr>
+<tr><td><b>Har Gobind Khorana</b></td><td>Developed a <b>chemical method</b> to make RNA molecules with defined combinations of bases (<b>homopolymers and copolymers</b>).</td></tr>
+<tr><td><b>Marshall Nirenberg</b></td><td>His <b>cell-free system</b> for protein synthesis finally helped decipher the code.</td></tr>
+<tr><td><b>Severo Ochoa</b></td><td>His enzyme, <b>polynucleotide phosphorylase</b>, polymerised RNA with defined sequences <b>without a template</b> (enzymatic synthesis of RNA).</td></tr>
+</table></div>
+<p>Finally a <b>checker-board</b> of the genetic code was prepared (Table 5.1). Tap any codon to see its amino acid.</p>
+<div class="fig">
+<div id="codetbl" class="scroll"></div>
+<div class="cap"><span>Table 5.1 · The codons for the amino acids. Green = start (AUG), red = stop.</span><span id="codeinfo" style="font-weight:800;color:var(--ink)"></span></div>
+</div>
+<h3>Salient features of the genetic code</h3>
+<ol>
+<li><b>The codon is a triplet.</b> <mark>61 codons code for amino acids</mark> and <mark>3 codons code for none</mark>, so they act as <b>stop codons</b>.</li>
+<li><b>The code is degenerate:</b> some amino acids are coded by more than one codon (e.g. Phe by UUU and UUC).</li>
+<li><b>The code is read contiguously</b> (one after another) with <b>no punctuations</b> (no gaps or commas between codons).</li>
+<li><b>The code is nearly universal:</b> e.g. UUU codes for Phenylalanine from bacteria to humans. Exceptions are found in <b>mitochondrial codons</b> and some <b>protozoans</b>.</li>
+<li><b>AUG has dual functions:</b> it codes for <b>Methionine (Met)</b> and also acts as the <b>initiator (start) codon</b>.</li>
+<li><b>UAA, UAG and UGA</b> are <b>stop (terminator) codons</b>.</li>
+</ol>
+<div class="tip"><b>Stop codon trick:</b> "<b>U A</b>re <b>A</b>way, <b>U A</b>re <b>G</b>one, <b>U G</b>o <b>A</b>way" → UAA, UAG, UGA. Also, each codon codes for only one amino acid, so the code is <b>unambiguous and specific</b>.</div>
+<div class="card">
+<h4 style="margin-top:0">Try it: translate an mRNA</h4>
+<input type="text" id="trin" value="AUG UUU UUC UUC UUU UUU UUC" aria-label="mRNA sequence">
+<div id="trout" style="margin-top:10px;font-weight:700"></div>
+</div>
+<div class="why"><b>NCERT asks: Predict the amino acids for AUG UUU UUC UUC UUU UUU UUC.</b><br>Met–Phe–Phe–Phe–Phe–Phe–Phe.<br><b>Now the opposite: from Met–Phe–Phe–Phe–Phe–Phe–Phe, predict the mRNA. Is it difficult?</b><br>Yes. Met has only one codon (AUG), but each Phe could be UUU <i>or</i> UUC, so many mRNAs are possible and you cannot predict the exact one. Going mRNA → protein is certain because each codon codes for only one amino acid (<b>unambiguous/specific</b>), but protein → mRNA is uncertain because the code is <b>degenerate</b>. These are the two properties you have learnt.</div>
+
+<h3>5.6.1 Mutations and genetic code</h3>
+<p>The link between genes and DNA is best understood through mutations. Large deletions or rearrangements can cause loss or gain of a gene and its function. Here we look at <b>point mutations</b> (change in a single base pair).</p>
+<div class="card"><b>Classic example — Sickle-cell anaemia:</b> a change of a <b>single base pair</b> in the gene for the <b>beta-globin chain</b> of haemoglobin changes the amino acid <b>glutamate (Glu) to valine (Val)</b>. This causes the disease <b>sickle-cell anaemia</b>.</div>
+<h4>Insertions and deletions: the "RAM HAS RED CAP" game</h4>
+<p>Imagine a sentence of three-letter words, like codons. Insert or delete letters after "HAS" and see what happens to the reading frame.</p>
+<div class="fig">
+<div class="row" id="fsbtn"></div>
+<div id="fsout" class="mono" style="font-size:clamp(18px,4vw,28px);font-weight:800;padding:12px 4px;letter-spacing:.04em"></div>
+<div id="fsmsg" style="font-weight:700"></div>
+<div class="cap"><span>Each box is one "codon".</span><button class="say" data-say="If we insert one letter, B, after the word has, every word after it changes: RAM HAS BRE DCA P. Inserting two letters also shifts the reading frame. But inserting three letters, BIG, adds one whole new word and the rest stays correct: RAM HAS BIG RED CAP. Deletions work the same way. Deleting one or two bases shifts the frame. Deleting three bases removes exactly one word and the rest of the sentence is still correct. These one or two base changes are called frameshift mutations.">🔊 Listen</button></div>
+</div>
+<p><b>Conclusion:</b> Inserting or deleting <b>one or two bases</b> changes the reading frame from that point onwards. These are called <mark><b>frameshift insertion or deletion mutations</b></mark>. Now insert or delete three bases, or 6, or 9. Then whole codons are added or removed, so one or more amino acids are added or lost. After that point the reading frame is unchanged.</p>
+<div class="qz" data-set="s7"></div>
+</div></section>
+
+<section class="band" id="trna"><div class="wrap">
+<h2>5.6.2 tRNA — the adapter molecule</h2><!--first-time--><div class="card read"><h3><span>Start here: the translator</span></h3><p>Suppose two people speak different languages. They need somebody who knows both. The mRNA "speaks" in letters, and the protein "speaks" in amino acids. <b>tRNA</b> knows both.</p><p>At one end it has three letters that fit the codon: the <b>anticodon</b>. At the other end it carries the right amino acid.</p></div><!--/first-time-->
+<p>Amino acids have no structure that can "read" the code. So <b>Francis Crick</b> postulated an <mark><b>adapter molecule</b></mark> that would read the code on one side and bind a specific amino acid on the other side.</p>
+<p>tRNA was already known before the genetic code, and it was then called <b>sRNA (soluble RNA)</b>. Its role as the adapter was found much later.</p>
+<div class="two" style="align-items:center">
+<div class="fig">
+<svg viewBox="0 0 320 380" role="img" aria-label="Clover leaf structure of tRNA">
+ <g fill="none" stroke-width="6" stroke-linecap="round">
+ <path d="M150 40 L150 150" stroke="var(--C)"/><path d="M172 40 L172 150" stroke="var(--C)"/>
+ <path d="M150 150 L90 160" stroke="var(--A)"/><circle cx="58" cy="168" r="34" stroke="var(--A)"/>
+ <path d="M172 150 L232 160" stroke="var(--G)"/><circle cx="264" cy="168" r="34" stroke="var(--G)"/>
+ <path d="M150 175 L150 250" stroke="var(--U)"/><path d="M172 175 L172 250" stroke="var(--U)"/>
+ <circle cx="161" cy="292" r="44" stroke="var(--T)"/>
+ </g>
+ <g font-family="Nunito" font-size="14" fill="currentColor" text-anchor="middle">
+ <text x="200" y="28" font-weight="800">Amino acid acceptor end (3′)</text>
+ <circle cx="161" cy="18" r="0"/>
+ <text x="58" y="222">loop</text><text x="264" y="222">loop</text>
+ <text x="161" y="300" font-family="ui-monospace,monospace" font-size="20" font-weight="800" fill="var(--T)">UAC</text>
+ <text x="161" y="358" font-weight="800">Anticodon loop</text>
+ <text x="161" y="376" fill="var(--soft)">pairs with codon AUG</text>
+ </g>
+ <circle cx="161" cy="40" r="10" fill="var(--A)"/><text x="185" y="62" font-family="Nunito" font-size="13" fill="currentColor">Met</text>
+</svg>
+<div class="cap"><span>Figure 5.12 · tRNA clover-leaf (secondary structure). Real 3D shape: inverted L.</span><button class="say" data-say="This is the clover leaf model of transfer RNA. At the top is the amino acid acceptor end, where the specific amino acid is attached. At the bottom is the anticodon loop, which has three bases complementary to a codon on the messenger RNA. For example, the anticodon U A C pairs with the codon A U G, which codes for methionine. The clover leaf is the secondary structure drawn on paper. The real three dimensional shape of tRNA is a compact inverted L.">🔊 Listen</button></div>
+</div>
+<div>
+<ul>
+<li>tRNA has an <mark><b>anticodon loop</b></mark> with bases <b>complementary to the codon</b>.</li>
+<li>It has an <mark><b>amino acid acceptor end</b></mark> where it binds the amino acid.</li>
+<li>tRNAs are <b>specific for each amino acid</b>.</li>
+<li>For starting translation, there is a special <b>initiator tRNA</b>.</li>
+<li>There are <b>no tRNAs for stop codons</b>.</li>
+<li>The <b>secondary structure</b> (drawn on paper) looks like a <b>clover-leaf</b>. The <b>actual 3D structure</b> is a compact molecule that looks like an <mark><b>inverted L</b></mark>.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="tl" style="background:light-dark(#f3fff7,#13201a)"><div class="wrap">
+<h2>5.7 Translation</h2><!--first-time--><div class="card read"><h3><span>Start here: from the message to the protein</span></h3><p>Now the recipe is in the kitchen. The kitchen is the <b>ribosome</b>. It moves along the mRNA and reads three letters at a time. For each codon a tRNA brings the right amino acid. The ribosome joins it to the last one. At a stop codon the protein is ready and leaves.</p><ol><li><b>Start:</b> the ribosome sits down at AUG.</li><li><b>Growing:</b> codon after codon, the chain gets longer.</li><li><b>Stop:</b> a release factor comes and the protein is free.</li></ol></div><!--/first-time-->
+<p><mark><b>Translation</b></mark> is the polymerisation (joining) of amino acids to form a <b>polypeptide</b>. The order of amino acids is decided by the order of bases in the mRNA. Amino acids are joined by a <b>peptide bond</b>, and forming it needs energy.</p>
+<h3>Step 1 — Charging of tRNA (aminoacylation)</h3>
+<p>Amino acids are first <b>activated in the presence of ATP</b> and linked to their matching (cognate) tRNA. This is called <mark><b>charging of tRNA</b></mark>, or more specifically <b>aminoacylation of tRNA</b>. When two charged tRNAs come close, forming a peptide bond between their amino acids becomes energetically favourable, and a catalyst speeds it up.</p>
+<h3>The ribosome — the protein factory</h3>
+<ul>
+<li>The ribosome is made of <b>structural RNAs</b> and about <b>80 different proteins</b>.</li>
+<li>When inactive, it exists as <b>two subunits</b>: a <b>large</b> and a <b>small</b> subunit.</li>
+<li>When the <b>small subunit meets an mRNA</b>, translation begins.</li>
+<li>The <b>large subunit has two sites</b> where consecutive amino acids (on tRNAs) bind, close enough to form a peptide bond.</li>
+<li>The ribosome is also the <b>catalyst</b> for the peptide bond. In bacteria, <mark><b>23S rRNA</b></mark> is the enzyme. An RNA that acts as an enzyme is called a <b class="k">ribozyme</b>.</li>
+</ul>
+<h3>Translational unit and UTRs</h3>
+<p>A <b>translational unit</b> on mRNA is the stretch flanked by the <b>start codon (AUG)</b> and a <b>stop codon</b>, which codes for a polypeptide. mRNA also has extra sequences that are not translated, called <mark><b>untranslated regions (UTRs)</b></mark>. They are at the <b>5′ end (before the start codon)</b> and the <b>3′ end (after the stop codon)</b>, and are needed for <b>efficient translation</b>.</p>
+<div class="fig">
+<svg id="tlsvg" viewBox="0 0 640 280" role="img" aria-label="Translation animation"></svg>
+<div class="row"><button id="tlplay">▶ Play translation</button></div>
+<div class="cap"><span>Figure 5.13 · Translation: initiation at AUG, elongation codon by codon, termination at the stop codon.</span><button class="say" data-say="In initiation, the ribosome binds to the messenger RNA at the start codon A U G, which is recognised only by the initiator tRNA carrying methionine. In elongation, charged tRNAs carrying amino acids come one by one and pair their anticodons with the codons on the mRNA. The ribosome joins the amino acids with peptide bonds and moves from codon to codon. In termination, a release factor binds to the stop codon, and the finished polypeptide is released from the ribosome.">🔊 Listen</button></div>
+</div>
+<h3>The three stages</h3>
+<ol>
+<li><b>Initiation:</b> the ribosome binds the mRNA at the <b>start codon AUG</b>, which is recognised <b>only by the initiator tRNA</b>.</li>
+<li><b>Elongation:</b> complexes of amino acid + tRNA bind one by one to the matching codon on mRNA by base pairing with the tRNA's <b>anticodon</b>. The ribosome moves from codon to codon along the mRNA, and amino acids are added one by one.</li>
+<li><b>Termination:</b> a <mark><b>release factor</b></mark> binds to the stop codon, ending translation and releasing the complete polypeptide.</li>
+</ol>
+<div class="qz" data-set="s8"></div>
+</div></section>
+
+<section class="band" id="lac"><div class="wrap">
+<h2>5.8 Regulation of gene expression</h2><!--first-time--><div class="card read"><h3><span>Start here: switch the light on only when you need it</span></h3><p>You do not leave the light on all day. A cell also saves energy. The bacterium <i>E. coli</i> makes the enzymes for lactose only when there is lactose.</p><p>The switch is a protein called the <b>repressor</b>. Without lactose it sits on the DNA and blocks the way. When lactose comes, it holds the repressor, and the repressor falls off. Now the genes can be read.</p></div><div class="card read"><h3><span>New words, explained simply</span></h3><ul><li><b>Operon:</b> a group of genes with one common switch.</li><li><b>Operator:</b> the place on the DNA where the repressor sits.</li><li><b>Inducer:</b> the molecule that turns the switch on. Here it is lactose.</li></ul></div><!--/first-time-->
+<p>Gene expression means a gene being used to make its polypeptide. It can be controlled at several levels. In <b>eukaryotes</b>, regulation can happen at:</p>
+<ol>
+<li><b>Transcriptional level</b> (formation of the primary transcript)</li>
+<li><b>Processing level</b> (regulation of splicing)</li>
+<li><b>Transport of mRNA</b> from nucleus to cytoplasm</li>
+<li><b>Translational level</b></li>
+</ol>
+<p>Genes are switched on only when they are needed. Example: <i>E. coli</i> makes the enzyme <b>beta-galactosidase</b> to break the sugar <b>lactose</b> (a disaccharide) into <b>galactose and glucose</b>, which it uses for energy. If there is no lactose, the bacterium does not need this enzyme. So the <b>metabolic, physiological or environmental conditions</b> regulate gene expression. The development of an embryo into an adult is also due to coordinated regulation of many sets of genes.</p>
+<p>In <b>prokaryotes</b>, the main point of control is the <mark><b>rate of transcriptional initiation</b></mark>. RNA polymerase's activity at a promoter is regulated by <b>accessory proteins</b>, which can act:</p>
+<ul><li><b>Positively</b> — <b>activators</b></li><li><b>Negatively</b> — <b>repressors</b></li></ul>
+<p>Access to the promoter is often controlled by proteins binding to sequences called <mark><b>operators</b></mark>. The operator is next to the promoter in most operons and usually binds a <b>repressor</b> protein. Each operon has its <b>own specific operator and repressor</b>: the lac operator is found only in the lac operon and binds only the lac repressor.</p>
+
+<h3>5.8.1 The lac operon</h3>
+<p>The lac operon was explained by a geneticist, <b>François Jacob</b>, and a biochemist, <b>Jacques Monod</b>. They were the first to explain a <b>transcriptionally regulated system</b>. ("lac" = lactose.)</p>
+<p>An <mark><b>operon</b></mark> is an arrangement where a <b>polycistronic structural gene</b> is regulated by a <b>common promoter and regulatory genes</b>. It is very common in bacteria. Examples: <b>lac, trp, ara, his, val</b> operons.</p>
+<div class="scroll"><table>
+<tr><th>Gene</th><th>Type</th><th>Codes for</th><th>Job</th></tr>
+<tr><td><b>i</b></td><td>Regulatory</td><td><b>Repressor</b></td><td>Switches the operon off. ("i" comes from <b>inhibitor</b>, not inducer.)</td></tr>
+<tr><td><b>z</b></td><td>Structural</td><td><b>β-galactosidase (β-gal)</b></td><td>Hydrolyses lactose into galactose + glucose.</td></tr>
+<tr><td><b>y</b></td><td>Structural</td><td><b>Permease</b></td><td>Increases permeability of the cell to β-galactosides (lets lactose in).</td></tr>
+<tr><td><b>a</b></td><td>Structural</td><td><b>Transacetylase</b></td><td>(Also needed for lactose metabolism.)</td></tr>
+</table></div>
+<div class="tip"><b>Trick:</b> Order on DNA: <b>i – p – o – z – y – a</b> → "<b>I P</b>ut <b>O</b>n <b>Z</b>ebra <b>Y</b>ellow <b>A</b>pron". Products of z, y, a: "<b>B</b>ig <b>P</b>urple <b>T</b>iger" → β-gal, Permease, Transacetylase.</div>
+<div class="fig">
+<div class="row"><button id="lacoff" class="on">No lactose</button><button id="lacon">Add lactose</button></div>
+<svg id="lacsvg" viewBox="0 0 640 300" role="img" aria-label="Lac operon switched on or off"></svg>
+<div class="cap"><span id="lacmsg">Figure 5.14 · The lac operon.</span><button class="say" data-say="In the lac operon, the i gene always makes the repressor protein. When there is no lactose, the repressor binds to the operator and blocks RNA polymerase, so the structural genes z, y and a are not transcribed. The operon is switched off. When lactose is present, lactose, or allolactose, binds to the repressor and inactivates it. The repressor falls off the operator. Now RNA polymerase can move from the promoter and transcribe z, y and a into one polycistronic messenger RNA, which makes beta galactosidase, permease and transacetylase. The operon is switched on.">🔊 Listen</button></div>
+</div>
+<h4>How it works</h4>
+<ul>
+<li>Lactose is the <b>substrate</b> of β-galactosidase and it switches the operon on and off, so it is called the <mark><b>inducer</b></mark>.</li>
+<li>When a preferred carbon source like <b>glucose is absent</b> and lactose is given, lactose enters the cell through <b>permease</b>. (A <b>very low level</b> of lac operon expression must be present all the time, otherwise lactose could not enter the cell.)</li>
+<li>The repressor is made <b>all the time (constitutively)</b> from the i gene.</li>
+<li><b>Without inducer:</b> the repressor binds the <b>operator</b> and stops RNA polymerase from transcribing the operon → <b>OFF</b>.</li>
+<li><b>With inducer</b> (lactose or allolactose): the repressor is <b>inactivated</b> by the inducer, RNA polymerase reaches the promoter, and transcription proceeds → <b>ON</b>.</li>
+<li>So lac operon regulation is also <mark><b>regulation of enzyme synthesis by its substrate</b></mark>.</li>
+<li><b>Glucose or galactose cannot act as inducers</b> for the lac operon.</li>
+<li>Regulation by a repressor is called <mark><b>negative regulation</b></mark>. The lac operon is also under <b>positive regulation</b>, but that is beyond this level.</li>
+</ul>
+<div class="why"><b>NCERT asks: For how long would the lac operon be expressed in the presence of lactose?</b><br>Only as long as lactose is present. β-galactosidase keeps breaking lactose down. When the lactose is used up, there is no inducer left, the repressor becomes active again, binds the operator, and the operon switches off.</div>
+<div class="qz" data-set="s9"></div>
+</div></section>
+
+<section class="band" id="hgp" style="background:light-dark(#f5fbff,#141c26)"><div class="wrap">
+<h2>5.9 Human Genome Project (HGP)</h2><!--first-time--><div class="card read"><h3><span>Start here: read the whole book</span></h3><p>Human DNA has about 3 × 10⁹ letters. If you printed it with 1000 letters on a page, and 1000 pages in a book, you would need about 3300 books. From 1990 to 2003, scientists from many countries read all these letters. This was the <b>Human Genome Project</b>.</p><ul><li><b>Genome:</b> all the DNA of a living thing.</li><li><b>Sequencing:</b> finding the order of the letters.</li></ul></div><!--/first-time-->
+<p>The genetic make-up of a person lies in their DNA sequence. If two people differ, their DNA sequences must differ somewhere. This led to the goal of finding the <b>complete DNA sequence of the human genome</b>. With genetic engineering (to isolate and clone DNA) and fast DNA sequencing methods, the HGP was launched in <mark><b>1990</b></mark>.</p>
+<h3>Why it was called a mega project</h3>
+<div class="two">
+<div class="card"><b style="font-size:28px;font-family:Fredoka;color:var(--C)">~3 × 10⁹ bp</b><p>Size of the human genome to be sequenced.</p></div>
+<div class="card"><b style="font-size:28px;font-family:Fredoka;color:var(--A)">~US $9 billion</b><p>Estimated cost, at US $3 per bp (estimate at the start).</p></div>
+<div class="card"><b style="font-size:28px;font-family:Fredoka;color:var(--G)">3300 books</b><p>Needed to print the sequence of one cell, at 1000 letters per page and 1000 pages per book.</p></div>
+<div class="card"><b style="font-size:28px;font-family:Fredoka;color:var(--U)">Bioinformatics</b><p>The huge data needed high-speed computers for storage, retrieval and analysis, which grew into this new field.</p></div>
+</div>
+<h3>Goals of HGP</h3>
+<ol>
+<li>Identify all the approximately <b>20,000–25,000 genes</b> in human DNA.</li>
+<li>Determine the sequences of the <b>3 billion chemical base pairs</b> of human DNA.</li>
+<li><b>Store</b> this information in databases.</li>
+<li>Improve <b>tools for data analysis</b>.</li>
+<li><b>Transfer related technologies</b> to other sectors, such as industries.</li>
+<li>Address the <mark><b>ethical, legal and social issues (ELSI)</b></mark> that may arise.</li>
+</ol>
+<ul>
+<li>A <b>13-year project</b> coordinated by the <b>U.S. Department of Energy</b> and the <b>National Institute of Health</b>.</li>
+<li>The <b>Wellcome Trust (U.K.)</b> became a major partner; <b>Japan, France, Germany, China</b> and others also contributed.</li>
+<li><mark><b>Completed in 2003.</b></mark></li>
+<li>Knowing DNA variations can lead to new ways to <b>diagnose, treat and prevent</b> thousands of disorders.</li>
+<li>Non-human genomes help in health care, agriculture, energy production and environmental remediation. Model organisms sequenced include <b>bacteria, yeast, <i>Caenorhabditis elegans</i></b> (a free-living non-pathogenic nematode), <b><i>Drosophila</i></b> (fruit fly), and plants (<b>rice</b> and <b><i>Arabidopsis</i></b>).</li>
+</ul>
+<h3>Methodologies</h3>
+<div class="two">
+<div class="card"><h4 style="margin-top:0">Approach 1: Expressed Sequence Tags (ESTs)</h4><p>Identify all the genes that are <b>expressed as RNA</b>.</p></div>
+<div class="card"><h4 style="margin-top:0">Approach 2: Sequence Annotation</h4><p>The "blind" approach: sequence the <b>whole genome</b> (coding and non-coding), then later <b>assign functions</b> to different regions.</p></div>
+</div>
+<p><b>Steps of sequencing:</b></p>
+<ol>
+<li>Isolate total DNA from a cell and break it into <b>random small fragments</b> (very long DNA cannot be sequenced at once).</li>
+<li><b>Clone</b> the fragments in suitable hosts using special vectors, to <b>amplify</b> each fragment. Hosts: <b>bacteria and yeast</b>. Vectors: <mark><b>BAC (bacterial artificial chromosome)</b></mark> and <mark><b>YAC (yeast artificial chromosome)</b></mark>.</li>
+<li>Sequence the fragments with <b>automated DNA sequencers</b> working on the method of <mark><b>Frederick Sanger</b></mark>. (Sanger also developed the method to find amino acid sequences in proteins.)</li>
+<li>Arrange the sequences using <b>overlapping regions</b>. This needed overlapping fragments, and the alignment was done by special <b>computer programs</b>, as it was humanly impossible.</li>
+<li><b>Annotate</b> the sequences and assign them to each chromosome.</li>
+</ol>
+<div class="fig">
+<svg viewBox="0 0 640 230" role="img" aria-label="Overlapping fragments assembled into a sequence">
+ <g font-family="ui-monospace,monospace" font-size="15" font-weight="800">
+ <rect x="40" y="30" width="230" height="30" rx="8" fill="var(--C)" opacity=".25"/><text x="50" y="51">ATGCCTAGGATCC</text>
+ <rect x="180" y="75" width="250" height="30" rx="8" fill="var(--A)" opacity=".25"/><text x="190" y="96">GATCCTTAAGCGT</text>
+ <rect x="360" y="120" width="240" height="30" rx="8" fill="var(--G)" opacity=".3"/><text x="370" y="141">AGCGTTACCAGT</text>
+ <rect x="40" y="175" width="560" height="34" rx="8" fill="var(--U)" opacity=".2"/><text x="50" y="198">ATGCCTAGGATCCTTAAGCGTTACCAGT</text>
+ </g>
+ <text x="610" y="198" font-family="Nunito" font-size="13" text-anchor="end" fill="var(--soft)"></text>
+</svg>
+<div class="cap"><span>Figure 5.15 (idea) · Overlapping fragments are lined up by computer to rebuild the full sequence (sample sequences).</span><button class="say" data-say="DNA is cut into small random fragments that overlap each other. Each fragment is sequenced separately. A computer program finds the overlapping parts, for example G A T C C at the end of one piece and the start of the next, and joins the pieces into one long continuous sequence.">🔊 Listen</button></div>
+</div>
+<ul>
+<li>The sequence of <b>chromosome 1</b> was completed last, only in <b>May 2006</b> (out of 24 human chromosomes: 22 autosomes + X + Y).</li>
+<li>Making <b>genetic and physical maps</b> used information on polymorphism of <b>restriction endonuclease recognition sites</b> and repetitive DNA called <b>microsatellites</b>.</li>
+</ul>
+<h3>5.9.1 Salient features of the human genome</h3>
+<div class="scroll"><table>
+<tr><th>#</th><th>Feature</th></tr>
+<tr><td>1</td><td>The human genome has <mark><b>3164.7 million bp</b></mark>.</td></tr>
+<tr><td>2</td><td>The <b>average gene has 3000 bases</b>, but sizes vary a lot. The <b>largest known human gene is dystrophin</b>, with <b>2.4 million bases</b>.</td></tr>
+<tr><td>3</td><td>Total genes estimated at <mark><b>30,000</b></mark>, much lower than earlier estimates of 80,000 to 1,40,000. <b>99.9%</b> of nucleotide bases are exactly the same in all humans.</td></tr>
+<tr><td>4</td><td>Functions are unknown for <b>over 50%</b> of the discovered genes.</td></tr>
+<tr><td>5</td><td><b>Less than 2%</b> of the genome codes for proteins.</td></tr>
+<tr><td>6</td><td><b>Repeated sequences</b> make up a very large part of the genome.</td></tr>
+<tr><td>7</td><td>Repetitive sequences are stretches repeated many times (hundreds to thousands). They have <b>no direct coding function</b>, but tell us about chromosome structure, dynamics and evolution.</td></tr>
+<tr><td>8</td><td><mark><b>Chromosome 1 has the most genes (2968); Y has the fewest (231).</b></mark></td></tr>
+<tr><td>9</td><td>About <b>1.4 million</b> locations of single-base DNA differences, called <mark><b>SNPs</b></mark> (single nucleotide polymorphisms, pronounced "snips"), have been found. They help locate disease-linked sequences and trace human history.</td></tr>
+</table></div>
+<div class="note"><b>Careful:</b> Goal says 20,000–25,000 genes, but the salient feature says ~30,000. Both numbers are in NCERT; read the question to see which part it is from.</div>
+<h3>5.9.2 Applications and future challenges</h3>
+<p>Making sense of the sequence will guide research for decades and will need thousands of scientists from many fields, in both public and private sectors. Earlier, researchers studied one or a few genes at a time. With whole-genome sequences and new <b>high-throughput technologies</b>, we can study questions on a much broader scale: for example, <b>all the genes</b> in a genome, <b>all the transcripts</b> in a tissue, organ or tumour, or how tens of thousands of genes and proteins work together in networks.</p>
+<!--figures--><div class="card nf"><h3>Diagram: the human chromosomes</h3><p>A human cell has <mark>23 pairs</mark>: 22 pairs of autosomes, and one pair of sex chromosomes.</p><div class="nf-pic" id="nfKaryo" data-art data-h="340" data-label="23 pairs of human chromosomes from large to small"></div><p class="nf-tip">Tap a part of the picture, or tap its line below.</p><ol class="nf-list"><li data-n="Chromosome 1"><b>Chromosome 1:</b> the largest. It has the <mark>most genes</mark>: 2968.</li><li data-n="Chromosomes 2 to 22"><b>Chromosomes 2 to 22:</b> numbered roughly from large to small. The last one to be sequenced was chromosome 1, in May 2006.</li><li data-n="X chromosome"><b>X chromosome:</b> quite large.</li><li data-n="Y chromosome"><b>Y chromosome:</b> small. It has the <mark>fewest genes</mark>: 231.</li></ol></div><!--/figures--><div class="qz" data-set="s10"></div>
+</div></section>
+
+<section class="band" id="fp"><div class="wrap">
+<h2>5.10 DNA fingerprinting</h2><!--first-time--><div class="card read"><h3><span>Start here: how can DNA name a person?</span></h3><p>Nearly all of your DNA is the same as in every other person. But in some places a short piece is repeated again and again, and the number of repeats is different from person to person. One may have 7 repeats, another 12.</p><p>So we do not read the whole DNA. We only compare the length of these pieces. They show up as a pattern of bands, a little like a barcode. Half of your bands come from your mother and half from your father.</p><ul><li><b>VNTR:</b> a short piece of DNA that is repeated a different number of times in different people.</li><li><b>Probe:</b> a short marked piece of DNA that finds its partner and makes it visible.</li></ul></div><!--/first-time-->
+<p>99.9% of the base sequence is the same in all humans. The remaining 0.1% differences make each person unique.</p>
+<div class="why"><b>NCERT asks: With 3 × 10⁹ bp, in how many bases would two people differ?</b><br>0.1% of 3 × 10⁹ = <b>3 × 10⁶ base pairs</b>.</div>
+<p>Sequencing everyone's DNA to compare would be slow and expensive. <mark><b>DNA fingerprinting</b></mark> is a <b>quick way to compare the DNA sequences</b> of any two individuals.</p>
+<h3>Repetitive DNA and satellite DNA</h3>
+<ul>
+<li>DNA fingerprinting looks at differences in special regions called <b class="k">repetitive DNA</b>, where a small stretch of DNA is <b>repeated many times</b>.</li>
+<li>In <b>density gradient centrifugation</b>, bulk genomic DNA forms a <b>major peak</b>, and repetitive DNA separates as <b>small peaks</b> called <mark><b>satellite DNA</b></mark>.</li>
+<li>Satellite DNA is classified by base composition (<b>A:T rich or G:C rich</b>), length of segment and number of repeats into <b>micro-satellites, mini-satellites</b>, etc.</li>
+<li>These sequences usually <b>do not code for proteins</b>, but form a large part of the genome.</li>
+<li>They show a <b>high degree of polymorphism</b> (variation), which is the basis of DNA fingerprinting.</li>
+<li>DNA from <b>every tissue</b> of a person (blood, hair follicle, skin, bone, saliva, sperm, etc.) shows the <b>same polymorphism</b>, so it is a powerful tool in <b>forensics</b>.</li>
+<li>Polymorphisms are <b>inherited</b> from parents, so DNA fingerprinting is the basis of <b>paternity testing</b>.</li>
+</ul>
+<h3>What is DNA polymorphism?</h3>
+<p>Polymorphism (variation at genetic level) arises from <b>mutations</b>. A mutation can happen in <b>somatic cells</b> or <b>germ cells</b> (cells that make gametes). If a germ cell mutation does not seriously harm the ability to have offspring, it can spread in the population through sexual reproduction.</p>
+<p><b>Definition:</b> An allelic sequence variation is called a <mark><b>DNA polymorphism</b> if more than one variant (allele) at a locus occurs in the human population with a <b>frequency greater than 0.01</b></mark>. In simple words, an inheritable mutation seen at high frequency in a population is a DNA polymorphism.</p>
+<p>Such variation is more likely in <b>non-coding DNA</b>, because mutations there may have no immediate effect on reproduction. These mutations <b>accumulate generation after generation</b>. Polymorphisms range from a single nucleotide change to very large changes and are important in evolution and speciation.</p>
+<h3>The technique — Alec Jeffreys</h3>
+<p>DNA fingerprinting was first developed by <mark><b>Alec Jeffreys</b></mark>. He used a satellite DNA with very high polymorphism as a <b>probe</b>, called <mark><b>VNTR (Variable Number of Tandem Repeats)</b></mark>. The technique used <b>Southern blot hybridisation</b> with a <b>radiolabelled VNTR probe</b>. Steps:</p>
+<ol>
+<li><b>Isolation</b> of DNA</li>
+<li><b>Digestion</b> of DNA by <b>restriction endonucleases</b></li>
+<li><b>Separation</b> of fragments by <b>electrophoresis</b></li>
+<li><b>Transferring (blotting)</b> fragments to synthetic membranes such as <b>nitrocellulose or nylon</b></li>
+<li><b>Hybridisation</b> using labelled VNTR probe</li>
+<li><b>Detection</b> of hybridised fragments by <b>autoradiography</b></li>
+</ol>
+<div class="tip"><b>Trick for the order:</b> "<b>I D S T H D</b>" → "<b>I D</b>on't <b>S</b>top <b>T</b>ill <b>H</b>appy <b>D</b>ay" = Isolation, Digestion, Separation, Transfer, Hybridisation, Detection.</div>
+<ul>
+<li>VNTR belongs to <mark><b>mini-satellites</b></mark>. A small sequence is arranged <b>tandemly</b> (one after another) in many copies.</li>
+<li>The <b>copy number varies</b> from chromosome to chromosome in a person, and is highly polymorphic. So VNTR size varies from <mark><b>0.1 to 20 kb</b></mark>.</li>
+<li>After hybridisation, the autoradiogram gives <b>many bands of different sizes</b>, a pattern characteristic of a person. It differs between all people <b>except monozygotic (identical) twins</b>.</li>
+<li>Sensitivity has been increased by <b>PCR (polymerase chain reaction)</b>, so DNA from a <b>single cell</b> is enough.</li>
+<li>Uses: <b>forensic science</b>, <b>paternity testing</b>, and determining <b>population and genetic diversity</b>. Today many different probes are used.</li>
+</ul>
+<div class="fig">
+<div class="row" id="fpbtn"></div>
+<svg id="fpsvg" viewBox="0 0 640 300" role="img" aria-label="DNA fingerprint gel comparing crime scene with suspects"></svg>
+<div class="cap"><span>Figure 5.16 (idea) · Compare the crime-scene bands with each suspect. As in NCERT, the scene matches B, not A.</span><button class="say" data-say="This gel shows DNA fingerprints. Each band is a DNA fragment carrying a VNTR. Smaller fragments travel further down the gel. Every person has a unique pattern of bands because the number of repeats differs. When we place each suspect next to the crime scene sample, all bands of suspect B line up with the crime scene, while suspect A's bands do not. So the DNA at the crime scene matches individual B.">🔊 Listen</button></div>
+</div>
+<div class="qz" data-set="s11"></div>
+</div></section>
+
+<section class="band" id="summary" style="background:light-dark(#fbf5ff,#1d1628)"><div class="wrap">
+<h2>Summary — the whole chapter on one page</h2>
+<div class="two">
+<div class="card"><h4 style="margin-top:0">DNA &amp; RNA</h4><p>Both are nucleotide polymers. DNA stores information; RNA mostly transfers and expresses it. DNA is more stable, so it is the better genetic material, but RNA evolved first and DNA came from RNA.</p></div>
+<div class="card"><h4 style="margin-top:0">Double helix</h4><p>H-bonds join bases of opposite strands: A=T (2 bonds), G≡C (3 bonds). This makes the strands complementary.</p></div>
+<div class="card"><h4 style="margin-top:0">Replication</h4><p>Semiconservative, guided by complementary H-bonding. Proved by Meselson &amp; Stahl.</p></div>
+<div class="card"><h4 style="margin-top:0">Transcription</h4><p>One DNA strand (template) directs complementary RNA. Bacterial mRNA works directly; eukaryotic genes are split, and introns are removed by splicing.</p></div>
+<div class="card"><h4 style="margin-top:0">Genetic code &amp; translation</h4><p>mRNA is read in triplets. tRNA is the adapter (anticodon + amino acid). Ribosomes join amino acids; one rRNA is the peptide-bond catalyst (ribozyme). Translation evolved around RNA.</p></div>
+<div class="card"><h4 style="margin-top:0">Regulation</h4><p>Transcription and translation cost a lot of energy, so they are tightly regulated, mainly at transcription. Lac operon = regulation of enzyme synthesis by its substrate.</p></div>
+<div class="card"><h4 style="margin-top:0">HGP</h4><p>A mega project to sequence every base of the human genome; opened many new areas.</p></div>
+<div class="card"><h4 style="margin-top:0">DNA fingerprinting</h4><p>Finds DNA-level variation based on polymorphism; used in forensics, genetic biodiversity and evolutionary biology.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="exer"><div class="wrap">
+<h2>NCERT Exercises — answers</h2>
+<p>Try each one yourself first, then open it to check.</p>
+<details><summary>1. Group as nitrogenous bases and nucleosides: Adenine, Cytidine, Thymine, Guanosine, Uracil, Cytosine.</summary><p><b>Nitrogenous bases:</b> Adenine, Thymine, Uracil, Cytosine.<br><b>Nucleosides:</b> Cytidine, Guanosine. (Names ending in "-idine" or "-osine" are nucleosides: base + sugar.)</p></details>
+<details><summary>2. A double-stranded DNA has 20% cytosine. Find % adenine.</summary><p>By Chargaff's rule, C = G = 20%, so G + C = 40%. Then A + T = 60%, and A = T, so <b>A = 30%</b>.</p></details>
+<details><summary>3. One strand is 5′-ATGCATGCATGCATGCATGCATGCATGC-3′. Write the complementary strand 5′→3′.</summary><p>The complementary strand pairs as 3′-TACGTACG…-5′. Written 5′→3′ (read backwards): <span class="mono"><b>5′-GCATGCATGCATGCATGCATGCATGCAT-3′</b></span>.</p></details>
+<details><summary>4. Coding strand is 5′-ATGCATGCATGCATGCATGCATGCATGC-3′. Write the mRNA.</summary><p>mRNA = coding strand with T → U: <span class="mono"><b>5′-AUGCAUGCAUGCAUGCAUGCAUGCAUGC-3′</b></span>.</p></details>
+<details><summary>5. Which property of the double helix led Watson and Crick to suggest semiconservative replication?</summary><p><b>Complementary base pairing</b> between the two strands (A with T, G with C). Because each strand fixes the sequence of its partner, the two strands could separate and each act as a <b>template</b> to make a new complementary strand. Each daughter DNA would then have one old and one new strand, identical to the parent.</p></details>
+<details><summary>6. List the types of nucleic acid polymerases based on template and product.</summary><p>(i) <b>DNA-dependent DNA polymerase</b> — DNA template, makes DNA (replication).<br>(ii) <b>DNA-dependent RNA polymerase</b> — DNA template, makes RNA (transcription).<br>(iii) <b>RNA-dependent DNA polymerase</b> (reverse transcriptase) — RNA template, makes DNA (retroviruses).<br>(iv) <b>RNA-dependent RNA polymerase</b> (RNA replicase) — RNA template, makes RNA (RNA viruses).</p></details>
+<details><summary>7. How did Hershey and Chase tell DNA and protein apart?</summary><p>DNA contains phosphorus but no sulfur; protein contains sulfur but no phosphorus. So they grew one batch of phages with <b>radioactive phosphorus (³²P)</b>, which labelled only DNA, and another with <b>radioactive sulfur (³⁵S)</b>, which labelled only protein. After infection, blending and centrifugation, radioactivity was in the bacteria only with ³²P, showing that DNA entered the bacteria.</p></details>
+<details><summary>8. Differentiate: (a) Repetitive DNA and Satellite DNA (b) mRNA and tRNA (c) Template and coding strand</summary>
+<div class="scroll"><table>
+<tr><th></th><th>First</th><th>Second</th></tr>
+<tr><td>(a)</td><td><b>Repetitive DNA:</b> any DNA stretch in which a small sequence is repeated many times (hundreds to thousands).</td><td><b>Satellite DNA:</b> the repetitive DNA that separates as small peaks (away from the main bulk DNA peak) in density gradient centrifugation; classified as micro- and mini-satellites; highly polymorphic.</td></tr>
+<tr><td>(b)</td><td><b>mRNA:</b> linear; carries the genetic message (codons) from DNA; acts as template for translation.</td><td><b>tRNA:</b> clover-leaf (inverted L in 3D); adapter molecule; carries a specific amino acid and reads codons with its anticodon.</td></tr>
+<tr><td>(c)</td><td><b>Template strand:</b> polarity 3′→5′; is read by RNA polymerase; RNA is complementary to it.</td><td><b>Coding strand:</b> polarity 5′→3′; not read; same sequence as RNA (T in place of U); used as reference.</td></tr>
+</table></div></details>
+<details><summary>9. Two essential roles of the ribosome during translation.</summary><p>(i) It provides the <b>site/platform</b>: the small subunit binds mRNA, and the large subunit has two sites where charged tRNAs bind close together. (ii) It <b>catalyses peptide bond formation</b>: its rRNA (23S rRNA in bacteria) acts as a ribozyme.</p></details>
+<details><summary>10. Lactose induced the lac operon. Why does it shut down some time later?</summary><p>β-galactosidase made by the operon keeps breaking lactose into glucose and galactose. Once lactose is used up, no inducer is left to inactivate the repressor. The free repressor binds the operator again and blocks RNA polymerase, so transcription stops.</p></details>
+<details><summary>11. Function in one or two lines: (a) Promoter (b) tRNA (c) Exons</summary><p>(a) <b>Promoter:</b> DNA sequence at the 5′ (upstream) end of a transcription unit that provides the binding site for RNA polymerase and decides the template and coding strands.<br>(b) <b>tRNA:</b> adapter molecule that brings a specific amino acid and reads the codon on mRNA through its anticodon.<br>(c) <b>Exons:</b> coding (expressed) sequences of a split gene that remain in the mature mRNA and are translated.</p></details>
+<details><summary>12. Why is the Human Genome Project called a mega project?</summary><p>Because of its huge scale: about 3 × 10⁹ bp to sequence, an estimated cost of about US $9 billion (at $3 per bp), data that would fill about 3300 books of 1000 pages each, the need for high-speed computers (leading to bioinformatics), 13 years of work and many countries collaborating.</p></details>
+<details><summary>13. What is DNA fingerprinting? Mention its applications.</summary><p>A quick technique to compare the DNA of individuals by finding differences in repetitive DNA (like VNTRs), which are highly polymorphic. <b>Applications:</b> forensic science (identifying criminals from blood, hair, saliva etc.), paternity testing, determining population and genetic diversity, and evolutionary biology.</p></details>
+<details><summary>14. Briefly describe: (a) Transcription (b) Polymorphism (c) Translation (d) Bioinformatics</summary><p>(a) <b>Transcription:</b> copying the information of one DNA strand (template) into RNA by DNA-dependent RNA polymerase, in three steps — initiation, elongation, termination.<br>(b) <b>Polymorphism:</b> inherited variation in DNA sequence at a locus; called DNA polymorphism when more than one allele occurs at a frequency above 0.01 in a population.<br>(c) <b>Translation:</b> joining amino acids into a polypeptide on ribosomes according to the codon sequence of mRNA, using charged tRNAs; has initiation, elongation and termination.<br>(d) <b>Bioinformatics:</b> the field that uses computers to store, retrieve and analyse large biological data, such as genome sequences; it grew rapidly with the HGP.</p></details>
+</div></section>
+
+<section class="band" id="practice" style="background:light-dark(#fff6f6,#241617)"><div class="wrap">
+<h2>More practice</h2>
+<p>These are practice questions from the whole chapter. They are not PYQs.</p>
+<div class="qz" data-set="cuet" style="border-color:var(--C)"></div>
+</div></section>
+
+<section class="band" id="pyqcuet" style="background:light-dark(#fff6f6,#241617)"><div class="wrap">
+<h2>CUET PYQs</h2>
+<p>Real questions from past CUET papers, newest first. The year is beside each one. The wording may be slightly different from the printed paper.</p>
+<div class="qz" data-set="pyqcuet" style="border-color:var(--T)"></div>
+</div></section>
+
+<section class="band" id="pyq" style="background:light-dark(#fff6f6,#241617)"><div class="wrap">
+<h2>NEET PYQs</h2>
+<p>Real questions from past NEET papers (and AIPMT, its older name). The year is beside each one.</p>
+<div class="qz" data-set="neet" style="border-color:var(--T)"></div>
+</div></section>
+</main>
+
+<style>
+.peng{position:fixed;bottom:4px;width:38px;height:46px;z-index:40;cursor:pointer;transition:left 3.5s linear;filter:drop-shadow(0 2px 2px #0003)}
+.peng svg{width:100%;height:100%}.peng.bull{width:50px;height:46px}.peng.walk svg{animation:wad .35s ease-in-out infinite alternate}
+.peng.flip svg{transform:scaleX(-1)}.peng.walk.flip svg{animation-name:wadf}
+.peng .bub{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:0 6px;font:800 12px Nunito;white-space:nowrap;opacity:0;transition:opacity .2s}
+.peng.sq .bub{opacity:1}
+@keyframes wad{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes wadf{from{transform:scaleX(-1) rotate(-7deg)}to{transform:scaleX(-1) rotate(7deg)}}
+#penbtn{position:fixed;right:10px;bottom:56px;z-index:41;font-size:13px;min-height:36px;padding:4px 10px;background:var(--bg)}
+footer{padding:30px 0 90px;color:var(--soft);font-size:14px;text-align:center}
+</style>
+<footer>Notes made from NCERT Biology Class XII, Chapter 5 (Reprint 2026-27).</footer>
+<button id="penbtn" aria-pressed="false">Hide animals</button>
+<div id="pens"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BC={A:'var(--A)',T:'var(--T)',G:'var(--G)',C:'var(--C)',U:'var(--U)'};
+const HEX={A:'#22a45d',T:'#e5484d',G:'#f0a020',C:'#3b7bf6',U:'#a855f7'};
+
+/* ---------- Listen buttons ---------- */
+let speakingBtn=null;
+document.querySelectorAll('.say').forEach(b=>b.addEventListener('click',()=>{
+ if(!('speechSynthesis' in window)){b.textContent='Audio not supported here';return}
+ const ss=speechSynthesis;
+ if(speakingBtn===b){ss.cancel();b.textContent='🔊 Listen';speakingBtn=null;return}
+ ss.cancel(); if(speakingBtn) speakingBtn.textContent='🔊 Listen';
+ const u=new SpeechSynthesisUtterance(b.dataset.say); u.rate=.95;
+ const v=ss.getVoices().find(v=>/en-IN/i.test(v.lang))||ss.getVoices().find(v=>/^en/i.test(v.lang)); if(v)u.voice=v;
+ u.onend=()=>{b.textContent='🔊 Listen';speakingBtn=null};
+ speakingBtn=b; b.textContent='⏹ Stop'; ss.speak(u);
+}));
+
+/* ---------- Hero helix ---------- */
+const cv=$('#helix'), cx=cv.getContext('2d');
+const seq='ATGCGTACCGATTAGCCATGGCTA';
+const pairOf={A:'T',T:'A',G:'C',C:'G'};
+let t0=0;
+function helix(t){
+ const dpr=devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight;
+ if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}
+ cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,H);
+ const R=Math.min(W*0.28,90), mid=W/2, n=seq.length, step=(H-30)/n;
+ const items=[];
+ for(let i=0;i<n;i++){
+  const y=15+i*step+step/2, ph=i*0.6+t;
+  const s=Math.sin(ph), c=Math.cos(ph);
+  items.push({y,x1:mid+R*s,x2:mid-R*s,z:c,b:seq[i]});
+ }
+ items.forEach(p=>{ // rungs
+  const mx=(p.x1+p.x2)/2;
+  cx.globalAlpha=.55+.45*Math.abs(p.z); cx.lineWidth=6; cx.lineCap='round';
+  cx.strokeStyle=HEX[p.b]; cx.beginPath(); cx.moveTo(p.x1,p.y); cx.lineTo(mx,p.y); cx.stroke();
+  cx.strokeStyle=HEX[pairOf[p.b]]; cx.beginPath(); cx.moveTo(mx,p.y); cx.lineTo(p.x2,p.y); cx.stroke();
+ });
+ const ink=getComputedStyle(document.body).color;
+ [['x1',1],['x2',-1]].forEach(([k])=>{
+  cx.globalAlpha=1; cx.strokeStyle=ink; cx.lineWidth=4; cx.beginPath();
+  items.forEach((p,i)=>i?cx.lineTo(p[k],p.y):cx.moveTo(p[k],p.y)); cx.stroke();
+  items.forEach(p=>{cx.fillStyle=ink;cx.beginPath();cx.arc(p[k],p.y,3.5,0,7);cx.fill()});
+ });
+ cx.globalAlpha=1;
+}
+function loop(ts){helix(ts/1400); if(!RM) requestAnimationFrame(loop)}
+requestAnimationFrame(loop); const helixRO=new ResizeObserver(()=>helix(0.5)); helixRO.observe(cv);
+
+/* ---------- Fig 5.1 chain ---------- */
+{
+ let h=''; const bases='AGCT';
+ for(let i=0;i<4;i++){
+  const y=50+i*72, sx=195, sy=y+30;
+  h+=`<line x1="150" y1="${y}" x2="${sx-14}" y2="${sy-10}" stroke="currentColor" stroke-width="3"/>`;
+  h+=`<line x1="${sx-10}" y1="${sy+14}" x2="${i<3?156:150}" y2="${i<3?y+66:y+62}" stroke="currentColor" stroke-width="3"/>`;
+  h+=`<circle cx="150" cy="${y}" r="13" fill="var(--G)" opacity=".85"/><text x="150" y="${y+5}" text-anchor="middle" font-family="Nunito" font-size="13" font-weight="800" fill="#1d1b3a">P</text>`;
+  const pts=[...Array(5)].map((_,k)=>{const a=-Math.PI/2+k*2*Math.PI/5;return (sx+19*Math.cos(a)).toFixed(1)+','+(sy+19*Math.sin(a)).toFixed(1)}).join(' ');
+  h+=`<polygon points="${pts}" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/>`;
+  h+=`<text x="${sx-30}" y="${sy-12}" font-family="Nunito" font-size="11" fill="currentColor">5′</text><text x="${sx-30}" y="${sy+24}" font-family="Nunito" font-size="11" fill="currentColor">3′</text><text x="${sx+18}" y="${sy-10}" font-family="Nunito" font-size="11" fill="currentColor">1′</text>`;
+  h+=`<line x1="${sx+19}" y1="${sy}" x2="228" y2="${sy}" stroke="currentColor" stroke-width="3"/>`;
+  h+=`<rect x="228" y="${sy-13}" width="${bases[i]==='A'||bases[i]==='G'?100:70}" height="26" rx="7" fill="${BC[bases[i]]}"/><text x="240" y="${sy+5}" font-family="Fredoka" font-size="15" fill="#fff">${{A:'Adenine',G:'Guanine',C:'Cytosine',T:'Thymine'}[bases[i]]}</text>`;
+ }
+ h+=`<text x="132" y="345" font-family="Nunito" font-size="14" font-weight="800" fill="currentColor">OH</text>`;
+ document.querySelector('#chain').innerHTML=h;
+}
+
+/* ---------- Fig 5.2 base pairs ---------- */
+{
+ const s=$('#bpsvg'); const rows=['A','G','C','T','G'];
+ let h=`<line x1="50" y1="20" x2="50" y2="280" stroke="currentColor" stroke-width="6"/><line x1="590" y1="20" x2="590" y2="280" stroke="currentColor" stroke-width="6"/>
+ <g font-family="Nunito" font-size="15" font-weight="800" fill="currentColor"><text x="20" y="22">5′</text><text x="20" y="292">3′</text><text x="600" y="22">3′</text><text x="600" y="292">5′</text></g>`;
+ rows.forEach((b,i)=>{
+  const y=30+i*50, p=pairOf[b], pur=x=>x==='A'||x==='G';
+  const w1=pur(b)?290:170, w2=500-40-w1, x2=70+w1+40;
+  const nb=(b==='G'||b==='C')?3:2;
+  h+=`<rect x="70" y="${y}" width="${w1}" height="32" rx="8" fill="${BC[b]}"/><text x="82" y="${y+22}" font-family="Fredoka" font-size="16" fill="#fff">${b} · ${pur(b)?'purine':'pyrimidine'}</text>`;
+  for(let k=0;k<nb;k++){const yy=y+8+k*(16/(nb-1));h+=`<line x1="${70+w1+4}" y1="${yy}" x2="${x2-4}" y2="${yy}" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3"/>`}
+  h+=`<rect x="${x2}" y="${y}" width="${w2}" height="32" rx="8" fill="${BC[p]}"/><text x="${x2+w2-12}" y="${y+22}" text-anchor="end" font-family="Fredoka" font-size="16" fill="#fff">${p} · ${pur(p)?'purine':'pyrimidine'}</text>`;
+ });
+ s.innerHTML=h;
+}
+
+/* ---------- Packaging ---------- */
+{
+ const s=$('#packsvg'), names=['DNA double helix','Histone octamer + DNA = nucleosome','Beads-on-string (chromatin)','Chromatin fibre','Metaphase chromosome'];
+ const notes=['2 nm wide, 2.2 m long in a human cell','8 histones (+ charge) wrapped by ~200 bp DNA (− charge)','Nucleosomes = beads, DNA = string (seen in EM)','Beads-on-string coils further','Condensed fibre at metaphase; needs NHC proteins'];
+ let cur=0;
+ function draw(){
+  let h=''; for(let i=0;i<5;i++){
+   const x=i*128+64, op=i===cur?1:.3; h+=`<g opacity="${op}">`;
+   if(i===0){let a='',b='';for(let k=0;k<=40;k++){const yy=40+k*3.5;a+=(k?'L':'M')+(x+18*Math.sin(k/4))+' '+yy;b+=(k?'L':'M')+(x-18*Math.sin(k/4))+' '+yy}h+=`<path d="${a}" fill="none" stroke="var(--C)" stroke-width="4"/><path d="${b}" fill="none" stroke="var(--A)" stroke-width="4"/>`}
+   if(i===1){h+=`<circle cx="${x}" cy="110" r="32" fill="var(--G)"/><text x="${x}" y="115" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#1d1b3a">8 histones</text><ellipse cx="${x}" cy="110" rx="40" ry="16" fill="none" stroke="var(--C)" stroke-width="5" transform="rotate(-20 ${x} 110)"/><ellipse cx="${x}" cy="110" rx="40" ry="16" fill="none" stroke="var(--C)" stroke-width="5" transform="rotate(20 ${x} 110)"/>`}
+   if(i===2){h+=`<path d="M${x-55} 60 Q ${x} 110 ${x-20} 130 T ${x+55} 170" fill="none" stroke="var(--C)" stroke-width="3"/>`;[[x-38,78],[x-14,112],[x+10,140],[x+36,160]].forEach(([a,b])=>h+=`<circle cx="${a}" cy="${b}" r="12" fill="var(--G)"/>`)}
+   if(i===3){h+=`<rect x="${x-24}" y="40" width="48" height="140" rx="24" fill="none" stroke="var(--U)" stroke-width="3"/>`;for(let k=0;k<9;k++)h+=`<circle cx="${x+(k%2?10:-10)}" cy="${52+k*15}" r="9" fill="var(--G)"/>`}
+   if(i===4){h+=`<rect x="${x-34}" y="40" width="26" height="140" rx="13" fill="var(--U)" transform="rotate(-12 ${x} 110)"/><rect x="${x+8}" y="40" width="26" height="140" rx="13" fill="var(--U)" transform="rotate(12 ${x} 110)"/><circle cx="${x}" cy="110" r="8" fill="var(--ink)"/>`}
+   if(i<4)h+=`<path d="M${x+52} 110 l14 0" stroke="currentColor" stroke-width="3" marker-end="url(#ar)"/>`;
+   h+=`</g>`;
+  }
+  h+=`<text x="320" y="222" text-anchor="middle" font-family="Fredoka" font-size="18" fill="var(--ind)">${names[cur]}</text><text x="320" y="246" text-anchor="middle" font-family="Nunito" font-size="14" fill="currentColor">${notes[cur]}</text>`;
+  s.innerHTML=h;
+  document.querySelectorAll('#packbtn button').forEach((b,i)=>b.classList.toggle('on',i===cur));
+ }
+ $('#packbtn').innerHTML=['1 Helix','2 Nucleosome','3 Beads','4 Fibre','5 Chromosome'].map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+ $('#packbtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;draw()}});
+ draw();
+}
+
+/* ---------- Griffith ---------- */
+{
+ const s=$('#grsvg'); const ex=[
+  {n:'Live S',inj:[['S',1]],dead:true,msg:'Mice die — S strain is virulent.'},
+  {n:'Live R',inj:[['R',1]],dead:false,msg:'Mice live — R strain is not virulent.'},
+  {n:'Heat-killed S',inj:[['S',0]],dead:false,msg:'Mice live — the S bacteria are dead.'},
+  {n:'Heat-killed S + live R',inj:[['S',0],['R',1]],dead:true,msg:'Mice die! Live S bacteria are recovered from them. R was transformed.'}];
+ function bug(x,y,type,alive){
+  const col=type==='S'?'var(--A)':'var(--T)';
+  let h=`<g opacity="${alive?1:.45}">`;
+  if(type==='S')h+=`<ellipse cx="${x}" cy="${y}" rx="22" ry="14" fill="${col}" stroke="${col}" stroke-width="6" stroke-opacity=".35"/>`;
+  else h+=`<path d="M${x-20} ${y} l6 -10 l8 4 l8 -6 l8 6 l8 -2 l2 10 l-6 10 l-8 -2 l-8 6 l-8 -4 l-8 2z" fill="${col}"/>`;
+  if(!alive)h+=`<path d="M${x-10} ${y-10} l20 20 M${x+10} ${y-10} l-20 20" stroke="var(--ink)" stroke-width="3"/>`;
+  return h+`<text x="${x}" y="${y+36}" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="800" fill="currentColor">${alive?'live ':'heat-killed '}${type}</text></g>`;
+ }
+ function mouse(x,y,dead){
+  return `<g><ellipse cx="${x}" cy="${y}" rx="48" ry="28" fill="#c9c3d9"/><circle cx="${x+46}" cy="${y-12}" r="20" fill="#c9c3d9"/><circle cx="${x+42}" cy="${y-32}" r="9" fill="#f3b6c4"/><path d="M${x-48} ${y} q -30 -6 -40 14" fill="none" stroke="#c9c3d9" stroke-width="4"/>
+  ${dead?`<path d="M${x+48} ${y-18} l8 8 M${x+56} ${y-18} l-8 8" stroke="#1d1b3a" stroke-width="2.5"/>`:`<circle cx="${x+52}" cy="${y-14}" r="3.5" fill="#1d1b3a"/>`}
+  <text x="${x}" y="${y+56}" text-anchor="middle" font-family="Fredoka" font-size="20" fill="${dead?'var(--T)':'var(--A)'}">${dead?'Mouse dies':'Mouse lives'}</text></g>`;
+ }
+ function draw(i){
+  const e=ex[i]; let h='';
+  e.inj.forEach((q,k)=>h+=bug(80+k*90,80,q[0],q[1]));
+  h+=`<path d="M${e.inj.length>1?230:150} 80 L330 80" stroke="currentColor" stroke-width="3" marker-end="url(#ar)"/><text x="240" y="68" font-family="Nunito" font-size="13" fill="currentColor" text-anchor="middle">inject</text>`;
+  h+=mouse(440,90,e.dead);
+  h+=`<text x="320" y="200" text-anchor="middle" font-family="Nunito" font-size="15" font-weight="800" fill="currentColor">${e.msg}</text>`;
+  s.innerHTML=h; document.querySelectorAll('#grbtn button').forEach((b,k)=>b.classList.toggle('on',k===i));
+ }
+ $('#grbtn').innerHTML=ex.map((e,i)=>`<button data-i="${i}">${i+1}. ${e.n}</button>`).join('');
+ $('#grbtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(+b.dataset.i)});
+ draw(0);
+}
+
+/* ---------- Hershey–Chase ---------- */
+{
+ const s=$('#hcsvg'); let lab='P', stage=0, timer=null;
+ const glow='var(--G)';
+ function phage(x,y,headHot,dnaHot,withDNA){
+  return `<g><polygon points="${x},${y-30} ${x+20},${y-18} ${x+20},${y+4} ${x},${y+16} ${x-20},${y+4} ${x-20},${y-18}" fill="${headHot?glow:'var(--card)'}" stroke="currentColor" stroke-width="2.5"/>
+  ${withDNA?`<path d="M${x-8} ${y-12} q8 8 0 14 q-8 6 8 8" fill="none" stroke="${dnaHot?'var(--T)':'var(--C)'}" stroke-width="3"/>`:''}
+  <rect x="${x-4}" y="${y+16}" width="8" height="22" fill="${headHot?glow:'var(--card)'}" stroke="currentColor" stroke-width="2"/>
+  <path d="M${x-4} ${y+38} l-12 12 M${x+4} ${y+38} l12 12 M${x} ${y+38} l0 14" stroke="currentColor" stroke-width="2"/></g>`;
+ }
+ function draw(){
+  const P=lab==='P'; let h='';
+  const label=P?'Radioactive ³²P → DNA labelled':'Radioactive ³⁵S → protein coat labelled';
+  h+=`<text x="320" y="22" text-anchor="middle" font-family="Fredoka" font-size="17" fill="var(--ind)">${label}</text>`;
+  const st=['1. Infection: phage attaches','2. DNA enters bacterium','3. Blending removes coats','4. Centrifuge: where is the radioactivity?'];
+  h+=`<text x="320" y="240" text-anchor="middle" font-family="Nunito" font-size="14" font-weight="800" fill="currentColor">${st[stage]}</text>`;
+  if(stage<3){
+   h+=`<rect x="200" y="140" width="240" height="70" rx="35" fill="${stage>=1&&P?'rgba(240,160,32,.35)':'rgba(59,123,246,.12)'}" stroke="currentColor" stroke-width="2.5"/><text x="320" y="200" text-anchor="middle" font-family="Nunito" font-size="12" fill="currentColor">E. coli</text>`;
+   if(stage>=1)h+=`<path d="M300 165 q10 -10 20 0 t20 0 t20 0" fill="none" stroke="${P?'var(--T)':'var(--C)'}" stroke-width="3"/>`;
+   const ph=stage<2?[[280,88],[360,88]]:[[120,80],[520,70]];
+   ph.forEach(([x,y])=>h+=phage(x,y,!P,P,stage===0));
+   if(stage===2)h+=`<text x="320" y="70" text-anchor="middle" font-family="Nunito" font-size="13" fill="currentColor">empty coats shaken off</text>`;
+  } else {
+   h+=`<path d="M270 40 L270 190 Q270 215 320 215 Q370 215 370 190 L370 40" fill="none" stroke="currentColor" stroke-width="3"/>`;
+   h+=`<rect x="273" y="60" width="94" height="110" fill="${P?'rgba(59,123,246,.12)':'rgba(240,160,32,.55)'}"/>`;
+   h+=`<ellipse cx="320" cy="196" rx="44" ry="14" fill="${P?'rgba(240,160,32,.9)':'rgba(140,140,160,.5)'}"/>`;
+   h+=`<g font-family="Nunito" font-size="13" fill="currentColor"><text x="380" y="110">Supernatant: viral coats ${P?'(not radioactive)':'(RADIOACTIVE)'}</text><text x="380" y="200">Pellet: bacteria ${P?'(RADIOACTIVE)':'(not radioactive)'}</text></g>`;
+   h+=`<text x="20" y="120" font-family="Fredoka" font-size="16" fill="${P?'var(--A)':'var(--T)'}">${P?'DNA entered':'Protein did'}</text><text x="20" y="142" font-family="Fredoka" font-size="16" fill="${P?'var(--A)':'var(--T)'}">${P?'the bacteria ✓':'not enter ✗'}</text>`;
+  }
+  s.innerHTML=h;
+ }
+ $('#hcbtn').innerHTML=`<button data-l="P" class="on">³²P (DNA)</button><button data-l="S">³⁵S (protein)</button><button data-play>▶ Play</button>`;
+ $('#hcbtn').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  if(b.dataset.l){lab=b.dataset.l;stage=0;document.querySelectorAll('#hcbtn [data-l]').forEach(x=>x.classList.toggle('on',x===b));draw();return}
+  clearInterval(timer); stage=0; draw(); timer=setInterval(()=>{stage++;draw();if(stage>=3)clearInterval(timer)},1400);
+ });
+ draw();
+}
+
+/* ---------- Meselson–Stahl ---------- */
+{
+ const s=$('#mssvg'), r=$('#msr'), l=$('#msl');
+ function draw(){
+  const g=+r.value, n=2**g; let mols=[];
+  if(g===0)mols=[['H','H']]; else {mols=[['H','L'],['L','H']];for(let i=2;i<n;i++)mols.push(['L','L'])}
+  let h=''; const per=8, cw=44;
+  mols.forEach((m,i)=>{const x=20+(i%per)*cw, y=30+Math.floor(i/per)*110;
+   h+=`<rect x="${x}" y="${y}" width="10" height="80" rx="4" fill="${m[0]==='H'?'var(--T)':'var(--C)'}"/><rect x="${x+16}" y="${y}" width="10" height="80" rx="4" fill="${m[1]==='H'?'var(--T)':'var(--C)'}"/>`});
+  const heavy=g===0?1:0, hyb=g===0?0:2/n, light=g===0?0:(n-2)/n;
+  h+=`<path d="M470 20 L470 230 Q470 255 515 255 Q560 255 560 230 L560 20" fill="none" stroke="currentColor" stroke-width="3"/>`;
+  const band=(y,f,name)=>f>0?`<rect x="474" y="${y-2-f*8}" width="82" height="${4+f*16}" rx="4" fill="var(--U)"/><text x="570" y="${y+5}" font-family="Nunito" font-size="13" font-weight="800" fill="currentColor">${name}</text>`:`<text x="570" y="${y+5}" font-family="Nunito" font-size="13" fill="var(--soft)">${name}</text>`;
+  h+=band(80,light,'Light ¹⁴N')+band(140,hyb,'Hybrid')+band(200,heavy,'Heavy ¹⁵N');
+  h+=`<text x="515" y="14" text-anchor="middle" font-family="Nunito" font-size="12" fill="currentColor">CsCl tube</text>`;
+  s.innerHTML=h;
+  l.textContent=g===0?'0 min · all heavy':`${g*20} min · ${2}/${n} hybrid, ${n-2}/${n} light`;
+ }
+ r.addEventListener('input',draw); draw();
+}
+
+/* ---------- Replication fork ---------- */
+{
+ const s=$('#forksvg'); let raf=null;
+ const up=x=>130-(x-250)*90/370, lo=x=>150+(x-250)*90/370;
+ const frags=[[530,610],[440,520],[350,430],[278,340]];
+ function draw(p){
+  let h=`<line x1="20" y1="130" x2="250" y2="130" stroke="var(--C)" stroke-width="5"/><line x1="20" y1="150" x2="250" y2="150" stroke="var(--C)" stroke-width="5"/>`;
+  h+=`<line x1="250" y1="130" x2="620" y2="${up(620)}" stroke="var(--C)" stroke-width="5"/><line x1="250" y1="150" x2="620" y2="${lo(620)}" stroke="var(--C)" stroke-width="5"/>`;
+  h+=`<g font-family="Nunito" font-size="13" font-weight="800" fill="currentColor"><text x="8" y="122">5′</text><text x="8" y="170">3′</text><text x="600" y="${up(620)-8}">3′</text><text x="600" y="${lo(620)+14}">5′</text>
+  <text x="400" y="${up(400)-10}" text-anchor="end">template 3′→5′ (read leftward)</text><text x="400" y="${lo(400)+22}" text-anchor="end">template 5′→3′</text>
+  <text x="130" y="112" text-anchor="middle">parent DNA</text><text x="236" y="190" text-anchor="middle" fill="var(--ind)">fork ←</text></g>`;
+  const lp=Math.min(1,p*1.3), lx=600-(600-272)*lp;
+  h+=`<line x1="600" y1="${up(600)+12}" x2="${lx}" y2="${up(lx)+12}" stroke="var(--A)" stroke-width="6" stroke-linecap="round"/>`;
+  if(lp>.05)h+=`<text x="${(600+lx)/2}" y="${up((600+lx)/2)+34}" text-anchor="middle" font-family="Nunito" font-size="13" font-weight="800" fill="var(--A)">continuous</text>`;
+  const joined=p>=.95;
+  frags.forEach((f,i)=>{const fp=Math.max(0,Math.min(1,(p*1.3-i*.25)/.25)); if(fp<=0)return; const x2=f[0]+(f[1]-f[0])*fp;
+   h+=`<line x1="${f[0]}" y1="${lo(f[0])-12}" x2="${x2}" y2="${lo(x2)-12}" stroke="${joined?'var(--A)':'var(--G)'}" stroke-width="6" stroke-linecap="round"/>`;
+   if(!joined)h+=`<path d="M${x2-8} ${lo(x2)-18} l8 6 l-8 6" fill="none" stroke="var(--G)" stroke-width="2"/>`});
+  if(joined){h+=`<line x1="278" y1="${lo(278)-12}" x2="610" y2="${lo(610)-12}" stroke="var(--A)" stroke-width="6" stroke-linecap="round"/><text x="20" y="252" font-family="Nunito" font-size="13" font-weight="800" fill="var(--A)">Lower new strand: fragments joined by DNA ligase</text>`}
+  else if(p>.1)h+=`<text x="20" y="252" font-family="Nunito" font-size="13" font-weight="800" fill="var(--G)">Lower new strand: discontinuous pieces, each made 5′→3′</text>`;
+  s.innerHTML=h;
+ }
+ $('#forkplay').addEventListener('click',()=>{cancelAnimationFrame(raf);const st=performance.now();const f=ts=>{const p=Math.min(1,(ts-st)/5000);draw(p);if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)});
+ draw(RM?1:0);
+}
+
+/* ---------- Transcription tool ---------- */
+{
+ const inp=$('#txin'), out=$('#txout');
+ const comp={A:'T',T:'A',G:'C',C:'G'};
+ const col=(s)=>[...s].map(c=>`<span class="${c}">${c}</span>`).join('');
+ function run(){
+  const c=inp.value.toUpperCase().replace(/[^ATGC]/g,'');
+  out.innerHTML=`<div>Coding strand&nbsp;&nbsp; 5′-${col(c)}-3′</div><div>Template strand 3′-${col([...c].map(x=>comp[x]).join(''))}-5′</div><div><b>mRNA</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5′-${col(c.replace(/T/g,'U'))}-3′</div>`;
+ }
+ inp.addEventListener('input',run); run();
+}
+
+/* ---------- Bacterial transcription ---------- */
+{
+ const s=$('#bactx'); let raf=null;
+ function draw(p){
+  let h=`<rect x="20" y="120" width="600" height="8" rx="4" fill="var(--C)" opacity=".6"/><rect x="20" y="136" width="600" height="8" rx="4" fill="var(--A)" opacity=".6"/>
+  <rect x="60" y="114" width="80" height="36" rx="8" fill="var(--G)" opacity=".5"/><rect x="500" y="114" width="80" height="36" rx="8" fill="var(--T)" opacity=".45"/>
+  <g font-family="Nunito" font-size="13" font-weight="800" fill="currentColor"><text x="100" y="172" text-anchor="middle">Promoter</text><text x="540" y="172" text-anchor="middle">Terminator</text></g>`;
+  let x, phase;
+  if(p<.15){x=100;phase='Initiation: RNA polymerase + σ bind the promoter'}
+  else if(p<.8){x=100+(p-.15)/.65*440;phase='Elongation: σ leaves, RNA grows 5′→3′'}
+  else{x=540;phase='Termination: ρ joins, RNA and enzyme fall off'}
+  const off=p>.9?(p-.9)*400:0;
+  if(x>110){let d=`M${Math.min(x-20,520)} ${120-off}`;for(let k=x-20;k>110;k-=20)d+=` q-10 ${-8} -20 ${-4}`;h+=`<path d="${d}" fill="none" stroke="var(--U)" stroke-width="4" transform="translate(0 ${-10})"/><text x="${Math.max(130,x-120)}" y="${80-off}" font-family="Nunito" font-size="13" font-weight="800" fill="var(--U)">RNA</text>`}
+  h+=`<ellipse cx="${x}" cy="${132-off}" rx="42" ry="28" fill="var(--ind)" opacity=".85"/><text x="${x}" y="${137-off}" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#fff">RNA pol</text>`;
+  if(p<.15)h+=`<circle cx="${x-38}" cy="${108}" r="14" fill="var(--G)"/><text x="${x-38}" y="113" text-anchor="middle" font-family="Fredoka" font-size="15" fill="#1d1b3a">σ</text>`;
+  if(p>=.8)h+=`<circle cx="${x+38}" cy="${108-off}" r="14" fill="var(--T)"/><text x="${x+38}" y="${113-off}" text-anchor="middle" font-family="Fredoka" font-size="15" fill="#fff">ρ</text>`;
+  h+=`<text x="320" y="30" text-anchor="middle" font-family="Fredoka" font-size="16" fill="var(--ind)">${phase}</text>`;
+  s.innerHTML=h;
+ }
+ $('#bacplay').addEventListener('click',()=>{cancelAnimationFrame(raf);const st=performance.now();const f=ts=>{const p=Math.min(1,(ts-st)/6000);draw(p);if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)});
+ draw(.5);
+}
+
+/* ---------- Splicing ---------- */
+{
+ const s=$('#splsvg'); let st=0;
+ const segs=[['E1',1,90],['I1',0,70],['E2',1,90],['I2',0,70],['E3',1,90]];
+ const titles=['Primary transcript (hnRNA): exons + introns','Capping: methyl guanosine triphosphate added at 5′ end','Tailing: 200–300 adenylate residues added at 3′ end','Splicing: introns removed, exons joined → mature mRNA'];
+ function draw(){
+  let h=`<text x="320" y="30" text-anchor="middle" font-family="Fredoka" font-size="16" fill="var(--ind)">${titles[st]}</text>`;
+  const list=st===3?segs.filter(x=>x[1]):segs; const total=list.reduce((a,b)=>a+b[2],0);
+  let x=320-total/2; const y=100;
+  if(st>=1)h+=`<circle cx="${x-22}" cy="${y+18}" r="18" fill="var(--G)"/><text x="${x-22}" y="${y+23}" text-anchor="middle" font-family="Nunito" font-size="11" font-weight="800" fill="#1d1b3a">cap</text>`;
+  h+=`<text x="${x-(st>=1?50:12)}" y="${y+23}" text-anchor="end" font-family="Nunito" font-size="14" font-weight="800" fill="currentColor">5′</text>`;
+  list.forEach(([n,e,w])=>{h+=`<rect x="${x}" y="${y}" width="${w}" height="36" rx="6" fill="${e?'var(--C)':'#9a98ad'}"/><text x="${x+w/2}" y="${y+23}" text-anchor="middle" font-family="Fredoka" font-size="14" fill="#fff">${e?'Exon '+n[1]:'Intron'}</text>`;x+=w});
+  if(st>=2){h+=`<text x="${x+6}" y="${y+24}" font-family="ui-monospace,monospace" font-size="15" font-weight="800" fill="var(--A)">AAAA…A</text>`;x+=80}
+  h+=`<text x="${x+10}" y="${y+23}" font-family="Nunito" font-size="14" font-weight="800" fill="currentColor">3′</text>`;
+  if(st===3)h+=`<text x="320" y="190" text-anchor="middle" font-family="Nunito" font-size="14" font-weight="800" fill="var(--A)">Mature mRNA → leaves the nucleus for translation</text>`;
+  s.innerHTML=h; $('#splbtn').textContent=st<3?'▶ Next step':'↺ Start again';
+ }
+ $('#splbtn').addEventListener('click',()=>{st=(st+1)%4;draw()}); draw();
+}
+
+/* ---------- Genetic code ---------- */
+const AA='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
+const NM={F:['Phe','Phenylalanine'],L:['Leu','Leucine'],S:['Ser','Serine'],Y:['Tyr','Tyrosine'],'*':['Stop','Stop codon'],C:['Cys','Cysteine'],W:['Trp','Tryptophan'],P:['Pro','Proline'],H:['His','Histidine'],Q:['Gln','Glutamine'],R:['Arg','Arginine'],I:['Ile','Isoleucine'],M:['Met','Methionine (start)'],T:['Thr','Threonine'],N:['Asn','Asparagine'],K:['Lys','Lysine'],V:['Val','Valine'],A:['Ala','Alanine'],D:['Asp','Aspartic acid'],E:['Glu','Glutamic acid'],G:['Gly','Glycine']};
+const B='UCAG'; const codonAA=c=>AA[B.indexOf(c[0])*16+B.indexOf(c[1])*4+B.indexOf(c[2])];
+{
+ let h='<table style="font-size:14px;min-width:560px"><tr><th>1st ↓ / 2nd →</th>'+[...B].map(b=>`<th class="${b}" style="text-align:center">${b}</th>`).join('')+'</tr>';
+ for(const a of B){h+=`<tr><th class="${a}" style="text-align:center;font-size:18px">${a}</th>`;
+  for(const b of B){h+='<td>';for(const c of B){const cod=a+b+c,x=codonAA(cod);const sty=x==='*'?'color:var(--T);font-weight:800':cod==='AUG'?'color:var(--A);font-weight:800':'';
+   h+=`<div><button class="cod" data-c="${cod}" style="min-height:30px;padding:2px 6px;border-width:1px;font-size:13px;width:100%;text-align:left;${sty}">${cod} ${NM[x][0]}</button></div>`}h+='</td>'}
+  h+='</tr>'}
+ $('#codetbl').innerHTML=h+'</table>';
+ $('#codetbl').addEventListener('click',e=>{const b=e.target.closest('.cod');if(!b)return;const c=b.dataset.c,x=codonAA(c);$('#codeinfo').textContent=`${c} → ${NM[x][1]}${c==='AUG'?' and initiator codon':''}`});
+ const ti=$('#trin'),to=$('#trout');
+ function tr(){const s=ti.value.toUpperCase().replace(/[^UCAG]/g,'');let out=[];for(let i=0;i+2<s.length;i+=3){const x=codonAA(s.slice(i,i+3));if(x==='*'){out.push('STOP');break}out.push(NM[x][0])}to.innerHTML=out.length?'Protein: '+out.map(x=>`<span style="display:inline-block;margin:2px;padding:2px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)">${x}</span>`).join('–'):'Type an mRNA using U, C, A, G.'}
+ ti.addEventListener('input',tr); tr();
+}
+
+/* ---------- Frameshift ---------- */
+{
+ const base='RAMHASREDCAP', words=['RAM','HAS','RED','CAP','BIG'];
+ const ops=[['Original',base],['Insert B','RAMHASBREDCAP'],['Insert BI','RAMHASBIREDCAP'],['Insert BIG','RAMHASBIGREDCAP'],['Delete R','RAMHASEDCAP'],['Delete RE','RAMHASDCAP'],['Delete RED','RAMHASCAP']];
+ const msgs=['The normal sentence: every word makes sense.','One letter inserted: every word after HAS is wrong. Frameshift!','Two letters inserted: still a frameshift.','Three letters inserted: one new word, the rest is correct. Reading frame unchanged.','One letter deleted: frameshift.','Two letters deleted: frameshift.','Three letters deleted: one word lost, the rest is correct. Reading frame unchanged.'];
+ function show(i){const s=ops[i][1];let h='';for(let k=0;k<s.length;k+=3){const w=s.slice(k,k+3),ok=words.includes(w);h+=`<span style="display:inline-block;margin:4px;padding:4px 10px;border-radius:10px;border:2px solid ${ok?'var(--A)':'var(--T)'};background:${ok?'var(--ok)':'var(--bad)'}">${w}</span>`}
+  $('#fsout').innerHTML=h;$('#fsmsg').textContent=msgs[i];document.querySelectorAll('#fsbtn button').forEach((b,k)=>b.classList.toggle('on',k===i))}
+ $('#fsbtn').innerHTML=ops.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join('');
+ $('#fsbtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)}); show(0);
+}
+
+/* ---------- Translation ---------- */
+{
+ const s=$('#tlsvg'); const cods=['AUG','UUU','GGC','AAA','GCU','UAA']; const comp={A:'U',U:'A',G:'C',C:'G'};
+ let step=0, timer=null; const x0=130, cw=72;
+ function draw(){
+  let h=`<text x="320" y="24" text-anchor="middle" font-family="Fredoka" font-size="16" fill="var(--ind)">${step===0?'Initiation: ribosome at start codon AUG, initiator tRNA brings Met':step<5?'Elongation: tRNA anticodon pairs with codon; peptide bond formed':'Termination: release factor at stop codon UAA; polypeptide released'}</text>`;
+  h+=`<line x1="20" y1="230" x2="620" y2="230" stroke="var(--U)" stroke-width="5"/><text x="20" y="256" font-family="Nunito" font-size="13" font-weight="800" fill="currentColor">5′ UTR</text><text x="580" y="256" font-family="Nunito" font-size="13" font-weight="800" fill="currentColor">3′ UTR</text>`;
+  cods.forEach((c,i)=>{const x=x0+i*cw;h+=`<text x="${x+cw/2}" y="252" text-anchor="middle" font-family="ui-monospace,monospace" font-size="16" font-weight="800" fill="${i===5?'var(--T)':i===0?'var(--A)':'currentColor'}">${c}</text>`});
+  const rx=x0+step*cw;
+  h+=`<ellipse cx="${rx+cw/2}" cy="236" rx="70" ry="22" fill="var(--ind)" opacity=".25"/><ellipse cx="${rx+cw/2}" cy="170" rx="86" ry="52" fill="var(--ind)" opacity=".18"/><text x="${rx+cw/2+60}" y="128" font-family="Nunito" font-size="12" fill="currentColor">ribosome</text>`;
+  if(step<5){const c=cods[step],aa=NM[codonAA(c)][0];const ac=[...c].map(x=>comp[x]).join('');
+   h+=`<path d="M${rx+16} 220 L${rx+16} 160 L${rx+56} 160 L${rx+56} 220" fill="none" stroke="var(--G)" stroke-width="5"/><text x="${rx+cw/2}" y="214" text-anchor="middle" font-family="ui-monospace,monospace" font-size="14" font-weight="800" fill="var(--T)">${ac}</text>`;
+   h+=`<circle cx="${rx+cw/2}" cy="140" r="16" fill="var(--A)"/><text x="${rx+cw/2}" y="145" text-anchor="middle" font-family="Nunito" font-size="11" font-weight="800" fill="#fff">${aa}</text>`;}
+  else h+=`<rect x="${rx+6}" y="160" width="60" height="50" rx="10" fill="var(--T)"/><text x="${rx+36}" y="190" text-anchor="middle" font-family="Nunito" font-size="11" font-weight="800" fill="#fff">release</text>`;
+  const chain=cods.slice(0,step).map(c=>NM[codonAA(c)][0]);
+  chain.forEach((a,i)=>{const cx=rx+cw/2-30-(chain.length-1-i)*40, cy=step===5?70:100-(chain.length-1-i)*0;h+=`${i?`<line x1="${cx-40+16}" y1="${cy}" x2="${cx-16}" y2="${cy}" stroke="currentColor" stroke-width="3"/>`:''}<circle cx="${cx}" cy="${cy}" r="16" fill="var(--A)"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-family="Nunito" font-size="11" font-weight="800" fill="#fff">${a}</text>`});
+  if(chain.length&&step<5)h+=`<line x1="${rx+cw/2-14}" y1="108" x2="${rx+cw/2-4}" y2="128" stroke="currentColor" stroke-width="3"/>`;
+  s.innerHTML=h;
+ }
+ $('#tlplay').addEventListener('click',()=>{clearInterval(timer);step=0;draw();timer=setInterval(()=>{step++;draw();if(step>=5)clearInterval(timer)},1500)});
+ draw();
+}
+
+/* ---------- Lac operon ---------- */
+{
+ const s=$('#lacsvg'); let on=false, raf=null;
+ const genes=[['i',30,70,'var(--soft)'],['p',110,60,'var(--G)'],['o',175,50,'var(--T)'],['z',235,120,'var(--C)'],['y',360,110,'var(--A)'],['a',475,100,'var(--U)']];
+ function draw(p){
+  let h=`<rect x="20" y="150" width="600" height="12" rx="6" fill="currentColor" opacity=".25"/>`;
+  genes.forEach(([n,x,w,c])=>h+=`<rect x="${x}" y="138" width="${w}" height="36" rx="8" fill="${c}" opacity=".85"/><text x="${x+w/2}" y="162" text-anchor="middle" font-family="Fredoka" font-size="18" fill="#fff">${n}</text>`);
+  h+=`<g font-family="Nunito" font-size="12" fill="currentColor" text-anchor="middle"><text x="65" y="192">regulator</text><text x="140" y="192">promoter</text><text x="200" y="192">operator</text><text x="295" y="192">β-galactosidase</text><text x="415" y="192">permease</text><text x="525" y="192">transacetylase</text></g>`;
+  h+=`<path d="M65 136 L65 96" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/><text x="65" y="88" text-anchor="middle" font-family="Nunito" font-size="12" fill="currentColor">makes repressor always</text>`;
+  if(!on){
+   h+=`<path d="M180 136 l15 -26 l15 26z" fill="var(--T)"/><rect x="172" y="100" width="46" height="16" rx="6" fill="var(--T)"/><text x="195" y="96" text-anchor="middle" font-family="Nunito" font-size="12" font-weight="800" fill="var(--T)">repressor</text>`;
+   h+=`<ellipse cx="135" cy="125" rx="30" ry="18" fill="var(--ind)" opacity=".85"/><text x="135" y="129" text-anchor="middle" font-family="Fredoka" font-size="11" fill="#fff">RNA pol</text><path d="M158 112 l14 14 M172 112 l-14 14" stroke="var(--T)" stroke-width="3"/>`;
+   h+=`<text x="320" y="40" text-anchor="middle" font-family="Fredoka" font-size="18" fill="var(--T)">OFF — repressor sits on the operator</text>`;
+  } else {
+   const px=135+p*450;
+   h+=`<g transform="translate(${60*Math.min(1,p*3)} ${-50*Math.min(1,p*3)})"><path d="M180 136 l15 -26 l15 26z" fill="var(--T)" opacity=".6"/><rect x="172" y="100" width="46" height="16" rx="6" fill="var(--T)" opacity=".6"/><polygon points="195,122 203,126 203,134 195,138 187,134 187,126" fill="var(--G)"/><text x="232" y="118" font-family="Nunito" font-size="12" font-weight="800" fill="currentColor">repressor + lactose (inactive)</text></g>`;
+   h+=`<ellipse cx="${px}" cy="125" rx="30" ry="18" fill="var(--ind)" opacity=".85"/><text x="${px}" y="129" text-anchor="middle" font-family="Fredoka" font-size="11" fill="#fff">RNA pol</text>`;
+   if(px>235)h+=`<path d="M235 220 L${Math.min(px,575)} 220" stroke="var(--U)" stroke-width="4"/><text x="240" y="240" font-family="Nunito" font-size="12" font-weight="800" fill="var(--U)">polycistronic mRNA</text>`;
+   if(p>=1)h+=`<g font-family="Nunito" font-size="12" font-weight="800"><circle cx="295" cy="270" r="12" fill="var(--C)"/><text x="312" y="274" fill="currentColor">β-gal</text><rect x="395" y="258" width="22" height="22" rx="4" fill="var(--A)"/><text x="422" y="274" fill="currentColor">permease</text><polygon points="525,258 537,280 513,280" fill="var(--U)"/><text x="542" y="274" fill="currentColor">transacetylase</text></g>`;
+   h+=`<text x="320" y="40" text-anchor="middle" font-family="Fredoka" font-size="18" fill="var(--A)">ON — lactose (inducer) inactivates the repressor</text>`;
+  }
+  s.innerHTML=h;
+ }
+ function set(v){on=v;$('#lacon').classList.toggle('on',v);$('#lacoff').classList.toggle('on',!v);cancelAnimationFrame(raf);
+  if(v&&!RM){const st=performance.now();const f=ts=>{const p=Math.min(1,(ts-st)/3500);draw(p);if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}else draw(1)}
+ $('#lacon').addEventListener('click',()=>set(true)); $('#lacoff').addEventListener('click',()=>set(false)); draw(0);
+}
+
+/* ---------- Fingerprinting ---------- */
+{
+ const s=$('#fpsvg'); const scene=[60,95,150,190,230], A=[75,120,150,205,250], Bb=[60,95,150,190,230]; let cmp='A';
+ function lane(x,bands,name,col){let h=`<rect x="${x-34}" y="30" width="68" height="12" rx="3" fill="currentColor" opacity=".35"/><text x="${x}" y="22" text-anchor="middle" font-family="Nunito" font-size="13" font-weight="800" fill="currentColor">${name}</text>`;
+  bands.forEach(y=>h+=`<rect x="${x-30}" y="${y+20}" width="60" height="8" rx="3" fill="${col}"/>`);return h}
+ function draw(){
+  const other=cmp==='A'?A:Bb; let h=`<rect x="60" y="26" width="380" height="270" rx="10" fill="var(--card)" stroke="var(--line)"/>`;
+  h+=lane(150,scene,'Crime scene','var(--U)')+lane(250,A,'Suspect A',cmp==='A'?'var(--T)':'#9a98ad')+lane(350,Bb,'Suspect B',cmp==='B'?'var(--A)':'#9a98ad');
+  const ox=cmp==='A'?250:350; let match=0;
+  scene.forEach(y=>{const m=other.includes(y);if(m)match++;h+=`<line x1="182" y1="${y+24}" x2="${ox-32}" y2="${y+24}" stroke="${m?'var(--A)':'var(--T)'}" stroke-width="2" stroke-dasharray="${m?'0':'4 4'}" opacity=".8"/>`});
+  h+=`<text x="40" y="160" text-anchor="middle" font-family="Nunito" font-size="13" fill="currentColor" transform="rotate(90 40 160)">larger fragments ← → smaller fragments</text>`;
+  h+=`<g font-family="Fredoka" font-size="17"><text x="460" y="120" fill="${match===5?'var(--A)':'var(--T)'}">${match}/5 bands match</text><text x="460" y="148" fill="currentColor">${match===5?'Match: suspect B':'No match: not A'}</text></g>`;
+  s.innerHTML=h; document.querySelectorAll('#fpbtn button').forEach(b=>b.classList.toggle('on',b.dataset.s===cmp));
+ }
+ $('#fpbtn').innerHTML='<button data-s="A">Compare with A</button><button data-s="B">Compare with B</button>';
+ $('#fpbtn').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cmp=b.dataset.s;draw()}}); draw();
+}
+
+/* ---------- Quizzes ---------- */
+const Q={
+s1:['Check yourself: DNA structure',[
+ ['The bond that joins a nitrogenous base to the 1′ carbon of the pentose sugar is:',['Phosphodiester bond','N-glycosidic linkage','Hydrogen bond','Peptide bond'],1,'Base + sugar are joined by an N-glycosidic linkage at the 1′C, forming a nucleoside.'],
+ ['How many hydrogen bonds join guanine and cytosine?',['1','2','3','4'],2,'G≡C has three H-bonds; A=T has two.'],
+ ['The distance between two consecutive base pairs in the double helix is about:',['3.4 nm','0.34 nm','34 nm','2 nm'],1,'Pitch 3.4 nm ÷ 10 bp per turn = 0.34 nm per bp.'],
+ ['Thymine is chemically known as:',['5-methyl uracil','5-methyl cytosine','2-amino adenine','6-oxo purine'],0,'Thymine = uracil with a methyl group at position 5.'],
+ ['One strand is 5′-ATGC-3′. Its complementary strand written 5′→3′ is:',['5′-TACG-3′','5′-GCAT-3′','5′-CGTA-3′','5′-ATGC-3′'],1,'Complement is 3′-TACG-5′; reading it from 5′ to 3′ gives GCAT.']]],
+s2:['Check yourself: packaging',[
+ ['Histones are positively charged because they are rich in:',['Glutamate and aspartate','Lysine and arginine','Glycine and alanine','Cysteine and methionine'],1,'Lysine and arginine are basic amino acids with positively charged side chains.'],
+ ['A typical nucleosome contains about:',['20 bp','100 bp','200 bp','2000 bp'],2,'NCERT: a typical nucleosome has 200 bp of DNA helix.'],
+ ['Loosely packed, light-staining and transcriptionally active chromatin is:',['Heterochromatin','Euchromatin','Nucleoid','Centromere'],1,'Euchromatin is loose, stains light and is active.'],
+ ['Packaging of chromatin at a higher level needs:',['Histone octamers only','Non-histone chromosomal (NHC) proteins','Ribosomes','DNA ligase'],1,'Higher-level packaging uses NHC proteins.']]],
+s3:['Check yourself: search for genetic material',[
+ ['Griffith worked with:',['Escherichia coli','Streptococcus pneumoniae','Bacteriophage T2','Vicia faba'],1,'Griffith (1928) used Streptococcus pneumoniae.'],
+ ['In Avery, MacLeod and McCarty\'s work, transformation was stopped by:',['Protease','RNase','DNase','Lipase'],2,'Only DNase, which digests DNA, blocked transformation.'],
+ ['In the Hershey–Chase experiment, radioactive sulfur labelled the virus\'s:',['DNA','Protein coat','RNA','Lipids'],1,'Proteins contain sulfur; DNA does not.'],
+ ['Bacteria became radioactive when the phages had been grown on:',['Radioactive sulfur','Radioactive phosphorus','Radioactive nitrogen','Heavy nitrogen'],1,'³²P labels DNA, and DNA is what enters the bacteria.']]],
+s4:['Check yourself: DNA vs RNA, RNA world',[
+ ['RNA is labile and easily degraded mainly because of:',['Uracil','The 2′–OH group on ribose','Single strand','Phosphate groups'],1,'The 2′–OH on every nucleotide is reactive.'],
+ ['According to NCERT, DNA is preferred for ____ and RNA for ____ of genetic information.',['transmission, storage','storage, transmission','storage, storage','expression, storage'],1,'DNA is stable, so good for storage; RNA is better for transmission.'],
+ ['Which was the first genetic material?',['DNA','Protein','RNA','Lipid'],2,'RNA was the first genetic material; DNA evolved from it.'],
+ ['An example of a virus with RNA as its genetic material is:',['Bacteriophage lambda','Tobacco Mosaic Virus','φ×174','T2 phage'],1,'NCERT names TMV and QB bacteriophage.']]],
+s5:['Check yourself: replication',[
+ ['Meselson and Stahl separated heavy and light DNA using:',['Gel electrophoresis','CsCl density gradient centrifugation','Autoradiography','Chromatography'],1,'DNA of different densities separates in a CsCl gradient.'],
+ ['After 40 minutes in ¹⁴N medium, the DNA of E. coli is:',['All hybrid','All light','Equal hybrid and light','All heavy'],2,'Two generations: 2 hybrid and 2 light out of 4.'],
+ ['Average rate of polymerisation in E. coli is about:',['20 bp/s','200 bp/s','2000 bp/s','20,000 bp/s'],2,'NCERT: about 2000 bp per second. Dividing 4.6 × 10⁶ bp by 18 minutes gives about 4000, but two replication forks share the work, so each one does about 2000.'],
+ ['The discontinuously synthesised fragments are joined by:',['DNA polymerase','Helicase','DNA ligase','Primase'],2,'DNA ligase seals the fragments.'],
+ ['In recombinant DNA work, a vector is needed because it provides:',['Promoter','Origin of replication','Terminator','Histones'],1,'DNA polymerase needs an origin of replication, which the vector supplies.']]],
+s6:['Check yourself: transcription',[
+ ['RNA polymerase III transcribes:',['rRNAs 28S, 18S, 5.8S','hnRNA','tRNA, 5S rRNA and snRNAs','Only mRNA'],2,'Pol I → rRNA, Pol II → hnRNA, Pol III → tRNA, 5S rRNA, snRNA.'],
+ ['In capping, the nucleotide added to the 5′ end of hnRNA is:',['Adenylate','Methyl guanosine triphosphate','Uridine','Thymidine'],1,'Cap = methyl guanosine triphosphate at the 5′ end.'],
+ ['The factor that helps bacterial RNA polymerase start transcription is:',['ρ (rho)','σ (sigma)','Release factor','Repressor'],1,'σ initiates; ρ terminates.'],
+ ['The coding strand has polarity:',['3′→5′','5′→3′','Both','None'],1,'Coding strand is 5′→3′ and has the same sequence as RNA.'],
+ ['Polycistronic structural genes are found mostly in:',['Eukaryotes','Bacteria','Viruses only','Fungi'],1,'Polycistronic in prokaryotes; monocistronic mostly in eukaryotes.']]],
+s7:['Check yourself: genetic code',[
+ ['How many codons code for amino acids?',['64','61','20','3'],1,'64 total − 3 stop = 61.'],
+ ['Which is NOT a stop codon?',['UAA','UAG','UGA','AUG'],3,'AUG is the start codon (Met).'],
+ ['In sickle-cell anaemia, the amino acid change in beta-globin is:',['Valine → glutamate','Glutamate → valine','Lysine → valine','Glycine → alanine'],1,'A point mutation changes glutamate to valine.'],
+ ['Deleting three consecutive bases from a gene:',['Shifts the reading frame','Removes one codon; reading frame stays unchanged','Always stops translation','Has no effect at all'],1,'Multiples of three remove whole codons only.'],
+ ['UUU codes for phenylalanine from bacteria to humans. This shows the code is:',['Degenerate','Nearly universal','Ambiguous','Overlapping'],1,'Same meaning in almost all organisms = universal.']]],
+s8:['Check yourself: tRNA and translation',[
+ ['The actual 3D structure of tRNA looks like:',['Clover-leaf','Inverted L','Double helix','Circle'],1,'Clover-leaf is the secondary structure; the 3D shape is an inverted L.'],
+ ['In bacteria, the ribozyme that forms peptide bonds is:',['16S rRNA','5S rRNA','23S rRNA','tRNA'],2,'23S rRNA acts as the enzyme.'],
+ ['Untranslated regions (UTRs) are present:',['Only at 5′ end','Only at 3′ end','At both 5′ and 3′ ends','Inside the codons'],2,'UTRs lie before the start codon and after the stop codon.'],
+ ['Charging (aminoacylation) of tRNA requires:',['GTP','ATP','NADH','Light'],1,'Amino acids are activated in the presence of ATP.'],
+ ['Translation ends when:',['tRNA binds the stop codon','A release factor binds the stop codon','The ribosome reaches the 3′ end of mRNA','Methionine is added'],1,'There is no tRNA for stop codons; a release factor binds.']]],
+s9:['Check yourself: lac operon',[
+ ['The i gene of the lac operon codes for:',['β-galactosidase','Permease','Repressor','Transacetylase'],2,'i (inhibitor) gene → repressor.'],
+ ['Permease is coded by the:',['z gene','y gene','a gene','i gene'],1,'z → β-gal, y → permease, a → transacetylase.'],
+ ['Which can act as an inducer of the lac operon?',['Glucose','Galactose','Lactose','Sucrose'],2,'Lactose (or allolactose) is the inducer; glucose and galactose cannot induce.'],
+ ['Regulation of the lac operon by a repressor is called:',['Positive regulation','Negative regulation','Feedback inhibition','Translational control'],1,'Repressor-based control is negative regulation.']]],
+s10:['Check yourself: Human Genome Project',[
+ ['The HGP was completed in:',['1990','2000','2003','2006'],2,'Launched 1990, completed 2003 (chromosome 1 sequence finished in 2006).'],
+ ['Which chromosome has the most genes?',['Chromosome 1','Chromosome 21','X','Y'],0,'Chromosome 1 has 2968 genes; Y has the fewest, 231.'],
+ ['Less than ____ of the human genome codes for proteins.',['2%','20%','50%','99.9%'],0,'Less than 2% is coding.'],
+ ['The largest known human gene is:',['Insulin','Dystrophin','Beta-globin','Titin'],1,'Dystrophin, with 2.4 million bases.'],
+ ['Vectors used in HGP cloning were:',['Plasmids pBR322 only','BAC and YAC','Retroviruses','Ti plasmid'],1,'Bacterial and yeast artificial chromosomes.']]],
+s11:['Check yourself: DNA fingerprinting',[
+ ['VNTR belongs to which class of satellite DNA?',['Micro-satellite','Mini-satellite','Macro-satellite','Bulk DNA'],1,'NCERT: VNTR is a mini-satellite.'],
+ ['DNA fingerprinting was first developed by:',['Frederick Sanger','Alec Jeffreys','Kary Mullis','Har Gobind Khorana'],1,'Alec Jeffreys developed it using VNTR probes.'],
+ ['A variant is called a DNA polymorphism if its frequency in the population is greater than:',['0.1','0.01','0.5','0.001'],1,'More than one allele at a locus with frequency > 0.01.'],
+ ['The size of VNTRs varies from:',['1–2 bp','0.1–20 kb','100–200 kb','1–2 Mb'],1,'0.1 to 20 kb.'],
+ ['DNA fingerprints are identical only in:',['Siblings','Parent and child','Monozygotic twins','Dizygotic twins'],2,'Only identical (monozygotic) twins share the pattern.']]],
+pyqcuet:['CUET previous year questions',[
+ ["The process of copying genetic information from one strand of DNA into RNA is termed as: <small>(CUET 2025)</small>", ["Transcription", "Regulation", "Translation", "Replication"], 0, "Only one segment and one strand of DNA is copied."],
+ ["Which one of the following is not associated with the process of transcription in bacteria? <small>(CUET 2025)</small>", ["Rho factor", "Methyl guanosine triphosphate", "DNA dependent RNA polymerase", "Sigma factor"], 1, "It is the cap added to hnRNA in eukaryotes."],
+ ["If a double-stranded DNA has 15% of adenine, find out the percent of cytosine in the DNA. <small>(CUET 2025)</small>", ["85%", "35%", "15%", "30%"], 1, "A + T = 30%, so G + C = 70%. Half of that is C."],
+ ["Arrange the given steps of DNA fingerprinting in the sequence from initiation to end.<br>A. Digestion of DNA by restriction endonuclease<br>B. Isolation of DNA<br>C. Hybridisation using labelled VNTR probe<br>D. Transferring (blotting) of separated DNA fragments to synthetic membrane <small>(CUET 2024)</small>", ["B, A, D, C", "A, D, C, B", "A, B, C, D", "C, A, B, D"], 0, "Isolate, cut, separate, blot, then add the probe."],
+ ["Nucleosome is associated with ____ molecules of histones. <small>(CUET 2024)</small>", ["Four", "Two", "Eight", "Nine"], 2, "The unit of eight histones is the histone octamer."],
+ ["Select the observations drawn from the human genome project which are correct.<br>A. The human genome contains 3164.7 million bp.<br>B. The average gene consists of 3000 bases.<br>C. Total number of genes is estimated at 30,000.<br>D. The functions are unknown for over 50% of discovered genes.<br>E. Less than 2% of the genome codes for proteins. <small>(CUET 2024)</small>", ["A, B, C and D only", "B, D and E only", "A, B, C, D and E", "A, C and E only"], 2, "All five lines are in NCERT. (Two printed options were the same, so one is changed here.)"],
+ ["Who performed experiments on <i>Vicia faba</i> to prove that the DNA in chromosomes replicates semi-conservatively? <small>(CUET 2024)</small>", ["Stahl", "Matthew Meselson", "Hershey and Chase", "Taylor and colleagues"], 3, "They used radioactive thymidine in 1958. Meselson and Stahl used <i>E. coli</i>."],
+ ["In the Hershey and Chase experiment, some viruses grew on medium that contained: <small>(CUET 2024)</small>", ["<sup>32</sup>S, <sup>36</sup>P", "<sup>34</sup>S, <sup>36</sup>P", "<sup>36</sup>S, <sup>34</sup>P", "<sup>35</sup>S, <sup>32</sup>P"], 3, "One batch had radioactive sulphur for protein and the other had radioactive phosphorus for DNA."],
+ ["Nucleosome is: <small>(CUET 2024)</small>", ["Positively charged DNA wrapped around positively charged histone octamer", "Negatively charged DNA wrapped around positively charged histone octamer", "Negatively charged DNA wrapped around negatively charged histone octamer", "Positively charged DNA wrapped around negatively charged histone octamer"], 1, "Phosphates make DNA negative. Lysine and arginine make histones positive."],
+ ["'Transforming principle' was given by: <small>(CUET 2024)</small>", ["Maclyn McCarty", "Frederick Griffith", "Alfred Hershey", "Watson and Crick"], 1, "He saw R strain bacteria change into S strain in 1928."],
+ ["Select the incorrect statement: <small>(CUET 2024)</small>", ["Less than 2 percent of the genome codes for proteins.", "The functions of over 50 percent of discovered genes are unknown.", "Chromosome 1 has the most genes and chromosome Y has the fewest.", "Chromosome 21 has the most genes and chromosome Y has the fewest."], 3, "Chromosome 1 has 2968 genes and Y has 231."],
+ ["Match the genes of the lac operon with the proteins they code for.<br>A. i &nbsp; B. a &nbsp; C. y &nbsp; D. z<br>I. Permease &nbsp; II. β-galactosidase &nbsp; III. Transacetylase &nbsp; IV. Repressor <small>(CUET 2024)</small>", ["A-III, B-IV, C-I, D-II", "A-II, B-III, C-IV, D-I", "A-IV, B-II, C-III, D-I", "A-IV, B-III, C-I, D-II"], 3, "z, y, a give β-galactosidase, permease and transacetylase in that order."],
+ ["Amino acid is attached to which site of tRNA? <small>(CUET 2024)</small>", ["D-loop", "5′ end", "Anticodon loop", "3′ end"], 3, "The amino acid acceptor end is at 3′."],
+ ["Given below is the DNA coding sequence. Its complementary strand would read as:<br>5′ - GTATTACG - 3′ <small>(CUET 2024)</small>", ["5′ - CUTUUTGC - 3′", "3′ - CUTUUTGC - 5′", "5′ - CTUTTUGC - 3′", "3′ - CATAATGC - 5′"], 3, "A pairs with T, G with C, and the new strand runs the opposite way. U is never in DNA."],
+ ["The size of VNTR varies from: <small>(CUET 2024)</small>", ["0.2 to 15 kb", "0.1 to 20 kb", "0.2 to 10 kb", "0.1 to 10 kb"], 1, "VNTR means variable number of tandem repeats."],
+ ["Mature mRNA is a fully processed ____. <small>(CUET 2023)</small>", ["hnRNA", "28S rRNA", "5S rRNA", "snRNA"], 0, "hnRNA is spliced, capped and tailed."],
+ ["In which process is an unusual nucleotide (methyl guanosine triphosphate) added to the 5′ end of hnRNA? <small>(CUET 2023)</small>", ["Tailing", "Transcription factor", "Splicing", "Capping"], 3, "Tailing adds adenylate residues at the 3′ end."],
+ ["Identify the statements which do not hold true for deoxyribose nucleic acid.<br>A. Only purine bases are present in DNA.<br>B. Deoxyribose sugar is present.<br>C. A nitrogenous base is linked to the 1′C pentose sugar through N-glycosidic linkage.<br>D. Phosphate group is linked to OH of 4′C of a nucleotide. <small>(CUET 2023)</small>", ["B and C only", "A and D only", "A and B only", "C and D only"], 1, "DNA has purines and pyrimidines, and the phosphate is on the 5′C."],
+ ["The backbone of a polynucleotide chain is formed by: <small>(CUET 2023)</small>", ["Sugar and nitrogenous base", "Sugar, nitrogenous base and phosphates", "Nitrogenous base and phosphates", "Sugar and phosphates"], 3, "The bases point inwards."],
+ ["Match the lists.<br>A. Transforming principle &nbsp; B. Replication of DNA &nbsp; C. Lac operon concept &nbsp; D. DNA fingerprinting<br>I. Jacob and Monod &nbsp; II. Frederick Griffith &nbsp; III. Alec Jeffreys &nbsp; IV. Watson and Crick <small>(CUET 2023)</small>", ["A-IV, B-II, C-III, D-I", "A-II, B-IV, C-I, D-III", "A-II, B-III, C-IV, D-I", "A-I, B-III, C-II, D-IV"], 1, ""],
+ ["Arrange the events of Meselson and Stahl's experiment in order:<br>A. DNA extracted twenty minutes after the transfer from <sup>15</sup>N to <sup>14</sup>N medium had a hybrid density<br>B. <i>E. coli</i> with heavy DNA were transferred into a medium with <sup>14</sup>NH<sub>4</sub>Cl<br>C. <i>E. coli</i> were grown in a medium containing <sup>15</sup>NH<sub>4</sub>Cl<br>D. DNA extracted after forty minutes had equal amounts of hybrid DNA and light DNA <small>(CUET 2023)</small>", ["C, B, A, D", "B, A, D, C", "D, C, A, B", "A, B, C, D"], 0, ""],
+ ["Match the lists.<br>A. DNA ligase &nbsp; B. RNA polymerase II &nbsp; C. RNA polymerase III &nbsp; D. RNA polymerase I<br>I. snRNAs &nbsp; II. Discontinuous synthesis &nbsp; III. 28S rRNA &nbsp; IV. hnRNA <small>(CUET 2023)</small>", ["A-II, B-I, C-IV, D-III", "A-II, B-IV, C-I, D-III", "A-I, B-II, C-IV, D-III", "A-III, B-IV, C-I, D-II"], 1, ""],
+ ["Arrange the steps of the Hershey and Chase experiment, which proved that DNA is the genetic material:<br>A. Blending the cells<br>B. Centrifugation of the cells<br>C. Growing some bacteriophages on a medium with radioactive phosphorus and others on radioactive sulphur<br>D. Cells were infected with the virus<br>E. Observation and inference <small>(CUET 2023)</small>", ["D, B, C, E, A", "C, D, A, B, E", "B, C, A, E, D", "A, D, B, C, E"], 1, "Infection, blending, centrifugation: that is the order to remember."],
+ ["Identify the statements which are true for both RNA and DNA:<br>A. Two nucleotides are linked through a 3′-5′ phosphodiester linkage<br>B. Nitrogenous bases are linked to the sugar moiety<br>C. An additional -OH is present at the 2′ position in the sugar<br>D. 5-methyl uracil is present <small>(CUET 2023)</small>", ["A, B and C only", "A and B only", "A, B and D only", "B and C only"], 1, "C is true only for RNA. 5-methyl uracil is thymine, found in DNA."],
+ ["Arrange the steps of Frederick Griffith's experiment in order:<br>A. When R-strain was injected into mice, the mice remained alive<br>B. When heat-killed S-strain was injected into mice, the mice remained alive<br>C. <i>Streptococcus pneumoniae</i> bacteria were grown on a culture plate to produce the S and R strain colonies<br>D. When S-strain was injected into mice, the mice died<br>E. When heat-killed S-strain + live R-strain was injected into mice, the mice died <small>(CUET 2023)</small>", ["A, D, B, C, E", "D, B, C, E, A", "C, A, E, B, D", "C, D, A, B, E"], 3, ""],
+ ["With reference to processing of hnRNA, which of the following statements is/are incorrect?<br>A. Introns are removed and exons are joined by splicing.<br>B. Capping and tailing occur at the 5′ end and 3′ end respectively.<br>C. Addition of 200-300 adenylate residues means capping.<br>D. Addition of guanosine triphosphate takes place at the 5′ end.<br>E. Processing takes place in the nucleus and converts hnRNA into functional RNA. <small>(CUET 2022)</small>", ["B and D only", "B only", "C only", "B and C only"], 2, "Adding adenylate residues is tailing."],
+ ["Match the lists.<br>A. Alec Jeffreys &nbsp; B. Francois Jacob and Jacques Monod &nbsp; C. Marshall Nirenberg &nbsp; D. Meselson and Stahl<br>I. Lac operon &nbsp; II. Deciphering of genetic code &nbsp; III. Semiconservative replication of DNA &nbsp; IV. DNA fingerprinting <small>(CUET 2022)</small>", ["A-IV, B-II, C-III, D-I", "A-IV, B-I, C-II, D-III", "A-II, B-III, C-I, D-IV", "A-I, B-III, C-IV, D-II"], 1, "Jeffreys first made DNA fingerprints, using a VNTR probe."],
+ ["One of the following is not a characteristic of genetic material. Identify it. <small>(CUET 2022)</small>", ["Genetic material should be able to generate its replica.", "It should be able to express itself in the form of Mendelian characters.", "It should not provide the scope for mutations.", "Genetic material should be stable chemically and structurally."], 2, "It should allow slow changes, because evolution needs them."],
+ ["Adenine pairs with thymine through how many hydrogen bonds? <small>(CUET 2022)</small>", ["3", "2", "5", "4"], 1, "Guanine and cytosine have three."],
+ ["In <i>E. coli</i>, the main enzyme that catalyses the polymerisation of deoxynucleotides is: <small>(CUET 2022)</small>", ["RNA-dependent RNA polymerase", "DNA-dependent DNA polymerase", "RNA-dependent DNA polymerase", "DNA-dependent RNA polymerase"], 1, "It copies DNA from a DNA template."],
+ ["What happened when heat-killed S cells along with live R cells were injected into mice in Griffith's experiment? <small>(CUET 2022)</small>", ["Mice died and showed live S cells in the blood", "Mice died and showed live R cells in the blood", "Mice survived and showed live R cells in the blood", "Mice survived and showed live S cells in the blood"], 0, "The R cells had been transformed."]]],
+neet:['NEET / AIPMT previous year questions',[
+ ['The equivalent of a structural gene is: <small>(NEET 2016)</small>',['Muton','Cistron','Operon','Recon'],1,'A cistron is a segment of DNA coding for a polypeptide, i.e. a structural gene.'],
+ ['Taylor conducted experiments to prove the semiconservative mode of chromosome replication on: <small>(NEET 2016)</small>',['Vinca rosea','Vicia faba','Drosophila melanogaster','E. coli'],1,'Taylor and colleagues used Vicia faba with radioactive thymidine.'],
+ ['Which of the following is required as inducer(s) for the expression of the lac operon? <small>(NEET 2016)</small>',['Glucose','Galactose','Lactose','Lactose and galactose'],2,'Lactose is the inducer; galactose cannot induce.'],
+ ['The final proof that DNA is the genetic material came from the experiments of: <small>(NEET 2017)</small>',['Griffith','Hershey and Chase','Avery, MacLeod and McCarty','Har Gobind Khorana'],1,'Hershey and Chase (1952) gave unequivocal proof.'],
+ ['There are 999 bases in an RNA that codes for a protein of 333 amino acids. If the base at position 901 is deleted, how many codons will be altered? <small>(NEET 2017)</small>',['1','11','33','333'],2,'Base 901 is in codon 301. From codon 301 to 333 the frame shifts: 333 − 301 + 1 = 33 codons.'],
+ ['Spliceosomes are not found in cells of: <small>(NEET 2017)</small>',['Plants','Fungi','Animals','Bacteria'],3,'Bacterial genes are not split, so no splicing machinery is needed.'],
+ ['The association of histone H1 with a nucleosome indicates that: <small>(NEET 2017)</small>',['Transcription is occurring','DNA replication is occurring','The DNA is condensed into a chromatin fibre','The DNA double helix is exposed'],2,'H1 is a linker histone; its binding marks packing of nucleosomes into the chromatin fibre.'],
+ ['Which of the following RNAs should be most abundant in an animal cell? <small>(NEET 2017)</small>',['tRNA','mRNA','miRNA','rRNA'],3,'rRNA forms ribosomes and makes up most of the cell\'s RNA.'],
+ ['AGGTATCGCAT is a sequence from the coding strand of a gene. The transcribed mRNA will be: <small>(NEET 2018)</small>',['UCCAUAGCGUA','ACCUAUGCGAU','UGGTUTCGCAT','AGGUAUCGCAU'],3,'mRNA = coding strand with T replaced by U.'],
+ ['The experimental proof for semiconservative replication of DNA was first shown in a: <small>(NEET 2018)</small>',['Plant','Bacterium','Fungus','Virus'],1,'Meselson and Stahl used the bacterium E. coli.'],
+ ['Many ribosomes may associate with a single mRNA to make many copies of a polypeptide at once. Such strings of ribosomes are called: <small>(NEET 2018)</small>',['Plastidome','Polyhedral bodies','Polysome','Nucleosome'],2,'A string of ribosomes on one mRNA is a polysome (polyribosome).'],
+ ['Purines found both in DNA and RNA are: <small>(NEET 2019)</small>',['Adenine and thymine','Adenine and guanine','Guanine and cytosine','Cytosine and thymine'],1,'A and G are purines in both.'],
+ ['In which case will there be no change in the reading frame of 5′-AACAGCGGUGCUAUU-3′? <small>(NEET 2019)</small>',['Insertion of A and G at 4th and 5th positions','Deletion of GGU from 7th, 8th and 9th positions','Insertion of G at 5th position','Deletion of 2nd and 3rd bases'],1,'Deleting three bases removes one whole codon; the frame after it is unchanged.'],
+ ['Name the enzyme that facilitates opening of the DNA helix during transcription. <small>(NEET 2020)</small>',['DNA helicase','DNA polymerase','RNA polymerase','DNA ligase'],2,'NCERT: RNA polymerase "also facilitates opening of the helix".'],
+ ['If the distance between two consecutive base pairs is 0.34 nm and a mammalian cell has 6.6 × 10⁹ bp, the length of its DNA is about: <small>(NEET 2020)</small>',['2.0 m','2.5 m','2.2 m','2.7 m'],2,'6.6 × 10⁹ × 0.34 × 10⁻⁹ m ≈ 2.2 m.'],
+ ['Which of the following RNAs is not required for protein synthesis? <small>(NEET 2021)</small>',['mRNA','tRNA','rRNA','siRNA'],3,'mRNA, tRNA and rRNA are all needed; siRNA is involved in gene silencing.'],
+ ['Identify the correct statement: <small>(NEET 2021)</small>',['In capping, methyl guanosine triphosphate is added to the 3′ end of hnRNA','RNA polymerase binds with the ρ factor to terminate transcription in bacteria','The coding strand is copied to an mRNA','Split gene arrangement is characteristic of prokaryotes'],1,'Cap goes to 5′, template (not coding) strand is copied, and split genes are eukaryotic.'],
+ ['Which is the correct product of DNA-dependent RNA polymerase on the template 3′-TACATGGCAAATATCCATTCA-5′? <small>(NEET 2023)</small>',['5′-AUGUACCGUUUAUAGGUAAGU-3′','5′-ATGTACCGTTTATAGGTAAGT-3′','5′-AUGUAAAGUUUAUAGGUAAGU-3′','5′-UACAUGGCAAAUAUCCAUUCA-3′'],0,'RNA is complementary to the template with U in place of T, written 5′→3′.'],
+ ['Satellite DNA is important because it: <small>(AIPMT 2015)</small>',['Codes for proteins needed in cell cycle','Shows high polymorphism in a population and the same polymorphism in an individual, which is heritable','Codes for enzymes for DNA replication','Helps in chromosome condensation'],1,'This property makes it the basis of DNA fingerprinting and paternity tests.'],
+ ['Which one of the following is not a part of a transcription unit in DNA? <small>(AIPMT 2012)</small>',['A promoter','The structural gene','The inducer','A terminator'],2,'A transcription unit = promoter + structural gene + terminator.']]],
+cuet:['Whole chapter practice',[
+ ['Match: (A) Griffith (B) Meselson & Stahl (C) Jacob & Monod (D) Khorana — with (I) lac operon (II) semiconservative replication (III) transforming principle (IV) chemical synthesis of RNA with defined bases',['A-III, B-II, C-I, D-IV','A-II, B-III, C-IV, D-I','A-III, B-I, C-II, D-IV','A-IV, B-II, C-I, D-III'],0,'Griffith → transforming principle; Meselson & Stahl → semiconservative; Jacob & Monod → lac operon; Khorana → RNA synthesis.'],
+ ['Arrange the DNA fingerprinting steps in order: (A) Electrophoresis (B) Isolation of DNA (C) Hybridisation with VNTR probe (D) Digestion by restriction endonuclease (E) Blotting',['B, D, A, E, C','B, A, D, C, E','D, B, A, E, C','B, D, E, A, C'],0,'Isolation → digestion → electrophoresis → blotting → hybridisation → autoradiography.'],
+ ['Assertion (A): DNA is a better genetic material than RNA. Reason (R): The 2′–OH group in RNA makes it reactive and labile.',['Both A and R true, R explains A','Both true, R does not explain A','A true, R false','A false, R true'],0,'Stability is the key criterion and the 2′–OH is why RNA is less stable.'],
+ ['A double-stranded DNA has 18% adenine. The percentage of cytosine is:',['18%','32%','36%','64%'],1,'A = T = 18% → 36%. G + C = 64% → C = 32%.'],
+ ['hnRNA is transcribed by:',['RNA polymerase I','RNA polymerase II','RNA polymerase III','Primase'],1,'Pol II makes hnRNA, the precursor of mRNA.'],
+ ['Which statement about the lac operon is correct?',['The repressor is made only when lactose is present','The repressor is made constitutively by the i gene','Glucose acts as the inducer','The z gene codes for permease'],1,'The i gene makes the repressor all the time.'],
+ ['Assertion (A): Transcription and translation can be coupled in bacteria. Reason (R): Bacterial mRNA needs no processing and there is no nuclear separation.',['Both A and R true, R explains A','Both true, R does not explain A','A true, R false','A false, R true'],0,'NCERT gives exactly this reason.'],
+ ['How many nucleosomes are theoretically present in a mammalian cell with 6.6 × 10⁹ bp?',['3.3 × 10⁷','6.6 × 10⁷','3.3 × 10⁹','1.3 × 10⁶'],0,'6.6 × 10⁹ ÷ 200 = 3.3 × 10⁷.']]]
+};
+document.querySelectorAll('.qz').forEach(box=>{
+ const [title,qs]=Q[box.dataset.set];
+ box.innerHTML=`<h4>${title}</h4>`+qs.map((q,i)=>`<div class="q">${i+1}. ${q[0]}</div><div class="opts" data-q="${i}">${q[1].map((o,j)=>`<button data-j="${j}">${'abcd'[j]}) ${o}</button>`).join('')}</div><div class="ex"></div>`).join('');
+ box.addEventListener('click',e=>{
+  const b=e.target.closest('.opts button'); if(!b)return;
+  const grp=b.parentElement, q=qs[+grp.dataset.q], j=+b.dataset.j, ex=grp.nextElementSibling;
+  grp.querySelectorAll('button').forEach(x=>x.classList.remove('r','w'));
+  const ok=j===q[2]; b.classList.add(ok?'r':'w');
+  ex.innerHTML=ok?`<b style="color:var(--A)">Right.</b> ${q[3]}`:`<b style="color:var(--T)">Wrong.</b> Try again, or see: the answer is (${'abcd'[q[2]]}). ${q[3]}`;
+  ex.classList.add('s');
+ });
+});
+
+/* ---------- Penguins ---------- */
+{
+ const wrap=$('#pens'), btn=$('#penbtn'); let ac=null;
+ const svg=`<svg viewBox="0 0 40 48"><ellipse cx="20" cy="28" rx="14" ry="17" fill="#22223a"/><ellipse cx="20" cy="31" rx="9" ry="13" fill="#fff"/><circle cx="20" cy="12" r="10" fill="#22223a"/><ellipse cx="20" cy="14" rx="6.5" ry="6" fill="#fff"/><circle cx="17.5" cy="12" r="1.6" fill="#22223a"/><circle cx="22.5" cy="12" r="1.6" fill="#22223a"/><path d="M18 15.5 L22 15.5 L20 18z" fill="#f0a020"/><ellipse cx="7" cy="28" rx="3" ry="8" fill="#22223a" transform="rotate(15 7 28)"/><ellipse cx="33" cy="28" rx="3" ry="8" fill="#22223a" transform="rotate(-15 33 28)"/><ellipse cx="15" cy="46" rx="5" ry="2.2" fill="#f0a020"/><ellipse cx="25" cy="46" rx="5" ry="2.2" fill="#f0a020"/><circle cx="14" cy="15" r="1.8" fill="#f9a8c0" opacity=".8"/><circle cx="26" cy="15" r="1.8" fill="#f9a8c0" opacity=".8"/></svg>`;
+ const words=['squeak!','eep!','pip!','A pairs with T!','G≡C!'];
+ const bull=`<svg viewBox="0 0 48 44"><path d="M6 10 Q2 2 10 4 L13 10z" fill="#f3e6c8"/><path d="M42 10 Q46 2 38 4 L35 10z" fill="#f3e6c8"/><ellipse cx="24" cy="30" rx="15" ry="11" fill="#8a5a3b"/><rect x="12" y="34" width="5" height="9" rx="2" fill="#6b4329"/><rect x="31" y="34" width="5" height="9" rx="2" fill="#6b4329"/><ellipse cx="24" cy="15" rx="12" ry="10" fill="#8a5a3b"/><ellipse cx="11" cy="13" rx="4" ry="2.5" fill="#6b4329"/><ellipse cx="37" cy="13" rx="4" ry="2.5" fill="#6b4329"/><path d="M19 6 q5 -4 10 0 q-5 3 -10 0z" fill="#6b4329"/><circle cx="19.5" cy="13" r="1.8" fill="#1d1b3a"/><circle cx="28.5" cy="13" r="1.8" fill="#1d1b3a"/><ellipse cx="24" cy="21" rx="7" ry="5" fill="#f1b8a8"/><circle cx="21.5" cy="21" r="1.1" fill="#7a3b33"/><circle cx="26.5" cy="21" r="1.1" fill="#7a3b33"/><circle cx="24" cy="26" r="2.6" fill="none" stroke="#f0a020" stroke-width="1.4"/><circle cx="15" cy="17" r="1.8" fill="#f9a8c0" opacity=".7"/><circle cx="33" cy="17" r="1.8" fill="#f9a8c0" opacity=".7"/></svg>`;
+ const kinds=[['p',10],['b',25],['p',42],['b',60],['p',78]];
+ const pens=kinds.map(([k,x])=>{const d=document.createElement('div');d.className='peng'+(k==='b'?' bull':'');d.dataset.k=k;d.innerHTML=(k==='b'?bull:svg)+'<span class="bub"></span>';d.style.left=x+'%';d.setAttribute('role','button');d.setAttribute('aria-label',k==='b'?'Bull':'Penguin');wrap.appendChild(d);return d});
+ const moos=['moo!','mooo~','Moo-lecular!','A=T, G≡C, moo'];
+ function moo(){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;
+   o.type='sawtooth';o.frequency.setValueAtTime(150,t);o.frequency.linearRampToValueAtTime(175,t+.15);o.frequency.exponentialRampToValueAtTime(110,t+.7);
+   f.type='lowpass';f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(900,t+.2);f.frequency.linearRampToValueAtTime(400,t+.7);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.08);g.gain.setValueAtTime(.3,t+.5);g.gain.exponentialRampToValueAtTime(.0001,t+.8);
+   o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.85)}catch(e){}
+ }
+ function wander(p){
+  const cur=parseFloat(p.style.left)||10, nx=Math.max(2,Math.min(90,cur+(Math.random()*40-20)));
+  p.classList.toggle('flip',nx<cur); p.classList.add('walk'); p.style.left=nx+'%';
+  setTimeout(()=>p.classList.remove('walk'),3500);
+ }
+ if(!RM) pens.forEach((p,i)=>{setTimeout(()=>{wander(p);setInterval(()=>wander(p),6000+i*1300)},i*900)});
+ let hidden=false; try{hidden=localStorage.getItem('penguinsHidden')==='1'}catch(e){}
+ function apply(){wrap.style.display=hidden?'none':'';btn.textContent=hidden?'Show animals':'Hide animals';btn.setAttribute('aria-pressed',hidden)}
+ btn.addEventListener('click',()=>{hidden=!hidden;try{localStorage.setItem('penguinsHidden',hidden?'1':'0')}catch(e){}apply()});
+ apply();
+}
+}
+</script>
+<script src="my-score.js?v=2"></script>
+<link rel="stylesheet" href="same-format.css?v=11">
+<script src="same-format.js?v=26"></script>
+<!--figjs--><script src="art.js?v=5"></script><script src="figures.js?v=3"></script><script src="molecular-basis-of-inheritance.figures.js?v=4"></script><!--/figjs--><script src="keep.js?v=8"></script>
+</body>
+</html>

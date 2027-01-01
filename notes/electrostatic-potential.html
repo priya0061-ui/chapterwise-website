@@ -1,0 +1,1174 @@
+<!doctype html><html lang="en"><head>
+<script src="modes.js?v=37"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Electrostatic Potential and Capacitance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..600&family=Nunito:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1327);--ink:light-dark(#14213d,#e9edff);--soft:light-dark(#56628a,#a8b2d8);--line:light-dark(#e2e6f3,#2a3358);--card:light-dark(#f5f7ff,#161d39);--blue:light-dark(#2457e6,#7ea4ff);--amber:light-dark(#c26a05,#fbbf24);--green:light-dark(#0b8a5f,#4ade80);--violet:light-dark(#7c3aed,#b79aff);--pink:light-dark(#d02670,#f478b4);--teal:light-dark(#0e7490,#5eead4);--mark:light-dark(#fff1a1,#5b4a00);--ok:light-dark(#0b8a5f,#4ade80);--bad:light-dark(#d4213d,#ff7a8c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);color:var(--c,var(--ink));margin-bottom:10px}
+h3{font-size:20px;margin:18px 0 6px}
+p{margin:0 0 12px}
+mark{background:var(--mark);color:inherit;padding:0 3px;border-radius:3px}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:#17205c;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem);padding-bottom:0}
+.hero h1{font-size:clamp(34px,5vw,54px);max-width:16ch}
+.hero p{color:#c9d3ff;max-width:60ch;margin-top:10px}
+.hero p.key{font-size:14px;margin:0 0 12px}
+.prac{margin-top:26px;border-top:2px dashed color-mix(in srgb,var(--c,var(--blue)) 40%,var(--line));padding-top:18px}
+.prac h3{margin:0 0 4px;color:var(--c,var(--ink))}
+.prac .sub{font-size:14px;color:var(--soft);margin:0 0 12px}
+.q .tag.py{background:var(--ink)}
+.qfig{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;margin:0 0 10px}
+.qfig svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.scene{display:block;width:100%;height:250px;margin-top:14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{font-weight:800;font-size:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+.toc a:hover{border-color:var(--blue)}
+section{border-top:1px solid var(--line)}
+.two{display:grid;gap:clamp(18px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.two{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}.side{position:sticky;top:16px}}
+.f{font-size:clamp(19px,2.2vw,23px);font-weight:800;background:color-mix(in srgb,var(--c,var(--blue)) 11%,var(--bg));padding:12px 16px;border-radius:12px;margin:10px 0 14px;overflow-x:auto}
+.f small{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+.pill{display:inline-block;font-size:12.5px;font-weight:800;color:var(--bg);background:var(--c,var(--blue));padding:1px 9px;border-radius:99px;vertical-align:2px;margin-left:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.box b.t{display:block;font-family:Fredoka;font-size:18px;color:var(--c,var(--blue))}
+.der{border-left:4px solid var(--c,var(--blue));background:color-mix(in srgb,var(--c,var(--blue)) 5%,var(--bg));border-radius:0 12px 12px 0;padding:10px 16px 2px;margin:12px 0}
+.der>b{font-family:Fredoka;font-size:17px;color:var(--c,var(--blue))}
+.der ol{padding-left:22px;margin:4px 0 10px}
+.exm{border:1.5px dashed color-mix(in srgb,var(--c,var(--blue)) 55%,var(--line));border-radius:14px;padding:12px 16px;margin:12px 0}
+.exm>b{font-family:Fredoka;font-size:17px;color:var(--c,var(--blue))}
+.exm .sol{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+ul,ol{padding-left:22px;margin:6px 0 12px}
+li{margin:4px 0}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{font-size:14px;color:var(--soft);margin:8px 2px}
+.say{font:800 14px Nunito;border:0;border-radius:99px;padding:8px 14px;background:var(--c,var(--blue));color:var(--bg);cursor:pointer;min-height:40px}
+.say.on{background:var(--ink)}
+.hero .say{background:#ffd84d;color:#17205c}
+.gal{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:20px}
+.gal .fig{margin:0;display:flex;flex-direction:column}
+.gal .fig h3{margin:2px 2px 8px;font-size:18px}
+.gal .fig .cap{flex:1}
+.gal .say{align-self:flex-start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fredoka;font-size:16px}
+svg text{font-family:Nunito,sans-serif;font-weight:800}
+.lab{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ctl label{display:flex;justify-content:space-between;font-weight:800;margin-top:12px}
+.ctl input[type=range]{width:100%;accent-color:var(--green);height:32px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin-top:14px}
+.readout div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.readout b{display:block;font-size:13px;color:var(--soft)}
+.readout span{font-weight:800;font-size:17px;white-space:nowrap}
+.btn{font:800 15px Nunito;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;min-height:42px}
+.btn.act{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.5;cursor:default}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.qs{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.qs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.q .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--soft);margin-bottom:6px}
+.q .tag{color:var(--bg);background:var(--c);padding:1px 9px;border-radius:99px}
+.q p{font-weight:700}
+.opts{display:grid;gap:7px}
+.opts button{font:600 15.5px Nunito;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer;min-height:44px}
+.opts button:hover{border-color:var(--c)}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.ex{margin-top:10px;font-size:15px;border-top:1px dashed var(--line);padding-top:8px}
+.ex b{color:var(--ok)}
+.ex b.n{color:var(--bad)}
+footer{padding-bottom:100px;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.pen svg{animation:none}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 5px}}
+@media(max-width:600px){#scorebox{grid-template-columns:minmax(0,1fr)!important}}
+.steps{margin:10px 0 14px;display:grid;gap:8px}
+.st{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:color-mix(in srgb,var(--c,var(--blue)) 5%,var(--bg));border-radius:12px;padding:10px 12px}
+.st .sn{width:26px;height:26px;border-radius:50%;background:var(--c,var(--blue));color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.st p{margin:2px 0 4px}
+.eqn{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+
+/* formulas stand out, and drawings do not fill a whole laptop screen */
+html.cc.cc .cc-stack .f{font-size:21px;line-height:1.5}html.cc.cc .cc-stack .f small{font-size:15px}html.cc .cc-stack .fig svg{max-height:300px}html.cc .cc-art .scene{display:block;width:100%;height:auto;max-height:260px}
+/* steps are one quiet numbered list, not a box for each step */
+html.cc.cc .cc-stack .steps{gap:2px;margin:6px 0 12px}html.cc.cc .cc-stack .st{background:none;border:0;padding:5px 0}html.cc.cc .cc-stack .st .sn{background:none;color:var(--c);font-size:17px;width:auto;height:auto;justify-content:flex-end}html.cc.cc .cc-stack .st p{margin:0}html.cc.cc .cc-stack .st .eqn{margin-top:2px}
+html.cc.cc:not(.lt) .cc-stack h3 .pill{background:#ffe3a0;color:#1b1a38;padding:2px 10px}
+/* γ must not become Γ in a table heading */
+html.cc.cc .cc-stack th{text-transform:none}
+/* tables fit a phone without sliding sideways */
+@media(max-width:480px){html.cc.cc.cc .cc-stack .scroll :is(td,th){padding-left:6px;padding-right:4px;font-size:13.5px;letter-spacing:0;min-width:0}}
+</style></head><body>
+<!-- Made by notes-tools/physics/physics_page.py from electrostatic_potential.py -->
+<header class="band hero"><div class="wrap"><h1>Electrostatic Potential and Capacitance</h1><p>Electrostatic Potential and Capacitance</p><button class="say" data-n="n1">Listen to this picture</button></div>
+<svg class="scene" viewBox="700 0 400 250" preserveAspectRatio="xMidYMid slice" aria-label="A positive charge with equipotential rings and radial field lines">
+    <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd84d" stop-opacity=".9"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient></defs>
+    <g id="rays" stroke="#ffd84d" stroke-opacity=".35" stroke-width="2"></g>
+    <g fill="none" stroke="#7ea4ff">
+      <circle cx="900" cy="125" r="36" stroke-opacity=".95" stroke-width="3"/>
+      <circle cx="900" cy="125" r="62" stroke-opacity=".8" stroke-width="2.5"/>
+      <circle cx="900" cy="125" r="88" stroke-opacity=".55" stroke-width="2"/>
+      <circle cx="900" cy="125" r="112" stroke-opacity=".35" stroke-width="2"/>
+    </g>
+    <circle cx="900" cy="125" r="34" fill="url(#glow)"/>
+    <circle cx="900" cy="125" r="17" fill="#ff5d8f"/>
+    <text x="900" y="132" text-anchor="middle" fill="#fff" font-size="22">+</text>
+    <circle r="8" fill="#ffd84d"><animateMotion dur="9s" repeatCount="indefinite" path="M962,125 A62,62 0 1,1 961.99,124"/></circle>
+  </svg><p class="key"><span style="color:#7ea4ff">●</span> Blue rings: equipotential surfaces &nbsp; <span style="color:#ffd84d">●</span> Yellow lines: field lines &nbsp; <span style="color:#ffd84d">●</span> The small charge circles a ring with no work done</p></header>
+<nav class="band"><div class="wrap toc"><a href="#pot">Potential</a><a href="#point">Point charge</a><a href="#dip">Dipole</a><a href="#many">Many charges</a><a href="#shell">Shell</a><a href="#ev">E and V</a><a href="#eq">Equipotentials</a><a href="#sys">PE of charges</a><a href="#ext">External field</a><a href="#cond">Conductors</a><a href="#diel">Dielectrics</a><a href="#cap">Capacitors</a><a href="#comb">Combinations</a><a href="#energy">Energy</a><a href="#share">Sharing charge</a><a href="#insert">Battery on/off</a><a href="#gr">Graphs</a><a href="#lab">Capacitor lab</a><a href="#sheet">Formula sheet</a><a href="#pyqcuet">★ CUET PYQs</a><a href="#pyqneet">★ NEET PYQs</a></div></nav>
+<section id="pot" class="band" style="--c:var(--blue)"><div class="wrap two">
+  <div>
+    <h2>1. Potential energy and potential</h2>
+    <h3>Potential energy (U)</h3>
+    <p>Bring a charge slowly (without speeding it up) from very far away, "infinity", to a point P. The work you do against the electric force is stored as <b>potential energy</b>. We take <b>U = 0 at infinity</b>, because there the charges don't affect each other.</p>
+    <ul>
+      <li><b>U positive:</b> you had to push, so the charges repel.</li>
+      <li><b>U negative:</b> the charges attract; you'd need energy to pull them apart.</li>
+      <li>The electric force is a <mark>conservative force</mark>, like gravity: the work from A to B depends <mark>only on A and B</mark>, not on the path. Around a closed loop the work is zero.</li>
+      <li>Only <b>differences</b> in U matter: work from A to B = U<sub>B</sub> − U<sub>A</sub>.</li>
+      <li>The zero is our choice. Call any other point zero and every V shifts by the same amount, so only the <b>potential difference</b> between two points has real meaning.</li>
+    </ul>
+    <h3>Potential (V)</h3>
+    <p>The work depends on how big the charge is. To get a number that belongs only to the <i>place</i>, divide by the charge:</p>
+    <div class="f">V = W / q<small>Potential = work done per unit positive charge in bringing it from infinity to that point.</small></div>
+    <ul>
+      <li>Unit: <b>volt</b>, 1 V = 1 J/C. Potential is a <mark>scalar</mark>.</li>
+      <li>A charge q at a point of potential V has energy <mark>U = qV</mark>.</li>
+      <li>Work to move q from A to B: <mark>W = q(V<sub>B</sub> − V<sub>A</sub>)</mark>, whatever the path.</li>
+      <li>Dimensions: [V] = [work]/[charge] = [M L² T⁻²]/[A T] = <b>[M L² T⁻³ A⁻¹]</b>. <span class="pill">Often asked</span></li>
+      <li><b>Electron volt:</b> the energy an electron gains through 1 V. <mark>1 eV = 1.6 × 10⁻¹⁹ J</mark>.</li>
+    </ul>
+  </div>
+  <div class="side">
+    <div class="exm"><b>Example</b>
+      <p>Point A is at 20 V and point B at 50 V. Find the work to move a 4 µC charge from A to B.</p>
+      <div class="sol">W = q(V<sub>B</sub> − V<sub>A</sub>) = 4 × 10⁻⁶ × 30 = <b>1.2 × 10⁻⁴ J</b>.</div>
+    </div>
+    <div class="exm"><b>Example</b>
+      <p>An alpha particle (charge 2e) is accelerated through 500 V. What energy does it gain?</p>
+      <div class="sol">Energy = qV = 2e × 500 V = <b>1000 eV</b> = 1.6 × 10⁻¹⁶ J.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="point" class="band" style="--c:var(--blue)"><div class="wrap two">
+  <div>
+    <h2>2. Potential due to a point charge</h2>
+    <p>A charge Q sits at the origin. The potential at distance r is the work needed to bring +1 C from infinity to that point.</p>
+    <div class="der"><b>Derivation</b><ol>
+      <li>At distance x, the force on +1 C is kQ/x². We push against it.</li>
+      <li>Work from ∞ to r: W = −∫<sub>∞</sub><sup>r</sup> (kQ/x²) dx = −kQ[−1/x]<sub>∞</sub><sup>r</sup> = kQ/r.</li>
+      <li>This is work per unit charge, so V = kQ/r.</li>
+    </ol></div>
+    <div class="f">V = kQ/r = Q/(4πε₀r)</div>
+    <ul>
+      <li>Put the sign of Q in: a negative Q gives a negative V.</li>
+      <li>V falls as <b>1/r</b>; the field E = kQ/r² falls faster, as <b>1/r²</b>.</li>
+      <li>Useful shortcut: for a point charge, <mark>V = E × r</mark>.</li>
+    </ul>
+  </div>
+  <div class="side">
+    <div class="fig">
+      <svg viewBox="0 0 400 220" aria-label="Graph of V and E against distance">
+        <path d="M40,20V190H385" fill="none" stroke="var(--soft)" stroke-width="2"/>
+        <path id="vcurve" fill="none" stroke="var(--blue)" stroke-width="4"/>
+        <path id="ecurve" fill="none" stroke="var(--amber)" stroke-width="4" stroke-dasharray="8 6"/>
+        <text x="300" y="120" fill="var(--blue)" font-size="15">V ∝ 1/r</text>
+        <text x="160" y="175" fill="var(--amber)" font-size="15">E ∝ 1/r²</text>
+        <text x="380" y="210" text-anchor="end" fill="var(--soft)" font-size="14">distance r</text>
+      </svg>
+      <p class="cap">Both fall as you move away, but the field (dashed) drops much faster.</p>
+      <button class="say" data-n="n9">Listen</button>
+    </div>
+    <div class="exm"><b>Example</b>
+      <p>Find V at 30 cm from a −5 nC charge.</p>
+      <div class="sol">V = 9 × 10⁹ × (−5 × 10⁻⁹) / 0.3 = <b>−150 V</b>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="dip" class="band" style="--c:var(--pink)"><div class="wrap two">
+  <div>
+    <h2>3. Potential due to a dipole</h2>
+    <p>A dipole is +q and −q a distance 2a apart, with dipole moment <b>p = q × 2a</b> (from − to +). Take a point P at distance r from the centre, at angle θ to the axis.</p>
+    <div class="der"><b>Derivation</b><ol>
+      <li>Add the two potentials: V = kq/r₁ − kq/r₂ = kq(r₂ − r₁)/(r₁r₂).</li>
+      <li>For r much bigger than a: r₂ − r₁ ≈ 2a cos θ, and r₁r₂ ≈ r².</li>
+      <li>So V = kq(2a cos θ)/r² = kp cos θ / r².</li>
+    </ol></div>
+    <div class="f">V = kp cos θ / r²</div>
+    <ul>
+      <li><b>On the axis</b> (θ = 0°): V = kp/r².</li>
+      <li><b>On the equatorial line</b> (θ = 90°): <mark>V = 0, but E is not zero</mark>. <span class="pill">Often asked</span></li>
+      <li>A dipole's V falls as <b>1/r²</b> and its E as <b>1/r³</b>. It depends on both r and θ.</li>
+    </ul>
+  </div>
+  <div class="side">
+    <div class="fig">
+      <svg viewBox="0 0 400 260" aria-label="Dipole geometry showing distances r1 and r2 to point P">
+        <line x1="200" y1="10" x2="200" y2="250" stroke="var(--pink)" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <text x="206" y="246" fill="var(--pink)" font-size="14">equatorial line: V = 0</text>
+        <line x1="40" y1="190" x2="390" y2="190" stroke="var(--soft)" stroke-width="2"/>
+        <circle cx="150" cy="190" r="16" fill="var(--blue)"/><text x="150" y="197" text-anchor="middle" fill="#fff" font-size="20">−</text>
+        <circle cx="250" cy="190" r="16" fill="#ff5d8f"/><text x="250" y="197" text-anchor="middle" fill="#fff" font-size="20">+</text>
+        <circle cx="340" cy="50" r="7" fill="var(--amber)"/><text x="350" y="44" fill="var(--amber)" font-size="16">P</text>
+        <line x1="200" y1="190" x2="340" y2="50" stroke="var(--ink)" stroke-width="2.5"/>
+        <line x1="250" y1="190" x2="340" y2="50" stroke="#ff5d8f" stroke-width="2"/>
+        <line x1="150" y1="190" x2="340" y2="50" stroke="var(--blue)" stroke-width="2"/>
+        <text x="258" y="112" fill="var(--ink)" font-size="15">r</text>
+        <text x="304" y="140" fill="#ff5d8f" font-size="15">r₁</text>
+        <text x="215" y="102" fill="var(--blue)" font-size="15">r₂</text>
+        <path d="M232,190A32,32 0 0 0 223,168" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="240" y="176" fill="var(--ink)" font-size="14">θ</text>
+        <line x1="168" y1="224" x2="230" y2="224" stroke="var(--ink)" stroke-width="3" marker-end="url(#ar)"/>
+        <text x="110" y="229" fill="var(--ink)" font-size="14">p</text>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>
+      </svg>
+      <p class="cap">P is a little closer to +q, so V is positive there. On the dashed line both distances are equal and V = 0.</p>
+      <button class="say" data-n="n2">Listen</button>
+    </div>
+    <div class="exm"><b>Example</b>
+      <p>A short dipole has p = 4 × 10⁻⁹ C m. Find V at 0.2 m from its centre at θ = 60°.</p>
+      <div class="sol">V = 9 × 10⁹ × 4 × 10⁻⁹ × ½ / 0.04 = <b>450 V</b>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="many" class="band" style="--c:var(--teal)"><div class="wrap two">
+  <div>
+    <h2>4. Potential due to many charges</h2>
+    <p>Potential is a scalar, so for a group of charges you just <mark>add each charge's potential, with its sign</mark>. No arrows or components needed.</p>
+    <div class="f">V = k(q₁/r₁ + q₂/r₂ + q₃/r₃ + …)</div>
+    <ul>
+      <li>If all charges are the same distance a from the point (centre of a square or triangle), V = k(total charge)/a.</li>
+      <li>Square with +q, −q, +q, −q at the corners: total is 0, so <mark>V at the centre = 0</mark>.</li>
+      <li>For two unlike charges, V = 0 at one point <b>between</b> them and one point <b>outside, on the side of the smaller charge</b>. (E = 0 between unlike charges is impossible, so don't mix these up.) <span class="pill">Often asked</span></li>
+    </ul>
+  </div>
+  <div class="side">
+    <div class="exm"><b>Example</b>
+      <p>+4 µC is at x = 0 and −1 µC at x = 30 cm. Where on the x-axis is V = 0?</p>
+      <div class="sol"><b>Between:</b> 4/x = 1/(30 − x) → <b>x = 24 cm</b>.<br><b>Outside, beyond −1 µC:</b> 4/x = 1/(x − 30) → <b>x = 40 cm</b>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="shell" class="band" style="--c:var(--amber)"><div class="wrap two">
+  <div>
+    <h2>5. Charged spherical shell</h2>
+    <p>A thin shell of radius R carries charge q on its surface. A charged metal sphere behaves the same way.</p>
+    <ul>
+      <li><b>Outside (r ≥ R):</b> the field is the same as a point charge at the centre, so <b>V = kq/r</b>.</li>
+      <li><b>Inside (r &lt; R):</b> the field is zero, so moving inside takes no work. V stays at its surface value: <b>V = kq/R</b>, constant.</li>
+      <li><b>Another way to see it:</b> E = −dV/dr (you'll meet this in the next section). Inside, E = 0, so dV/dr = 0, which means V doesn't change as you move. So V is constant inside.</li>
+      <li><b>At the surface:</b> E jumps suddenly, from 0 just inside to σ/ε₀ just outside. V does <b>not</b> jump: it is kq/R on both sides. <span class="pill">Often asked</span></li>
+    </ul>
+    <div class="f">Outside: V = kq/r &nbsp;|&nbsp; Inside and on surface: V = kq/R</div>
+    <p>The favourite trick: inside a charged shell, <mark>E = 0 but V is not 0</mark>. <span class="pill">Often asked</span></p>
+    <h3>Small drops join into a big drop</h3><div class="fig"><svg viewBox="0 0 400 206" role="img" aria-label="Eight small charged drops join into one big drop with twice the radius"><defs><radialGradient id="mfw" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e4f6ff"/><stop offset="0.5" stop-color="#63bdf2"/><stop offset="1" stop-color="#2a7fc0"/></radialGradient></defs><g><g transform="translate(50,72)"><circle r="15" fill="url(#mfw)"/><circle cx="0.0" cy="0.0" r="6" fill="#e8473a"/><path d="M-3.3,0.0h6.6M0.0,-3.3v6.6" stroke="#fff" stroke-width="1.8"/></g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" values="0,0;0,0;30,13;54,24;54,24;0,0" keyTimes="0;.15;.42;.5;.92;1"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;1;0;0;1" keyTimes="0;.15;.42;.5;.92;1"/></g><g><g transform="translate(86,72)"><circle r="15" fill="url(#mfw)"/><circle cx="0.0" cy="0.0" r="6" fill="#e8473a"/><path d="M-3.3,0.0h6.6M0.0,-3.3v6.6" stroke="#fff" stroke-width="1.8"/></g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" values="0,0;0,0;10,13;18,24;18,24;0,0" keyTimes="0;.15;.42;.5;.92;1"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;1;0;0;1" keyTimes="0;.15;.42;.5;.92;1"/></g><g><g transform="translate(122,72)"><circle r="15" fill="url(#mfw)"/><circle cx="0.0" cy="0.0" r="6" fill="#e8473a"/><path d="M-3.3,0.0h6.6M0.0,-3.3v6.6" stroke="#fff" stroke-width="1.8"/></g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" values="0,0;0,0;-10,13;-18,24;-18,24;0,0" keyTimes="0;.15;.42;.5;.92;1"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;1;0;0;1" keyTimes="0;.15;.42;.5;.92;1"/></g><g><g transform="translate(158,72)"><circle r="15" fill="url(#mfw)"/><circle cx="0.0" cy="0.0" r="6" fill="#e8473a"/><path d="M-3.3,0.0h6.6M0.0,-3.3v6.6" stroke="#fff" stroke-width="1.8"/></g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" values="0,0;0,0;-30,13;-54,24;-54,24;0,0" keyTimes="0;.15;.42;.5;.92;1"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;1;0;0;1" keyTimes="0;.15;.42;.5;.92;1"/></g><g><g transform="translate(50,120)"><circle r="15" fill="url(#mfw)"/><circle cx="0.0" cy="0.0" r="6" fill="#e8473a"/><path d="M-3.3,0.0h6.6M0.0,-3.3v6.6" stroke="#fff" stroke-width="1.8"/></g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" values="0,0;0,0;30,-13;54,-24;54,-24;0,0" keyTimes="0;.15;.42;.5;.92;1"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;1;0;0;1" keyTimes="0;.15;.42;.5;.92;1"/></g><g><g transform="translate(86,120)"><circle r="15" fill="url(#mfw)"/><circle cx="0.0" cy="0.0" r="6" fill="#e8473a"/><path d="M-3.3,0.0h6.6M0.0,-3.3v6.6" stroke="#fff" stroke-width="1.8"/></g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" values="0,0;0,0;10,-13;18,-24;18,-24;0,0" keyTimes="0;.15;.42;.5;.92;1"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;1;0;0;1" keyTimes="0;.15;.42;.5;.92;1"/></g><g><g transform="translate(122,120)"><circle r="15" fill="url(#mfw)"/><circle cx="0.0" cy="0.0" r="6" fill="#e8473a"/><path d="M-3.3,0.0h6.6M0.0,-3.3v6.6" stroke="#fff" stroke-width="1.8"/></g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" values="0,0;0,0;-10,-13;-18,-24;-18,-24;0,0" keyTimes="0;.15;.42;.5;.92;1"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;1;0;0;1" keyTimes="0;.15;.42;.5;.92;1"/></g><g><g transform="translate(158,120)"><circle r="15" fill="url(#mfw)"/><circle cx="0.0" cy="0.0" r="6" fill="#e8473a"/><path d="M-3.3,0.0h6.6M0.0,-3.3v6.6" stroke="#fff" stroke-width="1.8"/></g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" values="0,0;0,0;-30,-13;-54,-24;-54,-24;0,0" keyTimes="0;.15;.42;.5;.92;1"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;1;0;0;1" keyTimes="0;.15;.42;.5;.92;1"/></g><g opacity="0"><circle cx="104" cy="96" r="30" fill="url(#mfw)"/><circle cx="123.0" cy="96.0" r="5.5" fill="#e8473a"/><path d="M120.0,96.0h6.1M123.0,93.0v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="117.4" cy="109.4" r="5.5" fill="#e8473a"/><path d="M114.4,109.4h6.1M117.4,106.4v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="104.0" cy="115.0" r="5.5" fill="#e8473a"/><path d="M101.0,115.0h6.1M104.0,112.0v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="90.6" cy="109.4" r="5.5" fill="#e8473a"/><path d="M87.5,109.4h6.1M90.6,106.4v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="85.0" cy="96.0" r="5.5" fill="#e8473a"/><path d="M82.0,96.0h6.1M85.0,93.0v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="90.6" cy="82.6" r="5.5" fill="#e8473a"/><path d="M87.5,82.6h6.1M90.6,79.5v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="104.0" cy="77.0" r="5.5" fill="#e8473a"/><path d="M101.0,77.0h6.1M104.0,74.0v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="117.4" cy="82.6" r="5.5" fill="#e8473a"/><path d="M114.4,82.6h6.1M117.4,79.5v6.1" stroke="#fff" stroke-width="1.8"/><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;0;1;1;0" keyTimes="0;.15;.42;.5;.92;1"/></g><path d="M192,96L240,96M231.0,91.7L240,96L231.0,100.3" stroke="var(--soft)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="294" cy="96" r="30" fill="url(#mfw)"/><circle cx="313.0" cy="96.0" r="5.5" fill="#e8473a"/><path d="M310.0,96.0h6.1M313.0,93.0v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="307.4" cy="109.4" r="5.5" fill="#e8473a"/><path d="M304.4,109.4h6.1M307.4,106.4v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="294.0" cy="115.0" r="5.5" fill="#e8473a"/><path d="M291.0,115.0h6.1M294.0,112.0v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="280.6" cy="109.4" r="5.5" fill="#e8473a"/><path d="M277.5,109.4h6.1M280.6,106.4v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="275.0" cy="96.0" r="5.5" fill="#e8473a"/><path d="M272.0,96.0h6.1M275.0,93.0v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="280.6" cy="82.6" r="5.5" fill="#e8473a"/><path d="M277.5,82.6h6.1M280.6,79.5v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="294.0" cy="77.0" r="5.5" fill="#e8473a"/><path d="M291.0,77.0h6.1M294.0,74.0v6.1" stroke="#fff" stroke-width="1.8"/><circle cx="307.4" cy="82.6" r="5.5" fill="#e8473a"/><path d="M304.4,82.6h6.1M307.4,79.5v6.1" stroke="#fff" stroke-width="1.8"/><path d="M294,136h30M294,131v10M324,131v10" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="309" y="156" text-anchor="middle" fill="var(--ink)" font-size="15">2r</text><text x="104" y="172" text-anchor="middle" fill="var(--ink)" font-size="15">8 drops: r, q, V</text><text x="304" y="178" text-anchor="middle" fill="var(--pink)" font-size="16">2r, 8q, 4V</text><text x="200" y="200" text-anchor="middle" fill="var(--soft)" font-size="14">8 = 2 × 2 × 2, so the radius is 2 times</text></svg><p class="cap">Eight equal drops join. The radius only doubles, but the charge becomes 8 times.</p></div><p>n equal drops, each with the same charge, become one. The volume is n times, so the radius is n<sup>1/3</sup> times.</p><div class="tbl" style="overflow-x:auto"><table style="min-width:0"><thead><tr><th>Of the big drop</th><th>becomes</th></tr></thead><tbody><tr><td>Radius, capacitance</td><td>n<sup>1/3</sup> times</td></tr><tr><td>Charge</td><td>n times</td></tr><tr><td>Potential</td><td><mark>n<sup>2/3</sup> times</mark></td></tr><tr><td>Field at the surface, σ</td><td>n<sup>1/3</sup> times</td></tr><tr><td>Energy</td><td>n<sup>5/3</sup> times</td></tr></tbody></table></div><p>Example: 27 drops at 10 V each join. 27<sup>2/3</sup> = 9, so the big drop is at <b>90 V</b>.</p>
+  </div>
+  <div class="side">
+    <div class="fig">
+      <svg viewBox="0 0 400 190" aria-label="Graphs of potential and field against distance for a shell">
+        <g stroke="var(--soft)" stroke-width="2" fill="none"><path d="M20,20V160H185"/><path d="M215,20V160H385"/></g>
+        <path d="M20,60H80C95,60 105,90 130,112S170,138 185,142" fill="none" stroke="var(--amber)" stroke-width="4"/>
+        <path d="M215,160H275" stroke="var(--blue)" stroke-width="4"/>
+        <path d="M275,40C290,95 320,130 385,148" fill="none" stroke="var(--blue)" stroke-width="4"/>
+        <line x1="80" y1="25" x2="80" y2="160" stroke="var(--line)" stroke-dasharray="4 4"/><line x1="275" y1="25" x2="275" y2="160" stroke="var(--line)" stroke-dasharray="4 4"/>
+        <text x="80" y="178" text-anchor="middle" fill="var(--soft)" font-size="14">R</text><text x="275" y="178" text-anchor="middle" fill="var(--soft)" font-size="14">R</text>
+        <text x="28" y="18" fill="var(--amber)" font-size="15">V</text><text x="223" y="18" fill="var(--blue)" font-size="15">E</text>
+        <text x="26" y="52" fill="var(--amber)" font-size="13">kq/R, flat</text><text x="220" y="152" fill="var(--blue)" font-size="13">0 inside</text>
+      </svg>
+      <p class="cap">Left: V is flat inside, then falls as 1/r. Right: E is zero inside, then falls as 1/r².</p>
+      <button class="say" data-n="n3">Listen</button>
+    </div>
+    <div class="exm"><b>Example</b>
+      <p>A metal sphere of radius 10 cm has 3 nC. Find V at its centre and at 30 cm.</p>
+      <div class="sol">Centre (same as surface): 9 × 10⁹ × 3 × 10⁻⁹ / 0.1 = <b>270 V</b>. At 30 cm: 27/0.3 = <b>90 V</b>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="ev" class="band" style="--c:var(--green)"><div class="wrap two">
+  <div>
+    <h2>6. Link between E and V</h2>
+    <p>Moving a distance dl along the field, the potential drops by E dl. So:</p>
+    <div class="f">E = −dV/dr<small>In components: Eₓ = −∂V/∂x, E<sub>y</sub> = −∂V/∂y, E<sub>z</sub> = −∂V/∂z</small></div>
+    <ul>
+      <li><b>What the minus sign means:</b> it tells you the direction. E points the way <mark>V goes down</mark>. So if you walk along the field, the potential drops.</li>
+      <li>Where V is constant, <mark>E = 0</mark> (like inside a shell).</li>
+      <li>Unit of E: 1 N/C = 1 V/m.</li>
+      <li><b>Uniform field:</b> <mark>E = V/d</mark>, or V = Ed.</li>
+    </ul>
+  </div>
+  <div class="side">
+    <div class="exm"><b>Example</b>
+      <p>V = 5x² − 2x volts. Find E at x = 1 m.</p>
+      <div class="sol">E = −dV/dx = −(10x − 2) = <b>−8 V/m</b>, so 8 V/m towards −x.</div>
+    </div>
+    <div class="exm"><b>Example</b>
+      <p>V = 2xy + 3z. Find E at (1, 2, 0).</p>
+      <div class="sol">Eₓ = −2y = −4, E<sub>y</sub> = −2x = −2, E<sub>z</sub> = −3. Size = √(16 + 4 + 9) = <b>√29 V/m</b>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="eq" class="band" style="--c:var(--green)"><div class="wrap two">
+  <div>
+    <h2>7. Equipotential surfaces</h2>
+    <p>An <b>equipotential surface</b> is a surface where every point has the same potential, like a contour line on a map that joins places at the same height.</p>
+    <ul>
+      <li><mark>No work is done</mark> moving a charge along it, because W = q × (change in V) = 0.</li>
+      <li>The field is always <mark>perpendicular</mark> to it. If E had any part along the surface, moving along it would take work.</li>
+      <li>Two equipotential surfaces <b>never cross</b>: one point can't have two potentials.</li>
+      <li>E points from higher to lower potential. Where the surfaces (drawn at equal steps of V) are <b>closer together, the field is stronger</b>.</li>
+    </ul>
+  </div>
+  <div class="side">
+    <div class="exm"><b>Example</b>
+      <p>A 3 µC charge is carried round a circle of radius 2 m with a 5 µC charge at its centre. How much work is done?</p>
+      <div class="sol">Every point on the circle is 2 m from the 5 µC charge, so every point has the same potential. The circle is an equipotential, so <b>W = 0</b>. (The push from the centre charge is outwards, but the motion is sideways, at 90° to it.)</div>
+    </div>
+    <div class="exm"><b>Example</b>
+      <p>Equipotentials at 30 V, 20 V and 10 V are 2 cm apart. Find the field.</p>
+      <div class="sol">V drops 10 V every 0.02 m: E = 10/0.02 = <b>500 V/m</b>, from the 30 V side towards the 10 V side.</div>
+    </div>
+  </div>
+</div>
+<div class="wrap"><div class="gal">
+  <div class="fig"><h3>Point charge</h3>
+    <svg viewBox="0 0 300 260" aria-label="Concentric circular equipotentials around a point charge with radial field lines">
+      <g id="pcl" stroke="var(--green)" stroke-width="2"></g>
+      <g fill="none" stroke="var(--blue)" stroke-width="2.5"><circle cx="150" cy="130" r="24"/><circle cx="150" cy="130" r="32"/><circle cx="150" cy="130" r="48"/><circle cx="150" cy="130" r="96"/></g>
+      <circle cx="150" cy="130" r="11" fill="#ff5d8f"/><text x="150" y="136" text-anchor="middle" fill="#fff" font-size="16">+</text>
+      <text x="150" y="28" text-anchor="middle" fill="var(--blue)" font-size="14">10 V</text>
+    </svg>
+    <p class="cap"><b>Concentric spheres.</b> Closer together near the charge, where the field is strong.</p>
+    <button class="say" data-n="n10">Listen</button>
+  </div>
+  <div class="fig"><h3>Uniform field</h3>
+    <svg viewBox="0 0 400 260" aria-label="Uniform field with equipotential planes">
+      <g id="ufl" stroke="var(--green)" stroke-width="2.5"></g>
+      <g fill="color-mix(in srgb,var(--blue) 18%,transparent)" stroke="var(--blue)" stroke-width="2">
+        <path d="M95,30l20,-14v190l-20,14z"/><path d="M195,30l20,-14v190l-20,14z"/><path d="M295,30l20,-14v190l-20,14z"/>
+      </g>
+      <text x="105" y="246" text-anchor="middle" fill="var(--blue)" font-size="18">30 V</text><text x="205" y="246" text-anchor="middle" fill="var(--blue)" font-size="18">20 V</text><text x="305" y="246" text-anchor="middle" fill="var(--blue)" font-size="18">10 V</text>
+      <text x="385" y="112" text-anchor="end" fill="var(--green)" font-size="18">E</text>
+    </svg>
+    <p class="cap"><b>Parallel planes,</b> evenly spaced and at right angles to E.</p>
+    <button class="say" data-n="n4">Listen</button>
+  </div>
+  <div class="fig"><h3>Dipole</h3>
+    <svg viewBox="0 0 300 260" aria-label="Equipotentials around a dipole with field lines from plus to minus">
+      <defs><marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--green)"/></marker></defs>
+      <g fill="none" stroke="var(--green)" stroke-width="2">
+        <path d="M200,120Q150,70 100,120"/><path d="M200,118Q150,20 100,118"/><path d="M200,140Q150,190 100,140"/><path d="M200,142Q150,240 100,142"/>
+        <path d="M190,130H110" marker-end="url(#arG)"/><path d="M210,130H292" marker-end="url(#arG)"/><path d="M8,130H90" marker-end="url(#arG)"/>
+        <path d="M142,69l9,-4.5v9z" fill="var(--green)"/><path d="M142,191l9,-4.5v9z" fill="var(--green)"/><path d="M142,95l9,-4.5v9z" fill="var(--green)"/><path d="M142,165l9,-4.5v9z" fill="var(--green)"/>
+      </g>
+      <line x1="150" y1="8" x2="150" y2="252" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <g fill="none" stroke="var(--blue)" stroke-width="2.5"><circle cx="206" cy="130" r="17"/><circle cx="214" cy="130" r="30"/><circle cx="226" cy="130" r="46"/><circle cx="94" cy="130" r="17"/><circle cx="86" cy="130" r="30"/><circle cx="74" cy="130" r="46"/></g>
+      <circle cx="200" cy="130" r="10" fill="#ff5d8f"/><text x="200" y="135" text-anchor="middle" fill="#fff" font-size="15">+</text>
+      <circle cx="100" cy="130" r="10" fill="var(--blue)"/><text x="100" y="135" text-anchor="middle" fill="#fff" font-size="16">−</text>
+      <text x="156" y="20" fill="var(--blue)" font-size="14">V = 0</text>
+    </svg>
+    <p class="cap"><b>Loops round each charge;</b> the flat middle plane is V = 0. Field lines run from + to −.</p>
+    <button class="say" data-n="n11">Listen</button>
+  </div>
+  <div class="fig"><h3>Two equal + charges</h3>
+    <svg viewBox="0 0 300 260" aria-label="Equipotentials around two equal positive charges">
+      <g id="lcl" fill="none" stroke="var(--green)" stroke-width="2"></g>
+      <g fill="none" stroke="var(--blue)" stroke-width="2.5">
+        <circle cx="105" cy="130" r="18"/><circle cx="195" cy="130" r="18"/><circle cx="105" cy="130" r="32"/><circle cx="195" cy="130" r="32"/>
+        <path d="M150,130C125,80 60,84 48,130C60,176 125,180 150,130C175,80 240,84 252,130C240,176 175,180 150,130Z"/>
+        <ellipse cx="150" cy="130" rx="132" ry="92"/>
+      </g>
+      <circle cx="105" cy="130" r="10" fill="#ff5d8f"/><text x="105" y="135" text-anchor="middle" fill="#fff" font-size="15">+</text>
+      <circle cx="195" cy="130" r="10" fill="#ff5d8f"/><text x="195" y="135" text-anchor="middle" fill="#fff" font-size="15">+</text>
+      <circle cx="150" cy="130" r="5" fill="var(--amber)"/><text x="150" y="160" text-anchor="middle" fill="var(--amber)" font-size="13">E = 0</text>
+    </svg>
+    <p class="cap"><b>Separate loops close in, one oval far out.</b> At the midpoint E = 0 but V is not.</p>
+    <button class="say" data-n="n12">Listen</button>
+  </div>
+</div>
+</div></section>
+
+<section id="sys" class="band" style="--c:var(--violet)"><div class="wrap two">
+  <div>
+    <h2>8. Potential energy of a group of charges</h2>
+    <p>The energy of a group is the total work to bring the charges in from infinity one by one. The first charge needs no work. The second moves through the first one's potential, so its work is q₂ × kq₁/r₁₂. Keep going for each new charge.</p>
+    <div class="f">Two charges: U = kq₁q₂/r</div>
+    <div class="f">Three charges: U = k(q₁q₂/r₁₂ + q₁q₃/r₁₃ + q₂q₃/r₂₃)<small>One term for every pair of charges.</small></div>
+    <div class="f" style="font-size:16px;font-weight:700;padding:8px 14px">Number of terms (pairs) for n charges = n(n − 1)/2<small>2 charges: 1 term. 3 charges: 3 terms. 4 charges: 4 × 3/2 = 6 terms: q₁q₂, q₁q₃, q₁q₄, q₂q₃, q₂q₄, q₃q₄, each divided by its own distance.</small></div>
+    <ul>
+      <li>Put the signs in: like charges give +, unlike give −.</li>
+      <li>Work to pull them all apart to infinity = <mark>−U</mark>.</li>
+      <li>Work to change the arrangement = U<sub>final</sub> − U<sub>initial</sub>.</li>
+    </ul>
+  </div>
+  <div class="side">
+    <div class="fig">
+      <svg viewBox="0 0 400 230" aria-label="Three charges with the three pair distances marked">
+        <path d="M80,180L320,180L200,40Z" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="6 5"/>
+        <circle cx="80" cy="180" r="20" fill="var(--pink)"/><circle cx="320" cy="180" r="20" fill="var(--blue)"/><circle cx="200" cy="40" r="20" fill="var(--violet)"/>
+        <g fill="#fff" font-size="15" font-weight="700" text-anchor="middle"><text x="80" y="185">q₁</text><text x="320" y="185">q₂</text><text x="200" y="45">q₃</text></g>
+        <g fill="var(--ink)" font-size="15" text-anchor="middle"><text x="200" y="210">r₁₂</text><text x="122" y="104">r₁₃</text><text x="280" y="104">r₂₃</text></g>
+      </svg>
+      <p class="cap">Three charges make three pairs: 1–2, 1–3 and 2–3. Each pair adds one term kq q/r to U.</p>
+    </div>
+    <div class="exm"><b>Example</b>
+      <p>+5 µC and −4 µC are 30 cm apart. Find U and the work to separate them.</p>
+      <div class="sol">U = 9 × 10⁹ × (5 × 10⁻⁶)(−4 × 10⁻⁶)/0.3 = <b>−0.6 J</b>. Work to separate = <b>+0.6 J</b>.</div>
+    </div>
+    <div class="exm"><b>Example</b>
+      <p>Three charges of +2 µC sit at the corners of an equilateral triangle of side 0.1 m. Find U.</p>
+      <div class="sol">Three equal pairs: U = 3 × 9 × 10⁹ × (2 × 10⁻⁶)²/0.1 = <b>1.08 J</b>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="ext" class="band" style="--c:var(--violet)"><div class="wrap two">
+  <div>
+    <h2>9. Energy in an external field</h2>
+    <p>So far, we worked out the potential made by our own charges. Now imagine the potential is already there, made by something else: some other charges or a battery that we don't care about. We call that an <b>external</b> (outside) potential. Then we drop our own charge into it and ask how much energy it has.</p>
+    <h3>One charge in an external potential</h3>
+    <p>Think of it like this:</p>
+    <ul>
+      <li>A spot has a potential of <b>300 V</b>. That simply means <mark>every 1 coulomb placed there gets 300 joules</mark> of energy.</li>
+      <li>Put <b>2 coulombs</b> there and they get 2 × 300 = <b>600 J</b>.</li>
+      <li>Put <b>q coulombs</b> there and they get q × 300 J.</li>
+      <li>So for any potential V, a charge q placed there gets q × V. That's the whole formula:</li>
+    </ul>
+    <p><b>Where it comes from:</b> potential is defined as V = W/q (section 1), where W is the work to bring q in from infinity. That work is stored as energy, so W = U. Then V = U/q, and multiplying both sides by q gives U = qV.</p>
+    <div class="f">U = qV<small>Example: a 2 µC charge placed where the outside potential is 300 V has U = 2 × 10⁻⁶ × 300 = 6 × 10⁻⁴ J.</small></div>
+    <h3>Two charges in an external potential</h3>
+    <p>Now put two charges there. Each one has its own energy with the outside potential (q₁V₁ and q₂V₂). On top of that, the two charges also have energy with each other (kq₁q₂/r₁₂, from section 8). Add all three:</p>
+    <div class="f">U = q₁V₁ + q₂V₂ + kq₁q₂/r₁₂</div>
+    <p style="font-size:15px;color:var(--soft)">Note: in U = qV, V is the potential made by the <b>outside</b> charges only, never by q itself. (A charge's potential at its own spot is not defined; it would be infinite.)</p>
+    <h3>Dipole in a uniform field <span class="pill">Often asked</span></h3>
+    <p>The field twists the dipole with torque τ = pE sin θ. Turning it against that torque stores energy.</p>
+    <div class="der"><b>Derivation</b><ol>
+      <li>Work to turn it from θ₁ to θ₂: W = ∫ pE sin θ dθ = pE(cos θ₁ − cos θ₂).</li>
+      <li>Take U = 0 at θ = 90°. Then U(θ) = −pE cos θ.</li>
+    </ol></div>
+    <div class="f">U = −pE cos θ<small>Work from θ₁ to θ₂: W = pE(cos θ₁ − cos θ₂). From 0° to 90°: pE. From 0° to 180°: 2pE.</small></div>
+    <p>Let go of a twisted dipole and it doesn't just stop at θ = 0°: the torque makes it <b>swing back and forth</b> about E. Only if something damps the swing does it finally settle along E.</p>
+  </div>
+  <div class="side">
+    <div class="fig">
+      <svg viewBox="0 0 400 220" aria-label="Dipole at angle theta in a uniform field with forces qE on each charge">
+        <defs><marker id="ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--amber)"/></marker></defs><defs><marker id="af" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--pink)"/></marker></defs>
+        <g stroke="var(--amber)" stroke-width="2" marker-end="url(#ae)" opacity=".7"><line x1="20" y1="30" x2="380" y2="30"/><line x1="20" y1="200" x2="380" y2="200"/></g>
+        <text x="372" y="22" text-anchor="end" fill="var(--amber)" font-size="15">E</text>
+        <line x1="150" y1="160" x2="250" y2="70" stroke="var(--ink)" stroke-width="3"/>
+        <circle cx="150" cy="160" r="14" fill="var(--blue)"/><circle cx="250" cy="70" r="14" fill="var(--pink)"/>
+        <g fill="#fff" font-size="16" font-weight="700" text-anchor="middle"><text x="150" y="166">−</text><text x="250" y="76">+</text></g>
+        <line x1="250" y1="70" x2="320" y2="70" stroke="var(--pink)" stroke-width="2.5" marker-end="url(#af)"/><text x="300" y="60" fill="var(--pink)" font-size="14">qE</text>
+        <line x1="150" y1="160" x2="80" y2="160" stroke="var(--pink)" stroke-width="2.5" marker-end="url(#af)"/><text x="88" y="150" fill="var(--pink)" font-size="14">qE</text>
+        <path d="M200,115H260" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M232,115A32,32 0 0 0 224,94" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="242" y="104" fill="var(--ink)" font-size="15">θ</text>
+      </svg>
+      <p class="cap">Equal and opposite forces qE on the two ends: no net force, but a twist (torque pE sin θ) that turns p towards E.</p>
+    </div>
+    <div class="scroll"><table>
+      <tr><th>θ</th><th>U</th><th>State</th></tr>
+      <tr><td>0°</td><td>−pE (lowest)</td><td>Stable</td></tr>
+      <tr><td>90°</td><td>0</td><td>Maximum twist</td></tr>
+      <tr><td>180°</td><td>+pE (highest)</td><td>Unstable</td></tr>
+    </table></div>
+    <p style="margin-top:10px;font-size:15px;color:var(--soft)">Twist = torque, τ = pE sin θ. It's biggest at 90° (sin 90° = 1), even though U is zero there.</p>
+    <div class="exm"><b>Example</b>
+      <p>p = 2 × 10⁻⁸ C m along E = 5 × 10⁴ N/C. Work to turn it through 180°?</p>
+      <div class="sol">pE = 10⁻³ J, so W = 2pE = <b>2 × 10⁻³ J</b>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="cond" class="band" style="--c:var(--amber)"><div class="wrap two">
+  <div>
+    <h2>10. Conductors <span class="pill">Very important</span></h2>
+    <p>A metal has free electrons. They move until the field inside is cancelled.</p>
+    <h3>Properties of a conductor</h3>
+    <p>Once the charges have settled:</p>
+    <ol>
+      <li><mark>E = 0 inside</mark> the conductor (otherwise electrons would keep moving).</li>
+      <li>Just outside, <b>E is perpendicular to the surface</b> (a sideways part would push surface charges along).</li>
+      <li>All extra charge sits on the <mark>outer surface</mark> (Gauss's law with E = 0 inside).</li>
+      <li><mark>V is the same everywhere</mark> inside and on the surface.</li>
+      <li>Field just outside: <b>E = σ/ε₀</b> (from a small Gaussian pill box: E·ΔS = σΔS/ε₀).</li><br><span style="font-size:15px">If σ is positive, E points outward; if σ is negative, E points inward.</span>
+      <li><b>Electrostatic shielding:</b> E = 0 inside an empty cavity. That's why a car is safe in lightning.</li>
+      <li>Shielding works only one way: outside charges can't reach the cavity, but a charge placed <b>inside</b> the cavity still makes a field outside.</li>
+    </ol>
+    <h3>Charge crowds at sharp points</h3>
+    <p>On a charged conductor, the charge is <b>not</b> spread evenly. It crowds onto the pointy parts. Here's why, with numbers:</p>
+    <ul>
+      <li>Join a big ball (radius 2) and a small ball (radius 1) with a wire. The wire makes both balls the <b>same potential</b>, say 10 V.</li>
+      <li>V = kQ/R, so Q = VR/k. Same V, so <b>Q goes up with R</b>. The big ball holds 2 units of charge, the small ball holds 1.</li>
+      <li>Now look at how crowded the charge is. Area = 4πR², so the big ball's area is 4 times the small ball's.</li>
+      <li>Big ball: 2 units spread over 4 areas, so ½ per area. Small ball: 1 unit on 1 area, so 1 per area.</li>
+      <li>So the <b>small ball is twice as crowded</b>, even though it has less charge. In short, σ ∝ 1/R.</li>
+    </ul>
+    <p>A sharp point is like a very tiny ball, so charge is most crowded there, and the field (E = σ/ε₀) is strongest there. A <b>lightning conductor</b> is pointed so its strong field at the tip pulls the lightning's charge safely into the rod and down to the ground.</p>
+    <h3>Everyday examples (NCERT)</h3>
+    <ul>
+      <li><b>Comb and paper:</b> a comb run through dry hair gets charged by friction and polarises the paper bits, so it pulls them. Wet hair or a rainy day: the comb doesn't get charged.</li>
+      <li><b>Aircraft tyres</b> are made slightly conducting, so charge from friction flows to the ground instead of building up and causing a spark.</li>
+      <li><b>Trucks with fuel</b> drag a metal rope on the ground for the same reason.</li>
+      <li><b>A bird on a power line</b> is safe because both its feet are at the same potential, so no current flows. A person on the ground touching the line has a big potential difference across them.</li>
+    </ul>
+  </div>
+  <div class="side">
+    <div class="fig">
+      <svg viewBox="0 0 400 250" aria-label="Charged conductor with charges on its surface and a cavity">
+        <path id="blob" d="M70,130C60,60 150,25 230,40S350,70 345,140S260,230 180,222S78,195 70,130Z" fill="color-mix(in srgb,var(--amber) 22%,var(--bg))" stroke="var(--amber)" stroke-width="3"/>
+        <g id="plus" fill="var(--pink)" font-size="17" text-anchor="middle"></g>
+        <ellipse cx="205" cy="135" rx="62" ry="34" fill="var(--bg)" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="205" y="132" text-anchor="middle" fill="var(--ink)" font-size="15">cavity: E = 0</text>
+        <text x="205" y="196" text-anchor="middle" fill="var(--ink)" font-size="14">inside: E = 0, V same</text>
+        <g stroke="var(--blue)" stroke-width="2.5" marker-end="url(#ar2)"><line x1="346" y1="140" x2="392" y2="140"/><line x1="230" y1="40" x2="236" y2="4"/></g>
+        <text x="390" y="128" text-anchor="end" fill="var(--blue)" font-size="14">E = σ/ε₀</text>
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker></defs>
+      </svg>
+      <p class="cap">All the extra charge sits on the outside, and the field leaves at right angles.</p>
+      <button class="say" data-n="n5">Listen</button>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 400 220" aria-label="Pill box Gaussian surface across the surface of a conductor">
+        <defs><marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker></defs>
+        <rect x="0" y="120" width="400" height="100" fill="color-mix(in srgb,var(--amber) 22%,var(--bg))"/>
+        <line x1="0" y1="120" x2="400" y2="120" stroke="var(--amber)" stroke-width="3"/>
+        <g fill="var(--pink)" font-size="16" font-weight="700" text-anchor="middle"><text x="40" y="116">+</text><text x="100" y="116">+</text><text x="300" y="116">+</text><text x="360" y="116">+</text></g>
+        <rect x="160" y="80" width="80" height="80" rx="6" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="200" y1="80" x2="200" y2="20" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#ap)"/>
+        <text x="210" y="36" fill="var(--blue)" font-size="15">E (only out of the top)</text>
+        <text x="200" y="185" text-anchor="middle" fill="var(--ink)" font-size="15">metal: E = 0</text>
+        <text x="150" y="72" text-anchor="end" fill="var(--ink)" font-size="14">pill box, area ΔS</text>
+      </svg>
+      <p class="cap">Flux leaves only through the top face: EΔS = σΔS/ε₀, so E = σ/ε₀.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="diel" class="band" style="--c:var(--violet)"><div class="wrap two">
+  <div>
+    <h2>11. Dielectrics</h2>
+    <p>A <b>dielectric</b> is an insulator (glass, mica, paper, water). It has no free charges, but its molecules respond to a field.</p>
+    <h3>Polar and non-polar molecules</h3>
+    <ul>
+      <li><b>Non-polar molecules</b> (O₂, H₂, CO₂) have no dipole of their own. A field stretches them, <b>inducing</b> a dipole.</li>
+      <li><b>Polar molecules</b> (H₂O, HCl) already have a dipole. A field <b>lines them up</b>.</li>
+      <li>Without a field, polar molecules point every which way because of <b>thermal motion</b>, so the total is zero. The field tries to line them up and heat tries to scramble them, so polarisation is less at high temperature.</li>
+    </ul>
+    <h3>Polarisation</h3>
+    <p>Either way, the material gets <b>polarised</b>: − charge appears on one face and + on the other. These bound charges make a field that <mark>opposes</mark> the applied one, so the field inside gets smaller (but not zero, unlike a metal).</p>
+    <div class="f">E = E₀/K &nbsp;&nbsp; K = ε/ε₀ = C/C₀ = 1 + χₑ<small>P = ε₀χₑE</small></div>
+    <div class="scroll"><table>
+      <tr><th>Symbol</th><th>What it means</th></tr>
+      <tr><td>K</td><td>Dielectric constant. Always more than 1 (vacuum K = 1).</td></tr>
+      <tr><td>E₀ / E</td><td>Field without / with the dielectric. The dielectric makes it K times weaker.</td></tr>
+      <tr><td>C₀ / C</td><td>Capacitance without / with the dielectric, so C = KC₀.</td></tr>
+      <tr><td>ε₀ / ε</td><td>Permittivity of vacuum (8.85 × 10⁻¹² C²/N m²) / of the material, so ε = Kε₀. Permittivity shows how much a medium weakens the field.</td></tr>
+      <tr><td>χₑ</td><td>Electric susceptibility: a number (no unit) for how easily the material gets polarised. Vacuum: χₑ = 0.</td></tr>
+      <tr><td>P</td><td>Polarisation: dipole moment per unit volume (C/m²).</td></tr>
+    </table></div>
+    <h3>Why the field drops by K</h3>
+    <ul>
+      <li>Inside the slab, the + end of one tiny dipole sits next to the − end of the next, so there's <b>no net charge inside</b>.</li>
+      <li>Only the two faces are left with uncancelled <b>bound charges ±σₚ</b>.</li>
+      <li>So the field inside is made by σ − σₚ instead of σ: E = (σ − σₚ)/ε₀. Writing σ − σₚ = σ/K gives E = E₀/K, and then C = Kε₀A/d.</li>
+      <li>This works for <b>linear isotropic</b> dielectrics: ones where P is along E and grows in proportion to it.</li>
+    </ul>
+    <h3>Dielectric strength</h3>
+    <p><b>Dielectric strength</b> is the largest field an insulator can take before it breaks down. Air: about 3 × 10⁶ V/m.</p>
+  </div>
+  <div class="side">
+    <div class="fig">
+      <svg id="dsvg" viewBox="0 0 400 230" aria-label="Polar molecules lining up in a field">
+        <text id="lm" x="14" y="122" fill="var(--blue)" font-size="22" opacity="0">−</text>
+        <text id="rp" x="376" y="122" fill="#ff5d8f" font-size="22" opacity="0">+</text>
+        <g id="mols"></g>
+        <text id="flab" x="200" y="222" text-anchor="middle" fill="var(--soft)" font-size="14">No field: molecules point every which way</text>
+      </svg>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="fbtn">Switch the field on</button><button class="say" data-n="n6">Listen</button></div>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 400 220" aria-label="Polarised dielectric slab with bound surface charges on its faces">
+        <defs><marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--amber)"/></marker></defs>
+        <rect x="100" y="30" width="200" height="150" fill="var(--teal)" opacity=".2" stroke="var(--teal)" stroke-width="2"/>
+        <g transform="translate(130,55)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(130,90)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(130,125)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(130,160)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(170,55)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(170,90)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(170,125)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(170,160)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(210,55)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(210,90)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(210,125)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(210,160)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(250,55)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(250,90)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(250,125)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g><g transform="translate(250,160)"><rect x="-14" y="-6" width="28" height="12" rx="6" fill="var(--card)" stroke="var(--soft)"/><text x="-7" y="5" text-anchor="middle" font-size="11" fill="var(--blue)">−</text><text x="7" y="5" text-anchor="middle" font-size="11" fill="var(--pink)">+</text></g>
+        <g fill="var(--blue)" font-size="20" font-weight="700" text-anchor="middle"><text x="88" y="60">−</text><text x="88" y="95">−</text><text x="88" y="130">−</text><text x="88" y="165">−</text></g>
+        <g fill="var(--pink)" font-size="20" font-weight="700" text-anchor="middle"><text x="312" y="60">+</text><text x="312" y="95">+</text><text x="312" y="130">+</text><text x="312" y="165">+</text></g>
+        <line x1="20" y1="205" x2="380" y2="205" stroke="var(--amber)" stroke-width="2.5" marker-end="url(#as)"/><text x="30" y="198" fill="var(--amber)" font-size="14">E₀</text>
+        <text x="80" y="20" text-anchor="middle" fill="var(--blue)" font-size="14">−σₚ</text><text x="320" y="20" text-anchor="middle" fill="var(--pink)" font-size="14">+σₚ</text>
+      </svg>
+      <p class="cap">Inside, the tiny dipoles cancel each other. Only the faces are left charged (±σₚ), and their field opposes E₀.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="cap" class="band" style="--c:var(--green)"><div class="wrap two">
+  <div>
+    <h2>12. Capacitors</h2>
+    <p>A <b>capacitor</b> is two conductors (plates) separated by an insulator. Charged by a battery, one plate gets +Q and the other −Q, with a potential difference V between them. Q and V always grow together, so their ratio is fixed:</p>
+    <div class="f">C = Q/V<small>Unit: farad (F) = C/V. 1 µF = 10⁻⁶ F, 1 pF = 10⁻¹² F. Dimensions [M⁻¹ L⁻² T⁴ A²].</small></div>
+    <ul>
+      <li>C depends only on the <mark>size, shape, gap and insulator</mark>, not on Q or V. <span class="pill">Often asked</span></li>
+      <li>"Charge on the capacitor" means the charge Q on one plate. The <b>total</b> charge on both plates is zero (+Q and −Q).</li>
+      <li>Symbol: <b>—| |—</b> for a fixed capacitor (an arrow through it means variable).</li>
+      <li>Big C stores lots of charge at a small V. That matters, because a big V means a strong field that can break down the air (dielectric strength, 3 × 10⁶ V/m) and leak the charge away.</li>
+    </ul>
+    <h3>Isolated sphere</h3>
+    <div class="fig" style="max-width:420px">
+      <svg viewBox="0 0 400 230" aria-label="Isolated charged sphere of radius R">
+        <circle cx="200" cy="110" r="62" fill="var(--pink)" opacity=".15" stroke="var(--pink)" stroke-width="3"/>
+        <text x="244" y="160" text-anchor="middle" fill="var(--pink)" font-size="18" font-weight="700" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">+</text><text x="200" y="178" text-anchor="middle" fill="var(--pink)" font-size="18" font-weight="700" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">+</text><text x="156" y="160" text-anchor="middle" fill="var(--pink)" font-size="18" font-weight="700" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">+</text><text x="138" y="116" text-anchor="middle" fill="var(--pink)" font-size="18" font-weight="700" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">+</text><text x="156" y="72" text-anchor="middle" fill="var(--pink)" font-size="18" font-weight="700" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">+</text><text x="200" y="54" text-anchor="middle" fill="var(--pink)" font-size="18" font-weight="700" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">+</text><text x="244" y="72" text-anchor="middle" fill="var(--pink)" font-size="18" font-weight="700" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">+</text>
+        <path d="M200,110H262" stroke="var(--ink)" stroke-width="2"/><circle cx="200" cy="110" r="3" fill="var(--ink)"/>
+        <text x="231" y="102" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="700">R</text>
+        <text x="200" y="200" text-anchor="middle" fill="var(--soft)" font-size="14">the "other plate" is far away, at infinity</text>
+      </svg>
+      <p class="cap">One sphere with charge Q on its surface. Its partner plate is imagined at infinity, where V = 0.</p>
+    </div>
+    <div class="der"><b>Derivation</b><ol>
+      <li>Potential of the sphere: V = kQ/R = Q/(4πε₀R).</li>
+      <li>C = Q/V = Q ÷ Q/(4πε₀R) = 4πε₀R.</li>
+    </ol></div>
+    <div class="f">C = 4πε₀R<small>Depends only on the radius. Example: Earth (R = 6.4 × 10⁶ m) has C ≈ 711 µF, so 1 F would need a sphere 9 × 10⁹ m in radius.</small></div>
+    <h3>Parallel plate capacitor</h3>
+    <div class="fig" style="max-width:420px">
+      <svg viewBox="0 0 400 230" aria-label="Parallel plate capacitor with field lines between the plates">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--amber)"/></marker></defs>
+        <rect x="90" y="40" width="220" height="14" rx="3" fill="var(--pink)"/>
+        <rect x="90" y="158" width="220" height="14" rx="3" fill="var(--blue)"/>
+        <text x="320" y="52" fill="var(--pink)" font-size="16" font-weight="700">+Q</text>
+        <text x="320" y="170" fill="var(--blue)" font-size="16" font-weight="700">−Q</text>
+        <path d="M120,62V150" stroke="var(--amber)" stroke-width="2.5" marker-end="url(#ah)"/><path d="M150,62V150" stroke="var(--amber)" stroke-width="2.5" marker-end="url(#ah)"/><path d="M180,62V150" stroke="var(--amber)" stroke-width="2.5" marker-end="url(#ah)"/><path d="M210,62V150" stroke="var(--amber)" stroke-width="2.5" marker-end="url(#ah)"/><path d="M240,62V150" stroke="var(--amber)" stroke-width="2.5" marker-end="url(#ah)"/><path d="M270,62V150" stroke="var(--amber)" stroke-width="2.5" marker-end="url(#ah)"/>
+        <path d="M60,54V158" stroke="var(--soft)" stroke-width="1.5"/><path d="M54,54H66M54,158H66" stroke="var(--soft)" stroke-width="1.5"/>
+        <text x="44" y="111" text-anchor="end" fill="var(--ink)" font-size="16">d</text>
+        <text x="200" y="28" text-anchor="middle" fill="var(--soft)" font-size="14">plate area A</text>
+        <text x="200" y="205" text-anchor="middle" fill="var(--amber)" font-size="15">E = σ/ε₀ inside, 0 outside</text>
+      </svg>
+      <p class="cap">Two plates, area A, gap d. The field between them is uniform and points from + to −. So C = ε₀A/d.</p>
+    </div>
+    <div class="der"><b>Derivation</b><ol>
+      <li>Each plate has σ = Q/A. Between the plates the two sheet fields add: E = σ/ε₀. Outside they cancel.</li>
+      <li>V = Ed = Qd/(ε₀A).</li>
+      <li>C = Q/V = ε₀A/d.</li>
+    </ol></div>
+    <div class="f">C = ε₀A/d &nbsp;&nbsp; With a dielectric: C = Kε₀A/d = KC₀</div>
+    <ul>
+      <li>This assumes d is small compared with the plate size (d² ≪ A). Near the edges the field lines bend outwards: this is called <b>fringing</b>, and we ignore it.</li>
+      <li>1 F is huge: with d = 1 cm, you'd need A = 10⁹ m², a plate about 30 km by 30 km.</li>
+    </ul>
+    <ul>
+      <li><b>Dielectric slab</b> of thickness t: <b>C = ε₀A/(d − t + t/K)</b>. <span class="pill">Often asked</span></li>
+      <li><b>Metal slab</b> of thickness t: <b>C = ε₀A/(d − t)</b>.</li>
+    </ul>
+    <div class="fig" style="max-width:420px">
+      <svg viewBox="0 0 400 230" aria-label="Capacitor with a dielectric slab of thickness t in the gap">
+        <rect x="90" y="40" width="220" height="14" rx="3" fill="var(--pink)"/>
+        <rect x="90" y="158" width="220" height="14" rx="3" fill="var(--blue)"/>
+        <rect x="90" y="88" width="220" height="44" fill="var(--teal)" opacity=".35" stroke="var(--teal)" stroke-width="2"/>
+        <text x="200" y="116" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">slab, constant K</text>
+        <path d="M330,88V132" stroke="var(--teal)" stroke-width="1.5"/><path d="M324,88H336M324,132H336" stroke="var(--teal)" stroke-width="1.5"/>
+        <text x="342" y="115" fill="var(--teal)" font-size="16">t</text>
+        <path d="M60,54V158" stroke="var(--soft)" stroke-width="1.5"/><path d="M54,54H66M54,158H66" stroke="var(--soft)" stroke-width="1.5"/>
+        <text x="44" y="111" text-anchor="end" fill="var(--ink)" font-size="16">d</text>
+        <text x="200" y="205" text-anchor="middle" fill="var(--ink)" font-size="15">C = ε₀A/(d − t + t/K)</text>
+      </svg>
+      <p class="cap">A slab of thickness t fills part of the gap. Air is left for d − t, and the slab counts as only t/K. A full slab (t = d) gives KC₀.</p>
+    </div>
+  </div>
+  <div class="side">
+    <div class="exm"><b>Example</b>
+      <p>Plates of area 0.02 m², 1 mm apart, air between. Find C, then C with K = 5 filling the gap.</p>
+      <div class="sol">C₀ = 8.85 × 10⁻¹² × 0.02/0.001 = <b>177 pF</b>. With K = 5: <b>885 pF</b>.</div>
+    </div>
+    <div class="exm"><b>Example</b>
+      <p>A slab of K = 3 and thickness d/2 goes into an air capacitor C₀ of gap d. New C?</p>
+      <div class="sol">C = ε₀A/(d/2 + d/6) = ε₀A/(2d/3) = <b>1.5 C₀</b>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="comb" class="band" style="--c:var(--teal)"><div class="wrap two">
+  <div>
+    <h2>13. Combining capacitors</h2>
+    <h3>Series (one after another)</h3>
+    <ul>
+      <li>Each capacitor carries the <mark>same charge Q</mark>. The voltages add: V = Q/C₁ + Q/C₂ + …</li>
+      <li>Why the same Q? The middle plates are joined only to each other, so they start neutral: if one gets −Q, the other must get +Q.</li>
+      <li>Divide by Q: <b>1/C = 1/C₁ + 1/C₂ + …</b>. Two: C₁C₂/(C₁ + C₂). n equal: C/n.</li>
+      <li>Total is smaller than the smallest. The smaller capacitor gets the bigger voltage.</li>
+    </ul>
+    <h3>Parallel (side by side)</h3>
+    <ul>
+      <li>Each has the <mark>same voltage V</mark>. The charges add: Q = C₁V + C₂V + …</li>
+      <li>So <b>C = C₁ + C₂ + …</b>. n equal: nC.</li>
+    </ul>
+    <p>This is the opposite of resistors, so watch out.</p>
+  </div>
+  <div class="side">
+    <div class="fig">
+      <svg viewBox="0 0 400 250" aria-label="Capacitors in series and in parallel">
+        <g stroke="var(--ink)" stroke-width="2.5" fill="none">
+          <path d="M20,50H110M120,50H180M190,50H250M260,50H380"/>
+          <path d="M110,30V70M120,30V70M180,30V70M190,30V70M250,30V70M260,30V70" stroke="var(--teal)" stroke-width="4"/>
+          <path d="M20,175H90V135H190M210,135H310V175H380M90,175V215H190M210,215H310V175"/>
+          <path d="M190,115V155M210,115V155M190,195V235M210,195V235" stroke="var(--teal)" stroke-width="4"/>
+        </g>
+        <text x="200" y="98" text-anchor="middle" fill="var(--teal)" font-size="15">Series: same Q</text>
+        <text x="200" y="182" text-anchor="middle" fill="var(--teal)" font-size="15">Parallel: same V</text>
+      </svg>
+      <button class="say" data-n="n8">Listen</button>
+    </div>
+    <div class="exm"><b>Example</b>
+      <p>2 µF and 6 µF in series across 24 V. Find C, Q and each voltage.</p>
+      <div class="sol">C = 12/8 = <b>1.5 µF</b>. Q = 1.5 × 24 = <b>36 µC</b>. V₁ = 36/2 = <b>18 V</b>, V₂ = 36/6 = <b>6 V</b>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="energy" class="band" style="--c:var(--green)"><div class="wrap two">
+  <div>
+    <h2>14. Energy stored in a capacitor</h2>
+    <p>Each extra bit of charge has to be pushed against the voltage already built up, so charging takes work, which is stored as energy.</p>
+    <div class="der"><b>Derivation</b><ol>
+      <li>With charge q on the plates, V = q/C. Adding dq takes dW = (q/C) dq.</li>
+      <li>W = ∫₀^Q (q/C) dq = Q²/2C.</li>
+    </ol></div>
+    <div class="f">U = Q²/2C = ½CV² = ½QV</div>
+    <ul>
+      <li>Use ½CV² when V is fixed and Q²/2C when Q is fixed. Doubling V or Q makes U four times bigger.</li>
+      <li>Force between the plates: <b>F = Q²/(2ε₀A)</b>, which doesn't depend on d.</li>
+      <li>The energy doesn't depend on how the capacitor was charged (the force is conservative). Think of it as stored in the <b>field</b> between the plates.</li>
+    </ul>
+    <h3>Energy density</h3>
+    <p>Energy density is the energy stored in each cubic metre of space where there is an electric field.</p>
+    <div class="f">Energy density = energy / volume &nbsp;&nbsp; u = U/V<small>Here V means volume, not voltage.</small></div>
+    <div class="der"><b>Derivation (parallel plate capacitor)</b><ol>
+      <li>Energy: U = ½CV². Put in C = ε₀A/d and V = Ed: U = ½ × (ε₀A/d) × E²d² = ½ε₀E² × Ad.</li>
+      <li>Volume between the plates = Ad.</li>
+      <li>u = energy / volume = ½ε₀E² × Ad / Ad = ½ε₀E².</li>
+    </ol></div>
+    <div class="f">u = ½ε₀E²<small>Unit: J/m³. With a dielectric: u = ½Kε₀E² = ½εE².</small></div>
+    <ul>
+      <li>It depends only on E. Doubling E makes u 4 times bigger.</li>
+      <li>It works for any electric field, not just a capacitor's.</li>
+      <li>Example: E = 10⁶ V/m in air gives u = ½ × 8.85 × 10⁻¹² × 10¹² ≈ <b>4.4 J/m³</b>.</li>
+    </ul>
+  </div>
+  <div class="side">
+    <div class="fig">
+      <svg viewBox="0 0 400 230" aria-label="Graph of V against q while charging, with shaded triangle area equal to energy">
+        <path d="M50,190L330,50L330,190Z" fill="var(--green)" opacity=".25"/>
+        <path d="M50,20V190H380" fill="none" stroke="var(--soft)" stroke-width="2"/>
+        <path d="M50,190L330,50" stroke="var(--green)" stroke-width="4"/>
+        <path d="M330,50V190M50,50H330" stroke="var(--soft)" stroke-dasharray="4 4"/>
+        <text x="340" y="210" text-anchor="middle" fill="var(--ink)" font-size="15">Q</text><text x="36" y="55" text-anchor="end" fill="var(--ink)" font-size="15">V</text>
+        <text x="385" y="185" text-anchor="end" fill="var(--soft)" font-size="13">q</text>
+        <text x="240" y="160" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700">area = ½QV = U</text>
+        <text x="150" y="110" fill="var(--green)" font-size="14">V = q/C</text>
+      </svg>
+      <p class="cap">While charging, V rises steadily with q. The work done is the area under the line: a triangle, ½QV.</p>
+    </div>
+    <div class="exm"><b>Example</b>
+      <p>A 50 µF capacitor is charged to 200 V. Energy stored?</p>
+      <div class="sol">U = ½ × 50 × 10⁻⁶ × 200² = <b>1 J</b>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="share" class="band" style="--c:var(--teal)"><div class="wrap two">
+  <div>
+    <h2>15. Sharing charge between capacitors <span class="pill">Often asked</span></h2>
+    <p>Take two capacitors: C₁ charged to V₁ and C₂ charged to V₂ (V₂ can be 0, an uncharged one). Join + plate to + plate and − to −. Charge flows from the one at higher potential to the other until both sit at the same <b>common potential</b> V.</p>
+    <h3>Common potential</h3>
+    <div class="steps">
+      <div class="st"><span class="sn">1</span><div><p>Charge before joining:</p><div class="eqn">Q₁ = C₁V₁ &nbsp;&nbsp; Q₂ = C₂V₂</div></div></div>
+      <div class="st"><span class="sn">2</span><div><p>Charge can't be created or destroyed, so the total stays the same:</p><div class="eqn">Total charge = C₁V₁ + C₂V₂</div></div></div>
+      <div class="st"><span class="sn">3</span><div><p>After joining, both are at the same V and act like one capacitor of C₁ + C₂ (they are in parallel):</p><div class="eqn">Total charge = (C₁ + C₂)V</div></div></div>
+      <div class="st"><span class="sn">4</span><div><p>Set the two equal and solve for V:</p><div class="eqn">(C₁ + C₂)V = C₁V₁ + C₂V₂</div></div></div>
+    </div>
+    <div class="f">V = (C₁V₁ + C₂V₂)/(C₁ + C₂)<small>Total charge ÷ total capacitance.</small></div>
+    <h3>Energy lost</h3>
+    <div class="steps">
+      <div class="st"><span class="sn">1</span><div><p>Energy before joining:</p><div class="eqn">U<sub>before</sub> = ½C₁V₁² + ½C₂V₂²</div></div></div>
+      <div class="st"><span class="sn">2</span><div><p>Energy after joining, using V from above:</p><div class="eqn">U<sub>after</sub> = ½(C₁ + C₂)V² = (C₁V₁ + C₂V₂)² / 2(C₁ + C₂)</div></div></div>
+      <div class="st"><span class="sn">3</span><div><p>Loss = U<sub>before</sub> − U<sub>after</sub>. Put both over 2(C₁ + C₂). The top becomes:</p><div class="eqn">(C₁V₁² + C₂V₂²)(C₁ + C₂) − (C₁V₁ + C₂V₂)²</div></div></div>
+      <div class="st"><span class="sn">4</span><div><p>Expand both brackets:</p><div class="eqn">C₁²V₁² + C₁C₂V₁² + C₁C₂V₂² + C₂²V₂² − C₁²V₁² − 2C₁C₂V₁V₂ − C₂²V₂²</div></div></div>
+      <div class="st"><span class="sn">5</span><div><p>C₁²V₁² and C₂²V₂² cancel. What's left is a perfect square:</p><div class="eqn">C₁C₂(V₁² − 2V₁V₂ + V₂²) = C₁C₂(V₁ − V₂)²</div></div></div>
+    </div>
+    <div class="f">Energy lost = C₁C₂(V₁ − V₂)² / 2(C₁ + C₂)<small>A square is never negative, so some energy is always lost: as heat and electromagnetic radiation while the charge flows.</small></div>
+    <h3>Special cases</h3>
+    <ul>
+      <li><b>Two identical capacitors</b>, one charged to V₀ and one empty: V = V₀/2, and <mark>half the energy is lost</mark>.</li>
+      <li>If V₁ = V₂ already, no charge flows and nothing is lost.</li>
+      <li>Total <b>charge</b> is always kept. Total <b>energy</b> is not.</li>
+    </ul>
+  </div>
+  <div class="side">
+    <div class="fig">
+      <svg viewBox="0 0 400 230" aria-label="A charged capacitor joined to a second capacitor, plus plate to plus plate">
+        <g stroke="var(--ink)" stroke-width="2.5" fill="none">
+          <path d="M60,60H340M60,170H340M60,60V95M60,135V170M340,60V95M340,135V170"/>
+        </g>
+        <rect x="35" y="95" width="50" height="7" fill="var(--pink)"/><rect x="35" y="128" width="50" height="7" fill="var(--blue)"/>
+        <rect x="315" y="95" width="50" height="7" fill="var(--pink)" opacity=".5"/><rect x="315" y="128" width="50" height="7" fill="var(--blue)" opacity=".5"/>
+        <text x="100" y="122" fill="var(--ink)" font-size="16" font-weight="700">C₁, V₁</text>
+        <text x="300" y="122" text-anchor="end" fill="var(--ink)" font-size="16" font-weight="700">C₂, V₂</text>
+        <path d="M150,48H250" stroke="var(--amber)" stroke-width="2.5" marker-end="url(#ash)"/>
+        <defs><marker id="ash" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--amber)"/></marker></defs>
+        <text x="200" y="36" text-anchor="middle" fill="var(--amber)" font-size="14">charge flows</text>
+        <text x="200" y="205" text-anchor="middle" fill="var(--soft)" font-size="14">+ joined to +, − joined to −</text>
+      </svg>
+      <p class="cap">Charge flows until both capacitors are at the same potential V. Then it stops.</p>
+    </div>
+    <div class="exm"><b>Example</b>
+      <p>4 µF at 100 V is joined to an uncharged 4 µF. Find the common potential and the energy lost.</p>
+      <div class="sol">V = (4 × 100 + 0)/(4 + 4) = <b>50 V</b>. Before: ½ × 4 × 10⁻⁶ × 100² = 0.02 J. After: ½ × 8 × 10⁻⁶ × 50² = 0.01 J. Lost: <b>0.01 J (half)</b>.</div>
+    </div>
+    <div class="exm"><b>Example</b>
+      <p>3 µF at 200 V is joined to 6 µF at 50 V. Find the common potential.</p>
+      <div class="sol">V = (3 × 200 + 6 × 50)/(3 + 6) = 900/9 = <b>100 V</b>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="insert" class="band" style="--c:var(--green)"><div class="wrap two">
+  <div>
+    <h2>16. Inserting a dielectric: battery on or off? <span class="pill">Very often asked</span></h2>
+    <p>First ask what stays fixed. <b>Battery connected:</b> it holds the voltage, so <mark>V is fixed</mark>. <b>Battery removed:</b> the charge has nowhere to go, so <mark>Q is fixed</mark>. C becomes KC either way; everything else follows from Q = CV, E = V/d and the energy formula.</p>
+    <div class="scroll"><table>
+      <tr><th>Quantity</th><th>Battery connected (V fixed)</th><th>Battery removed (Q fixed)</th></tr>
+      <tr><td>C</td><td>KC</td><td>KC</td></tr>
+      <tr><td>V</td><td>V</td><td>V/K</td></tr>
+      <tr><td>Q</td><td>KQ</td><td>Q</td></tr>
+      <tr><td>E</td><td>E</td><td>E/K</td></tr>
+      <tr><td>U</td><td>KU</td><td>U/K</td></tr>
+    </table></div>
+  </div>
+  <div class="side">
+    <div class="exm"><b>Example</b>
+      <p>5 µF on 60 V. A K = 3 slab goes in. Find Q and U (a) with the battery on, (b) after removing it first.</p>
+      <div class="sol">(a) C = 15 µF, V = 60 V: Q = <b>900 µC</b>, U = <b>27 mJ</b>.<br>(b) Q stays 300 µC: V = 300/15 = 20 V, U = <b>3 mJ</b>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="gr" class="band" style="--c:var(--blue)"><div class="wrap two"><div><h2>17. Graphs</h2><p>For each graph ask two things: what does the <b>slope</b> mean, and what does the <b>area</b> under it mean? The slope is how steep the line is. The area is the space between the line and the axis below it.</p><div class="scroll"><table><tr><th>Graph</th><th>Slope</th><th>Area</th></tr><tr><td>V against x</td><td><b>−E</b> (the field, with a minus)</td><td>nothing useful</td></tr><tr><td>E against x</td><td>nothing useful</td><td>the <b>drop in potential</b></td></tr><tr><td>Q against V</td><td>the <b>capacitance C</b></td><td>the <b>energy stored</b></td></tr></table></div></div><div class="side"></div></div><div class="wrap"><div class="gal"><div class="fig"><h3>V near a charge</h3><svg viewBox="0 0 220 190" role="img" aria-label="For a plus charge V is high and falls towards zero. For a minus charge V is very negative and rises towards zero"><path d="M46.0,24V150M46,90.0H204" stroke="var(--soft)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="46" y="17" text-anchor="middle" fill="var(--soft)" font-size="15">V</text><text x="208" y="112" text-anchor="end" fill="var(--soft)" font-size="15">r</text><path d="M58.2,33.0L60.3,41.7L62.5,48.0L64.7,52.9L66.9,56.8L69.1,59.9L71.2,62.5L73.4,64.7L75.6,66.6L77.8,68.2L79.9,69.6L82.1,70.8L84.3,71.9L86.5,72.9L88.7,73.8L90.8,74.5L93.0,75.3L95.2,75.9L97.4,76.5L99.6,77.1L101.7,77.6L103.9,78.0L106.1,78.5L108.3,78.9L110.4,79.2L112.6,79.6L114.8,79.9L117.0,80.2L119.2,80.5L121.3,80.8L123.5,81.1L125.7,81.3L127.9,81.5L130.1,81.8L132.2,82.0L134.4,82.2L136.6,82.3L138.8,82.5L140.9,82.7L143.1,82.9L145.3,83.0L147.5,83.2L149.7,83.3L151.8,83.5L154.0,83.6L156.2,83.7L158.4,83.8L160.6,83.9L162.7,84.1L164.9,84.2L167.1,84.3L169.3,84.4L171.5,84.5L173.6,84.6L175.8,84.7L178.0,84.7L180.2,84.8L182.3,84.9L184.5,85.0L186.7,85.1L188.9,85.1" stroke="var(--pink)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M58.2,147.0L60.3,138.3L62.5,132.0L64.7,127.1L66.9,123.2L69.1,120.1L71.2,117.5L73.4,115.3L75.6,113.4L77.8,111.8L79.9,110.4L82.1,109.2L84.3,108.1L86.5,107.1L88.7,106.2L90.8,105.5L93.0,104.7L95.2,104.1L97.4,103.5L99.6,102.9L101.7,102.4L103.9,102.0L106.1,101.5L108.3,101.1L110.4,100.8L112.6,100.4L114.8,100.1L117.0,99.8L119.2,99.5L121.3,99.2L123.5,98.9L125.7,98.7L127.9,98.5L130.1,98.2L132.2,98.0L134.4,97.8L136.6,97.7L138.8,97.5L140.9,97.3L143.1,97.1L145.3,97.0L147.5,96.8L149.7,96.7L151.8,96.5L154.0,96.4L156.2,96.3L158.4,96.2L160.6,96.1L162.7,95.9L164.9,95.8L167.1,95.7L169.3,95.6L171.5,95.5L173.6,95.4L175.8,95.3L178.0,95.3L180.2,95.2L182.3,95.1L184.5,95.0L186.7,94.9L188.9,94.9" stroke="var(--blue)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="86" y="61" text-anchor="start" fill="var(--pink)" font-size="15">+ charge</text><text x="86" y="126" text-anchor="start" fill="var(--blue)" font-size="15">− charge</text></svg><p class="cap">V = kq/r. Near a + charge V is high. Near a − charge it is far below zero. Far away both come close to <b>zero</b>.</p><button class="say" data-n="n900">Listen</button></div><div class="fig"><h3>E and V together</h3><svg viewBox="0 0 220 190" role="img" aria-label="Two falling curves that cross. Far away the curve of E is lower"><path d="M46.0,24V150M46,150.0H204" stroke="var(--soft)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="46" y="17" text-anchor="middle" fill="var(--soft)" font-size="15"></text><text x="208" y="172" text-anchor="end" fill="var(--soft)" font-size="15">r</text><path d="M58.8,35.7L60.9,52.3L63.1,64.7L65.3,74.3L67.4,81.9L69.6,88.2L71.8,93.4L73.9,97.8L76.1,101.5L78.3,104.8L80.5,107.6L82.6,110.2L84.8,112.4L87.0,114.4L89.1,116.2L91.3,117.8L93.5,119.3L95.6,120.6L97.8,121.8L100.0,123.0L102.1,124.0L104.3,125.0L106.5,125.9L108.6,126.7L110.8,127.5L113.0,128.2L115.1,128.9L117.3,129.5L119.5,130.1L121.7,130.7L123.8,131.2L126.0,131.8L128.2,132.2L130.3,132.7L132.5,133.1L134.7,133.5L136.8,133.9L139.0,134.3L141.2,134.7L143.3,135.0L145.5,135.3L147.7,135.6L149.8,135.9L152.0,136.2L154.2,136.5L156.4,136.8L158.5,137.0L160.7,137.3L162.9,137.5L165.0,137.7L167.2,138.0L169.4,138.2L171.5,138.4L173.7,138.6L175.9,138.8L178.0,138.9L180.2,139.1L182.4,139.3L184.5,139.5L186.7,139.6L188.9,139.8" stroke="var(--green)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M65.6,34.6L67.7,55.5L69.7,71.1L71.8,83.2L73.8,92.7L75.9,100.3L77.9,106.5L80.0,111.6L82.0,115.9L84.1,119.4L86.2,122.5L88.2,125.1L90.3,127.4L92.3,129.3L94.4,131.0L96.4,132.6L98.5,133.9L100.5,135.1L102.6,136.1L104.6,137.1L106.7,138.0L108.8,138.7L110.8,139.4L112.9,140.1L114.9,140.7L117.0,141.2L119.0,141.7L121.1,142.1L123.1,142.5L125.2,142.9L127.2,143.3L129.3,143.6L131.4,143.9L133.4,144.2L135.5,144.5L137.5,144.7L139.6,144.9L141.6,145.1L143.7,145.4L145.7,145.5L147.8,145.7L149.8,145.9L151.9,146.0L154.0,146.2L156.0,146.3L158.1,146.5L160.1,146.6L162.2,146.7L164.2,146.8L166.3,146.9L168.3,147.0L170.4,147.1L172.4,147.2L174.5,147.3L176.6,147.4L178.6,147.5L180.7,147.6L182.7,147.6L184.8,147.7L186.8,147.8L188.9,147.8" stroke="var(--amber)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="143" y="126" text-anchor="middle" fill="var(--green)" font-size="17">V</text><text x="70" y="138" text-anchor="middle" fill="var(--amber)" font-size="17">E</text></svg><p class="cap">V goes as 1/r and E goes as 1/r². So <b>E falls faster</b>. At double the distance V is half, but E is only a quarter.</p><button class="say" data-n="n901">Listen</button></div><div class="fig"><h3>V against 1/r</h3><svg viewBox="0 0 220 190" role="img" aria-label="Two straight lines through zero"><path d="M46.0,24V150M46,150.0H204" stroke="var(--soft)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="46" y="17" text-anchor="middle" fill="var(--soft)" font-size="15">V</text><text x="208" y="172" text-anchor="end" fill="var(--soft)" font-size="15">1/r</text><path d="M46.0,150.0L128.1,39.6" stroke="var(--pink)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M46.0,150.0L185.8,92.4" stroke="var(--blue)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="136" y="46" text-anchor="start" fill="var(--pink)" font-size="15">big q</text><text x="171" y="121" text-anchor="middle" fill="var(--blue)" font-size="15">small q</text></svg><p class="cap">Now it is a straight line through zero. The slope is <b>kq</b>. A steeper line means a bigger charge.</p><button class="say" data-n="n902">Listen</button></div><div class="fig"><h3>Slope of V gives E</h3><svg viewBox="0 0 220 190" role="img" aria-label="V rises, stays flat, then falls"><path d="M46.0,24V150M46,150.0H204" stroke="var(--soft)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="46" y="17" text-anchor="middle" fill="var(--soft)" font-size="15">V</text><text x="208" y="172" text-anchor="end" fill="var(--soft)" font-size="15">x</text><path d="M46.0,135.6L91.6,49.2L137.2,49.2L185.8,135.6" stroke="var(--green)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="64" y="42" text-anchor="middle" fill="var(--pink)" font-size="15">← E</text><text x="114" y="41" text-anchor="middle" fill="var(--amber)" font-size="15">E = 0</text><text x="177" y="71" text-anchor="middle" fill="var(--pink)" font-size="15">E →</text><circle r="7" fill="#fff" stroke="var(--pink)" stroke-width="3" cx="46.0" cy="135.6"><animate attributeName="cx" dur="8s" repeatCount="indefinite" values="46.0;61.2;76.4;91.6;106.8;122.0;137.2;153.3;169.7;185.8"/><animate attributeName="cy" dur="8s" repeatCount="indefinite" values="135.6;106.8;78.0;49.2;49.2;49.2;49.2;78.0;106.8;135.6"/></circle></svg><p class="cap">Think of V as a hill. E always points <b>down the hill</b>. Steep: strong field. Flat: <b>no field</b>, even if V is high.</p><button class="say" data-n="n903">Listen</button></div><div class="fig"><h3>Area under E</h3><svg viewBox="0 0 220 190" role="img" aria-label="A flat line with a rectangle below it"><path d="M46.0,24V150M46,150.0H204" stroke="var(--soft)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="46" y="17" text-anchor="middle" fill="var(--soft)" font-size="15">E</text><text x="208" y="172" text-anchor="end" fill="var(--soft)" font-size="15">x</text><clipPath id="gr4"><rect x="46.0" y="0" height="190" width="115.5"><animate attributeName="width" dur="6s" repeatCount="indefinite" values="0;115.5;115.5" keyTimes="0;.75;1"/></rect></clipPath><path d="M46.0,150.0L46.0,78.0L161.5,78.0L161.5,150.0Z" fill="var(--amber)" fill-opacity=".3" clip-path="url(#gr4)"/><path d="M46.0,78.0L161.5,78.0" stroke="var(--blue)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M161.5,78.0L161.5,150.0" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/><text x="104" y="119" text-anchor="middle" fill="var(--ink)" font-size="17">V = Ed</text></svg><p class="cap">Between the plates of a capacitor E is the same everywhere. The area E × d is the <b>potential difference</b> of the plates.</p><button class="say" data-n="n904">Listen</button></div><div class="fig"><h3>Charge against voltage</h3><svg viewBox="0 0 220 190" role="img" aria-label="A line through zero with a triangle below"><path d="M46.0,24V150M46,150.0H204" stroke="var(--soft)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="46" y="17" text-anchor="middle" fill="var(--soft)" font-size="15">Q</text><text x="208" y="172" text-anchor="end" fill="var(--soft)" font-size="15">V</text><clipPath id="gr5"><rect x="46.0" y="0" height="190" width="121.6"><animate attributeName="width" dur="6s" repeatCount="indefinite" values="0;121.6;121.6" keyTimes="0;.75;1"/></rect></clipPath><path d="M46.0,150.0L167.6,54.0L167.6,150.0Z" fill="var(--amber)" fill-opacity=".3" clip-path="url(#gr5)"/><path d="M46.0,150.0L182.8,42.0" stroke="var(--green)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="134" y="124" text-anchor="middle" fill="var(--ink)" font-size="17">½QV</text></svg><p class="cap">Q = CV. The slope is the <b>capacitance C</b>. The triangle is the <b>energy stored</b>: ½QV.</p><button class="say" data-n="n905">Listen</button></div><div class="fig"><h3>Energy against voltage</h3><svg viewBox="0 0 220 190" role="img" aria-label="A parabola. At double the voltage the energy is four times as big"><path d="M46.0,24V150M46,150.0H204" stroke="var(--soft)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="46" y="17" text-anchor="middle" fill="var(--soft)" font-size="15">U</text><text x="208" y="172" text-anchor="end" fill="var(--soft)" font-size="15">V</text><path d="M46.0,150.0L48.3,150.0L50.7,149.9L53.0,149.7L55.3,149.5L57.7,149.2L60.0,148.9L62.3,148.5L64.6,148.0L67.0,147.5L69.3,146.9L71.6,146.2L74.0,145.5L76.3,144.8L78.6,143.9L81.0,143.0L83.3,142.1L85.6,141.0L88.0,139.9L90.3,138.8L92.6,137.6L94.9,136.3L97.3,135.0L99.6,133.6L101.9,132.1L104.3,130.6L106.6,129.0L108.9,127.4L111.3,125.7L113.6,123.9L115.9,122.1L118.3,120.2L120.6,118.2L122.9,116.2L125.2,114.1L127.6,112.0L129.9,109.8L132.2,107.5L134.6,105.2L136.9,102.8L139.2,100.3L141.6,97.8L143.9,95.3L146.2,92.6L148.5,89.9L150.9,87.2L153.2,84.3L155.5,81.4L157.9,78.5L160.2,75.5L162.5,72.4L164.9,69.3L167.2,66.1L169.5,62.8L171.9,59.5L174.2,56.1L176.5,52.7L178.8,49.2L181.2,45.6L183.5,42.0L185.8,38.3" stroke="var(--violet)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M106.8,150.0V128.9H46.0" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/><path d="M167.6,150.0V65.5H46.0" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/><text x="105" y="168" text-anchor="middle" fill="var(--soft)" font-size="14">V</text><text x="164" y="168" text-anchor="middle" fill="var(--soft)" font-size="14">2V</text><text x="32" y="134" text-anchor="middle" fill="var(--soft)" font-size="14">U</text><text x="30" y="71" text-anchor="middle" fill="var(--soft)" font-size="14">4U</text></svg><p class="cap">U = ½CV², a <b>parabola</b>. Double the voltage, and the energy is <b>4 times</b> as big.</p><button class="say" data-n="n906">Listen</button></div><div class="fig"><h3>A dipole that turns</h3><svg viewBox="0 0 220 190" role="img" aria-label="U is lowest at 0 degrees, zero at 90 and highest at 180 degrees"><path d="M46.0,24V150M46,90.0H204" stroke="var(--soft)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="46" y="17" text-anchor="middle" fill="var(--soft)" font-size="15">U</text><text x="208" y="126" text-anchor="end" fill="var(--soft)" font-size="15">θ</text><path d="M46.0,136.8L48.4,136.7L50.8,136.5L53.2,136.2L55.6,135.8L58.0,135.2L60.4,134.5L62.8,133.7L65.2,132.8L67.6,131.7L70.0,130.5L72.4,129.2L74.8,127.9L77.2,126.4L79.6,124.8L82.0,123.1L84.4,121.3L86.8,119.5L89.2,117.5L91.6,115.5L94.0,113.4L96.4,111.2L98.8,109.0L101.2,106.8L103.6,104.5L106.0,102.1L108.4,99.7L110.8,97.3L113.2,94.9L115.6,92.4L118.0,90.0L120.4,87.6L122.8,85.1L125.2,82.7L127.6,80.3L130.0,77.9L132.4,75.5L134.8,73.2L137.2,71.0L139.6,68.8L142.0,66.6L144.4,64.5L146.8,62.5L149.2,60.5L151.6,58.7L154.0,56.9L156.4,55.2L158.8,53.6L161.2,52.1L163.6,50.8L166.0,49.5L168.4,48.3L170.8,47.2L173.2,46.3L175.6,45.5L178.0,44.8L180.4,44.2L182.8,43.8L185.2,43.5L187.6,43.3L190.0,43.2" stroke="var(--pink)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46.0" cy="136.8" r="6" fill="var(--green)"/><circle cx="190.0" cy="43.2" r="6" fill="var(--amber)"/><text x="42" y="161" text-anchor="start" fill="var(--green)" font-size="15">stable</text><text x="176" y="43" text-anchor="end" fill="var(--amber)" font-size="15">unstable</text><text x="130" y="110" text-anchor="middle" fill="var(--soft)" font-size="14">90°</text><text x="188" y="110" text-anchor="middle" fill="var(--soft)" font-size="14">180°</text></svg><p class="cap">U = −pE cos θ. Lowest at <b>0°</b>: the dipole rests there. Highest at <b>180°</b>: a small push turns it over.</p><button class="say" data-n="n907">Listen</button></div></div><div class="exm"><b>Example</b><p>V falls in a straight line from 12 V at x = 0 to 4 V at x = 2 m. Find the field.</p><div class="sol">Slope = (4 − 12)/2 = −4 V/m. E = −slope = <b>+4 V/m</b>. The plus means that E points along +x, from high V to low V.</div></div><div class="exm"><b>Example</b><p>On a Q–V graph a capacitor goes from zero to 8 µC at 4 V. Find C and the energy.</p><div class="sol">C = slope = 8 µC/4 V = <b>2 µF</b>. Energy = area = ½ × 4 × 8 = <b>16 µJ</b>.</div></div></div></section>
+
+
+<section id="lab" class="band" style="--c:var(--green)"><div class="wrap">
+  <h2>18. Capacitor lab</h2>
+  <p>Plates of area 0.01 m² on a 100 V battery. Change the gap and slide in a dielectric. Then remove the battery and try again: see which quantity stays fixed.</p>
+  <div class="lab">
+    <div class="fig"><svg id="labsvg" viewBox="0 0 360 230" aria-label="Parallel plate capacitor model"></svg><button class="say" data-n="n7">Listen</button></div>
+    <div class="ctl">
+      <button class="btn act" id="bat">Battery connected (V fixed)</button>
+      <label for="gap">Gap d <span id="gapv"></span></label><input type="range" id="gap" min="1" max="10" step="0.5" value="3">
+      <label for="kval">Dielectric constant K <span id="kv"></span></label><input type="range" id="kval" min="1" max="10" step="1" value="1">
+      <div class="readout" id="out"></div>
+      <button class="btn" id="labreset" style="margin-top:12px">Reset lab</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="sheet" class="band" style="--c:var(--blue)"><div class="wrap">
+  <h2>19. Formula sheet</h2>
+  <div class="scroll"><table>
+    <tr><th>Topic</th><th>Formula</th><th>Units</th></tr>
+    <tr><td>Potential</td><td>V = W/q; W = q(V<sub>B</sub> − V<sub>A</sub>)</td><td>V: volt (V) = J/C; W: joule (J); q: coulomb (C)</td></tr>
+    <tr><td>Electron volt</td><td>1 eV = 1.6 × 10⁻¹⁹ J</td><td>eV is energy, not potential</td></tr>
+    <tr><td>Point charge</td><td>V = kQ/r; V = Er</td><td>k = 9 × 10⁹ N m² C⁻²; r: metre (m)</td></tr>
+    <tr><td>Dipole</td><td>V = kp cos θ / r²; equatorial V = 0</td><td>p: coulomb metre (C m)</td></tr>
+    <tr><td>Many charges</td><td>V = kΣ(qᵢ/rᵢ)</td><td>V: volt</td></tr>
+    <tr><td>Shell / conducting sphere</td><td>V = kq/R inside and on surface; kq/r outside</td><td>V: volt</td></tr>
+    <tr><td>E from V</td><td>E = −dV/dr; uniform E = V/d</td><td>E: V/m = N/C (same unit)</td></tr>
+    <tr><td>PE of charges</td><td>U = kq₁q₂/r; one term per pair; separate: −U</td><td>U: joule (J)</td></tr>
+    <tr><td>Dipole in field</td><td>U = −pE cos θ; W = pE(cos θ₁ − cos θ₂)</td><td>U, W: joule (J)</td></tr>
+    <tr><td>Conductor</td><td>E inside = 0; E outside = σ/ε₀</td><td>σ: C/m²; ε₀ = 8.85 × 10⁻¹² C² N⁻¹ m⁻²</td></tr>
+    <tr><td>Dielectric</td><td>E = E₀/K; K = ε/ε₀ = C/C₀ = 1 + χₑ</td><td>K and χₑ: no unit; polarisation P: C/m²</td></tr>
+    <tr><td>Capacitance</td><td>C = Q/V; sphere 4πε₀R; parallel plate ε₀A/d; with dielectric KC₀</td><td>C: farad (F) = C/V; A: m²; d: m</td></tr>
+    <tr><td>Slabs</td><td>dielectric ε₀A/(d − t + t/K); metal ε₀A/(d − t)</td><td>C: farad; t: m</td></tr>
+    <tr><td>Combinations</td><td>series 1/C = Σ1/Cᵢ; parallel C = ΣCᵢ</td><td>farad (µF = 10⁻⁶ F, pF = 10⁻¹² F)</td></tr>
+    <tr><td>Energy</td><td>U = ½CV² = Q²/2C = ½QV; F = Q²/2ε₀A</td><td>U: joule (J); F: newton (N)</td></tr>
+    <tr><td>Energy density</td><td>u = ½ε₀E²</td><td>u: J/m³</td></tr>
+    <tr><td>Sharing</td><td>V = (C₁V₁ + C₂V₂)/(C₁ + C₂); loss = C₁C₂(V₁ − V₂)²/2(C₁ + C₂)</td><td>V: volt; loss: joule</td></tr>
+  </table></div>
+  <h3>Units at a glance</h3>
+  <p class="sub" style="font-size:14px;color:var(--soft)">Quick check: if a quantity is in N/C or V/m it's a field; if it's in joules it's energy; if it's in volts it's potential.</p>
+  <div class="scroll"><table>
+    <tr><th>Quantity</th><th>SI unit</th><th>Dimensions</th></tr>
+    <tr><td>Potential V</td><td>volt (V) = J/C</td><td>[M L² T⁻³ A⁻¹]</td></tr>
+    <tr><td>Electric field E</td><td>V/m = N/C</td><td>[M L T⁻³ A⁻¹]</td></tr>
+    <tr><td>Energy U, work W</td><td>joule (J)</td><td>[M L² T⁻²]</td></tr>
+    <tr><td>Charge q</td><td>coulomb (C) = A s</td><td>[A T]</td></tr>
+    <tr><td>Capacitance C</td><td>farad (F) = C/V</td><td>[M⁻¹ L⁻² T⁴ A²]</td></tr>
+    <tr><td>Dipole moment p</td><td>C m</td><td>[L T A]</td></tr>
+    <tr><td>Surface charge density σ</td><td>C/m²</td><td>[L⁻² T A]</td></tr>
+    <tr><td>Permittivity ε₀</td><td>C² N⁻¹ m⁻² (= F/m)</td><td>[M⁻¹ L⁻³ T⁴ A²]</td></tr>
+  </table></div>
+</div></section>
+
+
+<section id="pyqcuet" class="band" style="--c:var(--blue)"><div class="wrap"><h2>20. CUET PYQs</h2><p>17 real CUET questions, newest first. Tap an option to check it.</p></div></section>
+<section id="pyqneet" class="band" style="--c:var(--green)"><div class="wrap"><h2>21. NEET PYQs</h2><p>30 real NEET questions, newest first. Tap an option to check it.</p></div></section>
+<footer class="band"><div class="wrap">Written for CUET from the Class 12 Physics syllabus, Chapter 2. PYQ sources: CUET UG 2023 to 2026, NEET 2013 to 2024, AIPMT 2002 to 2015. For some CUET PYQs the original options were not available, so the options there are written for these notes; the questions and years are real.</div></footer>
+<script>
+{
+const N={
+"n1": "Look at the positive charge in the middle. The blue circles are equipotential surfaces. Every point on one circle has the same potential. The little yellow charge slides along one circle, so no work is done on it. The faint straight lines are field lines. They cross the circles at right angles, and point from high potential to low potential.",
+"n2": "Minus q is on the left and plus q on the right. Point P is a little closer to plus q, at distance r one, than to minus q, at distance r two. That small difference gives V equals k p cos theta over r squared. On the dashed equatorial line the two distances are equal, so V is zero, even though the field there is not zero.",
+"n3": "In the left graph, the potential stays flat inside the shell, equal to k q over R, then falls as one over r outside. In the right graph, the field is zero inside, jumps to its biggest value at the surface, then falls as one over r squared.",
+"n4": "In a uniform field, the equipotential surfaces are flat parallel planes at right angles to the field. The potential drops evenly along the field, thirty, twenty, ten volts. That is why E equals V divided by d.",
+"n5": "This is a charged conductor. All the extra charge sits on the outer surface. Inside, the field is zero and the potential is the same everywhere. Just outside, the field leaves at right angles and equals sigma over epsilon nought. Even the empty cavity has zero field. That is electrostatic shielding.",
+"n6": "Each oval is a polar molecule. With no field they point every which way. Switch the field on and they line up, leaving minus charge on one face and plus charge on the other. That makes a small opposite field, so the field inside becomes E nought divided by K.",
+"n7": "This is a parallel plate capacitor. A bigger gap gives a smaller capacitance. A dielectric makes the capacitance K times bigger. With the battery connected, voltage stays fixed. With it removed, charge stays fixed.",
+"n8": "In series, each capacitor carries the same charge, and one over C is the sum of one over each. In parallel, each has the same voltage, and the capacitances simply add.",
+"n9": "The solid blue curve is the potential, which falls as one over r. The dashed orange curve is the field, which falls as one over r squared, so it drops much faster.",
+"n10": "Around a point charge, the equipotentials are spheres centred on it. They crowd together near the charge, where the field is strong, and spread out further away. The field lines go straight out and cross every circle at right angles.",
+"n11": "For a dipole, the equipotentials are loops around each charge, positive around plus q and negative around minus q. The flat plane exactly in the middle is at zero potential. Field lines leave plus q and curve round into minus q.",
+"n12": "For two equal positive charges, the equipotentials are small loops around each charge close in, and one big oval far out. At the midpoint the fields cancel, so E is zero, but the potential is not zero.",
+"n900": "V near a charge. V = kq/r. Near a + charge V is high. Near a − charge it is far below zero. Far away both come close to zero.",
+"n901": "E and V together. V goes as 1/r and E goes as 1/r². So E falls faster. At double the distance V is half, but E is only a quarter.",
+"n902": "V against 1/r. Now it is a straight line through zero. The slope is kq. A steeper line means a bigger charge.",
+"n903": "Slope of V gives E. Think of V as a hill. E always points down the hill. Steep: strong field. Flat: no field, even if V is high.",
+"n904": "Area under E. Between the plates of a capacitor E is the same everywhere. The area E × d is the potential difference of the plates.",
+"n905": "Charge against voltage. Q = CV. The slope is the capacitance C. The triangle is the energy stored: ½QV.",
+"n906": "Energy against voltage. U = ½CV², a parabola. Double the voltage, and the energy is 4 times as big.",
+"n907": "A dipole that turns. U = −pE cos θ. Lowest at 0°: the dipole rests there. Highest at 180°: a small push turns it over."
+};
+const rays=document.getElementById("rays");let r="";
+for(let i=0;i<16;i++){const a=i*Math.PI/8,c=Math.cos(a),s=Math.sin(a);r+=`<line x1="${900+24*c}" y1="${125+24*s}" x2="${900+1000*c}" y2="${125+1000*s}"/>`}
+rays.innerHTML=r;
+const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(red){document.querySelectorAll("svg").forEach(s=>s.pauseAnimations&&s.pauseAnimations())}
+
+let vp="",ep="";for(let i=0;i<=60;i++){const x=55+i*5.5,rr=(x-25)/30;vp+=(i?"L":"M")+x.toFixed(1)+","+Math.max(20,190-150/rr).toFixed(1);ep+=(i?"L":"M")+x.toFixed(1)+","+Math.max(20,190-150/(rr*rr)).toFixed(1)}
+document.getElementById("vcurve").setAttribute("d",vp);document.getElementById("ecurve").setAttribute("d",ep);
+
+let u="";for(let y=40;y<=190;y+=30)u+=`<line x1="20" y1="${y}" x2="370" y2="${y}" marker-end="url(#ar3)"/>`;
+document.getElementById("ufl").innerHTML=u+`<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--green)"/></marker></defs>`;
+let pc="";for(let i=0;i<12;i++){const a=i*Math.PI/6+Math.PI/12,c=Math.cos(a),s=Math.sin(a);pc+=`<line x1="${150+14*c}" y1="${130+14*s}" x2="${150+125*c}" y2="${130+125*s}"/>`}
+document.getElementById("pcl").innerHTML=pc;
+let lc="";[[105,1],[195,-1]].forEach(([cx,sg])=>{for(let d=110;d<=250;d+=35){const a=(sg>0?d:180-d)*Math.PI/180;lc+=`<line x1="${cx+12*Math.cos(a)}" y1="${130+12*Math.sin(a)}" x2="${cx+150*Math.cos(a)}" y2="${130+150*Math.sin(a)}"/>`}
+[-1,1].forEach(v=>{lc+=`<path d="M${cx+sg*-8},${130+v*8}Q${cx+sg*-40},${130+v*32} ${cx+sg*-36},${130+v*125}"/>`})});
+document.getElementById("lcl").innerHTML=lc;
+
+const blob=document.getElementById("blob");const L=blob.getTotalLength();let pl="";
+for(let i=0;i<22;i++){const p=blob.getPointAtLength(L*i/22);pl+=`<text x="${p.x}" y="${p.y+6}">+</text>`}
+document.getElementById("plus").innerHTML=pl;
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const mols=[];let mh="";
+for(let row=0;row<4;row++)for(let col=0;col<6;col++){const x=58+col*57,y=40+row*44,a=Math.round(rnd()*360);mols.push(a);
+mh+=`<g transform="translate(${x},${y})"><g class="m" style="transform:rotate(${a}deg);transition:transform 1.2s ease"><ellipse rx="22" ry="11" fill="color-mix(in srgb,var(--violet) 25%,var(--bg))" stroke="var(--violet)" stroke-width="2"/><text x="-12" y="5" text-anchor="middle" fill="var(--blue)" font-size="15">−</text><text x="12" y="5" text-anchor="middle" fill="#e0336f" font-size="15">+</text></g></g>`}
+document.getElementById("mols").innerHTML=mh;
+let fon=false;const fbtn=document.getElementById("fbtn");
+fbtn.addEventListener("click",()=>{fon=!fon;document.querySelectorAll(".m").forEach((g,i)=>g.style.transform=`rotate(${fon?Math.round(rnd()*24-12):mols[i]}deg)`);
+document.getElementById("lm").setAttribute("opacity",fon?1:0);document.getElementById("rp").setAttribute("opacity",fon?1:0);
+document.getElementById("flab").textContent=fon?"Field on: molecules line up, faces get bound charge":"No field: molecules point every which way";
+fbtn.textContent=fon?"Switch the field off":"Switch the field on"});
+
+const E0=8.854e-12,A=0.01,V0=100;let conn=true,qLock=0;
+const supd={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+function sci(x){if(!isFinite(x)||x===0)return"0";const e=Math.floor(Math.log10(Math.abs(x)));const m=x/10**e;if(e>=-2&&e<=3)return x.toPrecision(3);return m.toFixed(2)+" × 10"+String(e).split("").map(c=>supd[c]).join("")}
+const gap=document.getElementById("gap"),kv=document.getElementById("kval"),out=document.getElementById("out"),labsvg=document.getElementById("labsvg"),bat=document.getElementById("bat");
+function lab(){const d=+gap.value*1e-3,K=+kv.value,C=K*E0*A/d;let Q,V;
+if(conn){V=V0;Q=C*V}else{Q=qLock;V=Q/C}const E=V/d,U=.5*Q*V;
+document.getElementById("gapv").textContent=gap.value+" mm";document.getElementById("kv").textContent=K;
+const items=[["Capacitance C",sci(C*1e12)+" pF"],["Voltage V",sci(V)+" V"],["Charge Q",sci(Q)+" C"],["Field E",sci(E)+" V/m"],["Energy U",sci(U)+" J"]];
+out.innerHTML=items.map(i=>`<div><b>${i[0]}</b><span>${i[1]}</span></div>`).join("");
+const g=24+(+gap.value)*14,top=50,bot=top+g,x1=120,x2=330;
+const n=Math.max(2,Math.min(11,Math.round(E/2e4)));let ar="";
+for(let i=0;i<n;i++){const x=x1+14+i*(x2-x1-28)/(n-1||1);ar+=`<line x1="${x}" y1="${top+8}" x2="${x}" y2="${bot-10}" stroke="var(--green)" stroke-width="2" marker-end="url(#ar4)"/>`}
+const pc2=Math.max(3,Math.min(14,Math.round(Q/1.2e-9)));let ps="",ms="";
+for(let i=0;i<pc2;i++){const x=x1+8+i*(x2-x1-16)/(pc2-1);ps+=`<text x="${x}" y="${top-8}" text-anchor="middle" fill="#e0336f" font-size="14">+</text>`;ms+=`<text x="${x}" y="${bot+22}" text-anchor="middle" fill="var(--blue)" font-size="16">−</text>`}
+const op=(K-1)/9*.6;const wire=conn?"var(--ink)":"var(--line)";
+labsvg.innerHTML=`<defs><marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--green)"/></marker></defs>
+<rect x="${x1}" y="${top}" width="${x2-x1}" height="${g}" fill="var(--violet)" fill-opacity="${op}"/>${ar}
+<rect x="${x1}" y="${top-6}" width="${x2-x1}" height="6" fill="var(--ink)"/><rect x="${x1}" y="${bot}" width="${x2-x1}" height="6" fill="var(--ink)"/>${ps}${ms}
+<path d="M${x1},${top-3}H40V${top+g/2-16}M40,${top+g/2+16}V${bot+3}H${x1}" fill="none" stroke="${wire}" stroke-width="2.5" ${conn?"":'stroke-dasharray="6 6"'}/>
+<line x1="24" y1="${top+g/2-8}" x2="56" y2="${top+g/2-8}" stroke="${wire}" stroke-width="4"/><line x1="31" y1="${top+g/2+8}" x2="49" y2="${top+g/2+8}" stroke="${wire}" stroke-width="4"/>
+<text x="62" y="${top+g/2+5}" fill="var(--soft)" font-size="13">${conn?"100 V":"removed"}</text>
+<text x="${(x1+x2)/2}" y="${Math.min(222,bot+44)}" text-anchor="middle" fill="var(--soft)" font-size="13">${K>1?"dielectric K = "+K:"air between the plates"}</text>`}
+bat.addEventListener("click",()=>{const d=+gap.value*1e-3,C=+kv.value*E0*A/d;if(conn){qLock=C*V0;conn=false}else conn=true;
+bat.textContent=conn?"Battery connected (V fixed)":"Battery removed (Q fixed)";bat.classList.toggle("act",conn);lab()});
+gap.addEventListener("input",lab);kv.addEventListener("input",lab);
+document.getElementById("labreset").addEventListener("click",()=>{gap.value=3;kv.value=1;conn=true;bat.textContent="Battery connected (V fixed)";bat.classList.add("act");lab()});
+lab();
+
+
+const Q=[
+["pot", "", "The SI unit of electric potential is:", ["joule", "joule per coulomb (volt)", "newton per coulomb", "coulomb per joule"], 1, "Potential is the work done for each coulomb of charge: V = W/q.<br>Work is measured in joule and charge in coulomb.<br>So the unit is <b>joule per coulomb (J/C)</b>. Its short name is the volt."],
+["pot", "", "How much work brings 5 × 10⁻⁹ C from infinity to a point where V = 2 × 10⁴ V?", ["1 × 10⁻⁴ J", "1 × 10⁻³ J", "4 × 10⁻⁵ J", "2.5 × 10⁻⁵ J"], 0, "Potential is the work needed to bring 1 C from infinity. For a charge q, W = qV.<br>W = 5 × 10⁻⁹ × 2 × 10⁴.<br>Multiply the numbers: 5 × 2 = 10. Add the powers: 10⁻⁹ × 10⁴ = 10⁻⁵.<br>W = 10 × 10⁻⁵ = <b>1 × 10⁻⁴ J</b>."],
+["pot", "", "The work done by an electrostatic field on a charge taken round a closed loop is:", ["positive", "negative", "zero", "different for each loop"], 2, "Work done by the field = q × (starting potential − ending potential).<br>In a closed loop you come back to the starting point, so both potentials are the same.<br>Their difference is 0, so <b>W = 0</b>."],
+["pot", "", "The dimensions of electric potential are:", ["[M L² T⁻³ A⁻¹]", "[M L² T⁻² A⁻¹]", "[M L T⁻³ A⁻¹]", "[M L² T⁻³ A]"], 0, "V = W/q, so divide the dimensions of work by those of charge.<br>Work = force × distance = [M L T⁻²] × [L] = [M L² T⁻²].<br>Charge = current × time = [A T].<br>[M L² T⁻²] ÷ [A T] = <b>[M L² T⁻³ A⁻¹]</b>."],
+["pot", "", "A 3 µC charge is moved from a point at 10 V to a point at 30 V. The work done by an external agent is:", ["60 µJ", "30 µJ", "90 µJ", "120 µJ"], 0, "Work done by an external agent = q × (final potential − starting potential).<br>Change in potential = 30 − 10 = 20 V.<br>W = 3 µC × 20 V = <b>60 µJ</b>."],
+["pot", "", "1 electron volt is equal to:", ["1.6 × 10⁻¹⁹ J", "1.6 × 10⁻¹⁹ C", "1 J", "9.1 × 10⁻³¹ J"], 0, "1 electron volt is the energy an electron gains when it moves through 1 V.<br>Energy = charge × voltage = 1.6 × 10⁻¹⁹ C × 1 V.<br>So 1 eV = <b>1.6 × 10⁻¹⁹ J</b>. It is a unit of energy, so the answer is in joule, not coulomb."],
+["pot", "", "An electron is accelerated through 100 V. The kinetic energy it gains is:", ["100 eV", "100 J", "1.6 × 10⁻¹⁹ J", "1 eV"], 0, "Kinetic energy gained = charge × voltage.<br>The charge of an electron has the size e, so the energy = e × 100 V.<br>e × 1 V is called 1 eV, so e × 100 V = <b>100 eV</b>."],
+["pot", "", "An electron moves towards a region of higher potential. Its potential energy:", ["increases", "decreases", "stays the same", "becomes zero"], 1, "Potential energy is U = qV.<br>The charge of an electron is negative: q = −e, so U = −eV.<br>When V becomes bigger, −eV becomes more negative, which means smaller.<br>So its potential energy <b>decreases</b>."],
+["pot", "", "A positive charge moves in the direction of the electric field. The work done by the field is:", ["positive", "negative", "zero", "infinite"], 0, "The force on a positive charge is in the direction of the field.<br>The charge also moves in the direction of the field.<br>Force and motion are in the same direction, so the work done by the field is <b>positive</b>."],
+["pot", "", "A proton is accelerated through 1 kV. The energy it gains is:", ["1.6 × 10⁻¹⁶ J", "1.6 × 10⁻¹⁹ J", "1.6 × 10⁻²² J", "1000 J"], 0, "Energy gained = charge × voltage.<br>Charge of a proton = 1.6 × 10⁻¹⁹ C, and 1 kV = 1000 V = 10³ V.<br>Energy = 1.6 × 10⁻¹⁹ × 10³.<br>Add the powers: −19 + 3 = −16, so the energy = <b>1.6 × 10⁻¹⁶ J</b>."],
+["point", "", "The potential 12 cm from a charge of 8 × 10⁻⁹ C is:", ["600 V", "60 V", "6000 V", "5000 V"], 0, "For a point charge, V = kQ/r.<br>Here k = 9 × 10⁹, Q = 8 × 10⁻⁹ C and r = 12 cm = 0.12 m.<br>On top: 9 × 10⁹ × 8 × 10⁻⁹ = 72, because 10⁹ × 10⁻⁹ = 1.<br>V = 72 ÷ 0.12 = <b>600 V</b>."],
+["point", "", "If you double your distance from a point charge, its potential becomes:", ["half", "one quarter", "double", "unchanged"], 0, "For a point charge, V = kQ/r.<br>At double the distance, the new V = kQ/(2r) = ½ × kQ/r.<br>So the potential becomes <b>half</b>.<br>The field would become one quarter, because E has r² below."],
+["point", "", "At a point near a charge, V = 600 V and E = 200 N/C. The distance from the charge is:", ["3 m", "0.33 m", "1200 m", "9 m"], 0, "For a point charge, V = kQ/r and E = kQ/r².<br>Divide them: V/E = (kQ/r) ÷ (kQ/r²) = r.<br>r = 600 ÷ 200 = <b>3 m</b>."],
+["dip", "", "The potential at a point on the equatorial line of a dipole is:", ["maximum", "kp/r²", "zero", "kp/r³"], 2, "The potential of a dipole is V = kp cos θ / r².<br>On the equatorial line, θ = 90°, and cos 90° = 0.<br>So <b>V = 0</b>.<br>Another way to see it: every point on this line is equally far from +q and −q, so their potentials cancel."],
+["dip", "", "Far from a dipole, its potential varies as:", ["1/r", "1/r²", "1/r³", "r"], 1, "The potential of a dipole is V = kp cos θ / r².<br>Along one direction, k, p and θ stay the same. Only r changes, and it is below as r².<br>So V varies as <b>1/r²</b>.<br>The field of a dipole varies as 1/r³. Don't mix up the two."],
+["dip", "", "Two points on a dipole's axis are at distances r and 2r. Their potentials are in the ratio:", ["2 : 1", "4 : 1", "8 : 1", "1 : 4"], 1, "On the axis, V = kp/r², so V varies as 1/r².<br>At distance r: V₁ = kp/r².<br>At distance 2r: V₂ = kp/(2r)² = kp/(4r²).<br>V₂ is one quarter of V₁, so V₁ : V₂ = <b>4 : 1</b>."],
+["dip", "", "At a point on the equatorial line of a dipole:", ["E = 0 and V = 0", "E ≠ 0 and V = 0", "E = 0 and V ≠ 0", "E ≠ 0 and V ≠ 0"], 1, "Potential has no direction. Any point on this line is equally far from +q and −q, so their potentials cancel: V = 0.<br>Field has a direction. The fields of the two charges do not point exactly opposite to each other, so they do not cancel.<br>They add up to E = kp/r³.<br>So <b>E ≠ 0 and V = 0</b>."],
+["dip", "", "The potential due to a dipole depends on:", ["distance r only", "angle θ only", "both r and θ", "neither"], 2, "The potential of a dipole is V = kp cos θ / r².<br>r is in the formula, so distance matters.<br>cos θ is in the formula too, so the angle also matters.<br>So V depends on <b>both r and θ</b>."],
+["many", "", "Charges +q, −q, +q and −q sit at the corners of a square, in order. The potential at the centre is:", ["4kq/r", "zero", "2kq/r", "kq/r"], 1, "Let r be the distance from a corner to the centre. It is the same for all four corners.<br>Potential has no direction, so just add the four potentials with their signs.<br>V = kq/r − kq/r + kq/r − kq/r.<br>Two are plus and two are minus, so <b>V = 0</b>."],
+["many", "", "A regular hexagon of side 10 cm has 5 µC at each corner. The potential at its centre is:", ["2.7 × 10⁶ V", "4.5 × 10⁵ V", "2.7 × 10⁵ V", "zero"], 0, "In a regular hexagon, the distance from the centre to a corner equals the side: r = 10 cm = 0.1 m.<br>One corner gives V = kq/r = 9 × 10⁹ × 5 × 10⁻⁶ ÷ 0.1.<br>On top: 45 × 10³ = 45,000. Then 45,000 ÷ 0.1 = 450,000 V = 4.5 × 10⁵ V.<br>There are 6 corners: V = 6 × 4.5 × 10⁵ = 27 × 10⁵ = <b>2.7 × 10⁶ V</b>."],
+["many", "", "Charges 5 × 10⁻⁸ C and −3 × 10⁻⁸ C are 16 cm apart. V is zero at these distances from the positive charge:", ["10 cm and 40 cm", "6 cm and 24 cm", "8 cm and 32 cm", "10 cm only"], 0, "Let the point be x cm from the positive charge. V is zero where the two potentials have the same size: 5/x = 3/(distance from the negative charge).<br><b>Point between the charges:</b> the other distance is 16 − x.<br>5/x = 3/(16 − x), so 5(16 − x) = 3x, so 80 = 8x and x = 10 cm.<br><b>Point outside, beyond the negative charge:</b> the other distance is x − 16.<br>5/x = 3/(x − 16), so 5(x − 16) = 3x, so 2x = 80 and x = 40 cm.<br>The answer is <b>10 cm and 40 cm</b>."],
+["shell", "", "Inside a charged hollow spherical conductor:", ["E = 0 and V = 0", "E = 0 and V = constant, not zero", "E ≠ 0 and V = 0", "E ≠ 0 and V ≠ 0"], 1, "All the charge is on the outer surface, so the field inside is zero: E = 0.<br>E = 0 means that V does not change from point to point inside.<br>So V inside is the same as on the surface: V = kq/R, which is not zero.<br>The answer is <b>E = 0 and V = constant, not zero</b>."],
+["shell", "", "A conducting sphere of radius R has charge Q. The potential at a point R/2 from its centre is:", ["kQ/R", "2kQ/R", "kQ/2R", "zero"], 0, "The point R/2 is inside the sphere, because R/2 is smaller than R.<br>Inside a conductor E = 0, so V is the same everywhere inside as on the surface.<br>On the surface, V = kQ/R.<br>So at R/2 also, V = <b>kQ/R</b>. Don't put R/2 in the formula."],
+["eq", "", "The work done in moving 5 C along an equipotential surface at 10 V is:", ["50 J", "2 J", "zero", "10 J"], 2, "Work = q × (change in potential).<br>On an equipotential surface, every point has the same potential, here 10 V.<br>Change in potential = 10 − 10 = 0.<br>W = 5 × 0 = <b>zero</b>."],
+["eq", "", "The angle between the electric field and an equipotential surface is always:", ["0°", "45°", "90°", "180°"], 2, "Moving a charge along an equipotential surface takes no work, because V does not change.<br>Work = force × distance × cos (angle between them).<br>There is a force and there is a distance, so the work is zero only if the cos is zero.<br>cos 90° = 0, so the field is at <b>90°</b> to the surface."],
+["eq", "", "The equipotential surfaces of a point charge are:", ["planes", "concentric spheres", "cylinders", "cones"], 1, "For a point charge, V = kQ/r.<br>V is the same wherever r is the same.<br>All the points at the same distance r from the charge make a sphere with the charge at its centre.<br>Different values of r give spheres of different sizes with the same centre: <b>concentric spheres</b>."],
+["eq", "", "Two different equipotential surfaces:", ["cross at 90°", "cross at any angle", "never cross", "cross only in a uniform field"], 2, "Each surface has its own potential, for example 10 V and 20 V.<br>If they crossed, the crossing point would be on both surfaces.<br>It would then have two potentials, 10 V and 20 V, at the same time. That is not possible.<br>So they <b>never cross</b>."],
+["eq", "", "Where equipotential surfaces (drawn at equal steps of V) are crowded together, the field is:", ["weaker", "stronger", "zero", "the same everywhere"], 1, "The size of the field is E = (change in V) ÷ (distance between the surfaces).<br>The change in V from one surface to the next is the same everywhere.<br>Where the surfaces are crowded, this distance is small.<br>Dividing by a smaller distance gives a bigger E, so the field is <b>stronger</b>."],
+["ev", "", "In a uniform field of 200 V/m, the potential difference between two points 5 cm apart along the field is:", ["10 V", "40 V", "1000 V", "4 V"], 0, "In a uniform field, potential difference = field × distance along the field: V = Ed.<br>Change the distance to metres: 5 cm = 0.05 m.<br>V = 200 × 0.05 = <b>10 V</b>."],
+["ev", "", "If V = 3x² volts, the electric field at x = 2 m is:", ["−12 V/m", "12 V/m", "6 V/m", "−6 V/m"], 0, "The field is minus the slope of V: E = −dV/dx.<br>Differentiate V = 3x²: dV/dx = 3 × 2x = 6x.<br>So E = −6x.<br>Put x = 2: E = −6 × 2 = <b>−12 V/m</b>.<br>The minus sign means that the field points towards −x."],
+["ev", "", "The electric field points in the direction in which the potential:", ["increases fastest", "decreases fastest", "stays constant", "is zero"], 1, "E = −dV/dr.<br>The minus sign says that the field points opposite to the direction in which V increases.<br>So E points where the potential <b>decreases fastest</b>, from high potential to low potential."],
+["ev", "", "The unit of potential gradient is:", ["V/m", "V m", "J/m", "C/m"], 0, "Potential gradient means how much the potential changes in each metre: dV/dr.<br>Potential is in volt and distance is in metre.<br>So the unit is volt ÷ metre = <b>V/m</b>. It is the same as N/C, the unit of electric field."],
+["sys", "", "The potential energy of 6 µC and −3 µC placed 27 cm apart is:", ["−0.6 J", "0.6 J", "−6 J", "−0.06 J"], 0, "The potential energy of two charges is U = kq₁q₂/r.<br>q₁ = 6 × 10⁻⁶ C, q₂ = −3 × 10⁻⁶ C and r = 27 cm = 0.27 m.<br>q₁q₂ = −18 × 10⁻¹².<br>k × q₁q₂ = 9 × 10⁹ × (−18 × 10⁻¹²) = −162 × 10⁻³ = −0.162.<br>U = −0.162 ÷ 0.27 = <b>−0.6 J</b>."],
+["sys", "", "The potential energy of two like charges is:", ["negative", "positive", "zero", "infinite"], 1, "The potential energy of two charges is U = kq₁q₂/r.<br>Like charges are both positive or both negative.<br>(+) × (+) = (+), and (−) × (−) = (+), so q₁q₂ is positive.<br>k and r are positive too, so U is <b>positive</b>."],
+["sys", "", "How much work is needed to separate the 6 µC and −3 µC charges (27 cm apart) to infinity?", ["−0.6 J", "0.6 J", "zero", "1.2 J"], 1, "Work needed = final energy − starting energy.<br>Starting energy: U = kq₁q₂/r = 9 × 10⁹ × (−18 × 10⁻¹²) ÷ 0.27 = −0.6 J.<br>Final energy at infinity = 0.<br>W = 0 − (−0.6) = <b>0.6 J</b>.<br>It is positive because unlike charges attract, so you must pull them apart."],
+["sys", "", "Three charges, each q, sit at the corners of an equilateral triangle of side a. The potential energy of the system is:", ["kq²/a", "3kq²/a", "2kq²/a", "zero"], 1, "Count the pairs of charges. A triangle has 3 corners, so there are 3 pairs.<br>In each pair, the charges are q and q at the distance a, so the energy of one pair is kq²/a.<br>Add the three pairs: U = kq²/a + kq²/a + kq²/a = <b>3kq²/a</b>."],
+["ext", "", "A dipole's potential energy in a uniform field is least when θ is:", ["0°", "90°", "180°", "45°"], 0, "The potential energy of a dipole is U = −pE cos θ.<br>At θ = 0°: cos 0° = 1, so U = −pE.<br>At θ = 90°: cos 90° = 0, so U = 0.<br>At θ = 180°: cos 180° = −1, so U = +pE.<br>The least of these is −pE, so θ = <b>0°</b>."],
+["ext", "", "The work needed to turn a dipole from θ = 0° to θ = 180° in a field E is:", ["pE", "2pE", "zero", "−2pE"], 1, "Work needed = final energy − starting energy, with U = −pE cos θ.<br>Start, θ = 0°: U = −pE × 1 = −pE.<br>End, θ = 180°: U = −pE × (−1) = +pE.<br>W = pE − (−pE) = <b>2pE</b>."],
+["ext", "", "The potential energy of a dipole at θ = 90° to the field is:", ["pE", "−pE", "zero", "2pE"], 2, "The potential energy of a dipole is U = −pE cos θ.<br>Here θ = 90°, and cos 90° = 0.<br>U = −pE × 0 = <b>zero</b>."],
+["cond", "", "The electric field inside a charged conductor, once charges settle, is:", ["maximum", "zero", "σ/ε₀", "σ/2ε₀"], 1, "A conductor has free electrons.<br>If there were a field inside, it would push these electrons and they would keep moving.<br>They move until their own field cancels the field inside.<br>Once the charges have settled, nothing pushes them any more, so the field inside is <b>zero</b>."],
+["cond", "", "The field just outside the surface of a charged conductor is:", ["σ/2ε₀", "σ/ε₀", "2σ/ε₀", "zero"], 1, "Take a small closed box (a Gaussian pill box) with one face just outside the surface and one face inside the conductor. Each face has area A.<br>Inside, E = 0, so field lines pass only through the outer face: flux = E × A.<br>The charge inside the box = σA.<br>Gauss's law: EA = σA/ε₀.<br>Cancel A: E = <b>σ/ε₀</b>."],
+["cond", "", "The excess charge given to a conductor sits:", ["at its centre", "all through its volume", "on its outer surface", "on its inner surface"], 2, "Inside a conductor E = 0.<br>Take a closed surface just inside the outer surface. No field passes through it, so its flux is zero.<br>Gauss's law then says that there is no net charge inside it.<br>So the excess charge can only be <b>on its outer surface</b>."],
+["cond", "", "A sphere of radius 10 cm carries 2 × 10⁻⁸ C. The field 30 cm from its centre is:", ["2000 N/C", "18000 N/C", "zero", "6000 N/C"], 0, "The point is 30 cm from the centre. This is outside the sphere, because the radius is 10 cm.<br>Outside, the sphere acts like a point charge at its centre: E = kq/r².<br>Use r = 30 cm = 0.3 m, so r² = 0.09.<br>On top: 9 × 10⁹ × 2 × 10⁻⁸ = 18 × 10 = 180.<br>E = 180 ÷ 0.09 = <b>2000 N/C</b>."],
+["cond", "", "Sitting inside a car during lightning is safe mainly because of:", ["the rubber tyres", "electrostatic shielding", "induction", "polarisation"], 1, "The body of a car is a metal shell, and you are in the space inside it.<br>The charge of the lightning stays on the outside of the metal.<br>The field in the space inside a conductor is zero, so you are protected.<br>This is called <b>electrostatic shielding</b>. The rubber tyres are not the main reason."],
+["diel", "", "The dielectric constant of vacuum is:", ["0", "1", "infinite", "8.85 × 10⁻¹²"], 1, "Dielectric constant compares a material with vacuum: K = ε/ε₀.<br>ε is the permittivity of the material, and ε₀ is the permittivity of vacuum.<br>For vacuum itself, ε = ε₀.<br>K = ε₀/ε₀ = <b>1</b>."],
+["diel", "", "Which of these molecules is polar?", ["O₂", "CO₂", "H₂O", "H₂"], 2, "A molecule is polar if its centre of positive charge and centre of negative charge are at different places.<br>O₂ and H₂ have two identical atoms, so they are not polar.<br>CO₂ is a straight molecule, so its two sides cancel.<br><b>H₂O</b> is bent, so its two sides do not cancel. It is polar."],
+["diel", "", "Inside a dielectric of constant K, an applied field E₀ becomes:", ["KE₀", "E₀/K", "E₀", "zero"], 1, "The field E₀ makes charges appear on the two faces of the dielectric. They are called bound charges.<br>These charges make their own field in the opposite direction.<br>So the field inside becomes weaker. The dielectric constant K tells how many times weaker.<br>The new field is <b>E₀/K</b>."],
+["diel", "", "Polarisation is defined as:", ["charge per unit area", "dipole moment per unit volume", "charge per unit volume", "field per unit charge"], 1, "In a field, each molecule of a dielectric acts like a small dipole.<br>Add the dipole moments of all the molecules, then divide by the volume.<br>This is polarisation: P = <b>dipole moment per unit volume</b>.<br>Its unit is C m ÷ m³ = C/m²."],
+["diel", "", "The dielectric constant K of any material is:", ["less than 1", "exactly 1", "1 or more", "negative"], 2, "K = (field without the material) ÷ (field inside the material) = E₀/E.<br>A dielectric makes the field weaker, so E is smaller than E₀ and K is more than 1.<br>For vacuum, E = E₀ and K = 1.<br>So K is <b>1 or more</b>."],
+["cap", "", "A 5 pF air capacitor has its plate gap halved and the space filled with a dielectric of K = 4. Its new capacitance is:", ["40 pF", "20 pF", "10 pF", "80 pF"], 0, "With a dielectric, C = Kε₀A/d.<br><b>Gap halved:</b> d is below, so C becomes double: 2 × 5 = 10 pF.<br><b>Dielectric added:</b> C becomes K times: 4 × 10 = <b>40 pF</b>."],
+["cap", "", "An air capacitor has plates of area 0.01 m², 2 mm apart. Its capacitance is about:", ["44 pF", "4.4 pF", "440 pF", "0.44 pF"], 0, "For an air capacitor, C = ε₀A/d.<br>ε₀ = 8.85 × 10⁻¹², A = 0.01 m² and d = 2 mm = 0.002 m.<br>A/d = 0.01 ÷ 0.002 = 5.<br>C = 8.85 × 10⁻¹² × 5 = 44.25 × 10⁻¹² F.<br>10⁻¹² F is 1 pF, so C is about <b>44 pF</b>."],
+["cap", "", "A 25 pF capacitor is connected to 80 V. The charge on each plate is:", ["2 × 10⁻⁹ C", "2 × 10⁻¹¹ C", "3.2 × 10⁻¹² C", "2 × 10⁻⁷ C"], 0, "Charge = capacitance × voltage: Q = CV.<br>C = 25 pF = 25 × 10⁻¹² F, and V = 80 V.<br>Q = 25 × 10⁻¹² × 80 = 2000 × 10⁻¹² C.<br>2000 = 2 × 10³, so Q = 2 × 10³ × 10⁻¹² = <b>2 × 10⁻⁹ C</b>."],
+["cap", "", "The capacitance of an isolated conducting sphere of radius R is:", ["4πε₀R", "4πε₀R²", "R/4πε₀", "4πε₀/R"], 0, "Suppose the sphere has charge Q. Its potential is V = Q/(4πε₀R).<br>Capacitance is C = Q/V.<br>C = Q ÷ [Q/(4πε₀R)].<br>Q cancels, so C = <b>4πε₀R</b>."],
+["cap", "", "1 farad is equal to:", ["1 coulomb per volt", "1 volt per coulomb", "1 joule per coulomb", "1 coulomb per second"], 0, "Capacitance is C = Q/V.<br>Charge Q is in coulomb and potential V is in volt.<br>So 1 farad = <b>1 coulomb per volt</b>."],
+["cap", "", "A metal slab of thickness d/2 is placed between the plates of a capacitor C (gap d). The new capacitance is:", ["2C", "C/2", "C", "4C"], 0, "With air only: C = ε₀A/d.<br>Inside the metal the field is zero, so the metal's part of the gap does not count.<br>Gap that is left = d − d/2 = d/2.<br>New capacitance = ε₀A ÷ (d/2) = 2ε₀A/d = <b>2C</b>."],
+["cap", "", "A dielectric slab (K = 2) of thickness d/2 is placed between the plates of a capacitor C (gap d). The new capacitance is:", ["4C/3", "2C", "3C/4", "C/2"], 0, "With air only: C = ε₀A/d.<br>A dielectric of thickness t counts as only t/K of air. Here that is (d/2) ÷ 2 = d/4.<br>Air that is left = d/2.<br>Total gap to use = d/2 + d/4 = 3d/4.<br>New capacitance = ε₀A ÷ (3d/4) = (4/3) × ε₀A/d = <b>4C/3</b>."],
+["comb", "", "Three 9 pF capacitors are connected in series. The total capacitance is:", ["27 pF", "3 pF", "9 pF", "1 pF"], 1, "In series, the reciprocals add: 1/C = 1/9 + 1/9 + 1/9 = 3/9 = 1/3.<br>Turn it over: C = <b>3 pF</b>.<br>Quick way for equal capacitors in series: one value ÷ how many there are = 9 ÷ 3 = 3."],
+["comb", "", "2 pF, 3 pF and 4 pF capacitors are connected in parallel. The total capacitance is:", ["9 pF", "0.92 pF", "24 pF", "4 pF"], 0, "In parallel, capacitances simply add.<br>C = 2 + 3 + 4 = <b>9 pF</b>."],
+["comb", "", "Three 9 pF capacitors in series are connected to 120 V. The voltage across each is:", ["40 V", "120 V", "360 V", "13.3 V"], 0, "In series, every capacitor has the same charge Q.<br>V = Q/C. Q is the same and C is the same (9 pF), so each one has the same voltage.<br>The three voltages add up to 120 V.<br>Each = 120 ÷ 3 = <b>40 V</b>."],
+["comb", "", "2 pF, 3 pF and 4 pF in parallel are connected to 100 V. The charge on the 3 pF capacitor is:", ["3 × 10⁻¹⁰ C", "3 × 10⁻¹² C", "9 × 10⁻¹⁰ C", "2 × 10⁻¹⁰ C"], 0, "In parallel, every capacitor has the full voltage, 100 V.<br>For the 3 pF capacitor: Q = CV = 3 × 10⁻¹² × 100.<br>100 = 10², so Q = 3 × 10⁻¹² × 10² = <b>3 × 10⁻¹⁰ C</b>."],
+["comb", "", "Two identical capacitors in series give 2 µF. Connected in parallel, they give:", ["8 µF", "4 µF", "2 µF", "1 µF"], 0, "Let each capacitor be C.<br>Two equal ones in series give C/2. So C/2 = 2 µF and C = 4 µF.<br>In parallel they add: 4 + 4 = <b>8 µF</b>."],
+["energy", "", "The energy stored in a 20 pF capacitor connected to a 100 V battery is:", ["1 × 10⁻⁷ J", "2 × 10⁻⁷ J", "2 × 10⁻⁹ J", "1 × 10⁻⁵ J"], 0, "The capacitance and the voltage are given, so use U = ½CV².<br>C = 20 pF = 20 × 10⁻¹² F.<br>V² = 100² = 10,000 = 10⁴.<br>U = ½ × 20 × 10⁻¹² × 10⁴.<br>½ × 20 = 10, so U = 10 × 10⁻¹² × 10⁴ = 10 × 10⁻⁸ J.<br>10 × 10⁻⁸ = <b>1 × 10⁻⁷ J</b>."],
+["share", "", "A 400 pF capacitor is charged to 100 V, then joined to an identical uncharged one. The energy lost is:", ["1 × 10⁻⁶ J", "2 × 10⁻⁶ J", "0.5 × 10⁻⁶ J", "zero"], 0, "<b>Energy at the start:</b> U = ½CV², with C = 400 × 10⁻¹² F and V = 100 V.<br>V² = 10⁴, so U = ½ × 400 × 10⁻¹² × 10⁴ = 200 × 10⁻⁸ = 2 × 10⁻⁶ J.<br><b>After joining:</b> the capacitors are identical, so the charge is shared equally and the voltage becomes 100 ÷ 2 = 50 V.<br>Total capacitance = 400 + 400 = 800 pF, and 50² = 2500.<br>U = ½ × 800 × 10⁻¹² × 2500 = 1,000,000 × 10⁻¹² = 1 × 10⁻⁶ J.<br><b>Energy lost</b> = 2 × 10⁻⁶ − 1 × 10⁻⁶ = <b>1 × 10⁻⁶ J</b>."],
+["energy", "", "The energy density of an electric field is:", ["ε₀E²", "½ε₀E²", "½ε₀E", "2ε₀E²"], 1, "Energy density means the energy in each 1 m³ of the field.<br>Energy in a capacitor: U = ½CV², with C = ε₀A/d and V = Ed.<br>U = ½ × (ε₀A/d) × (Ed)² = ½ε₀E² × Ad.<br>Ad is the volume between the plates. Divide by it: u = <b>½ε₀E²</b>."],
+["energy", "", "The voltage across a capacitor is doubled. Its stored energy becomes:", ["2 times", "4 times", "half", "the same"], 1, "Energy U = ½CV², and C does not change.<br>Put 2V in place of V: new U = ½C(2V)².<br>(2V)² = 4V², so new U = 4 × ½CV².<br>The energy becomes <b>4 times</b>."],
+["energy", "", "The charge on an isolated capacitor is doubled. Its stored energy becomes:", ["2 times", "4 times", "half", "the same"], 1, "The capacitor is isolated and its charge is given, so use U = Q²/(2C). C does not change.<br>Put 2Q in place of Q: new U = (2Q)²/(2C).<br>(2Q)² = 4Q², so new U = 4 × Q²/(2C).<br>The energy becomes <b>4 times</b>."],
+["insert", "", "A dielectric is inserted while the battery stays connected. The charge on the plates:", ["decreases", "stays the same", "increases K times", "becomes zero"], 2, "The battery stays connected, so the voltage V stays the same.<br>A dielectric that fills the gap makes the capacitance K times bigger: C becomes KC.<br>Charge = capacitance × voltage, so the new charge = KC × V = K × (old charge).<br>The charge <b>increases K times</b>. The extra charge comes from the battery."],
+["insert", "", "A dielectric is inserted after the battery is removed. The stored energy:", ["increases K times", "decreases K times", "stays the same", "becomes zero"], 1, "The battery is removed, so the charge Q has nowhere to go. It stays the same.<br>A dielectric that fills the gap makes the capacitance K times bigger: C becomes KC.<br>Q is fixed, so use U = Q²/(2C).<br>New energy = Q²/(2KC) = (old energy) ÷ K.<br>The energy <b>decreases K times</b>."],
+["insert", "", "A 25 pF capacitor with air between its plates is connected to an 80 V battery. The battery stays connected, and a slab of K = 5 is pushed in until it fills the gap. The new charge on the capacitor is:", ["1 × 10⁻⁸ C", "2 × 10⁻⁹ C", "4 × 10⁻¹⁰ C", "5 × 10⁻⁸ C"], 0, "The battery stays connected, so the voltage stays the same: V = 80 V.<br>25 pF is the capacitance with air. The slab makes it K times bigger: C = 5 × 25 pF = 125 pF.<br>In farads: 125 pF = 125 × 10⁻¹² F.<br>Q = CV = 125 × 10⁻¹² × 80 = 10,000 × 10⁻¹² C.<br>10,000 = 10⁴, so Q = 10⁴ × 10⁻¹² = <b>1 × 10⁻⁸ C</b>.<br>2 × 10⁻⁹ C is the old charge, before the slab: 25 pF × 80 V."],
+["insert", "", "A 25 pF capacitor with air between its plates is charged to 80 V and disconnected from the battery. Then a slab of K = 5 is pushed in until it fills the gap. The new voltage is:", ["16 V", "80 V", "400 V", "40 V"], 0, "The capacitor is disconnected, so its charge Q stays the same.<br>The slab makes the capacitance 5 times bigger: 5 × 25 pF = 125 pF.<br>V = Q/C. Q is the same and C is 5 times bigger, so V becomes 5 times smaller.<br>V = 80 ÷ 5 = <b>16 V</b>.<br>Check: Q = 25 pF × 80 V = 2000 pC, and 2000 pC ÷ 125 pF = 16 V."],
+["gr", "", "In this graph of V against x, in which part is the electric field zero?", ["OA", "AB", "BC", "nowhere"], 1, "On a V–x graph, the field is minus the slope: E = −(slope).<br>OA goes up, so its slope is not zero.<br>BC goes down, so its slope is not zero.<br>AB is flat, so its slope is zero and E = 0.<br>The answer is <b>AB</b>. V itself is not zero there. It just does not change.", "<svg viewBox=\"0 0 300 200\" role=\"img\" aria-label=\"V rises from O to A, is flat from A to B and falls from B to C\"><path d=\"M46.0,24V160M46,160.0H284\" stroke=\"var(--soft)\" stroke-width=\"2\" fill=\"none\" stroke-linejoin=\"round\" /><text x=\"46\" y=\"17\" text-anchor=\"middle\" fill=\"var(--soft)\" font-size=\"15\">V</text><text x=\"288\" y=\"182\" text-anchor=\"end\" fill=\"var(--soft)\" font-size=\"15\">x</text><path d=\"M46.0,160.0L115.6,66.4L194.5,66.4L259.4,144.4\" stroke=\"var(--green)\" stroke-width=\"4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"34\" y=\"166\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\">O</text><text x=\"116\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\">A</text><text x=\"194\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\">B</text><text x=\"269\" y=\"136\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\">C</text></svg>"],
+["gr", "", "Find the electric field from this graph.", ["5 V/m along +x", "5 V/m along −x", "20 V/m along +x", "80 V/m along −x"], 0, "On a V–x graph, the field is minus the slope.<br>Read two points: V = 20 V at x = 0, and V = 0 at x = 4 m.<br>Slope = change in V ÷ change in x = (0 − 20) ÷ (4 − 0) = −5 V/m.<br>E = −(−5) = +5 V/m.<br>Plus means along +x, so the answer is <b>5 V/m along +x</b>. The field points from high V to low V.", "<svg viewBox=\"0 0 300 200\" role=\"img\" aria-label=\"A straight line from 20 volt at 0 metre to 0 volt at 4 metre\"><path d=\"M138.8,156.0V164.0\" stroke=\"var(--soft)\" stroke-width=\"1.6\" fill=\"none\" stroke-linejoin=\"round\" /><text x=\"139\" y=\"179\" text-anchor=\"middle\" fill=\"var(--soft)\" font-size=\"13\">2</text><path d=\"M231.6,156.0V164.0\" stroke=\"var(--soft)\" stroke-width=\"1.6\" fill=\"none\" stroke-linejoin=\"round\" /><text x=\"232\" y=\"179\" text-anchor=\"middle\" fill=\"var(--soft)\" font-size=\"13\">4</text><path d=\"M42.0,105.8H50.0\" stroke=\"var(--soft)\" stroke-width=\"1.6\" fill=\"none\" stroke-linejoin=\"round\" /><text x=\"38\" y=\"111\" text-anchor=\"end\" fill=\"var(--soft)\" font-size=\"13\">10</text><path d=\"M42.0,51.7H50.0\" stroke=\"var(--soft)\" stroke-width=\"1.6\" fill=\"none\" stroke-linejoin=\"round\" /><text x=\"38\" y=\"57\" text-anchor=\"end\" fill=\"var(--soft)\" font-size=\"13\">20</text><path d=\"M46.0,24V160M46,160.0H284\" stroke=\"var(--soft)\" stroke-width=\"2\" fill=\"none\" stroke-linejoin=\"round\" /><text x=\"46\" y=\"17\" text-anchor=\"middle\" fill=\"var(--soft)\" font-size=\"15\">V (V)</text><text x=\"288\" y=\"196\" text-anchor=\"end\" fill=\"var(--soft)\" font-size=\"15\">x (m)</text><path d=\"M46.0,51.7L231.6,160.0\" stroke=\"var(--pink)\" stroke-width=\"4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"],
+["gr", "", "These are the Q–V graphs of two capacitors. Which one has the bigger capacitance?", ["A", "B", "both the same", "it depends on V"], 0, "C = Q/V. On a graph with Q going up and V going across, this is the slope.<br>A steeper line has a bigger slope, so it has a bigger capacitance.<br><b>A</b> is steeper.<br>Check: at the same V, line A has more charge than line B.", "<svg viewBox=\"0 0 300 200\" role=\"img\" aria-label=\"Two lines through zero. A is steeper than B\"><path d=\"M46.0,24V160M46,160.0H284\" stroke=\"var(--soft)\" stroke-width=\"2\" fill=\"none\" stroke-linejoin=\"round\" /><text x=\"46\" y=\"17\" text-anchor=\"middle\" fill=\"var(--soft)\" font-size=\"15\">Q</text><text x=\"288\" y=\"182\" text-anchor=\"end\" fill=\"var(--soft)\" font-size=\"15\">V</text><path d=\"M46.0,160.0L166.6,45.6\" stroke=\"var(--pink)\" stroke-width=\"4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M46.0,160.0L259.4,102.8\" stroke=\"var(--blue)\" stroke-width=\"4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><text x=\"181\" y=\"46\" text-anchor=\"middle\" fill=\"var(--pink)\" font-size=\"15\">A</text><text x=\"259\" y=\"93\" text-anchor=\"middle\" fill=\"var(--blue)\" font-size=\"15\">B</text></svg>"],
+["gr", "", "Find the energy stored in this capacitor at 10 V.", ["100 µJ", "200 µJ", "400 µJ", "20 µJ"], 1, "The energy is the area under the Q–V line. Here it is a triangle.<br>Read the graph: at V = 10 V, Q = 40 µC.<br>Area of a triangle = ½ × base × height = ½ × 10 V × 40 µC.<br>½ × 400 = 200, so the energy = <b>200 µJ</b>.", "<svg viewBox=\"0 0 300 200\" role=\"img\" aria-label=\"A line from zero to 40 microcoulomb at 10 volt\"><path d=\"M142.7,156.0V164.0\" stroke=\"var(--soft)\" stroke-width=\"1.6\" fill=\"none\" stroke-linejoin=\"round\" /><text x=\"143\" y=\"179\" text-anchor=\"middle\" fill=\"var(--soft)\" font-size=\"13\">5</text><path d=\"M239.3,156.0V164.0\" stroke=\"var(--soft)\" stroke-width=\"1.6\" fill=\"none\" stroke-linejoin=\"round\" /><text x=\"239\" y=\"179\" text-anchor=\"middle\" fill=\"var(--soft)\" font-size=\"13\">10</text><path d=\"M42.0,105.8H50.0\" stroke=\"var(--soft)\" stroke-width=\"1.6\" fill=\"none\" stroke-linejoin=\"round\" /><text x=\"38\" y=\"111\" text-anchor=\"end\" fill=\"var(--soft)\" font-size=\"13\">20</text><path d=\"M42.0,51.7H50.0\" stroke=\"var(--soft)\" stroke-width=\"1.6\" fill=\"none\" stroke-linejoin=\"round\" /><text x=\"38\" y=\"57\" text-anchor=\"end\" fill=\"var(--soft)\" font-size=\"13\">40</text><path d=\"M46.0,24V160M46,160.0H284\" stroke=\"var(--soft)\" stroke-width=\"2\" fill=\"none\" stroke-linejoin=\"round\" /><text x=\"46\" y=\"17\" text-anchor=\"middle\" fill=\"var(--soft)\" font-size=\"15\">Q (µC)</text><text x=\"288\" y=\"196\" text-anchor=\"end\" fill=\"var(--soft)\" font-size=\"15\">V (V)</text><path d=\"M46.0,160.0L239.3,51.7L239.3,160.0Z\" fill=\"var(--amber)\" fill-opacity=\".3\"/><path d=\"M46.0,160.0L239.3,51.7\" stroke=\"var(--green)\" stroke-width=\"4\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg>"],
+["gr", "", "For a point charge, which graph is a straight line through zero?", ["V against r", "V against 1/r", "V against r²", "E against r"], 1, "For a point charge, V = kq/r = kq × (1/r).<br>A straight line through zero has the form y = (slope) × x.<br>Here y is V, x is 1/r and the slope is kq.<br>So the graph of <b>V against 1/r</b> is a straight line through zero."],
+["gr", "", "The electric field is 50 V/m everywhere from x = 0 to x = 0.2 m, along +x. How does V change over this distance?", ["it falls by 10 V", "it rises by 10 V", "it falls by 250 V", "it does not change"], 0, "The size of the change in V is the area under the E–x graph.<br>E is constant, so the area is a rectangle: 50 × 0.2 = 10 V.<br>The field points from high potential to low potential, and we are moving along the field.<br>So V <b>falls by 10 V</b>."],
+["gr", "", "The voltage of a capacitor is made 3 times as big. On its U–V graph the energy becomes:", ["3 times", "6 times", "9 times", "1/3"], 2, "Energy U = ½CV², and C does not change.<br>Put 3V in place of V: new U = ½C(3V)².<br>(3V)² = 9V², so the energy becomes <b>9 times</b>.<br>This is why the U–V graph is a curve (a parabola) and not a straight line."],
+["gr", "", "The U–θ graph of a dipole in a uniform field crosses zero at:", ["0°", "45°", "90°", "180°"], 2, "The energy of a dipole is U = −pE cos θ.<br>The graph crosses zero where U = 0. This needs cos θ = 0.<br>cos θ = 0 at θ = <b>90°</b>."],
+["shell", "", "64 equal drops, each at 5 V, join to make one big drop. Its potential is:", ["20 V", "80 V", "320 V", "5 V"], 1, "<b>Charge:</b> 64 drops of charge q make 64q.<br><b>Radius:</b> the total volume stays the same, so R³ = 64r³. The cube root of 64 is 4, so R = 4r.<br>Potential of a small drop: kq/r = 5 V.<br>Potential of the big drop: k(64q)/(4r) = 16 × kq/r = 16 × 5 = <b>80 V</b>.<br>Short form: V becomes n^{2/3} times, and 64^{2/3} = 16."],
+["shell", "", "8 equal drops join. The capacitance of the big drop, compared with a small one, is:", ["8 times", "4 times", "the same", "2 times"], 3, "The capacitance of a sphere is C = 4πε₀ × radius. So find the new radius.<br>The total volume stays the same: R³ = 8r³.<br>The cube root of 8 is 2, so R = 2r.<br>The radius is 2 times bigger, so the capacitance is <b>2 times</b> bigger."],
+["share", "", "A 6 µF capacitor at 10 V is joined to an uncharged 4 µF capacitor. The common potential is:", ["6 V", "4 V", "10 V", "5 V"], 0, "The total charge stays the same when they are joined.<br>Total charge = 6 × 10 + 4 × 0 = 60 µC.<br>Joined like this, the capacitances add: 6 + 4 = 10 µF.<br>Common potential = total charge ÷ total capacitance = 60 ÷ 10 = <b>6 V</b>."],
+["share", "", "2 µF at 100 V is joined to 3 µF at 50 V, + plate to + plate. The common potential is:", ["75 V", "150 V", "50 V", "70 V"], 3, "Find each charge with Q = CV.<br>First: 2 × 100 = 200 µC. Second: 3 × 50 = 150 µC.<br>+ is joined to +, so the charges add: 200 + 150 = 350 µC.<br>The capacitances add: 2 + 3 = 5 µF.<br>V = 350 ÷ 5 = <b>70 V</b>."],
+["share", "", "Two charged capacitors are joined, + to + and − to −. What always stays the same?", ["the total energy", "the total charge", "the charge on each one", "the potential of each one"], 1, "Charge cannot be created or destroyed. It only moves from one capacitor to the other.<br>So <b>the total charge</b> always stays the same.<br>The charge and the potential of each one can change until both have the same potential.<br>The total energy can become less, because some of it turns into heat while the charge flows."],
+["share", "", "Two capacitors are joined, + to +. No energy is lost only if, before joining, they had the same:", ["charge", "capacitance", "energy", "potential"], 3, "Energy lost = C₁C₂(V₁ − V₂)² / [2(C₁ + C₂)].<br>This is zero only when V₁ − V₂ = 0, so V₁ = V₂.<br>They must have had the same <b>potential</b>. Then no charge flows, so nothing is lost."],
+["share", "", "A 3 µF capacitor at 20 V is joined to an uncharged 6 µF capacitor. The energy lost is:", ["200 µJ", "400 µJ", "600 µJ", "800 µJ"], 1, "<b>Energy at the start:</b> ½CV² = ½ × 3 × 20² = ½ × 3 × 400 = 600 µJ.<br><b>Common potential:</b> total charge = 3 × 20 = 60 µC, and total capacitance = 3 + 6 = 9 µF, so V = 60/9 = 20/3 V.<br><b>Energy after joining:</b> ½ × 9 × (20/3)² = ½ × 9 × 400/9 = 200 µJ.<br><b>Energy lost</b> = 600 − 200 = <b>400 µJ</b>."],
+["share", "", "A 5 µF capacitor at 60 V is joined to an uncharged capacitor C. Both come to 20 V. C is:", ["15 µF", "10 µF", "5 µF", "20 µF"], 1, "Total charge = 5 × 60 = 300 µC. It stays the same after joining.<br>After joining, both are at 20 V.<br>Total capacitance = charge ÷ voltage = 300 ÷ 20 = 15 µF.<br>The capacitances add: 5 + C = 15, so C = <b>10 µF</b>."],
+["share", "", "2 µF and 4 µF capacitors are joined and reach a common potential. Their charges are now in the ratio:", ["1 : 2", "2 : 1", "1 : 1", "1 : 4"], 0, "After joining, both capacitors have the same potential V.<br>Q = CV, so Q₁ = 2V and Q₂ = 4V.<br>Q₁ : Q₂ = 2V : 4V. Cancel 2V: <b>1 : 2</b>.<br>The bigger capacitor holds more charge."],
+["share", "", "When charge flows from one capacitor to another, the lost energy goes into:", ["heat and electromagnetic radiation", "extra charge on the plates", "a bigger capacitance", "the battery"], 0, "Charge flows from one capacitor to the other through the wires. This is a current.<br>A current heats the wires.<br>A changing current also sends out a little electromagnetic radiation.<br>So the lost energy goes into <b>heat and electromagnetic radiation</b>.<br>It can't go into extra charge, because the total charge does not change."],
+["pyqcuet", "CUET 2026", "A proton and an alpha particle are accelerated through the same potential difference. The ratio of their kinetic energies is:", ["1 : 2", "2 : 1", "1 : 4", "1 : 1"], 0, "Kinetic energy gained = charge × voltage: KE = qV.<br>Both have the same V, so the ratio of KE is the ratio of the charges.<br>Charge of a proton = e. An alpha particle has 2 protons, so its charge = 2e.<br>Ratio = e : 2e = <b>1 : 2</b>. The masses do not matter here."],
+["pyqcuet", "CUET 2026", "Two capacitors of 6 µF and 3 µF are connected in series across a battery. The equivalent capacitance is:", ["2 µF", "9 µF", "4.5 µF", "18 µF"], 0, "Two in series: C = C₁C₂/(C₁ + C₂).<br>On top: 6 × 3 = 18. Below: 6 + 3 = 9.<br>C = 18 ÷ 9 = <b>2 µF</b>."],
+["pyqcuet", "CUET 2026", "Capacitors of 2 µF, 4 µF and 8 µF are connected to give the minimum capacitance. The effective capacitance is:", ["14 µF", "8/7 µF", "7/8 µF", "2 µF"], 1, "Series gives the minimum capacitance. Parallel gives the maximum.<br>In series: 1/C = 1/2 + 1/4 + 1/8.<br>Make the bottoms the same: 4/8 + 2/8 + 1/8 = 7/8.<br>1/C = 7/8, so turn it over: C = <b>8/7 µF</b>."],
+["pyqcuet", "CUET 2026", "A 10 pF capacitor is connected to a 24 V battery. The electrostatic energy stored is:", ["2.88 × 10⁻⁹ J", "5.76 × 10⁻⁹ J", "1.2 × 10⁻¹⁰ J", "2.4 × 10⁻¹⁰ J"], 0, "Energy U = ½CV².<br>C = 10 pF = 10 × 10⁻¹² F, and V² = 24² = 576.<br>U = ½ × 10 × 10⁻¹² × 576.<br>½ × 10 = 5, and 5 × 576 = 2880, so U = 2880 × 10⁻¹² J.<br>2880 = 2.88 × 10³, so U = <b>2.88 × 10⁻⁹ J</b>."],
+["pyqcuet", "CUET 2026", "A 12 pF capacitor is connected to a 50 V battery. The electrostatic energy stored is:", ["1.5 × 10⁻⁸ J", "3 × 10⁻⁸ J", "6 × 10⁻¹⁰ J", "1.5 × 10⁻¹⁰ J"], 0, "Energy U = ½CV².<br>C = 12 pF = 12 × 10⁻¹² F, and V² = 50² = 2500.<br>U = ½ × 12 × 10⁻¹² × 2500.<br>½ × 12 = 6, and 6 × 2500 = 15,000, so U = 15,000 × 10⁻¹² J.<br>15,000 = 1.5 × 10⁴, so U = <b>1.5 × 10⁻⁸ J</b>."],
+["pyqcuet", "CUET 2026", "A dielectric is inserted between the plates of a capacitor connected to a battery. What happens?", ["Charge on the plates increases", "Charge on the plates decreases", "Voltage across it increases", "Capacitance decreases"], 0, "The battery is connected, so the voltage stays the same.<br>A dielectric makes the capacitance bigger.<br>Q = CV: C is bigger and V is the same, so Q is bigger.<br>So the <b>charge on the plates increases</b>."],
+["pyqcuet", "CUET 2025", "A slab of dielectric constant K has the same area as the plates of a capacitor and thickness d/4, where d is the plate gap. With air, the potential difference is V₀. With the slab inserted (charge unchanged), the potential difference becomes:", ["V₀(3K + 1)/(4K)", "V₀(3K + 4)/4", "V₀/K", "V₀(K + 3)/(4K)"], 0, "The charge is unchanged, so the field in the air part is still E₀. With air only, V₀ = E₀d.<br>Air part: its thickness is d − d/4 = 3d/4, so its voltage = E₀ × 3d/4 = 3V₀/4.<br>Slab part: the field is E₀/K and the thickness is d/4, so its voltage = (E₀/K) × d/4 = V₀/(4K).<br>Add them: V = 3V₀/4 + V₀/(4K).<br>Make the bottoms the same: 3V₀/4 = 3KV₀/(4K).<br>V = (3KV₀ + V₀)/(4K) = <b>V₀(3K + 1)/(4K)</b>."],
+["pyqcuet", "CUET 2025", "A parallel plate air capacitor has capacitance C. When half of its gap is filled with a dielectric of K = 5, the percentage increase in capacitance is:", ["200%", "400%", "66.6%", "33.3%"], 2, "With air only: C = ε₀A/d.<br>A dielectric of thickness t counts as only t/K of air. Here that is (d/2) ÷ 5 = d/10 = 0.1d.<br>Air that is left = d/2 = 0.5d.<br>Total gap to use = 0.5d + 0.1d = 0.6d.<br>New capacitance = ε₀A/(0.6d) = C ÷ 0.6 = 1.666…C.<br>The increase is 0.666… of C, which is about <b>66.6%</b>."],
+["pyqcuet", "CUET 2025", "A parallel plate air capacitor has circular plates of diameter 4 cm. How far apart must the plates be to have the same capacitance as a sphere of diameter 16 cm?", ["1.25 mm", "2.5 mm", "0.5 mm", "5 mm"], 0, "Let r be the radius of the plates and R the radius of the sphere.<br>r = 4 ÷ 2 = 2 cm = 0.02 m. R = 16 ÷ 2 = 8 cm = 0.08 m.<br>Plates: C = ε₀ × πr²/d. Sphere: C = 4πε₀R.<br>Make them equal: ε₀πr²/d = 4πε₀R.<br>Cancel ε₀ and π: r²/d = 4R, so d = r²/(4R).<br>d = (0.02)² ÷ (4 × 0.08) = 0.0004 ÷ 0.32 = 0.00125 m = <b>1.25 mm</b>."],
+["pyqcuet", "CUET 2025", "In a series combination of capacitors connected across a battery:", ["each capacitor carries the same charge", "each capacitor has the same voltage", "the total capacitance is the sum of all", "the biggest capacitor gets the biggest voltage"], 0, "In series there is only one path, so the same charge sits on every capacitor.<br>So <b>each capacitor carries the same charge</b>.<br>V = Q/C, so different capacitors have different voltages. The smallest one gets the biggest voltage.<br>Capacitances add up directly in parallel, not in series."],
+["pyqcuet", "CUET 2025", "The potential difference across a capacitor is raised from 12 V to 24 V, and the work done is W. How much work is needed to raise it from 24 V to 48 V?", ["4W", "3W", "2W", "W"], 0, "Work done = change in the stored energy ½CV².<br><b>12 V to 24 V:</b> W = ½C(24² − 12²) = ½C(576 − 144) = ½C × 432.<br><b>24 V to 48 V:</b> work = ½C(48² − 24²) = ½C(2304 − 576) = ½C × 1728.<br>1728 ÷ 432 = 4, so the work is <b>4W</b>."],
+["pyqcuet", "CUET 2025", "A battery of 200 V charges a capacitor to 10 × 10⁻⁶ C. The battery is disconnected and the plate separation is doubled. The potential of the capacitor becomes:", ["400 V", "200 V", "100 V", "0 V"], 0, "The battery is disconnected, so the charge Q stays the same.<br>C = ε₀A/d. When d is doubled, C becomes half.<br>V = Q/C. Q is the same and C is half, so V becomes double.<br>V = 2 × 200 = <b>400 V</b>."],
+["pyqcuet", "CUET 2025", "A parallel plate air capacitor is charged and the battery disconnected. A dielectric is then inserted. Which of these change? (A) charge (B) potential difference (C) capacitance (D) energy stored", ["(B), (C) and (D) only", "(A) and (C) only", "(A), (B) and (C) only", "all four"], 0, "(A) Charge: the battery is gone, so the charge has nowhere to go. It does not change.<br>(C) Capacitance: the dielectric makes it bigger. It changes.<br>(B) Potential difference: V = Q/C. C is bigger, so V is smaller. It changes.<br>(D) Energy: U = Q²/(2C). C is bigger, so U is smaller. It changes.<br>So <b>(B), (C) and (D) only</b>."],
+["pyqcuet", "CUET 2024", "A parallel plate capacitor with plate area 200 cm² and separation 2.0 mm holds a charge of 0.06 µC on 60 V. The dielectric constant of the material filling the gap is about:", ["11.3", "5.6", "22.6", "1.13"], 0, "<b>Real capacitance:</b> C = Q/V = 0.06 × 10⁻⁶ ÷ 60 = 0.001 × 10⁻⁶ = 10⁻⁹ F.<br><b>Capacitance if the gap had air:</b> C₀ = ε₀A/d.<br>A = 200 cm² = 200 × 10⁻⁴ = 0.02 m², and d = 2 mm = 0.002 m, so A/d = 10.<br>C₀ = 8.85 × 10⁻¹² × 10 = 8.85 × 10⁻¹¹ F.<br><b>Dielectric constant:</b> K = C/C₀ = 10⁻⁹ ÷ (8.85 × 10⁻¹¹) = 100 ÷ 8.85, which is about <b>11.3</b>."],
+["pyqcuet", "CUET 2023", "Two point charges q and −3q are kept 12 cm apart. On the line between them, at what distance from q is the potential zero?", ["3 cm", "4 cm", "6 cm", "9 cm"], 0, "Let the point be x cm from q. Then it is (12 − x) cm from −3q.<br>The total potential is zero: kq/x − 3kq/(12 − x) = 0.<br>So 1/x = 3/(12 − x).<br>Cross multiply: 12 − x = 3x, so 12 = 4x.<br>x = <b>3 cm</b>."],
+["pyqcuet", "CUET 2023", "The potential of a uniformly charged spherical shell at a point r/2 from its centre is 5 V. The potential at its surface is (radius of shell = r):", ["5 V", "10 V", "2.5 V", "zero"], 0, "The point r/2 is inside the shell.<br>Inside a charged shell E = 0, so V does not change anywhere inside, right up to the surface.<br>So V on the surface = V inside = <b>5 V</b>."],
+["pyqcuet", "CUET 2023", "The capacitance of a capacitor increases when: (A) its charge increases (B) its supply voltage decreases (C) the common area of the plates increases (D) the separation between the plates decreases", ["(C) and (D) only", "(A) and (B) only", "(A) and (C) only", "(B) and (D) only"], 0, "C = ε₀A/d. Only the area A, the gap d and the material between the plates matter.<br>(A) and (B): charge and voltage do not change C. If Q is changed, V changes with it, and Q/V stays the same.<br>(C): A is on top, so a bigger area gives a bigger C.<br>(D): d is below, so a smaller gap gives a bigger C.<br>So <b>(C) and (D) only</b>."],
+["pyqneet", "NEET 2024", "A thin spherical shell is charged. Point C is its centre and point P is also inside the shell. The potential difference between C and P is:", ["3 × 10⁵ V", "1 × 10⁵ V", "0.5 × 10⁵ V", "zero"], 3, "C and P are both inside the shell.<br>Inside a charged shell E = 0, so V is the same at every point inside.<br>So V at C = V at P.<br>Their difference is <b>zero</b>."],
+["pyqneet", "NEET 2023", "The plates of a parallel plate capacitor, connected to a battery, are moved closer. Which are true? (A) charge stored increases (B) energy stored decreases (C) capacitance increases (D) Q/V stays the same (E) Q/V increases", ["A, B and C only", "A, C and E only", "B and D only", "A, B and E only"], 1, "The battery stays connected, so V stays the same.<br>(C) C = ε₀A/d. d is smaller, so C increases. True.<br>(A) Q = CV. C is bigger, so Q increases. True.<br>(B) U = ½CV². C is bigger, so U increases. It does not decrease, so (B) is false.<br>(D) and (E): Q/V is the capacitance, and it increases. So (E) is true and (D) is false.<br>The answer is <b>A, C and E only</b>."],
+["pyqneet", "NEET 2022", "Two hollow conducting spheres of radii R₁ and R₂ (R₁ much bigger than R₂) carry equal charges. The potential is:", ["more on the smaller sphere", "more on the bigger sphere", "equal on both", "dependent on the material"], 0, "The potential of a charged sphere is V = kQ/R.<br>Q is the same on both spheres, so V depends only on R.<br>R is below, so a smaller R gives a bigger V.<br>The potential is <b>more on the smaller sphere</b>."],
+["pyqneet", "NEET 2022", "Two charged spherical conductors of radii R₁ and R₂ are joined by a wire. The ratio of their surface charge densities σ₁/σ₂ is:", ["R₂/R₁", "R₁/R₂", "R₁²/R₂²", "1"], 0, "Joined by a wire, both spheres come to the same potential: kQ₁/R₁ = kQ₂/R₂.<br>So Q₁/Q₂ = R₁/R₂.<br>Surface charge density is σ = Q/(4πR²).<br>σ₁/σ₂ = (Q₁/Q₂) × (R₂²/R₁²) = (R₁/R₂) × (R₂²/R₁²).<br>Cancel: σ₁/σ₂ = <b>R₂/R₁</b>.<br>So the smaller sphere has the bigger charge density."],
+["pyqneet", "NEET 2022", "A 900 pF capacitor is charged by a 100 V battery, disconnected, and connected to another uncharged 900 pF capacitor. The energy stored by the system is:", ["4.5 × 10⁻⁶ J", "2.25 × 10⁻⁶ J", "9 × 10⁻⁶ J", "1.125 × 10⁻⁶ J"], 1, "<b>Charge on the first capacitor:</b> Q = CV = 900 × 10⁻¹² × 100 = 9 × 10⁻⁸ C.<br><b>After joining:</b> the charge stays the same, and the total capacitance = 900 + 900 = 1800 pF.<br>Common potential = 9 × 10⁻⁸ ÷ (1800 × 10⁻¹²) = 50 V.<br><b>Energy:</b> U = ½CV² = ½ × 1800 × 10⁻¹² × 50².<br>50² = 2500 and ½ × 1800 = 900, so U = 900 × 2500 × 10⁻¹² = 2,250,000 × 10⁻¹² J.<br>U = <b>2.25 × 10⁻⁶ J</b>. This is half of the energy at the start, 4.5 × 10⁻⁶ J."],
+["pyqneet", "NEET 2021", "Twenty-seven identical drops are each charged to 220 V. They combine into one bigger drop. Its potential is:", ["1980 V", "660 V", "2970 V", "1320 V"], 0, "<b>Charge:</b> 27 drops of charge q make 27q.<br><b>Radius:</b> the total volume stays the same, so R³ = 27r³. The cube root of 27 is 3, so R = 3r.<br>Potential of a small drop: kq/r = 220 V.<br>Potential of the big drop: k(27q)/(3r) = 9 × kq/r.<br>V = 9 × 220 = <b>1980 V</b>."],
+["pyqneet", "NEET 2021", "A parallel plate capacitor has a uniform field E between its plates, plate area A and separation d. The energy stored is:", ["½ε₀E²Ad", "ε₀E²Ad", "½ε₀E²", "E²Ad/ε₀"], 0, "Energy in each 1 m³ of the field = ½ε₀E².<br>Volume between the plates = area × gap = Ad.<br>Total energy = energy in each 1 m³ × volume = <b>½ε₀E²Ad</b>."],
+["pyqneet", "NEET 2020", "A short dipole has dipole moment 16 × 10⁻⁹ C m. The potential at 0.6 m from its centre, on a line at 60° to its axis, is:", ["50 V", "200 V", "400 V", "zero"], 1, "The potential of a short dipole is V = kp cos θ / r².<br>p = 16 × 10⁻⁹ C m, cos 60° = 0.5 and r² = 0.6² = 0.36.<br>k × p = 9 × 10⁹ × 16 × 10⁻⁹ = 144.<br>144 × 0.5 = 72.<br>V = 72 ÷ 0.36 = <b>200 V</b>."],
+["pyqneet", "NEET 2020", "In a region of volume 0.2 m³ the potential is 5 V everywhere. The magnitude of the electric field there is:", ["zero", "0.5 N/C", "1 N/C", "5 N/C"], 0, "The field is E = −dV/dr. It tells how fast V changes from place to place.<br>Here V is 5 V everywhere, so it does not change at all.<br>dV/dr = 0, so E = <b>zero</b>.<br>The volume 0.2 m³ is not needed."],
+["pyqneet", "NEET 2020", "An air capacitor of 6 µF becomes 30 µF when a dielectric is introduced. The permittivity of the medium is:", ["0.44 × 10⁻¹⁰ C² N⁻¹ m⁻²", "5.00 C² N⁻¹ m⁻²", "0.44 × 10⁻¹³ C² N⁻¹ m⁻²", "1.77 × 10⁻¹² C² N⁻¹ m⁻²"], 0, "K = new capacitance ÷ old capacitance = 30 ÷ 6 = 5.<br>Permittivity of the medium: ε = Kε₀.<br>ε = 5 × 8.85 × 10⁻¹² = 44.25 × 10⁻¹².<br>44.25 × 10⁻¹² = 0.4425 × 10⁻¹⁰, which is about <b>0.44 × 10⁻¹⁰ C² N⁻¹ m⁻²</b>."],
+["pyqneet", "NEET 2019", "For a uniformly charged hollow metal sphere of radius R, the field at distance r from its centre:", ["is zero for r less than R and decreases as r increases for r greater than R", "increases as r increases inside and outside", "is zero at all points", "decreases inside and increases outside"], 0, "<b>Inside (r less than R):</b> all the charge is on the surface, so there is no charge inside and E = 0.<br><b>Outside (r greater than R):</b> the sphere acts like a point charge at its centre, so E = kQ/r². This gets smaller as r increases.<br>So the field <b>is zero for r less than R and decreases as r increases for r greater than R</b>."],
+["pyqneet", "NEET 2018", "For an isolated parallel plate capacitor of charge Q and plate area A, the electrostatic force between the plates is:", ["proportional to the square root of the distance", "linearly proportional to the distance", "independent of the distance", "inversely proportional to the distance"], 2, "One plate sits in the field of the other plate.<br>The field of one plate alone is E = σ/(2ε₀) = Q/(2ε₀A).<br>Force = charge × field = Q × Q/(2ε₀A) = Q²/(2ε₀A).<br>There is no distance d in this formula, and Q stays the same because the capacitor is isolated.<br>So the force is <b>independent of the distance</b>."],
+["pyqneet", "NEET 2017", "A capacitor is charged by a battery. The battery is removed and an identical uncharged capacitor is connected in parallel. The total energy of the system:", ["increases by a factor of 4", "decreases by a factor of 2", "stays the same", "increases by a factor of 2"], 1, "The battery is removed, so the total charge Q stays the same.<br>Energy at the start = Q²/(2C).<br>After joining an identical capacitor in parallel, the total capacitance = C + C = 2C.<br>New energy = Q²/(2 × 2C) = Q²/(4C). This is half of the energy at the start.<br>The energy <b>decreases by a factor of 2</b>."],
+["pyqneet", "NEET 2016", "A 2 µF capacitor is charged by a battery and then connected (battery removed) across an uncharged 8 µF capacitor. The percentage of its stored energy dissipated is:", ["0%", "20%", "75%", "80%"], 3, "The battery is removed, so the total charge Q stays the same. Use U = Q²/(2C).<br>Start: C = 2 µF, so U₁ = Q²/(2 × 2) = Q²/4.<br>After joining: C = 2 + 8 = 10 µF, so U₂ = Q²/(2 × 10) = Q²/20.<br>U₂/U₁ = (1/20) ÷ (1/4) = 4/20 = 1/5 = 20%.<br>So 20% is left, and 100 − 20 = <b>80%</b> is dissipated."],
+["pyqneet", "AIPMT 2015", "The potential in a region is V = 6xy − y + 2yz volts. The electric field (N/C) at (1, 1, 0) is:", ["−(6î + 5ĵ + 2k̂)", "−(2î + 3ĵ + k̂)", "−(6î + 9ĵ + k̂)", "−(3î + 5ĵ + 3k̂)"], 0, "Find each part of the field with minus the slope of V. For each part, treat the other letters as fixed numbers.<br><b>x part:</b> only 6xy has x in it, so Eₓ = −6y. At y = 1, Eₓ = −6.<br><b>y part:</b> E_y = −(6x − 1 + 2z). At x = 1 and z = 0, E_y = −(6 − 1 + 0) = −5.<br><b>z part:</b> only 2yz has z in it, so E_z = −2y. At y = 1, E_z = −2.<br>E = −6î − 5ĵ − 2k̂ = <b>−(6î + 5ĵ + 2k̂)</b>."],
+["pyqneet", "AIPMT 2015", "An air capacitor C is charged to V by a cell and then disconnected. A dielectric slab K that just fills the gap is inserted. Which statement is INCORRECT?", ["The charge on the capacitor is not conserved", "The potential difference decreases K times", "The energy stored decreases K times", "The change in energy is ½CV²(1/K − 1)"], 0, "The question asks for the wrong statement. Check each one.<br>A: the cell is removed, so the charge has nowhere to go. It is conserved. So \"not conserved\" is wrong.<br>B: V = Q/C. C becomes K times, so V decreases K times. True.<br>C: U = Q²/(2C). C becomes K times, so U decreases K times. True.<br>D: change in energy = new − old = (½CV²)/K − ½CV² = ½CV²(1/K − 1). True.<br>The incorrect statement is <b>\"The charge on the capacitor is not conserved\"</b>."],
+["pyqneet", "AIPMT 2014", "A conducting sphere of radius R is given a charge Q. The potential and the field at its centre are:", ["Q/(4πε₀R) and zero", "zero and Q/(4πε₀R²)", "Q/(4πε₀R) and Q/(4πε₀R²)", "both zero"], 0, "Inside a conductor the field is zero, so E at the centre = 0.<br>E = 0 means that V does not change inside. So V at the centre = V on the surface.<br>On the surface, V = Q/(4πε₀R).<br>The answer is <b>Q/(4πε₀R) and zero</b>."],
+["pyqneet", "AIPMT 2014", "In a region the potential is V = 6x − 8xy − 8y + 6yz. The force on a 2 C charge at (1, 1, 1) is:", ["6√5 N", "30 N", "24 N", "4√35 N"], 3, "Find each part of the field with minus the slope of V. The point is x = 1, y = 1, z = 1.<br>Eₓ = −(6 − 8y) = −(6 − 8) = 2.<br>E_y = −(−8x − 8 + 6z) = −(−8 − 8 + 6) = 10.<br>E_z = −6y = −6.<br>Size of E = √(2² + 10² + 6²) = √(4 + 100 + 36) = √140 = √(4 × 35) = 2√35 N/C.<br>Force = qE = 2 × 2√35 = <b>4√35 N</b>."],
+["pyqneet", "NEET 2013", "A charge Q is spread evenly along a rod AB of length L. The potential at a point O on the line of the rod, a distance L beyond end A, is:", ["Q ln 2/(4πε₀L)", "Q/(4πε₀L)", "Q/(8πε₀L)", "3Q/(4πε₀L)"], 0, "Cut the rod into tiny pieces. Take one piece of length dx at a distance x from O.<br>The rod starts at a distance L from O and ends at L + L = 2L.<br>Charge on each metre = Q/L, so the charge on the piece = (Q/L)dx.<br>Potential of the piece: dV = k(Q/L)dx ÷ x.<br>Add all the pieces from x = L to x = 2L. The integral of 1/x is ln x.<br>V = (kQ/L)(ln 2L − ln L) = (kQ/L) ln (2L/L) = (kQ/L) ln 2.<br>Put k = 1/(4πε₀): V = <b>Q ln 2/(4πε₀L)</b>."],
+["pyqneet", "NEET 2013", "A dipole of moment p is aligned parallel to a uniform field E. The energy needed to rotate it by 90° is:", ["p²E", "pE", "infinity", "pE²"], 1, "Energy needed = final energy − starting energy, with U = −pE cos θ.<br>Start: parallel to the field, θ = 0°, so U = −pE × 1 = −pE.<br>End: θ = 90°, so U = −pE × 0 = 0.<br>Energy needed = 0 − (−pE) = <b>pE</b>."],
+["pyqneet", "AIPMT 2012", "Charges −Q, −q, 2q and 2Q sit one at each corner of a square. For the potential at the centre to be zero:", ["Q = q", "Q = −q", "Q = 1/q", "Q = −2q"], 1, "Each corner is at the same distance r from the centre.<br>V = (k/r) × (sum of the charges), so the charges must add up to zero.<br>−Q − q + 2q + 2Q = 0.<br>Collect: −Q + 2Q = Q, and −q + 2q = q. So Q + q = 0.<br><b>Q = −q</b>."],
+["pyqneet", "AIPMT 2012", "A dipole makes angle θ with a field E. Taking its potential energy as zero at θ = 90°, its torque and potential energy are:", ["pE sin θ and −pE cos θ", "pE cos θ and pE sin θ", "pE sin θ and −2pE cos θ", "pE sin θ and 2pE cos θ"], 0, "<b>Torque:</b> each charge feels a force qE. The distance between the two forces is 2a sin θ.<br>τ = qE × 2a sin θ. Here q × 2a = p, so τ = pE sin θ.<br><b>Potential energy:</b> with U = 0 at θ = 90°, U = −pE cos θ. Check: cos 90° = 0, so U = 0.<br>The answer is <b>pE sin θ and −pE cos θ</b>."],
+["pyqneet", "AIPMT 2011", "Charges +q, +q, −q and −q sit at the corners of a square of side 2L, the two +q charges on one side. The potential at the midpoint A of the side joining the two +q charges is:", ["(1/4πε₀)(2q/L)(1 − 1/√5)", "(1/4πε₀)(2q/L)(1 + 1/√5)", "(1/4πε₀)(q/2L)(1 − 1/√5)", "zero"], 0, "A is the midpoint of a side of length 2L, so each +q is at a distance L from A.<br>To reach each −q, go L along the side and 2L down. Distance = √(L² + (2L)²) = √(5L²) = √5 L.<br>Two +q charges: V = 2 × kq/L = 2kq/L.<br>Two −q charges: V = −2 × kq/(√5 L) = −2kq/(√5 L).<br>Add them and take out 2kq/L: V = k(2q/L)(1 − 1/√5).<br>Put k = 1/(4πε₀): V = <b>(1/4πε₀)(2q/L)(1 − 1/√5)</b>.", "<svg viewBox=\"0 0 260 205\" role=\"img\" aria-label=\"Figure for this question\"><rect x=\"60\" y=\"35\" width=\"140\" height=\"140\" fill=\"none\" stroke=\"var(--soft)\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"35\" r=\"6\" fill=\"var(--pink)\"/><text x=\"60\" y=\"25\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">+q</text><circle cx=\"200\" cy=\"35\" r=\"6\" fill=\"var(--pink)\"/><text x=\"200\" y=\"25\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">+q</text><circle cx=\"60\" cy=\"175\" r=\"6\" fill=\"var(--blue)\"/><text x=\"60\" y=\"195\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">−q</text><circle cx=\"200\" cy=\"175\" r=\"6\" fill=\"var(--blue)\"/><text x=\"200\" y=\"195\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">−q</text><circle cx=\"130\" cy=\"35\" r=\"6\" fill=\"var(--amber)\"/><text x=\"130\" y=\"25\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">A</text><text x=\"214\" y=\"110\" font-size=\"12\" fill=\"var(--soft)\" font-family=\"Nunito\" font-weight=\"700\">2L</text></svg>"],
+["pyqneet", "AIPMT 2011", "Three charges +q sit at the corners of a triangle ABC with BC = AC = 2a. D and E are the midpoints of BC and CA. The work done in taking a charge Q from D to E is:", ["zero", "3qQ/(4πε₀a)", "qQ/(4πε₀a)", "3qQ/(8πε₀a)"], 0, "Work = Q × (V at E − V at D). So compare the potentials at D and E.<br><b>At D</b> (midpoint of BC): B and C are each at a distance a. A is at the distance AD.<br><b>At E</b> (midpoint of CA): C and A are each at a distance a. B is at the distance BE.<br>BC = AC, so the triangle has two equal sides and its left and right halves match. So AD = BE.<br>Then the potentials at D and E are the same.<br>W = Q × 0 = <b>zero</b>.", "<svg viewBox=\"0 0 260 170\" role=\"img\" aria-label=\"Figure for this question\"><path d=\"M40 145 L220 145 L130 25 Z\" fill=\"none\" stroke=\"var(--soft)\" stroke-width=\"1.5\"/><line x1=\"175\" y1=\"85\" x2=\"85\" y2=\"85\" stroke=\"var(--amber)\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><circle cx=\"40\" cy=\"145\" r=\"6\" fill=\"var(--pink)\"/><text x=\"40\" y=\"165\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">A (+q)</text><circle cx=\"220\" cy=\"145\" r=\"6\" fill=\"var(--pink)\"/><text x=\"220\" y=\"165\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">B (+q)</text><circle cx=\"130\" cy=\"25\" r=\"6\" fill=\"var(--pink)\"/><text x=\"130\" y=\"15\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">C (+q)</text><circle cx=\"175\" cy=\"85\" r=\"6\" fill=\"var(--blue)\"/><text x=\"189\" y=\"89\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">D</text><circle cx=\"85\" cy=\"85\" r=\"6\" fill=\"var(--blue)\"/><text x=\"71\" y=\"89\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">E</text></svg>"],
+["pyqneet", "AIPMT 2010", "A thin conducting shell of radius R has charge q. A charge Q is placed at its centre. The potential at a point R/2 from the centre is:", ["(1/4πε₀)(2Q + q)/R", "(1/4πε₀)(Q + q)/R", "(1/4πε₀)(2Q/R)", "(1/4πε₀)(Q + 2q)/R"], 0, "Two charges make the potential here. Add their potentials.<br><b>Q at the centre:</b> the distance is R/2, so V = kQ ÷ (R/2) = 2kQ/R.<br><b>q on the shell:</b> the point is inside the shell, so its potential is the same as on the surface: kq/R.<br>Total: V = 2kQ/R + kq/R = k(2Q + q)/R.<br>Put k = 1/(4πε₀): V = <b>(1/4πε₀)(2Q + q)/R</b>."],
+["pyqneet", "AIPMT 2010", "n₁ capacitors of C₁ in series are charged by 4V. n₂ capacitors of C₂ in parallel, charged by V, store the same energy. Then C₂ is:", ["16C₁/(n₁n₂)", "2C₁/(n₁n₂)", "16n₂C₁/n₁", "4C₁/(n₁n₂)"], 0, "<b>First set:</b> n₁ equal capacitors in series give C₁/n₁. The voltage is 4V.<br>Energy = ½ × (C₁/n₁) × (4V)² = ½ × (C₁/n₁) × 16V².<br><b>Second set:</b> n₂ equal capacitors in parallel give n₂C₂. The voltage is V.<br>Energy = ½ × n₂C₂ × V².<br>The energies are equal: ½ × (C₁/n₁) × 16V² = ½ × n₂C₂ × V².<br>Cancel ½ and V²: 16C₁/n₁ = n₂C₂.<br>Divide by n₂: C₂ = <b>16C₁/(n₁n₂)</b>."],
+["pyqneet", "AIPMT 2009", "Three capacitors, each of capacitance C and breakdown voltage V, are joined in series. The capacitance and breakdown voltage of the combination are:", ["C/3 and 3V", "3C and V/3", "C/3 and V/3", "3C and 3V"], 0, "<b>Capacitance:</b> three equal capacitors in series give C/3.<br><b>Breakdown voltage:</b> this is the highest voltage one capacitor can take.<br>In series, equal capacitors share the voltage equally, and each one can take V.<br>So the whole set can take V + V + V = 3V.<br>The answer is <b>C/3 and 3V</b>."],
+["pyqneet", "AIPMT 2008", "The electric potential at a point in free space due to a charge Q is Q × 10¹¹ V. The electric field at that point is:", ["4πε₀Q × 10²² V/m", "12πε₀Q × 10²² V/m", "4πε₀Q × 10²⁰ V/m", "12πε₀Q × 10²⁰ V/m"], 0, "<b>Find r first.</b> V = Q/(4πε₀r), and the question says V = Q × 10¹¹.<br>So Q/(4πε₀r) = Q × 10¹¹. Cancel Q: 1/r = 4πε₀ × 10¹¹.<br><b>Now find the field.</b> For a point charge, E = V/r = V × (1/r).<br>E = Q × 10¹¹ × 4πε₀ × 10¹¹.<br>Add the powers: 11 + 11 = 22, so E = <b>4πε₀Q × 10²² V/m</b>."],
+["pyqneet", "AIPMT 2008", "The potential at a point (x, y, z) is V = 4x² volts. The field at (1 m, 0, 2 m) is:", ["8 V/m along −x", "8 V/m along +x", "16 V/m along −x", "16 V/m along +z"], 0, "V = 4x² has only x in it, so the field is only along the x direction.<br>Eₓ = −dV/dx = −(4 × 2x) = −8x.<br>Put x = 1: Eₓ = −8 V/m.<br>The minus sign means towards −x, so the field is <b>8 V/m along −x</b>."],
+["pyqneet", "AIPMT 2007", "Charges +q at A and −q at B are 2L apart, with C the midpoint. D lies on the line beyond B, a distance L from B. The work done in moving +Q from C to D along a semicircle is:", ["−qQ/(6πε₀L)", "qQ/(4πε₀L)", "qQ/(6πε₀L)", "−qQ/(4πε₀L)"], 0, "Work = Q × (V at D − V at C). Only the two end points matter, not the semicircle.<br><b>At C:</b> it is L from +q and L from −q, so V = kq/L − kq/L = 0.<br><b>At D:</b> it is 2L + L = 3L from +q and L from −q.<br>V = kq/(3L) − kq/L = kq/(3L) − 3kq/(3L) = −2kq/(3L).<br>W = Q × (−2kq/(3L) − 0) = −2kqQ/(3L).<br>Put k = 1/(4πε₀): W = −2qQ/(12πε₀L) = <b>−qQ/(6πε₀L)</b>.", "<svg viewBox=\"0 0 300 140\" role=\"img\" aria-label=\"Figure for this question\"><line x1=\"30\" y1=\"110\" x2=\"280\" y2=\"110\" stroke=\"var(--soft)\"/><path d=\"M115 110 A75 75 0 0 1 265 110\" fill=\"none\" stroke=\"var(--amber)\" stroke-width=\"2.5\"/><circle cx=\"40\" cy=\"110\" r=\"6\" fill=\"var(--pink)\"/><text x=\"40\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">A (+q)</text><circle cx=\"115\" cy=\"110\" r=\"6\" fill=\"var(--blue)\"/><text x=\"115\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">C</text><circle cx=\"190\" cy=\"110\" r=\"6\" fill=\"var(--pink)\"/><text x=\"190\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">B (−q)</text><circle cx=\"265\" cy=\"110\" r=\"6\" fill=\"var(--blue)\"/><text x=\"265\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--ink)\" font-family=\"Nunito\" font-weight=\"800\">D</text><text x=\"78\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--soft)\" font-family=\"Nunito\" font-weight=\"700\">L</text><text x=\"152\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--soft)\" font-family=\"Nunito\" font-weight=\"700\">L</text><text x=\"228\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--soft)\" font-family=\"Nunito\" font-weight=\"700\">L</text></svg>"]
+];
+let cur=null;
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}if(cur){cur.classList.remove("on");cur.textContent=cur.dataset.t;cur=null}}
+document.querySelectorAll(".say").forEach(b=>{b.dataset.t=b.textContent;b.addEventListener("click",()=>{
+  if(cur===b){stopSay();return}stopSay();
+  if(!("speechSynthesis" in window)){b.textContent="Audio not available here";return}
+  const u=new SpeechSynthesisUtterance(N[b.dataset.n]);u.rate=.82;u.lang="en-IN";
+  u.onend=()=>{if(cur===b)stopSay()};cur=b;b.classList.add("on");b.textContent="Stop";
+  try{speechSynthesis.speak(u)}catch(e){stopSay()}
+})});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])).replace(/_\{(.+?)\}|_([A-Za-z0-9])/g,(m,a,b)=>`<sub>${a||b}</sub>`).replace(/\^\{(.+?)\}/g,"<sup>$1</sup>").replace(/&lt;(\/?b|br)&gt;/g,"<$1>");
+const ans={};
+function card(x,i,n){const a=ans[i],done=a!==undefined;
+const opts=x[3].map((o,j)=>{let c="";if(done){if(j===x[4])c="ok";else if(j===a)c="no"}return`<button data-i="${i}" data-o="${j}" class="${c}">${"ABCD"[j]}. ${esc(o)}</button>`}).join("");
+const ex=done?`<div class="ex">${a===x[4]?'<b>Correct.</b>':'<b class="n">Not quite.</b> The answer is '+"ABCD"[x[4]]+"."} ${esc(x[5])}</div>`:"";
+const tag=x[1]?`<span class="tag py">${esc(x[1])} PYQ</span>`:"";
+return`<div class="q" data-n="${n}"><div class="h"><span>Q${n}</span>${tag}</div><p>${esc(x[2])}</p>${x[6]?`<div class="qfig">${x[6]}</div>`:""}<div class="opts">${opts}</div>${ex}</div>`}
+[...new Set(Q.map(x=>x[0]))].forEach(k=>{const box=document.createElement("div");box.className="qs";
+box.innerHTML=Q.map((x,i)=>[x,i]).filter(([x])=>x[0]===k).map(([x,i],j)=>card(x,i,j+1)).join("");document.getElementById(k).append(box)});
+document.addEventListener("click",e=>{const b=e.target.closest(".opts [data-o]");if(!b)return;const i=+b.dataset.i;if(ans[i]!==undefined)return;ans[i]=+b.dataset.o;
+const q=b.closest(".q");q.outerHTML=card(Q[i],i,+q.dataset.n)});
+}
+</script>
+<script src="my-score.js?v=2"></script>
+<link rel="stylesheet" href="same-format.css?v=11">
+<script src="same-format.js?v=26"></script>
+<script src="keep.js?v=8"></script>
+</body></html>

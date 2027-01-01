@@ -1,0 +1,106 @@
+// Questions for NCERT Chemistry Class 11, Chapter 7: Redox Reactions. The notes page uses this file.
+// Each question is: [question, [four options], right answer (0 = A, 1 = B, 2 = C, 3 = D), why]
+// "questions" are basic level and "neet" are NEET level. They are practice questions, not PYQs.
+// The topics called pyq are real exam questions, and the fifth part is the exam and year.
+
+window.NEW_QUESTIONS = window.NEW_QUESTIONS || {};
+NEW_QUESTIONS["redox-reactions"] = {
+  idea: { title: "Oxidation and reduction as electron transfer",
+    questions: [
+      ["Oxidation is:", ["Loss of electrons", "Gain of electrons", "Gain of neutrons", "Loss of protons"], 0, "OIL RIG."],
+      ["In Zn + Cu²⁺ → Zn²⁺ + Cu, the oxidising agent is:", ["Zn²⁺", "Zn", "Cu²⁺", "Cu"], 2, "It takes the electrons and is reduced."],
+      ["Which metal can push Cu out of CuSO₄?", ["Au", "Pt", "Ag", "Zn"], 3, "Zn gives electrons more easily."],
+    ],
+    neet: [
+      ["The reducing agent in 2FeCl₃ + H₂S → 2FeCl₂ + S + 2HCl is:", ["S", "H₂S", "HCl", "FeCl₃"], 1, "S goes from −2 to 0."],
+      ["Why must a CuSO₄ solution not be stirred with an iron spoon?", ["CuSO₄ melts", "Iron gives electrons to Cu²⁺", "Iron does not dissolve", "Iron takes electrons from Cu²⁺"], 1, "The spoon gets a coat of copper."],
+      ["Which pair is a redox couple?", ["Fe²⁺ and Fe³⁺", "Cl⁻ and Br⁻", "Zn and Cu", "Fe²⁺ and Cu²⁺"], 0, "Two forms of one element."],
+    ],
+  },
+  number: { title: "Oxidation number and its rules",
+    questions: [
+      ["The oxidation number of S in H₂SO₄ is:", ["+6", "+2", "+4", "−2"], 0, "2 + x − 8 = 0."],
+      ["The oxidation number of O in H₂O₂ is:", ["−1", "+1", "−2", "0"], 0, "It is a peroxide."],
+      ["In a free element it is:", ["−1", "0", "+1", "Equal to the group number"], 1, "Nothing is given or taken."],
+      ["H in NaH has:", ["+1", "0", "−1", "+2"], 2, "Na is +1."],
+    ],
+    neet: [
+      ["The oxidation number of P in H₄P₂O₇ is:", ["+5", "+4", "+3", "+7"], 0, "4 + 2x − 14 = 0."],
+      ["Which can act only as an oxidising agent?", ["HNO₂", "H₂O₂", "SO₂", "HNO₃"], 3, "N is in its highest state."],
+      ["The oxidation number of Cr in CrO₅ is:", ["+5", "+3", "+6", "+10"], 2, "Two peroxide links."],
+      ["The oxidation number of O in OF₂ is:", ["−2", "+2", "−1", "+1"], 1, "F is always −1."],
+    ],
+  },
+  types: { title: "Types of redox reactions",
+    questions: [
+      ["In disproportionation:", ["Two elements are oxidised", "No number changes", "Only oxidation happens", "One element is both oxidised and reduced"], 3, "It goes up and down."],
+      ["Which is not redox?", ["HCl + NaOH → NaCl + H₂O", "C + O₂ → CO₂", "Zn + 2HCl → ZnCl₂ + H₂", "2Na + Cl₂ → 2NaCl"], 0, "Neutralisation."],
+      ["Cl₂ + 2KBr → 2KCl + Br₂ is a:", ["Combination", "Disproportionation", "Displacement", "Decomposition"], 2, "Chlorine takes the place of bromine."],
+    ],
+    neet: [
+      ["Which cannot disproportionate?", ["ClO₂⁻", "ClO⁻", "ClO₃⁻", "ClO₄⁻"], 3, "Cl is already +7."],
+      ["When Cl₂ goes into hot concentrated NaOH, it makes Cl⁻ and:", ["ClO₃⁻", "ClO₄⁻", "ClO⁻", "ClO₂⁻"], 0, "0 → −1 and +5. In cold NaOH it is ClO⁻."],
+      ["The thermite reaction Fe₂O₃ + 2Al → Al₂O₃ + 2Fe is a:", ["Disproportionation", "Decomposition", "Combination", "Metal displacement"], 3, "Al takes the place of Fe."],
+    ],
+  },
+  balance: { title: "Balancing redox reactions",
+    questions: [
+      ["When MnO₄⁻ becomes Mn²⁺, how many electrons does it gain?", ["2", "5", "3", "7"], 1, "+7 → +2."],
+      ["In acid, H atoms are balanced with:", ["OH⁻", "H₂", "H⁺", "O₂"], 2, "After O was balanced with water."],
+      ["In a balanced redox reaction:", ["Only charge is equal", "Electrons lost are more", "Only atoms are equal", "Electrons lost = electrons gained"], 3, "Nothing is left over."],
+    ],
+    neet: [
+      ["In xMnO₄⁻ + yH₂O₂ + zH⁺ → xMn²⁺ + yO₂ + H₂O, x, y and z are:", ["2, 5, 6", "5, 2, 6", "1, 5, 8", "2, 5, 16"], 0, "10 electrons. Charge: −2 + 6 = +4."],
+      ["How many electrons are in Cr₂O₇²⁻ + 14H⁺ + ne⁻ → 2Cr³⁺ + 7H₂O?", ["3", "7", "12", "6"], 3, "Two Cr, each from +6 to +3."],
+      ["In neutral or weakly basic solution MnO₄⁻ becomes:", ["MnO₂", "Mn", "Mn²⁺", "MnO₄³⁻"], 0, "It gains only 3 electrons."],
+    ],
+  },
+  count: { title: "Electrons, moles and redox titrations",
+    questions: [
+      ["In acid one mole of MnO₄⁻ takes up:", ["6 mol", "5 mol of electrons", "1 mol", "3 mol"], 1, "+7 → +2."],
+      ["One mole of oxalate gives:", ["5 mol", "2 mol of electrons", "3 mol", "1 mol"], 1, "Each C goes from +3 to +4."],
+      ["The colour at the end of a KMnO₄ titration is:", ["Blue", "Pink", "Green", "Yellow"], 1, "It needs no other indicator."],
+    ],
+    neet: [
+      ["Moles of K₂Cr₂O₇ needed for 1 mole of Fe²⁺ in acid:", ["1/5", "1/3", "1/6", "6"], 2, "It takes 6 electrons."],
+      ["20 mL of 0.1 M Fe²⁺ need how much 0.02 M KMnO₄?", ["10 mL", "4 mL", "20 mL", "100 mL"], 2, "2 mmol ÷ 5 = 0.4 mmol."],
+      ["Moles of KMnO₄ for 1 mole of H₂C₂O₄:", ["0.4", "0.2", "0.6", "2.5"], 0, "2/5."],
+    ],
+  },
+  pyqneet: { title: "NEET PYQs",
+    questions: [
+      ["10 mL of 0.25 M oxalic acid need 10 mL of KMnO₄ in acid. The strength of the KMnO₄ is:", ["0.20 M", "0.25 M", "0.10 M", "0.15 M"], 2, "0.25 × 2 = M × 5.", "NEET 2026 re-exam"],
+      ["The decreasing order of oxidation states is correct for:", ["N in N₂O₅ > Al in Al₂O₃ > S in H₂S", "P in P₄O₁₀ > S in SO₃ > O in H₂O", "Pb in PbO₂ > N in N₂O₃ > S in SO₃", "P in P₄O₆ > Cl in Cl₂O₇ > Al in AlH₃"], 0, "+5, +3, −2.", "NEET 2026 re-exam"],
+      ["The oxidation states of K in KO₂, O in H₂O₂ and S in H₂SO₄ are:", ["+1, −2 and +4", "+4, −4 and +6", "+2, −2 and +6", "+1, −1 and +6"], 3, "K is always +1. H₂O₂ is a peroxide.", "NEET 2025"],
+      ["3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H₂O. Oxidation states not shown by Mn are:<br>A. +6 &nbsp; B. +2 &nbsp; C. +4 &nbsp; D. +7 &nbsp; E. +3", ["D and E only", "B and D only", "B and E only", "A and B only"], 2, "It shows +6, +7 and +4.", "NEET 2024 re-exam"],
+      ["Which is not a redox reaction?", ["2KClO₃ + I₂ → 2KIO₃ + Cl₂", "BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl", "H₂ + Cl₂ → 2HCl", "Zn + CuSO₄ → ZnSO₄ + Cu"], 1, "The ions only change partners.", "NEET 2024"],
+      ["A redox couple is:", ["Two reduced forms of the same element", "Cathode and anode together", "The reduced and the oxidised form of the same element", "Two oxidised forms of the same element"], 2, "Such as Zn²⁺/Zn.", "NEET 2023 Manipur"],
+      ["aCr₂O₇²⁻ + bSO₃²⁻ + cH⁺ → 2aCr³⁺ + bSO₄²⁻ + (c/2)H₂O. The values of a, b, c are:", ["3, 8, 1", "8, 1, 3", "1, 3, 8", "1, 8, 3"], 2, "6 electrons gained, 2 lost by each S.", "NEET 2023"],
+      ["Which is a decomposition redox reaction?", ["N₂ + O₂ → 2NO", "P₄ + 3OH⁻ + 3H₂O → PH₃ + 3H₂PO₂⁻", "2Pb(NO₃)₂ → 2PbO + 4NO₂ + O₂", "Cl₂ + 2OH⁻ → ClO⁻ + Cl⁻ + H₂O"], 2, "One substance breaks up. N is reduced and O is oxidised.", "NEET 2022 Phase 2"],
+      ["Which is a metal displacement reaction?", ["Fe + 2HCl → FeCl₂ + H₂", "2Pb(NO₃)₂ → 2PbO + 4NO₂ + O₂", "2KClO₃ → 2KCl + 3O₂", "Cr₂O₃ + 2Al → Al₂O₃ + 2Cr"], 3, "Al takes the place of Cr. In Fe + 2HCl hydrogen, a non-metal, is displaced.", "NEET 2021"],
+      ["Which oxidation number is incorrect?", ["Cl in ClO₃⁻ is +5", "O in Cu₂O is −1", "Au in HAuCl₄ is +3", "Cr in K₂Cr₂O₇ is +6"], 1, "It is −2, and Cu is +1.", "NEET 2020 Phase 2"],
+      ["In CH₄ + 4Cl₂ → CCl₄ + 4HCl the oxidation number of carbon changes from:", ["−4 to +4", "0 to −4", "0 to +4", "+4 to +4"], 0, "H is +1, Cl is −1.", "NEET 2020 Phase 1"],
+      ["Which are disproportionations?<br>(a) 2Cu⁺ → Cu²⁺ + Cu<br>(b) 3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H₂O<br>(c) 2KMnO₄ → K₂MnO₄ + MnO₂ + O₂<br>(d) 2MnO₄⁻ + 3Mn²⁺ + 2H₂O → 5MnO₂ + 4H⁺", ["(a) and (d) only", "(a), (b) and (c)", "(a) and (b) only", "(a), (c) and (d)"], 2, "In (c) Mn only goes down, in (d) two states become one.", "NEET 2019"],
+      ["The decreasing order of the oxidation state of N is:", ["HNO₃, NO, NH₄Cl, N₂", "HNO₃, NH₄Cl, NO, N₂", "HNO₃, NO, N₂, NH₄Cl", "NH₄Cl, N₂, NO, HNO₃"], 2, "+5, +2, 0, −3.", "NEET 2018"],
+      ["MnO₄⁻ + C₂O₄²⁻ + H⁺ → Mn²⁺ + CO₂ + H₂O. The coefficients of MnO₄⁻, C₂O₄²⁻ and H⁺ are:", ["2, 16, 5", "5, 16, 2", "2, 5, 16", "16, 5, 2"], 2, "5 and 2 electrons, so 10 in all.", "NEET 2018"],
+      ["In which reaction does H₂SO₄ not act as an oxidising agent?", ["C + 2H₂SO₄ → CO₂ + 2SO₂ + 2H₂O", "Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O", "S + 2H₂SO₄ → 3SO₂ + 2H₂O", "CaF₂ + H₂SO₄ → CaSO₄ + 2HF"], 3, "No oxidation number changes.", "NEET 2016 Phase 2"],
+      ["Which pair can exist together?", ["FeCl₃, SnCl₂", "HgCl₂, SnCl₂", "FeCl₃, KI", "FeCl₂, SnCl₂"], 3, "Both are reducing agents. The others react.", "AIPMT 2014"],
+      ["(I) H₂O₂ + O₃ → H₂O + 2O₂ &nbsp; (II) H₂O₂ + Ag₂O → 2Ag + H₂O + O₂. H₂O₂ is:", ["Oxidising in (I), reducing in (II)", "Oxidising in (I) and (II)", "Reducing in (I), oxidising in (II)", "Reducing in (I) and (II)"], 3, "In both its oxygen goes from −1 to 0.", "AIPMT 2014"],
+      ["CrO₅ has two –O–O– bonds. The oxidation state of Cr is:", ["+3", "+6", "+5", "−10"], 1, "Four O are −1 and one is −2.", "AIPMT 2014"],
+      ["Cl₂ reacts with hot concentrated NaOH. The oxidation number of chlorine changes from:", ["0 to +1 and 0 to −5", "0 to −1 and 0 to +5", "0 to −1 and 0 to +3", "0 to +1 and 0 to −3"], 1, "Cl⁻ and ClO₃⁻ form.", "AIPMT 2012"],
+      ["KClO₃, oxalic acid and H₂SO₄ are heated. The largest change of oxidation number is shown by:", ["S", "Cl", "C", "H"], 1, "From +5 to −1. C goes only from +3 to +4.", "AIPMT 2012"],
+      ["The oxidation numbers of P in PO₄³⁻, S in SO₄²⁻ and Cr in Cr₂O₇²⁻ are:", ["+5, +3 and +6", "+5, +6 and +6", "+3, +6 and +5", "−3, +6 and +6"], 1, "x − 8 = −3, x − 8 = −2, 2x − 14 = −2.", "AIPMT 2009"],
+      ["Moles of MnO₄⁻ needed to oxidise one mole of ferrous oxalate completely in acid:", ["0.4", "7.5", "0.6", "0.2"], 2, "Fe²⁺ gives 1 and oxalate 2: 3/5.", "AIPMT 2008"],
+      ["Moles of KMnO₄ needed for one mole of sulphite in acid:", ["3/5", "2/5", "1", "4/5"], 1, "2 electrons against 5.", "AIPMT 2007"],
+      ["In H₂O + Br₂ → HOBr + HBr, bromine is:", ["A proton acceptor only", "Oxidised only", "Reduced only", "Both oxidised and reduced"], 3, "0 → +1 and −1.", "AIPMT 2004"],
+      ["The oxidation states of sulphur follow the order:", ["SO₃²⁻ < S₂O₄²⁻ < S₂O₆²⁻", "S₂O₄²⁻ < SO₃²⁻ < S₂O₆²⁻", "S₂O₄²⁻ < S₂O₆²⁻ < SO₃²⁻", "S₂O₆²⁻ < S₂O₄²⁻ < SO₃²⁻"], 1, "+3, +4, +5.", "AIPMT 2003"],
+      ["A, B and C have oxidation numbers +2, +5 and −2. A possible formula is:", ["A₃(BC₄)₂", "A₃(B₂C)₂", "A₂(BC₃)₂", "A₂(BC₂)₂"], 0, "6 + 10 − 16 = 0. For example Ca₃(PO₄)₂.", "AIPMT 2000"],
+      ["The oxidation state of Fe in Fe₃O₄ is:", ["5/4", "4/5", "3/2", "8/3"], 3, "3x = 8. It is an average.", "AIPMT 1999"],
+      ["A transition metal with oxidation state zero is in:", ["NOClO₄", "NH₂·NH₂", "[Fe(CO)₅]", "CrO₅"], 2, "CO is a neutral molecule.", "AIPMT 1999"],
+      ["2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O. 20 mL of 0.1 M KMnO₄ are equal to:", ["20 mL of 0.5 M H₂C₂O₄", "50 mL of 0.5 M H₂C₂O₄", "50 mL of 0.1 M H₂C₂O₄", "20 mL of 0.1 M H₂C₂O₄"], 2, "2 mmol × 5/2 = 5 mmol.", "AIPMT 1996"],
+      ["Which oxide cannot act as a reducing agent?", ["CO₂", "NO₂", "SO₂", "ClO₂"], 0, "Carbon is already in its highest state, +4.", "AIPMT 1995"],
+    ],
+    neet: [
+    ],
+  },
+};

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="modes.js?v=37"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redox Reactions Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..600&family=Nunito:ital,wght@0,400..800;1,400..800&display=swap">
+<link rel="stylesheet" href="ncert-notes.css?v=12">
+</head>
+<body data-class="11" data-chapter="redox-reactions">
+<header class="wrap hero">
+  <div>
+    <div class="eyebrow">Class 11 Chemistry · NCERT based notes for NEET</div>
+    <h1>Redox <span>Reactions</span></h1>
+    <p class="lead">The full NCERT chapter in simple words, with <span id="qcount"></span> practice questions, from basic to NEET level. Tap an option to check it.</p>
+    <div class="legend"><span><mark>Highlighted</mark> = must remember</span><span class="star" style="margin:0">★ High-yield</span><span>= learn this first</span></div>
+  </div>
+  <div class="hero-art pu fig"><svg viewBox="0 0 320 170" style="max-width:310px" role="img" aria-label="An electron jumps from a zinc atom to a copper ion"><circle cx="84" cy="96" r="48" fill="#a2a8c1"/><circle cx="238" cy="96" r="42" fill="#7ea8ff"/><text x="84" y="98" text-anchor="middle" dominant-baseline="central" style="font-size:28px;fill:#0e1120;font-weight:700">Zn</text><text x="238" y="98" text-anchor="middle" dominant-baseline="central" style="font-size:24px;fill:#0e1120;font-weight:700">Cu²⁺</text><path d="M110 44Q162 4 214 48M200 32L214 48L194 50" fill="none" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/><g fill="#f2c14e"><circle cx="150" cy="25" r="10"><animateMotion dur="2.4s" repeatCount="indefinite" path="M-40 19Q12 -21 64 23"/></circle><circle cx="172" cy="25" r="10"><animateMotion dur="2.4s" begin=".3s" repeatCount="indefinite" path="M-62 19Q-10 -21 42 23"/></circle></g></svg><div class="cap"><b>Electrons move</b> · zinc loses two, copper gains two. That is a redox reaction</div></div>
+</header>
+<nav class="toc" aria-label="Sections"><div class="wrap" id="toc"><a href="#pyqneet" class="lu pyqs">★ NEET PYQs</a><span class="prog" id="prog"></span><a href="#idea" class="lu">1 · Electrons move</a><a href="#number" class="pu">2 · Oxidation number</a><a href="#types" class="pr">3 · Types</a><a href="#balance" class="vi">4 · Balancing</a><a href="#count" class="pb">5 · Count electrons</a><a href="#exercises" class="lu">6 · NCERT exercises</a><a href="#score" class="pu">★ My score</a></div></nav>
+<main class="wrap">
+<section id="idea" class="lu">
+  <div class="sh"><div class="n">1</div><h2>Oxidation and reduction as electron transfer<span class="star">★ High-yield</span></h2></div>
+  <p class="intro">Rusting, burning, batteries, breathing: all are <b>redox</b> reactions. In all of them electrons move from one atom to another.</p>
+  <div class="stack"><!--first-time--><div class="card read"><h3><span>Start here: giving and taking</span></h3><p>You give your friend 10 rupees. You <b>lose</b> them, your friend <b>gains</b> them. It is impossible that only one of these happens. Electrons are the same.</p><ul><li>Losing electrons is <b>oxidation</b>.</li><li>Gaining electrons is <b>reduction</b>.</li></ul><p>Both together are called <b>redox</b>.</p></div><div class="card read"><h3><span>Why is it called "reduction" if something is gained?</span></h3><p>Because electrons are <b>negative</b>. When an atom gets one, its charge goes <b>down</b>, for example from +2 to 0.</p></div><div class="card read"><h3><span>The confusing word "agent"</span></h3><p>A travel agent does not travel, but makes <b>you</b> travel. An oxidising agent is not oxidised, but makes the <b>other</b> one oxidised.</p><ul><li><b>Half-reaction:</b> only the losing part, or only the gaining part.</li></ul></div><!--/first-time--><div class="tbl"><table><thead><tr><th></th><th>Oxidation</th><th>Reduction</th></tr></thead><tbody><tr><td><b>Electrons</b></td><td><mark>Loss</mark></td><td><mark>Gain</mark></td></tr><tr><td><b>Oxidation number</b></td><td>Goes up</td><td>Goes down</td></tr><tr><td>Oxygen</td><td>Added</td><td>Taken away</td></tr><tr><td>Hydrogen</td><td>Taken away</td><td>Added</td></tr></tbody></table></div>
+<div class="key">Remember <b>OIL RIG</b>: <mark>O</mark>xidation <mark>I</mark>s <mark>L</mark>oss, <mark>R</mark>eduction <mark>I</mark>s <mark>G</mark>ain. They always happen <b>together</b>.</div>
+<div class="card"><h3>Put a metal into a solution<span class="star">★ High-yield</span></h3><div id="beaker"></div></div>
+<div class="tbl"><table><thead><tr><th>Agent</th><th>What it does</th><th>What happens to it</th></tr></thead><tbody><tr><td><b>Oxidising agent</b></td><td>Oxidises the other</td><td>It is <mark>reduced</mark>: gains electrons</td></tr><tr><td><b>Reducing agent</b></td><td>Reduces the other</td><td>It is <mark>oxidised</mark>: loses electrons</td></tr></tbody></table></div>
+<div class="card"><h3>Write it as two half-reactions</h3><p>Zn → Zn²⁺ + 2e⁻ &nbsp; (oxidation)<br>Cu²⁺ + 2e⁻ → Cu &nbsp; (reduction)</p><p>Zn/Zn²⁺ and Cu/Cu²⁺ are <b>redox couples</b>: the <mark>oxidised and the reduced form of the same element</mark>.</p></div>
+<div class="key">Order of giving electrons: <mark>Zn &gt; Cu &gt; Ag</mark>. So Zn pushes Cu out of its solution, and Cu pushes Ag out.</div></div>
+  <div class="practice" data-topic="idea"></div>
+</section>
+
+<section id="number" class="pu">
+  <div class="sh"><div class="n">2</div><h2>Oxidation number and its rules<span class="star">★ High-yield</span></h2></div>
+  <p class="intro">In covalent molecules no electron really leaves. So we <b>pretend</b>: give both shared electrons to the more electronegative atom, and count the charge.</p>
+  <div class="stack"><!--first-time--><div class="card read"><h3><span>Start here: a name tag with a number</span></h3><p>Every atom in a compound gets a number that says how many electrons it lost or gained, or would have lost or gained.</p><p>Water, H₂O: O takes one electron from each H. So O is <b>−2</b>, and each H is <b>+1</b>. Together: zero.</p></div><div class="card read"><h3><span>How to find a number you do not know</span></h3><ol><li>Write the numbers you know (O is −2, H is +1, K is +1).</li><li>Call the unknown <b>x</b>.</li><li>All together must be the charge of the particle.</li></ol><p>For KMnO₄: 1 + x − 8 = 0, so x = <b>+7</b>.</p><ul><li><b>Peroxide:</b> two O atoms joined to each other, as in H₂O₂.</li></ul></div><!--/first-time--><div class="card"><h3>The rules, in order<span class="star">★ High-yield</span></h3><ol><li>A free <b>element</b>: <mark>0</mark> (H₂, O₂, S₈, Na)</li><li>A simple <b>ion</b>: its charge (Na⁺ is +1)</li><li><b>F</b> is always <mark>−1</mark>. Group 1 metals +1, group 2 metals +2, Al +3</li><li><b>H</b> is +1. In metal hydrides (NaH, CaH₂) it is <mark>−1</mark></li><li><b>O</b> is −2. In peroxides (H₂O₂, Na₂O₂) <mark>−1</mark>, in superoxides (KO₂) <mark>−½</mark>, in OF₂ <mark>+2</mark></li><li>The <b>sum</b> is 0 in a molecule, and equals the charge in an ion</li></ol></div>
+<div class="card"><h3>Work it out<span class="star">★ High-yield</span></h3><div id="find"></div></div>
+<div class="card"><h3>The ladder of one element<span class="star">★ High-yield</span></h3><div id="ladder"></div></div>
+<div class="tbl"><table><thead><tr><th>In group 14–17</th><th>Oxidation number</th></tr></thead><tbody><tr><td>Highest</td><td>Group number − 10 (Cl: +7, S: +6, N: +5)</td></tr><tr><td>Lowest</td><td>Group number − 18 (Cl: −1, S: −2, N: −3)</td></tr></tbody></table></div>
+<div class="key">In the <b>highest</b> state an element can only be <mark>reduced</mark>: HNO₃, KMnO₄ are oxidising agents. In the <b>lowest</b> it can only be oxidised: H₂S, NH₃ are reducing agents. In the <b>middle</b> it can do both: SO₂, H₂O₂, HNO₂.</div>
+<div class="card"><h3>When the number is a fraction</h3><p>In Fe₃O₄ it is <mark>8/3</mark>. No single atom has 8/3: it is an <b>average</b>. Really one Fe is +2 and two are +3. In C₃O₂, Br₃O₈ and S₄O₆²⁻ it is the same: the atoms are not all alike.</p></div>
+<div class="card"><h3>Stock notation</h3><p>The oxidation number of a metal is written in Roman numbers: FeO is <b>iron(II) oxide</b>, Fe₂O₃ is <b>iron(III) oxide</b>, HAuCl₄ has <b>Au(III)</b>.</p></div>
+<div class="tip"><span class="tg">Trap</span><span><b>CrO₅</b>: by rule 5 you would get +10. But four of its O atoms are in peroxide links (−1). So Cr is <mark>+6</mark>.</span></div></div>
+  <div class="practice" data-topic="number"></div>
+</section>
+
+<section id="types" class="pr">
+  <div class="sh"><div class="n">3</div><h2>Types of redox reactions<span class="star">★ High-yield</span></h2></div>
+  <p class="intro">There are four main types. Look at how many substances go in and come out.</p>
+  <div class="stack"><!--first-time--><div class="card read"><h3><span>Start here: people at a party</span></h3><ul><li>Two come together and become a pair: <b>combination</b>.</li><li>A pair breaks up: <b>decomposition</b>.</li><li>A stronger person takes the place of a weaker one: <b>displacement</b>.</li><li>One group splits: some go up, some go down: <b>disproportionation</b>.</li></ul></div><div class="card read"><h3><span>How do I see that it is redox?</span></h3><p>Look for a <b>free element</b> on one side that is in a compound on the other side. Then a number must have changed.</p><ul><li><b>Displacement:</b> taking somebody's place.</li></ul></div><!--/first-time--><div class="card"><h3>Tap a type<span class="star">★ High-yield</span></h3><div id="kinds"></div></div>
+<div class="tbl"><table><thead><tr><th>Type</th><th>Example</th></tr></thead><tbody><tr><td><b>Combination</b></td><td>C + O₂ → CO₂. 3Mg + N₂ → Mg₃N₂</td></tr><tr><td><b>Decomposition</b></td><td>2H₂O → 2H₂ + O₂. 2KClO₃ → 2KCl + 3O₂. <mark>2Pb(NO₃)₂ → 2PbO + 4NO₂ + O₂</mark></td></tr><tr><td><b>Metal displacement</b></td><td>CuSO₄ + Zn → ZnSO₄ + Cu. <mark>Cr₂O₃ + 2Al → Al₂O₃ + 2Cr</mark></td></tr><tr><td><b>Non-metal displacement</b></td><td>2Na + 2H₂O → 2NaOH + H₂. Cl₂ + 2KBr → 2KCl + Br₂</td></tr><tr><td><b>Disproportionation</b></td><td>2H₂O₂ → 2H₂O + O₂</td></tr></tbody></table></div>
+<div class="key"><b>Disproportionation:</b> the <mark>same element is oxidised and reduced</mark>. It must have at least three oxidation states, and start in the middle one.</div>
+<div class="tbl"><table><thead><tr><th>Disproportionation</th><th>Oxidation numbers</th></tr></thead><tbody><tr><td>2Cu⁺ → Cu²⁺ + Cu</td><td>+1 → +2 and 0</td></tr><tr><td>3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H₂O</td><td>+6 → <mark>+7 and +4</mark></td></tr><tr><td>Cl₂ + 2OH⁻ → ClO⁻ + Cl⁻ + H₂O (cold)</td><td>0 → +1 and −1</td></tr><tr><td>3Cl₂ + 6OH⁻ → ClO₃⁻ + 5Cl⁻ + 3H₂O (hot)</td><td>0 → <mark>+5 and −1</mark></td></tr><tr><td>P₄ + 3OH⁻ + 3H₂O → PH₃ + 3H₂PO₂⁻</td><td>0 → −3 and +1</td></tr></tbody></table></div>
+<p>F₂ cannot disproportionate: it is the most electronegative element, and has no positive state.</p>
+<div class="card"><h3>Not redox</h3><ul><li>BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl</li><li>HCl + NaOH → NaCl + H₂O</li><li>CaCO₃ → CaO + CO₂</li><li>CaF₂ + H₂SO₄ → CaSO₄ + 2HF</li></ul><p>No oxidation number changes. The ions only change partners.</p></div></div>
+  <div class="practice" data-topic="types"></div>
+</section>
+
+<section id="balance" class="vi">
+  <div class="sh"><div class="n">4</div><h2>Balancing redox reactions<span class="star">★ High-yield</span></h2></div>
+  <p class="intro">In a balanced redox reaction, <b>electrons lost = electrons gained</b>. Atoms and charges must be equal on both sides.</p>
+  <div class="stack"><!--first-time--><div class="card read"><h3><span>Start here: a fair trade</span></h3><p>One person has only 5 rupee notes to give, another needs exactly 1 rupee each. So the first one must give to <b>five</b> people. In the same way MnO₄⁻ takes 5 electrons, and Fe²⁺ gives 1. So we need <b>5 Fe²⁺ for 1 MnO₄⁻</b>.</p></div><div class="card read"><h3><span>The order of steps</span></h3><ol><li>Write two halves.</li><li>Balance O with water.</li><li>Balance H with H⁺.</li><li>Balance the charge with electrons.</li><li>Make the electrons equal, and add.</li></ol><ul><li><b>Medium:</b> is the solution acidic or basic?</li></ul></div><!--/first-time--><div class="card"><h3>Half-reaction method, in acid<span class="star">★ High-yield</span></h3><div class="stepper" id="half" data-label="Balancing permanganate with iron two ions"></div></div>
+<div class="card"><h3>Oxidation number method: Cr₂O₇²⁻ + SO₃²⁻ in acid<span class="star">★ High-yield</span></h3><ol><li>Cr: +6 → +3. For two Cr: 6 electrons <b>gained</b></li><li>S: +4 → +6. 2 electrons <b>lost</b></li><li>Make them equal: 1 Cr₂O₇²⁻ and <b>3</b> SO₃²⁻</li><li>Charge on the left: −2 − 6 = −8. On the right: 2(+3) + 3(−2) = 0. In acid add <b>8H⁺</b> to the left</li><li>H: add <b>4H₂O</b> to the right</li></ol><p><mark>Cr₂O₇²⁻ + 3SO₃²⁻ + 8H⁺ → 2Cr³⁺ + 3SO₄²⁻ + 4H₂O</mark></p></div>
+<div class="key"><b>In a basic medium:</b> balance as in acid. Then add as many <mark>OH⁻</mark> to both sides as there are H⁺. H⁺ + OH⁻ = H₂O.</div>
+<div class="card"><h3>In base: MnO₄⁻ + I⁻ → MnO₂ + I₂</h3><ol><li>Mn: +7 → +4, gains 3. Two I⁻ → I₂, lose 2</li><li>Make 6: 2MnO₄⁻ + 6I⁻ → 2MnO₂ + 3I₂</li><li>Charge −8 on the left, 0 on the right: add <b>8OH⁻</b> to the right, then 4H₂O to the left</li></ol><p><mark>2MnO₄⁻ + 6I⁻ + 4H₂O → 2MnO₂ + 3I₂ + 8OH⁻</mark></p></div></div>
+  <div class="practice" data-topic="balance"></div>
+</section>
+
+<section id="count" class="pb">
+  <div class="sh"><div class="n">5</div><h2>Electrons, moles and redox titrations<span class="star">★ High-yield</span></h2></div>
+  <p class="intro">Balanced equations tell how much of one solution needs how much of another. In exams the shortcut is to <b>count electrons</b>.</p>
+  <div class="stack"><!--first-time--><div class="card read"><h3><span>Start here: counting coins, not people</span></h3><p>It does not matter how many people pay, but how many <b>coins</b> they bring together. If each KMnO₄ takes 5 electrons and each oxalic acid gives 2, then 2 KMnO₄ (10 electrons) need 5 oxalic acids (10 electrons).</p><p>So: <b>moles × electrons</b> on both sides must be the same.</p><ul><li><b>Titration:</b> adding one solution drop by drop until the reaction is just complete.</li><li><b>End point:</b> the moment when the colour changes.</li></ul></div><!--/first-time--><div class="key"><mark>moles × electrons (oxidising agent) = moles × electrons (reducing agent)</mark></div>
+<div class="tbl"><table><thead><tr><th>Oxidising agent, in acid</th><th>Becomes</th><th>Electrons gained</th></tr></thead><tbody><tr><td><b>MnO₄⁻</b></td><td>Mn²⁺</td><td><mark>5</mark></td></tr><tr><td><b>Cr₂O₇²⁻</b></td><td>2Cr³⁺</td><td><mark>6</mark></td></tr><tr><td>H₂O₂</td><td>2H₂O</td><td>2</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Reducing agent</th><th>Becomes</th><th>Electrons lost</th></tr></thead><tbody><tr><td>Fe²⁺</td><td>Fe³⁺</td><td>1</td></tr><tr><td><b>C₂O₄²⁻</b> (oxalate)</td><td>2CO₂</td><td><mark>2</mark></td></tr><tr><td>SO₃²⁻</td><td>SO₄²⁻</td><td>2</td></tr><tr><td>FeC₂O₄</td><td>Fe³⁺ + 2CO₂</td><td><mark>3</mark></td></tr><tr><td>I⁻</td><td>½I₂</td><td>1</td></tr><tr><td>2S₂O₃²⁻</td><td>S₄O₆²⁻</td><td>2 (1 each)</td></tr></tbody></table></div>
+<div class="card"><h3>Drop KMnO₄ into oxalic acid<span class="star">★ High-yield</span></h3><div id="titre"></div></div>
+<div class="card"><h3>Solved examples</h3><ul><li><b>10 mL of 0.25 M oxalic acid need 10 mL of KMnO₄.</b> 0.25 × 2 = M × 5, so M = <b>0.10</b></li><li><b>KMnO₄ for one mole of ferrous oxalate:</b> 3/5 = <b>0.6 mol</b></li><li><b>KMnO₄ for one mole of SO₃²⁻:</b> <b>2/5 mol</b></li></ul></div>
+<p>KMnO₄ is its <b>own indicator</b>: the first extra drop makes the liquid pink.</p></div>
+  <div class="practice" data-topic="count"></div>
+</section>
+
+<section id="exercises" class="lu">
+  <div class="sh"><div class="n">6</div><h2>NCERT exercises, answered</h2></div>
+  <p class="intro">The questions are shortened here. Try each one first, then open it to check.</p>
+  <div class="stack exer"><details><summary>1. Oxidation number of the main element in NaH₂PO₄, NaHSO₄, H₄P₂O₇, K₂MnO₄, CaO₂, NaBH₄, H₂S₂O₇, KAl(SO₄)₂·12H₂O</summary><p>P +5 · S +6 · P +5 · Mn +6 · O −1 · B +3 · S +6 · S +6.</p></details>
+<details><summary>2. In KI₃, H₂S₄O₆, Fe₃O₄, CH₃CH₂OH, CH₃COOH: iodine, sulphur, iron, carbon</summary><p>I −1/3 (I₂ joined to I⁻) · S +2.5 on average (+5, 0, 0, +5) · Fe +8/3 · C −2 on average · C 0 on average.</p></details>
+<details><summary>3. Show that these are redox: CuO + H₂ → Cu + H₂O; Fe₂O₃ + 3CO → 2Fe + 3CO₂; 2K + F₂ → 2KF</summary><p>Cu +2 → 0, H 0 → +1. Fe +3 → 0, C +2 → +4. K 0 → +1, F 0 → −1.</p></details>
+<details><summary>4. F₂ + H₂O → HF + HOF. Why redox?</summary><p>F₂ is 0. In HF it is −1, and O in HOF is 0 (from −2). F is reduced, O is oxidised.</p></details>
+<details><summary>5. Oxidation number of S in H₂SO₅ and of Cr in Cr₂O₇²⁻</summary><p>S <b>+6</b> (one O–O peroxide link). Cr <b>+6</b>.</p></details>
+<details><summary>6. Write formulas: mercury(II) chloride, nickel(II) sulphate, tin(IV) oxide, thallium(I) sulphate, iron(III) sulphate, chromium(III) oxide</summary><p>HgCl₂, NiSO₄, SnO₂, Tl₂SO₄, Fe₂(SO₄)₃, Cr₂O₃.</p></details>
+<details><summary>7. Why can SO₂ and H₂O₂ be both oxidising and reducing, but O₃ and HNO₃ only oxidising?</summary><p>S in SO₂ (+4) and O in H₂O₂ (−1) are in <b>middle</b> states. O in O₃ (0) and N in HNO₃ (+5) go only down.</p></details>
+<details><summary>8. 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ is better written with 12H₂O and 6H₂O. Why?</summary><p>The O₂ comes from <b>water</b>, not from CO₂.</p></details>
+<details><summary>9. AgF₂ is unstable. What would it do if made?</summary><p>Ag²⁺ takes an electron easily to become Ag⁺. It is a very strong <b>oxidising agent</b>.</p></details>
+<details><summary>10. With excess or little: C + O₂, P₄ + Cl₂, Na + O₂</summary><p>Excess reducing agent gives the lower state (CO, PCl₃, Na₂O). Excess oxidising agent gives the higher one (CO₂, PCl₅, Na₂O₂).</p></details>
+<details><summary>11. Why do we use alcoholic KMnO₄, neutral or basic, to turn toluene into benzoic acid?</summary><p>In base OH⁻ forms and no acid is needed, so it is cheaper. Alcohol dissolves both substances.</p></details>
+<details><summary>12. Balance in base: MnO₄⁻ + I⁻ → MnO₂ + I₂</summary><p>2MnO₄⁻ + 6I⁻ + 4H₂O → 2MnO₂ + 3I₂ + 8OH⁻.</p></details>
+<details><summary>13. Balance in acid: MnO₄⁻ + SO₂ → Mn²⁺ + HSO₄⁻</summary><p>2MnO₄⁻ + 5SO₂ + 2H₂O + H⁺ → 2Mn²⁺ + 5HSO₄⁻.</p></details>
+<details><summary>14. Balance in acid: H₂O₂ + Fe²⁺ → Fe³⁺ + H₂O</summary><p>H₂O₂ + 2Fe²⁺ + 2H⁺ → 2Fe³⁺ + 2H₂O.</p></details>
+<details><summary>15. Which of ClO⁻, ClO₂⁻, ClO₃⁻, ClO₄⁻ does not disproportionate?</summary><p><b>ClO₄⁻</b>. Cl is already in its highest state, +7.</p></details>
+<details><summary>16. Arrange by power to displace: Al, Cu, Fe, Mg, Zn</summary><p>Mg, Al, Zn, Fe, Cu.</p></details></div>
+  
+</section>
+
+<section id="pyqneet" class="lu">
+  <div class="sh"><div class="n">7</div><h2>NEET PYQs</h2></div>
+  <p class="intro">Real questions from past NEET papers, newest first. The year is beside each one. NEET was called AIPMT before 2016. The wording may be slightly different from the printed paper.</p>
+  <div class="practice" data-topic="pyqneet"></div>
+</section>
+
+<section id="score" class="pu">
+  <div class="sh"><div class="n">★</div><h2>My score</h2></div>
+  <div class="stack" id="stats"></div>
+</section>
+</main>
+<footer class="wrap">From NCERT Class 11 Chemistry, Chapter 7.</footer>
+<script src="redox-reactions.questions.js?v=6"></script>
+<script src="ncert-notes.js?v=10"></script>
+<script>
+const T = (x, y, words, size = 17, more = "") => `<text x="${x}" y="${y}" style="font-size:${size}px;${more}">${words}</text>`;
+const L = (d) => `<path d="${d}" fill="none" stroke="#a2a8c1" stroke-width="1.500"/>`;
+// A picture whose parts can be tapped. Parts are groups marked data-p="Name"; parts = { Name: "what it does" }
+// Every part gets a number that matches the names below. named = true when the picture already has the names in it
+const tapper = (id, picture, parts, named) => {
+  const box = document.getElementById(id), names = Object.keys(parts);
+  box.innerHTML = `<svg viewBox="0 0 460 320" style="width:100%;max-width:560px;display:block;margin:auto" role="img" aria-label="${box.dataset.label}">${picture}</svg><div class="vmeta" style="justify-content:center;margin-top:10px">${names.map((name, i) => `<button type="button" class="chip" data-n="${name}" style="cursor:pointer">${named ? "" : `<b>${i + 1}</b>&nbsp; `}${name}</button>`).join("")}</div><p class="steptext" aria-live="polite">${named ? "Tap a part of the picture, or tap its name." : "The numbers match the names. Tap one to read about it."}</p>`;
+  const svg = box.querySelector("svg"), groups = [...box.querySelectorAll("[data-p]")];
+  const pick = (name) => {
+    box.querySelectorAll(".chip").forEach((chip) => chip.classList.toggle("solid", chip.dataset.n === name));
+    box.querySelectorAll("[data-p],[data-b]").forEach((part) => part.style.opacity = (part.dataset.p || part.dataset.b) === name ? 1 : 0.3);
+    box.querySelector(".steptext").innerHTML = `<b>${name}:</b> ${parts[name]}`;
+  };
+  if (!named) { // look for a free spot on each part for its number
+    const tags = "path,circle,ellipse,rect,line", all = [...svg.querySelectorAll(tags)], shapes = groups.map((g) => g.matches(tags) ? [g] : [...g.querySelectorAll(tags)]), base = svg.getCTM(), done = [], P = (x, y) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; return p; };
+    const move = (e, p) => p.matrixTransform(base.inverse().multiply(e.getCTM())), filled = (e) => getComputedStyle(e).fill !== "none";
+    const on = (e, q) => { const p = q.matrixTransform(e.getCTM().inverse().multiply(base)); return (filled(e) && e.isPointInFill(p)) || e.isPointInStroke(p); };
+    const hidden = (q, e, name) => all.slice(all.indexOf(e) + 1).some((o) => (o.closest("[data-p]") || {dataset: {}}).dataset.p !== name && getComputedStyle(o).fill !== "transparent" && o.getAttribute("fill") !== "transparent" && on(o, q));
+    names.forEach((name, i) => { let best = null, top = -1e9;
+      groups.forEach((g, k) => { if (g.dataset.p !== name) return; shapes[k].forEach((e) => { if (!base || !e.getCTM()) return; const b = e.getBBox(), mid = move(e, P(b.x + b.width / 2, b.y + b.height / 2)), size = Math.sqrt(Math.max(b.width, 1) * Math.max(b.height, 1)), spots = [];
+        if (filled(e)) for (let x = 1; x < 12; x++) for (let y = 1; y < 12; y++) { const p = P(b.x + b.width * x / 12, b.y + b.height * y / 12); if (e.isPointInFill(p)) spots.push(move(e, p)); }
+        const inside = spots.length, l = e.getTotalLength(); if (!inside || size > 150) for (let t = 1; t < 16; t++) spots.push(move(e, e.getPointAtLength(l * t / 16)));
+        spots.forEach((q, n) => { const near = Math.min(46, ...done.map((d) => Math.hypot(d.x - q.x, d.y - q.y))), v = near * (near < 23 ? 1 : .6) - (near < 23 ? 40 : 0) - Math.hypot(mid.x - q.x, mid.y - q.y) * .12 + Math.min(size, 60) * .15 - (hidden(q, e, name) ? 90 : 0) + (n >= inside && inside ? 12 : 0) - (q.x < 12 || q.x > 448 || q.y < 12 || q.y > 308 ? 60 : 0); if (v > top) { top = v; best = q; best.small = size < 34; } }); }); });
+      const at = (groups.find((g) => g.dataset.p === name && g.dataset.at) || {dataset: {}}).dataset.at; if (at) { const [x, y] = at.split(",").map(Number); best = P(x, y); }
+      if (!best) return;
+      const from = best; if (best.small) { let far = -1e9; for (let t = 0; t < 16; t++) for (const r of [24, 32]) { const q = P(from.x + Math.cos(t * Math.PI / 8) * r, from.y + Math.sin(t * Math.PI / 8) * r), near = Math.min(40, ...done.map((d) => Math.hypot(d.x - q.x, d.y - q.y))), v = near - (near < 23 ? 60 : 0) - (q.x < 12 || q.x > 448 || q.y < 12 || q.y > 308 ? 90 : 0) - groups.filter((g, k) => shapes[k].some((e) => e.getBBox().width < 200 && on(e, q))).length * 14 - r * .2; if (v > far) { far = v; best = q; } } }
+      done.push(best);
+      svg.insertAdjacentHTML("beforeend", `<g data-b="${name}" pointer-events="none">${from === best ? "" : `<path d="M${from.x.toFixed(1)} ${from.y.toFixed(1)}L${best.x.toFixed(1)} ${best.y.toFixed(1)}" stroke="#a2a8c1" stroke-width="2"/>`}<circle cx="${best.x.toFixed(1)}" cy="${best.y.toFixed(1)}" r="11" fill="#0e1120" stroke="#fff" stroke-width="1.500"/><text x="${best.x.toFixed(1)}" y="${best.y.toFixed(1)}" style="font-size:13px;font-weight:700;fill:#fff">${i + 1}</text></g>`); });
+  }
+  groups.forEach((part) => { part.style.cursor = "pointer"; part.addEventListener("click", () => pick(part.dataset.p)); });
+  box.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => pick(chip.dataset.n)));
+};
+
+const BLUE = "#7ea8ff", RED = "#ff8a7a", GOLD = "#f2c14e", GREEN = "#62d08d", VIO = "#ab9dff", GREY = "#a2a8c1", D = "fill:#0e1120";
+// Coloured words and white atoms need darker colours on the Light page: GT gold, BT blue, RT red, NT green, VT violet words
+document.head.insertAdjacentHTML("beforeend", "<style>html{--gt:#f2c14e;--bt:#a9c4ff;--rt:#ffa498;--nt:#7fdca3;--vt:#c3b8ff;--rim:transparent}html.lt{--gt:#8a5600;--bt:#2a54b8;--rt:#b23a2a;--nt:#1d7a42;--vt:#5a45c0;--rim:#8b90a8}</style>");
+const GT = "fill:var(--gt);font-weight:700", BT = "fill:var(--bt);font-weight:700", RT = "fill:var(--rt);font-weight:700", NT = "fill:var(--nt);font-weight:700", VT = "fill:var(--vt);font-weight:700", WHITE = "#eef0f8";
+const svgBox = (w, h, label, inner) => `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:560px;display:block;margin:auto" role="img" aria-label="${label}">${inner}</svg>`;
+const arrow = (x1, y1, x2, y2, c = GOLD, w = 4) => { const a = Math.atan2(y2 - y1, x2 - x1), p = (t) => `${(x2 - 12 * Math.cos(a + t)).toFixed(1)} ${(y2 - 12 * Math.sin(a + t)).toFixed(1)}`; return `<path d="M${x1} ${y1}L${x2} ${y2}M${p(.5)}L${x2} ${y2}L${p(-.5)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; };
+const line = (d, c = GREY, w = 3, more = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
+const ball = (x, y, r, c, words = "", size = 15) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"${c === WHITE ? ' style="stroke:var(--rim);stroke-width:1.500px"' : ""}/><ellipse cx="${x - r * .32}" cy="${y - r * .38}" rx="${r * .32}" ry="${r * .2}" fill="#fff" opacity=".4"/>` + (words ? T(x, y, words, size, D + ";font-weight:700") : "");
+const box = (x, y, w, h, c = GREY, fill = "none") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="${c}" stroke-width="3"/>`;
+const SUP = { "-": "⁻", "+": "⁺", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" }, up = (n) => [...String(n)].map((c) => SUP[c]).join("");
+const sci = (v, d = 3) => { const [m, e] = v.toExponential(d).split("e"); return `${m} × 10${up(String(+e))}`; };
+const chipRow = (names, label) => `<div class="vmeta" style="justify-content:center;margin-top:10px" role="group" aria-label="${label}">${names.map((n, i) => `<button type="button" class="chip${i ? "" : " solid"}" data-v="${i}" style="cursor:pointer">${n}</button>`).join("")}</div>`;
+// Buttons in a row; the chosen one is filled. pick(index) gives [picture, words]
+const chooser = (id, names, label, pick, h = 260) => { const at = document.getElementById(id);
+  at.innerHTML = `<div class="pic"></div><p class="steptext" aria-live="polite"></p>` + chipRow(names, label);
+  const go = (i) => { at.querySelectorAll(".chip").forEach((b, k) => { b.classList.toggle("solid", k === i); b.setAttribute("aria-pressed", k === i); }); const [pic, words] = pick(i); at.querySelector(".pic").innerHTML = svgBox(460, h, label, pic); at.querySelector(".steptext").innerHTML = words; };
+  at.querySelectorAll(".chip").forEach((b, i) => b.addEventListener("click", () => go(i))); go(0); };
+// One or more sliders. list = [[name, min, max, step, start], ...]; draw(values) gives [picture, words]
+const slider = (id, list, label, draw, h = 260) => { const at = document.getElementById(id);
+  at.innerHTML = `<div class="pic"></div>` + list.map(([name, a, b, s, v]) => `<label style="display:block;margin-top:6px"><span class="nm"></span><input type="range" min="${a}" max="${b}" step="${s}" value="${v}" aria-label="${name.replace(/<[^>]+>/g, "")}" style="width:100%;height:44px;accent-color:#ab9dff"></label>`).join("") + `<p class="steptext" aria-live="polite"></p>`;
+  const go = () => { const v = [...at.querySelectorAll("input")].map((e) => +e.value); at.querySelectorAll(".nm").forEach((e, i) => e.innerHTML = `${list[i][0]}: <b>${list[i][5] ? list[i][5](v[i]) : v[i]}</b>`); const [pic, words] = draw(v); at.querySelector(".pic").innerHTML = svgBox(460, h, label, pic); at.querySelector(".steptext").innerHTML = words; };
+  at.querySelectorAll("input").forEach((e) => e.addEventListener("input", go)); go(); };
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const anim = (what, values, dur, more = "") => STILL ? "" : `<animate attributeName="${what}" values="${values}" dur="${dur}s" repeatCount="indefinite" ${more}/>`;
+const spin = (cx, cy, dur, back) => STILL ? "" : `<animateTransform attributeName="transform" type="rotate" from="${back ? 360 : 0} ${cx} ${cy}" to="${back ? 0 : 360} ${cx} ${cy}" dur="${dur}s" repeatCount="indefinite"/>`;
+
+// Turning 3D molecules. pick(i) gives { atoms: [[x, y, z, r, colour, letter], ...], bonds: [[a, b, order], ...], words, under }. Colour "lp" is a lone pair. Drag it to turn it
+const turner = (id, names, label, pick, h = 270, scale = 74) => { const at = document.getElementById(id); let now, a = .5, tilt = -.32, last = 0, seen = false, held = false;
+  at.innerHTML = `<div class="pic" style="touch-action:pan-y;cursor:grab"></div><p class="steptext" aria-live="polite"></p>` + chipRow(names, label); const pic = at.querySelector(".pic");
+  const draw = () => { const ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), st = Math.sin(tilt), cy = now.under ? (h - 26) / 2 : h / 2;
+    const P = now.atoms.map(([x, y, z, ...r]) => { const X = x * ca + z * sa, Z = -x * sa + z * ca, Y = y * ct - Z * st, W = y * st + Z * ct, k = 1 + W * .09; return [230 + X * scale * k, cy - Y * scale * k, W, k, ...r]; });
+    const out = P.map((p, i) => { const [x, y, z, k, r, c, t] = p; if (c === "lp") { const o = P[0], dx = x - o[0], dy = y - o[1], L = Math.hypot(dx, dy), g = Math.atan2(dy, dx) * 180 / Math.PI; return [z, `<g transform="translate(${o[0].toFixed(1)} ${o[1].toFixed(1)}) rotate(${g.toFixed(1)})"><path d="M0 0C${(L * .5).toFixed(1)} -26 ${(L + 12).toFixed(1)} -26 ${(L + 12).toFixed(1)} 0S${(L * .5).toFixed(1)} 26 0 0Z" fill="${VIO}" opacity=".6"/><circle cx="${(L * .8).toFixed(1)}" cy="-6" r="4" fill="${GOLD}"/><circle cx="${(L * .8).toFixed(1)}" cy="6" r="4" fill="${GOLD}"/></g>`]; } return [z, ball(x.toFixed(1), y.toFixed(1), (r * k).toFixed(1), c, t, Math.max(13, r * .85))]; });
+    now.bonds.forEach(([i, j, n = 1]) => { const A = now.atoms[i], B = now.atoms[j], far = Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]) * scale, cut = (m, o, r) => m.slice(0, 3).map((v, k) => v + (o[k] - v) * Math.min(.45, r * .92 / far)), p = cut(P[i], P[j], A[3]), q = cut(P[j], P[i], B[3]), dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, ux = -dy / L, uy = dx / L; for (let k = 0; k < n; k++) { const o = (k - (n - 1) / 2) * 9; out.push([(p[2] + q[2]) / 2 - .01, line(`M${(p[0] + ux * o).toFixed(1)} ${(p[1] + uy * o).toFixed(1)}L${(q[0] + ux * o).toFixed(1)} ${(q[1] + uy * o).toFixed(1)}`, GREY, n > 1 ? 4.500 : 7)]); } });
+    pic.innerHTML = svgBox(460, h, label, out.sort((x, y) => x[0] - y[0]).map((o) => o[1]).join("") + (now.under ? T(230, h - 14, now.under, 18, GT) : "")); };
+  const go = (i) => { at.querySelectorAll(".chip").forEach((b, k) => { b.classList.toggle("solid", k === i); b.setAttribute("aria-pressed", k === i); }); now = pick(i); at.querySelector(".steptext").innerHTML = now.words; draw(); };
+  at.querySelectorAll(".chip").forEach((b, i) => b.addEventListener("click", () => go(i))); go(0);
+  const tick = (t) => { if (!seen) return; if (!held && t - last > 40) { a += Math.min(t - last, 100) * .0006; last = t; draw(); } requestAnimationFrame(tick); };
+  if (!STILL) new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame((t) => { last = t; tick(t); }); }).observe(pic);
+  let px, py; pic.addEventListener("pointerdown", (e) => { held = true; px = e.clientX; py = e.clientY; pic.setPointerCapture(e.pointerId); }); pic.addEventListener("pointermove", (e) => { if (!held) return; a += (e.clientX - px) * .012; if (e.pointerType === "mouse") tilt = Math.max(-1.4, Math.min(1.4, tilt - (e.clientY - py) * .012)); px = e.clientX; py = e.clientY; draw(); });
+  ["pointerup", "pointercancel"].forEach((n) => pic.addEventListener(n, () => { held = false; last = performance.now(); })); };
+// Directions round a central atom
+const TET = [[0, 1, 0], [.943, -.333, 0], [-.471, -.333, .816], [-.471, -.333, -.816]], TRI = [[0, 0, 1], [.866, 0, -.5], [-.866, 0, -.5]], TBP = [[0, 1, 0], [0, -1, 0], ...TRI], OCT = [[0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]];
+const molecule = (mid, midC, out, outC, dirs, lone = [], words = "", under = "", len = 1.25, r = 17, midR = 24, order = 1) => ({ atoms: [[0, 0, 0, midR, midC, mid], ...dirs.map(([x, y, z]) => [x * len, y * len, z * len, r, outC, out]), ...lone.map(([x, y, z]) => [x * .8, y * .8, z * .8, 0, "lp"])], bonds: dirs.map((_, i) => [0, i + 1, order]), words, under });
+
+// Metal in a solution
+const BK = [["Zn in CuSO₄", GREY, "#5b9bf0", "Zn", "Cu²⁺", RED, 1, "Zn gives 2 electrons to each Cu²⁺. Red copper grows on the zinc, and the blue colour <b>fades</b>."], ["Cu in AgNO₃", RED, "#8ea3bd", "Cu", "Ag⁺", WHITE, 1, "Cu gives electrons to Ag⁺. Shining silver grows, and the liquid slowly turns <b>blue</b> (Cu²⁺)."], ["Cu in ZnSO₄", RED, "#8ea3bd", "Cu", "Zn²⁺", GREY, 0, "<b>Nothing happens.</b> Copper cannot give electrons to Zn²⁺, because zinc gives electrons more easily."]];
+chooser("beaker", BK.map((b) => b[0]), "A strip of metal in a salt solution", (i) => { const [, m, s, name, ion, dep, go] = BK[i]; return [`<path d="M123 74H337V196Q337 220 312 220H148Q123 220 123 196Z" fill="${s}" opacity=".7">${go && i === 0 ? anim("opacity", ".9;.35;.9", 7) : ""}</path>` + line("M120 40V196Q120 223 148 223H312Q340 223 340 196V40", GREY, 5) + `<rect x="208" y="16" width="44" height="166" rx="5" fill="${m}" stroke="${GREY}" stroke-width="2"/>` + T(230, 44, name, 22, D + ";font-weight:700") + (go ? [[202, 100], [258, 116], [200, 136], [260, 156], [204, 168], [230, 184], [256, 92]].map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="9" fill="${dep}" stroke="${GREY}" stroke-width="1.500">${anim("r", "2;11;11", 5 + k * .4)}</circle>`).join("") : "") + [[156, 112], [306, 132], [160, 180]].map(([x, y], k) => `<g>${STILL ? "" : `<animateTransform attributeName="transform" type="translate" values="0 0;${go ? (x < 230 ? 26 : -26) : 0} ${k % 2 ? 8 : -8};0 0" dur="${3 + k * .5}s" repeatCount="indefinite"/>`}${T(x, y, ion, 18, D + ";font-weight:700")}</g>`).join("") + (go ? `<circle cx="230" cy="130" r="8" fill="${GOLD}">${anim("cx", "230;176", 1.6)}</circle>` + T(396, 130, "e⁻ = yellow", 15) : ""), BK[i][7]]; }, 240);
+// Find the oxidation number
+const FI = [["KMnO₄", [["K", "+1"], ["Mn", "x"], ["4 O", "−8"]], "0", "x + 1 − 8 = 0", "+7"], ["Cr₂O₇²⁻", [["2 Cr", "2x"], ["7 O", "−14"]], "−2", "2x − 14 = −2", "+6"], ["H₂SO₄", [["2 H", "+2"], ["S", "x"], ["4 O", "−8"]], "0", "2 + x − 8 = 0", "+6"], ["NH₄⁺", [["N", "x"], ["4 H", "+4"]], "+1", "x + 4 = +1", "−3"], ["KO₂", [["K", "+1"], ["2 O", "2x"]], "0", "1 + 2x = 0", "−½"], ["S₂O₃²⁻", [["2 S", "2x"], ["3 O", "−6"]], "−2", "2x − 6 = −2", "+2"], ["Fe₃O₄", [["3 Fe", "3x"], ["4 O", "−8"]], "0", "3x − 8 = 0", "+8/3"]];
+chooser("find", FI.map((f) => f[0]), "Finding an oxidation number", (i) => { const [f, parts, sum, eq, x] = FI[i], n = parts.length, w = 96; return [parts.map(([a, b], k) => { const X = 230 + (k - (n - 1) / 2) * 116, u = b.includes("x"); return `<rect x="${X - w / 2}" y="18" width="${w}" height="80" rx="14" fill="#1b2b46" stroke="${u ? GOLD : BLUE}" stroke-width="3"/>` + T(X, 42, a, 21, "font-weight:700") + T(X, 74, b, 24, u ? GT : BT) + (k < n - 1 ? T(X + 58, 58, "+", 24) : ""); }).join("") + T(230, 124, `sum = ${sum}`, 18) + T(230, 156, eq, 22) + T(230, 194, `x = ${x}`, 28, GT), `In <b>${f}</b> the unknown is <b>${x}</b>.` + (i === 6 ? " It is an average: one Fe is +2, two are +3." : i === 4 ? " A superoxide." : i === 5 ? " Also an average: the two S atoms are different." : "")]; }, 214);
+// Ladder
+const LA = [["Nitrogen", [["−3", "NH₃"], ["−2", "N₂H₄"], ["0", "N₂"], ["+1", "N₂O"], ["+2", "NO"], ["+3", "HNO₂"], ["+4", "NO₂"], ["+5", "HNO₃"]]], ["Sulphur", [["−2", "H₂S"], ["0", "S₈"], ["+2", "S₂O₃²⁻"], ["+3", "S₂O₄²⁻"], ["+4", "SO₂, SO₃²⁻"], ["+5", "S₂O₆²⁻"], ["+6", "H₂SO₄, SO₃"]]], ["Chlorine", [["−1", "HCl"], ["0", "Cl₂"], ["+1", "HOCl"], ["+3", "HClO₂"], ["+5", "KClO₃"], ["+7", "HClO₄"]]], ["Manganese", [["0", "Mn"], ["+2", "Mn²⁺"], ["+4", "MnO₂"], ["+6", "MnO₄²⁻ green"], ["+7", "MnO₄⁻ purple"]]]];
+chooser("ladder", LA.map((l) => l[0]), "A ladder of oxidation numbers", (i) => { const a = LA[i][1], n = a.length, g = Math.min(36, 232 / (n - 1)); return [line(`M160 14V${36 + g * (n - 1)}M360 14V${36 + g * (n - 1)}`, GREY, 5) + a.map(([o, f], k) => { const y = 24 + (n - 1 - k) * g; return line(`M160 ${y + 13}H360`, GREY, 3) + T(196, y, o, 19, GT) + T(284, y, f, 18); }).join("") + arrow(90, 250, 90, 30, RED, 6) + T(56, 140, "oxi-", 17, RT) + T(56, 160, "dation", 17, RT) + arrow(408, 30, 408, 250, BLUE, 6) + T(436, 140, "re-", 16, BT) + T(438, 160, "duct.", 16, BT), `Going <b>up</b> is oxidation, going <b>down</b> is reduction. ${LA[i][0]} on the top step can only go down: ${a[n - 1][1].split(" ")[0].replace(",", "")} is an <b>oxidising</b> agent.`]; }, 286);
+// Types
+const box2 = (x, t, c, w = 92, y = 70) => `<rect x="${x - w / 2}" y="${y - 28}" width="${w}" height="56" rx="14" fill="${c}"/>` + T(x, y, t, 20, D + ";font-weight:700");
+const TY = [["Combination", box2(70, "C", GREY) + T(136, 70, "+", 28) + box2(202, "O₂", RED) + arrow(262, 70, 306, 70) + box2(384, "CO₂", GOLD, 120) + T(230, 134, "A + B → C", 22, GT), "Two substances become one. C: 0 → +4. O: 0 → −2."], ["Decomposition", box2(80, "2H₂O", GOLD, 120) + arrow(152, 70, 200, 70) + box2(268, "2H₂", BLUE) + T(334, 70, "+", 28) + box2(398, "O₂", RED) + T(230, 134, "C → A + B", 22, GT), "One substance breaks into several. At least one must be an element. (CaCO₃ → CaO + CO₂ is <b>not</b> redox.)"], ["Displacement", box2(62, "Zn", GREY, 74) + T(114, 70, "+", 26) + box2(178, "CuSO₄", BLUE, 98) + arrow(236, 70, 266, 70) + box2(326, "ZnSO₄", GREEN, 98) + T(386, 70, "+", 26) + box2(424, "Cu", RED, 58) + T(230, 134, "X + YZ → XZ + Y", 22, GT), "A stronger one takes the place of a weaker one."], ["Disproportionation", box2(70, "2H₂O₂", GOLD, 110) + arrow(134, 70, 176, 70) + box2(246, "2H₂O", BLUE, 104) + T(318, 70, "+", 26) + box2(384, "O₂", RED) + T(70, 118, "O: −1", 18) + T(246, 118, "−2 (reduced)", 18) + T(384, 118, "0 (oxidised)", 18), "The <b>same</b> element goes up <b>and</b> down."]];
+chooser("kinds", TY.map((t) => t[0]), "A type of redox reaction", (i) => [TY[i][1], TY[i][2]], 156);
+// Balancing
+const bl = (rows, foot) => rows.map(([t, c, s], k) => T(230, 34 + k * 44, t, s || 21, c || "")).join("") + (foot ? line("M60 190H400", GREY, 2) + T(230, 214, foot, 18, GT) : "");
+stepper("half", [
+  [bl([["Fe²⁺ + MnO₄⁻ → Fe³⁺ + Mn²⁺", "font-weight:700", 22], ["Fe²⁺ → Fe³⁺", BT], ["MnO₄⁻ → Mn²⁺", RT]], "1. two halves"), "Fe goes from +2 to +3: <b>oxidation</b>. Mn goes from +7 to +2: <b>reduction</b>."],
+  [bl([["MnO₄⁻ → Mn²⁺ + 4H₂O", RT], ["8H⁺ + MnO₄⁻ → Mn²⁺ + 4H₂O", RT]], "2. O with H₂O, then H with H⁺"), "Four O on the left: add 4 H₂O on the right. Now 8 H on the right: add 8 H⁺ on the left."],
+  [bl([["Fe²⁺ → Fe³⁺ + e⁻", BT], ["5e⁻ + 8H⁺ + MnO₄⁻ → Mn²⁺ + 4H₂O", RT, 20]], "3. charge with electrons"), "Left: 8 − 1 = +7. Right: +2. So add <b>5 electrons</b> on the left. For iron add 1 on the right."],
+  [bl([["5Fe²⁺ → 5Fe³⁺ + 5e⁻", BT], ["5e⁻ + 8H⁺ + MnO₄⁻ → Mn²⁺ + 4H₂O", RT, 20]], "4. make the electrons equal"), "Multiply the iron half by 5. Now 5 electrons are lost and 5 are gained."],
+  [bl([["5Fe²⁺ + MnO₄⁻ + 8H⁺", "font-weight:700", 23], ["→ 5Fe³⁺ + Mn²⁺ + 4H₂O", "font-weight:700", 23], ["charge: +17 and +17 ✓", NT, 19]], "5. add and check"), "Add both halves. The electrons cancel. Atoms and charge are equal on both sides."]]);
+// Titration
+slider("titre", [["KMnO₄ added (0.10 M)", 0, 14, .5, 4, (v) => v.toFixed(1) + " mL"]], "Purple permanganate dropping into oxalic acid", ([v]) => { const end = v >= 10, y = 24 + v * 6.4; return [`<rect x="216" y="14" width="28" height="118" rx="4" fill="none" stroke="${GREY}" stroke-width="3"/><rect x="218" y="${y}" width="24" height="${130 - y}" fill="${VIO}"/>` + line("M230 132V146", GREY, 5) + `<circle cx="230" cy="150" r="5" fill="${VIO}">${anim("cy", "150;200", .9)}</circle>` + `<path d="M195 206L149 255Q142 269 157 269H303Q318 269 311 255L265 206Z" fill="${end ? "#e57bd6" : "#8ea3bd"}" opacity="${end ? Math.min(.95, .35 + (v - 10) * .2) : .3}"/>` + line("M204 172V194L144 256Q138 272 156 272H304Q322 272 316 256L256 194V172", GREY, 4) + T(336, 60, "0.10 M KMnO₄", 17) + T(76, 220, "10 mL of", 17) + T(76, 242, "0.25 M", 17) + T(76, 264, "oxalic acid", 17) + T(384, 230, end ? "pink stays" : "no colour", 19, GT), end ? (v === 10 ? "<b>End point.</b> All oxalic acid is used up. 2.5 mmol × 2 e⁻ = 1.0 mmol × 5 e⁻." : "Too much! The colour gets darker.") : `${(v / 10 * 100).toFixed(0)}% of the oxalic acid has reacted. The purple colour goes away at once.`]; }, 286);
+</script>
+<script src="keep.js?v=8"></script>
+</body>
+</html>

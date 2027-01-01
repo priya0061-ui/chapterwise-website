@@ -1,0 +1,270 @@
+<!doctype html><html lang="en"><head>
+<script>window.PYQS_TRIMMED=true</script><script src="modes.js?v=37"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..600&family=Nunito:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1327);--ink:light-dark(#14213d,#e9edff);--soft:light-dark(#56628a,#a8b2d8);--line:light-dark(#e2e6f3,#2a3358);--card:light-dark(#f5f7ff,#161d39);--blue:light-dark(#2457e6,#7ea4ff);--amber:light-dark(#c26a05,#fbbf24);--green:light-dark(#0b8a5f,#4ade80);--violet:light-dark(#7c3aed,#b79aff);--pink:light-dark(#d02670,#f478b4);--teal:light-dark(#0e7490,#5eead4);--mark:light-dark(#fff1a1,#5b4a00);--ok:light-dark(#0b8a5f,#4ade80);--bad:light-dark(#d4213d,#ff7a8c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);color:var(--c,var(--ink));margin-bottom:10px}
+h3{font-size:20px;margin:18px 0 6px}
+p{margin:0 0 12px}
+mark{background:var(--mark);color:inherit;padding:0 3px;border-radius:3px}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:#17205c;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem);padding-bottom:0}
+.hero h1{font-size:clamp(34px,5vw,54px);max-width:16ch}
+.hero p{color:#c9d3ff;max-width:60ch;margin-top:10px}
+.hero p.key{font-size:14px;margin:0 0 12px}
+.prac{margin-top:26px;border-top:2px dashed color-mix(in srgb,var(--c,var(--blue)) 40%,var(--line));padding-top:18px}
+.prac h3{margin:0 0 4px;color:var(--c,var(--ink))}
+.prac .sub{font-size:14px;color:var(--soft);margin:0 0 12px}
+.q .tag.py{background:var(--ink)}
+.qfig{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;margin:0 0 10px}
+.qfig svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.scene{display:block;width:100%;height:250px;margin-top:14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{font-weight:800;font-size:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+.toc a:hover{border-color:var(--blue)}
+section{border-top:1px solid var(--line)}
+.two{display:grid;gap:clamp(18px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.two{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}.side{position:sticky;top:16px}}
+.f{font-size:clamp(19px,2.2vw,23px);font-weight:800;background:color-mix(in srgb,var(--c,var(--blue)) 11%,var(--bg));padding:12px 16px;border-radius:12px;margin:10px 0 14px;overflow-x:auto}
+.f small{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+.pill{display:inline-block;font-size:12.5px;font-weight:800;color:var(--bg);background:var(--c,var(--blue));padding:1px 9px;border-radius:99px;vertical-align:2px;margin-left:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.box b.t{display:block;font-family:Fredoka;font-size:18px;color:var(--c,var(--blue))}
+.der{border-left:4px solid var(--c,var(--blue));background:color-mix(in srgb,var(--c,var(--blue)) 5%,var(--bg));border-radius:0 12px 12px 0;padding:10px 16px 2px;margin:12px 0}
+.der>b{font-family:Fredoka;font-size:17px;color:var(--c,var(--blue))}
+.der ol{padding-left:22px;margin:4px 0 10px}
+.exm{border:1.5px dashed color-mix(in srgb,var(--c,var(--blue)) 55%,var(--line));border-radius:14px;padding:12px 16px;margin:12px 0}
+.exm>b{font-family:Fredoka;font-size:17px;color:var(--c,var(--blue))}
+.exm .sol{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+ul,ol{padding-left:22px;margin:6px 0 12px}
+li{margin:4px 0}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{font-size:14px;color:var(--soft);margin:8px 2px}
+.say{font:800 14px Nunito;border:0;border-radius:99px;padding:8px 14px;background:var(--c,var(--blue));color:var(--bg);cursor:pointer;min-height:40px}
+.say.on{background:var(--ink)}
+.hero .say{background:#ffd84d;color:#17205c}
+.gal{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:20px}
+.gal .fig{margin:0;display:flex;flex-direction:column}
+.gal .fig h3{margin:2px 2px 8px;font-size:18px}
+.gal .fig .cap{flex:1}
+.gal .say{align-self:flex-start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fredoka;font-size:16px}
+svg text{font-family:Nunito,sans-serif;font-weight:800}
+.lab{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ctl label{display:flex;justify-content:space-between;font-weight:800;margin-top:12px}
+.ctl input[type=range]{width:100%;accent-color:var(--green);height:32px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin-top:14px}
+.readout div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.readout b{display:block;font-size:13px;color:var(--soft)}
+.readout span{font-weight:800;font-size:17px;white-space:nowrap}
+.btn{font:800 15px Nunito;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;min-height:42px}
+.btn.act{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.5;cursor:default}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.qs{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.qs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.q .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--soft);margin-bottom:6px}
+.q .tag{color:var(--bg);background:var(--c);padding:1px 9px;border-radius:99px}
+.q p{font-weight:700}
+.opts{display:grid;gap:7px}
+.opts button{font:600 15.5px Nunito;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer;min-height:44px}
+.opts button:hover{border-color:var(--c)}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.ex{margin-top:10px;font-size:15px;border-top:1px dashed var(--line);padding-top:8px}
+.ex b{color:var(--ok)}
+.ex b.n{color:var(--bad)}
+footer{padding-bottom:100px;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.pen svg{animation:none}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 5px}}
+@media(max-width:600px){#scorebox{grid-template-columns:minmax(0,1fr)!important}}
+.steps{margin:10px 0 14px;display:grid;gap:8px}
+.st{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:color-mix(in srgb,var(--c,var(--blue)) 5%,var(--bg));border-radius:12px;padding:10px 12px}
+.st .sn{width:26px;height:26px;border-radius:50%;background:var(--c,var(--blue));color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.st p{margin:2px 0 4px}
+.eqn{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;font-size:.9em;margin:2px .14em}.fr>span{padding:1px .25em;white-space:nowrap}.fr>span:first-child{border-bottom:1.5px solid currentColor}.sl{font-size:0}
+.rt{white-space:nowrap;border-top:1.5px solid currentColor;padding:1px 2px 0;margin-left:-1px}.rt:has(.fr){display:inline-flex;vertical-align:middle;border-left:1.5px solid currentColor;padding:2px 3px 0;margin-left:0}.ig{font-size:1.45em;line-height:1;vertical-align:-.16em;margin-right:.06em;font-family:Georgia,serif}.lm{display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.68em;line-height:1.15;height:2.9em;margin:0 .35em 0 .05em}
+.vc{position:relative;display:inline-block;padding:0 1px;line-height:1.2}.vc::before,.vc::after{content:"";position:absolute;top:-.02em;right:0}.vc::before{left:0;border-top:1.4px solid currentColor}.vc::after{width:.24em;height:.24em;border:solid currentColor;border-width:1.4px 1.4px 0 0;transform:translateY(calc(-50% + .7px)) rotate(45deg)}.vc.s::before,.vc.s::after{top:.17em}
+.nb{white-space:nowrap}.ht{position:relative;display:inline-block;line-height:1.2}.ht::before{content:"";position:absolute;left:50%;top:.17em;width:.27em;height:.27em;border:solid currentColor;border-width:1.4px 0 0 1.4px;transform:translateX(-50%) rotate(45deg)}
+sup .ig{font-size:1.15em;vertical-align:baseline}.mw{overflow-x:auto;overflow-y:hidden;max-width:100%}html.cc.cc .cc-stack .f{overflow-x:auto;overflow-y:hidden}html.cc.cc .cc-stack :is(li,p,td,.sol){line-height:1.75}.fr .fr{font-size:.86em}sup .fr{font-size:.8em}.ab{display:inline-flex;vertical-align:middle;border:solid currentColor;border-width:0 1.5px;margin:0 .16em;padding:0 .04em}html.cc.cc .cc-stack th{text-transform:none;letter-spacing:0;font-size:14px}
+.mx{display:inline-grid;vertical-align:middle;position:relative;padding:3px 9px;margin:3px .16em;gap:3px 13px;text-align:center;line-height:1.35;white-space:nowrap}.mx::before,.mx::after{content:"";position:absolute;top:0;bottom:0;width:5px;border:1.6px solid currentColor;pointer-events:none}.mx::before{left:0;border-right:0}.mx::after{right:0;border-left:0}.mx.dt::before,.mx.dt::after{width:0;border:0;border-left:1.6px solid currentColor}
+.mx+sup{position:relative;top:-1em}[id^=cuet-]{scroll-margin-top:64px}.cs{display:inline-flex;flex-direction:column;gap:5px;vertical-align:middle;border-left:2px solid currentColor;border-radius:9px;padding:3px 0 3px 10px;margin:4px 0 4px 2px}.cql{display:flex;flex-wrap:wrap;gap:8px}html.cc.cc .cc-stack .cql a{border:1.5px solid var(--c);border-radius:99px;padding:3px 12px;font-size:14.5px;color:inherit;text-decoration:none}
+
+/* formulas stand out, and drawings do not fill a whole laptop screen */
+html.cc.cc .cc-stack .f{font-size:21px;line-height:1.5}html.cc.cc .cc-stack .f small{font-size:15px}html.cc .cc-stack .fig svg{max-height:300px}html.cc .cc-art .scene{display:block;width:100%;height:auto;max-height:260px}
+/* steps are one quiet numbered list, not a box for each step */
+html.cc.cc .cc-stack .steps{gap:2px;margin:6px 0 12px}html.cc.cc .cc-stack .st{background:none;border:0;padding:5px 0}html.cc.cc .cc-stack .st .sn{background:none;color:var(--c);font-size:17px;width:auto;height:auto;justify-content:flex-end}html.cc.cc .cc-stack .st p{margin:0}html.cc.cc .cc-stack .st .eqn{margin-top:2px}
+html.cc.cc:not(.lt) .cc-stack h3 .pill{background:#ffe3a0;color:#1b1a38;padding:2px 10px}
+/* γ must not become Γ in a table heading */
+html.cc.cc .cc-stack th{text-transform:none}
+/* tables fit a phone without sliding sideways */
+@media(max-width:480px){html.cc.cc.cc .cc-stack .scroll :is(td,th){padding-left:6px;padding-right:4px;font-size:13.5px;letter-spacing:0;min-width:0}}
+</style></head><body>
+<!-- Made by notes-tools/physics/physics_page.py from sets11.py -->
+<header class="band hero"><div class="wrap"><h1>Sets</h1><p>Sets</p><button class="say" data-n="n1">Listen to this picture</button></div>
+<svg class="scene" viewBox="0 0 340 192" preserveAspectRatio="xMidYMid meet" aria-label="Fruits lie in one ring and vegetables in the other. Each thing clearly belongs to one ring"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12122a"/><stop offset="1" stop-color="#2b2a55"/></linearGradient></defs><rect x="8" y="8" width="324" height="176" rx="8" fill="url(#sky)"/><ellipse cx="96" cy="92" rx="72" ry="66" fill="#ff8fab" fill-opacity=".2" stroke="#ffb3c6" stroke-width="2.5"/><ellipse cx="252" cy="92" rx="72" ry="66" fill="#6fe0a8" fill-opacity=".2" stroke="#9af0c6" stroke-width="2.5"/><text x="60" y="52" font-size="30">🍎<animateTransform attributeName="transform" type="translate" dur="3s" repeatCount="indefinite" values="0,0;0,-5;0,0"/></text><text x="112" y="40" font-size="30">🍌<animateTransform attributeName="transform" type="translate" dur="4s" repeatCount="indefinite" values="0,0;0,-5;0,0"/></text><text x="70" y="104" font-size="30">🍇<animateTransform attributeName="transform" type="translate" dur="5s" repeatCount="indefinite" values="0,0;0,-5;0,0"/></text><text x="122" y="96" font-size="30">🍓<animateTransform attributeName="transform" type="translate" dur="3s" repeatCount="indefinite" values="0,0;0,-5;0,0"/></text><text x="226" y="52" font-size="30">🥕<animateTransform attributeName="transform" type="translate" dur="4s" repeatCount="indefinite" values="0,0;0,-5;0,0"/></text><text x="280" y="44" font-size="30">🥦<animateTransform attributeName="transform" type="translate" dur="5s" repeatCount="indefinite" values="0,0;0,-5;0,0"/></text><text x="230" y="108" font-size="30">🌽<animateTransform attributeName="transform" type="translate" dur="3s" repeatCount="indefinite" values="0,0;0,-5;0,0"/></text><text x="284" y="100" font-size="30">🍅<animateTransform attributeName="transform" type="translate" dur="4s" repeatCount="indefinite" values="0,0;0,-5;0,0"/></text><text x="96" y="178" text-anchor="middle" style="fill:#fff;font-size:13px">fruits</text><text x="252" y="178" text-anchor="middle" style="fill:#fff;font-size:13px">vegetables</text></svg><p class="key">A set is like a ring around things. For every thing you must know for sure: <b>inside or outside?</b></p></header>
+<nav class="band"><div class="wrap toc"><a href="#what">What a set is</a><a href="#kind">Kinds of sets</a><a href="#sub">Subsets, intervals</a><a href="#ops">Union, intersection</a><a href="#diff">Difference</a><a href="#comp">Complement</a><a href="#sheet">All formulas</a></div></nav>
+<section id="what" class="band" style="--c:var(--violet)"><div class="wrap two"><div><h2>1. What a set is</h2><p>Put all your school books in one bag. For every thing in your room you can say at once: in the bag, or not in the bag. That is a <b>set</b>: a collection of things that is <b>well defined</b>. Well defined means everybody gives the same answer.</p>
+<p>“The vowels of English” is a set: a, e, i, o, u. “The good songs of this year” is not a set, because you and your friend do not agree.</p>
+<h3>How you write it</h3>
+<p>Sets get big letters: A, B, C. The things inside are the <b>elements</b> or members. They stand in curly brackets.</p><div class="scroll"><table><tr><th>Sign</th><th>Read it as</th></tr><tr><td>3 ∈ A</td><td>3 is an element of A, 3 belongs to A</td></tr><tr><td>7 ∉ A</td><td>7 does not belong to A</td></tr></table></div><h3>Two ways to describe a set</h3>
+<p><b>Roster form:</b> you list all elements. <b>Set-builder form:</b> you give the rule that they all follow. The two points “:” mean “such that”.</p><div class="scroll"><table><tr><th>Roster form</th><th>Set-builder form</th></tr><tr><td>{2, 4, 6, 8}</td><td>{x : x is an even natural number, x < 10}</td></tr><tr><td>{1, 4, 9, 16, …}</td><td>{x : x = n², n ∈ N}</td></tr><tr><td>{<span class="fr"><span>1</span><i class="sl">/</i><span>2</span></span>, <span class="fr"><span>2</span><i class="sl">/</i><span>3</span></span>, <span class="fr"><span>3</span><i class="sl">/</i><span>4</span></span>}</td><td>{x : x = <span class="fr"><span>n</span><i class="sl">/</i><span>n + 1</span></span>, n ∈ N, n ≤ 3}</td></tr></table></div><p>Two rules for the list: the <b>order does not matter</b>, and nothing is written <b>twice</b>. The letters of SCHOOL are {S, C, H, O, L}: five elements, not six.</p><div class="exm"><b>Example</b><p>Write {x : x is an integer, −3 ≤ x < 4} in roster form.</p><div class="sol">Start at −3 (it is allowed), stop before 4. <b>Answer: {−3, −2, −1, 0, 1, 2, 3}</b></div></div><div class="exm"><b>Example</b><p>Write the solutions of x² + x − 2 = 0 as a set.</p><div class="sol">(x − 1)(x + 2) = 0. <b>Answer: {1, −2}</b></div></div><h3>The famous sets of numbers</h3><div class="fig"><svg viewBox="0 0 400 212" role="img" aria-label="Four boxes, one inside the other: the natural numbers lie in the whole numbers with minus, these lie in the fractions, and these in the real numbers"><rect x="14.0" y="12" width="372" height="190" rx="20" fill="var(--pink)" fill-opacity=".14" stroke="var(--pink)" stroke-width="2.5"><animate attributeName="fill-opacity" dur="8s" repeatCount="indefinite" values="0.14;0.14;0.14;0.14;0.14;0.14;0.44;0.44;0.14" /></rect><text x="34" y="37" text-anchor="middle" fill="var(--pink)" font-size="19">R</text><text x="200" y="36" text-anchor="middle" fill="var(--ink)" font-size="16">√2, π</text><rect x="54.0" y="56" width="292" height="146" rx="20" fill="var(--blue)" fill-opacity=".14" stroke="var(--blue)" stroke-width="2.5"><animate attributeName="fill-opacity" dur="8s" repeatCount="indefinite" values="0.14;0.14;0.14;0.14;0.44;0.44;0.14;0.14;0.14" /></rect><text x="74" y="81" text-anchor="middle" fill="var(--blue)" font-size="19">Q</text><text x="200" y="80" text-anchor="middle" fill="var(--ink)" font-size="16">½, −0.7</text><rect x="97.0" y="100" width="206" height="102" rx="20" fill="var(--green)" fill-opacity=".14" stroke="var(--green)" stroke-width="2.5"><animate attributeName="fill-opacity" dur="8s" repeatCount="indefinite" values="0.14;0.14;0.44;0.44;0.14;0.14;0.14;0.14;0.14" /></rect><text x="117" y="125" text-anchor="middle" fill="var(--green)" font-size="19">Z</text><text x="200" y="124" text-anchor="middle" fill="var(--ink)" font-size="16">−3, 0</text><rect x="145.0" y="144" width="110" height="58" rx="20" fill="var(--amber)" fill-opacity=".14" stroke="var(--amber)" stroke-width="2.5"><animate attributeName="fill-opacity" dur="8s" repeatCount="indefinite" values="0.44;0.44;0.14;0.14;0.14;0.14;0.14;0.14;0.44" /></rect><text x="165" y="169" text-anchor="middle" fill="var(--amber)" font-size="19">N</text><text x="200" y="168" text-anchor="middle" fill="var(--ink)" font-size="16">1, 2, 3</text></svg><p class="cap">Every box lies inside the next one.</p><button class="say" data-n="n2">Listen</button></div><div class="scroll"><table><tr><th>Letter</th><th>Set</th></tr><tr><td>N</td><td>natural numbers 1, 2, 3, …</td></tr><tr><td>Z</td><td>integers …, −2, −1, 0, 1, 2, …</td></tr><tr><td>Q</td><td>rational numbers, all fractions <span class="fr"><span>p</span><i class="sl">/</i><span>q</span></span> with q ≠ 0</td></tr><tr><td>R</td><td>real numbers, the whole number line</td></tr><tr><td>T</td><td>irrational numbers like √2 and π: real, but no fraction</td></tr></table></div><p>A small plus means only the positive ones: Z⁺, Q⁺, R⁺.</p></div><div class="side"></div></div></section>
+<section id="kind" class="band" style="--c:var(--amber)"><div class="wrap two"><div><h2>2. Empty, finite, infinite, equal</h2><p>Which months have 32 days? None. The set of these months has no element. It is still a set, like an empty bag is still a bag.</p>
+<h3>The empty set</h3>
+<p>It is written <b>∅</b> or { }. Look out: {0} is <b>not</b> empty, because the number 0 is inside. And {∅} is not empty either: there is a bag in the bag.</p><div class="exm"><b>Example</b><p>Which are empty? A = {x : x ∈ N, 2 < x < 3}, B = {x : x² = 4, x is odd}, C = {x : x is an even prime number}</p><div class="sol">A: no natural number lies between 2 and 3. B: x would be 2 or −2, both even. C has the 2. <b>Answer: A and B</b></div></div><h3>Finite and infinite</h3>
+<p>If you can count to the end, the set is <b>finite</b>, even if it takes a year. If counting never ends, it is <b>infinite</b>. The number of elements is written <b>n(A)</b>.</p><div class="scroll"><table><tr><th>Set</th><th>Kind</th></tr><tr><td>the people on earth</td><td>finite, just very many</td></tr><tr><td>{1, 2, 3, …, 100}</td><td>finite, n = 100</td></tr><tr><td>the points on a line</td><td>infinite</td></tr><tr><td>{1, 3, 5, 7, …}</td><td>infinite</td></tr></table></div><h3>Equal sets</h3>
+<p>A = B if both have <b>exactly the same elements</b>. Order and repeats do not count.</p><div class="exm"><b>Example</b><p>A = {x : x is a letter of FOLLOW}, B = {x : x is a letter of WOLF}. Equal?</p><div class="sol">FOLLOW: F, O, L, W. WOLF: W, O, L, F. <b>Answer: yes, A = B</b></div></div><div class="exm"><b>Example</b><p>A = {0}, B = {x : x > 15 and x < 5}, C = {x : x − 5 = 0}, D = {x : x² = 25}, E = {x : x is a positive root of x² − 2x − 15 = 0}. Which are equal?</p><div class="sol">B is empty. C = {5}. D = {5, −5}. E: (x − 5)(x + 3) = 0, only 5 is positive. <b>Answer: C = E</b></div></div><p><b>Do not mix up:</b> {1, 2, 3} and {a, b, c} both have 3 elements, but they are not equal.</p></div><div class="side"></div></div></section>
+<section id="sub" class="band" style="--c:var(--blue)"><div class="wrap two"><div><h2>3. Subsets and intervals</h2><p>All pupils of your class belong to your school. So the class is a <b>subset</b> of the school. A ⊂ B means: <b>every element of A is also in B</b>.</p><div class="f">A ⊂ B: if a ∈ A, then a ∈ B<small>one single element outside B is enough to break it</small></div><ul><li>Every set is a subset of itself: A ⊂ A.</li><li>∅ is a subset of every set. It has no element that could be outside.</li><li>If A ⊂ B and B ⊂ A, then A = B.</li><li>If A ⊂ B and A ≠ B, then A is a <b>proper subset</b>, and B is a <b>superset</b> of A.</li></ul><h3>∈ or ⊂?</h3>
+<p>This is the most common mistake of the chapter. <b>∈</b> stands between a thing and a set. <b>⊂</b> stands between a set and a set.</p><div class="scroll"><table><tr><th>For A = {1, 2, {3, 4}}</th><th>True?</th></tr><tr><td>1 ∈ A</td><td>yes</td></tr><tr><td>{1} ⊂ A</td><td>yes</td></tr><tr><td>{1} ∈ A</td><td>no, the element is 1, not {1}</td></tr><tr><td>{3, 4} ∈ A</td><td>yes, this pair is one of the things in A</td></tr><tr><td>{3, 4} ⊂ A</td><td>no, 3 alone is not in A</td></tr><tr><td>{{3, 4}} ⊂ A</td><td>yes</td></tr></table></div><h3>How many subsets?</h3>
+<p>Go through the elements one by one. Each one is taken or not taken: 2 choices each time. So you multiply 2 · 2 · 2 …</p><div class="f">a set with n elements has 2ⁿ subsets<small>and 2ⁿ − 1 proper subsets, because the set itself does not count</small></div><div class="exm"><b>Example</b><p>Write all subsets of {a, b, c}.</p><div class="sol">∅, {a}, {b}, {c}, {a, b}, {a, c}, {b, c}, {a, b, c}. <b>That is 2³ = 8</b></div></div><h3>Intervals</h3>
+<p>Between two real numbers there are endlessly many others. You cannot list them. So you only give the two ends, and the bracket tells whether an end belongs to it.</p><div class="fig"><svg viewBox="0 0 400 226" role="img" aria-label="Four intervals from a to b. A full point belongs to the interval, an empty ring does not"><path d="M30,26H290" stroke="var(--soft)" stroke-width="1.6" fill="none" stroke-linejoin="round" /><path d="M90,26H230" stroke="var(--amber)" stroke-width="6" fill="none" stroke-linejoin="round" /><circle cx="90" cy="26" r="7.5" fill="var(--amber)" stroke="var(--amber)" stroke-width="3"/><circle cx="230" cy="26" r="7.5" fill="var(--amber)" stroke="var(--amber)" stroke-width="3"/><text x="90" y="52" text-anchor="middle" fill="var(--ink)" font-size="15">a</text><text x="230" y="52" text-anchor="middle" fill="var(--ink)" font-size="15">b</text><text x="342" y="32" text-anchor="middle" fill="var(--amber)" font-size="19">[a, b]</text><path d="M30,80H290" stroke="var(--soft)" stroke-width="1.6" fill="none" stroke-linejoin="round" /><path d="M90,80H230" stroke="var(--green)" stroke-width="6" fill="none" stroke-linejoin="round" /><circle cx="90" cy="80" r="7.5" fill="#1b1a38" stroke="var(--green)" stroke-width="3"/><circle cx="230" cy="80" r="7.5" fill="#1b1a38" stroke="var(--green)" stroke-width="3"/><text x="90" y="106" text-anchor="middle" fill="var(--ink)" font-size="15">a</text><text x="230" y="106" text-anchor="middle" fill="var(--ink)" font-size="15">b</text><text x="342" y="86" text-anchor="middle" fill="var(--green)" font-size="19">(a, b)</text><path d="M30,134H290" stroke="var(--soft)" stroke-width="1.6" fill="none" stroke-linejoin="round" /><path d="M90,134H230" stroke="var(--blue)" stroke-width="6" fill="none" stroke-linejoin="round" /><circle cx="90" cy="134" r="7.5" fill="var(--blue)" stroke="var(--blue)" stroke-width="3"/><circle cx="230" cy="134" r="7.5" fill="#1b1a38" stroke="var(--blue)" stroke-width="3"/><text x="90" y="160" text-anchor="middle" fill="var(--ink)" font-size="15">a</text><text x="230" y="160" text-anchor="middle" fill="var(--ink)" font-size="15">b</text><text x="342" y="140" text-anchor="middle" fill="var(--blue)" font-size="19">[a, b)</text><path d="M30,188H290" stroke="var(--soft)" stroke-width="1.6" fill="none" stroke-linejoin="round" /><path d="M90,188H230" stroke="var(--pink)" stroke-width="6" fill="none" stroke-linejoin="round" /><circle cx="90" cy="188" r="7.5" fill="#1b1a38" stroke="var(--pink)" stroke-width="3"/><circle cx="230" cy="188" r="7.5" fill="var(--pink)" stroke="var(--pink)" stroke-width="3"/><text x="90" y="214" text-anchor="middle" fill="var(--ink)" font-size="15">a</text><text x="230" y="214" text-anchor="middle" fill="var(--ink)" font-size="15">b</text><text x="342" y="194" text-anchor="middle" fill="var(--pink)" font-size="19">(a, b]</text></svg><p class="cap">A full point belongs to it, an empty ring does not.</p><button class="say" data-n="n3">Listen</button></div><div class="scroll"><table><tr><th>Interval</th><th>Means</th></tr><tr><td>[a, b] closed</td><td>a ≤ x ≤ b</td></tr><tr><td>(a, b) open</td><td>a < x < b</td></tr><tr><td>[a, b)</td><td>a ≤ x < b</td></tr><tr><td>(a, b]</td><td>a < x ≤ b</td></tr><tr><td>[a, ∞)</td><td>x ≥ a</td></tr><tr><td>(−∞, a)</td><td>x < a</td></tr></table></div><p>At ∞ there is always a round bracket: ∞ is not a number that you can reach. The <b>length</b> of each interval from a to b is b − a.</p><div class="exm"><b>Example</b><p>Write {x : x ∈ R, −5 < x ≤ 6} as an interval. How long is it?</p><div class="sol"><b>(−5, 6]</b>, length 6 − (−5) = <b>11</b></div></div><p>{3, 7}, (3, 7) and [3, 7] are three different things: two numbers, all numbers between them, and all of them with the ends.</p></div><div class="side"></div></div></section>
+<section id="ops" class="band" style="--c:var(--green)"><div class="wrap two"><div><h2>4. Venn diagrams, union, intersection</h2><p>To see sets, draw them. The big box is the <b>universal set U</b>: everything that you talk about just now. The rings in the box are your sets. Such a picture is a <b>Venn diagram</b>.</p><div class="fig"><svg viewBox="0 0 400 226" role="img" aria-label="First both rings are filled: everything in A or in B, the union. Then only the common middle part: the intersection"><rect x="36" y="16" width="328" height="176" rx="12" fill="var(--soft)" fill-opacity="0.06" stroke="var(--soft)" stroke-width="2"/><g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="1;1;1;1;1;1;0;0;0;0;0;0;1" /><circle cx="162" cy="104" r="68" fill="var(--amber)" fill-opacity="0.7" stroke="var(--amber)" stroke-width="2.5"></circle><circle cx="238" cy="104" r="68" fill="var(--amber)" fill-opacity="0.7" stroke="var(--amber)" stroke-width="2.5"></circle><text x="200" y="216" text-anchor="middle" fill="var(--amber)" font-size="18">A ∪ B: in A or in B</text></g><g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0;0;0;0;1;1;1;1;1;1;0" /><circle cx="162" cy="104" r="68" fill="var(--soft)" fill-opacity="0.1" stroke="var(--soft)" stroke-width="2.5"></circle><circle cx="238" cy="104" r="68" fill="var(--soft)" fill-opacity="0.1" stroke="var(--soft)" stroke-width="2.5"></circle><path d="M200,49.7A68,68 0 0 1 200,158.3A68,68 0 0 1 200,49.7Z" fill="var(--amber)" fill-opacity="0.9"></path><text x="200" y="216" text-anchor="middle" fill="var(--amber)" font-size="18">A ∩ B: in A and in B</text></g><text x="98" y="44" text-anchor="middle" fill="var(--ink)" font-size="20">A</text><text x="302" y="44" text-anchor="middle" fill="var(--ink)" font-size="20">B</text><text x="350" y="36" text-anchor="middle" fill="var(--ink)" font-size="16">U</text></svg><p class="cap">Union: everything in the two rings. Intersection: only the common part.</p><button class="say" data-n="n4">Listen</button></div><div class="scroll"><table><tr><th></th><th>Sign</th><th>x is in it if</th></tr><tr><td>union</td><td>A ∪ B</td><td>x ∈ A <b>or</b> x ∈ B (or both)</td></tr><tr><td>intersection</td><td>A ∩ B</td><td>x ∈ A <b>and</b> x ∈ B</td></tr></table></div><div class="exm"><b>Example</b><p>A = {2, 4, 6, 8}, B = {6, 8, 10, 12}. Find A ∪ B and A ∩ B.</p><div class="sol"><b>A ∪ B = {2, 4, 6, 8, 10, 12}</b>, each number once. <b>A ∩ B = {6, 8}</b></div></div><h3>Disjoint sets</h3>
+<p>If A ∩ B = ∅, the sets have nothing in common. They are <b>disjoint</b>, and the two rings do not touch. Even and odd numbers are an example.</p>
+<h3>The rules</h3>
+<p>You can see all of them in the picture. They look like the rules for plus and times.</p><div class="scroll"><table><tr><th>Rule</th><th>Union</th><th>Intersection</th></tr><tr><td>order</td><td>A ∪ B = B ∪ A</td><td>A ∩ B = B ∩ A</td></tr><tr><td>brackets</td><td>(A ∪ B) ∪ C = A ∪ (B ∪ C)</td><td>(A ∩ B) ∩ C = A ∩ (B ∩ C)</td></tr><tr><td>with itself</td><td>A ∪ A = A</td><td>A ∩ A = A</td></tr><tr><td>with ∅</td><td>A ∪ ∅ = A</td><td>A ∩ ∅ = ∅</td></tr><tr><td>with U</td><td>A ∪ U = U</td><td>A ∩ U = A</td></tr></table></div><div class="f">A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)<br>A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)<small>the distributive laws: open the bracket like a(b + c)</small></div><h3>If one lies inside the other</h3>
+<p>Let A ⊂ B. The union is then the big one, the intersection is the small one.</p><div class="f">A ⊂ B: A ∪ B = B, A ∩ B = A<small>it also works backwards</small></div><h3>Intervals on the number line</h3>
+<p>Draw both intervals one under the other. Union: covered at least once. Intersection: covered twice.</p><div class="exm"><b>Example</b><p>A = [1, 5], B = (3, 8). Find A ∪ B and A ∩ B.</p><div class="sol">Together they reach from 1 to 8: <b>[1, 8)</b>. Both cover from 3 to 5: <b>(3, 5]</b>. 3 is not in B, 5 is in both.</div></div></div><div class="side"></div></div></section>
+<section id="diff" class="band" style="--c:var(--pink)"><div class="wrap two"><div><h2>5. Difference of sets</h2><p>You and your friend each write a list of films. Which ones are <b>only</b> on your list? You take your list and cross out everything that is also on the other one. That is A − B.</p><div class="fig"><svg viewBox="0 0 400 226" role="img" aria-label="First the part of A without B is filled, then the part of B without A"><rect x="36" y="16" width="328" height="176" rx="12" fill="var(--soft)" fill-opacity="0.06" stroke="var(--soft)" stroke-width="2"/><circle cx="162" cy="104" r="68" fill="var(--soft)" fill-opacity="0.08" stroke="var(--soft)" stroke-width="2.5"></circle><circle cx="238" cy="104" r="68" fill="var(--soft)" fill-opacity="0.08" stroke="var(--soft)" stroke-width="2.5"></circle><g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="1;1;1;1;1;1;0;0;0;0;0;0;1" /><path d="M200,49.7A68,68 0 1 0 200,158.3A68,68 0 0 1 200,49.7Z" fill="var(--green)" fill-opacity=".85"/><text x="200" y="216" text-anchor="middle" fill="var(--green)" font-size="18">A − B: in A, but not in B</text></g><g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0;0;0;0;1;1;1;1;1;1;0" /><path d="M200,49.7A68,68 0 1 1 200,158.3A68,68 0 0 0 200,49.7Z" fill="var(--pink)" fill-opacity=".85"/><text x="200" y="216" text-anchor="middle" fill="var(--pink)" font-size="18">B − A: in B, but not in A</text></g><text x="98" y="44" text-anchor="middle" fill="var(--ink)" font-size="20">A</text><text x="302" y="44" text-anchor="middle" fill="var(--ink)" font-size="20">B</text><text x="350" y="36" text-anchor="middle" fill="var(--ink)" font-size="16">U</text></svg><p class="cap">A − B is A with the common part cut out.</p><button class="say" data-n="n5">Listen</button></div><div class="f">A − B = {x : x ∈ A and x ∉ B}<small>start with the first set, take away what is also in the second</small></div><div class="exm"><b>Example</b><p>A = {1, 2, 3, 4, 5, 6}, B = {2, 4, 6, 8}. Find A − B and B − A.</p><div class="sol"><b>A − B = {1, 3, 5}</b>. <b>B − A = {8}</b>. The 8 is only in B</div></div><p>So <b>A − B is not B − A</b>. The order matters here.</p>
+<h3>Three parts that never overlap</h3>
+<p>A − B, A ∩ B and B − A are three separate parts. Together they are A ∪ B.</p><div class="scroll"><table><tr><th>Special case</th><th>A − B is</th></tr><tr><td>A and B are disjoint</td><td>A, nothing is taken away</td></tr><tr><td>A ⊂ B</td><td>∅, everything is taken away</td></tr><tr><td>B = ∅</td><td>A</td></tr></table></div><div class="exm"><b>Example</b><p>R is the set of real numbers and Q the set of rational numbers. What is R − Q?</p><div class="sol">All real numbers without the fractions. <b>Answer: the irrational numbers</b></div></div><div class="exm"><b>Example</b><p>A = [2, 7], B = [4, 9]. Find A − B.</p><div class="sol">From 2 up to 4. The 4 is in B, so it goes. <b>Answer: [2, 4)</b></div></div></div><div class="side"></div></div></section>
+<section id="comp" class="band" style="--c:var(--violet)"><div class="wrap two"><div><h2>6. The complement</h2><p>In a class of 30, some pupils came by bus. Who did <b>not</b>? For this answer you must know the whole class. The class is U, and the pupils who are left are the <b>complement</b>.</p><div class="fig"><svg viewBox="0 0 400 226" role="img" aria-label="The big box is the universal set U. Everything in the box outside the ring A is the complement of A"><rect x="36" y="16" width="328" height="176" rx="12" fill="var(--soft)" fill-opacity="0.06" stroke="var(--soft)" stroke-width="2"/><path fill-rule="evenodd" d="M48,16H352Q364,16 364,28V180Q364,192 352,192H48Q36,192 36,180V28Q36,16 48,16ZM132,104a68,68 0 1 0 136,0a68,68 0 1 0 -136,0Z" fill="var(--blue)" fill-opacity=".6"><animate attributeName="fill-opacity" dur="5s" repeatCount="indefinite" values="0.35;0.75;0.35" /></path><circle cx="200" cy="104" r="68" fill="none" stroke="var(--amber)" stroke-width="3"/><text x="200" y="112" text-anchor="middle" fill="var(--amber)" font-size="26">A</text><text x="76" y="110" text-anchor="middle" fill="#fff" font-size="24">A′</text><text x="346" y="38" text-anchor="middle" fill="#fff" font-size="17">U</text><text x="200" y="216" text-anchor="middle" fill="var(--blue)" font-size="19">A′ = U − A</text></svg><p class="cap">All of the box without the ring.</p><button class="say" data-n="n6">Listen</button></div><div class="f">A′ = U − A = {x : x ∈ U and x ∉ A}<small>the complement depends on U</small></div><div class="exm"><b>Example</b><p>U = {1, 2, …, 10}, A = {1, 3, 5, 7, 9}. Find A′.</p><div class="sol"><b>A′ = {2, 4, 6, 8, 10}</b></div></div><h3>The rules of the complement</h3>
+<p>Together they are everything, and they share nothing. If you do it twice, you are back where you started.</p><div class="scroll"><table><tr><th>Rule</th><th></th></tr><tr><td>A ∪ A′ = U</td><td>inside or outside, there is nothing else</td></tr><tr><td>A ∩ A′ = ∅</td><td>nobody is inside and outside</td></tr><tr><td>(A′)′ = A</td><td>not not inside = inside</td></tr><tr><td>∅′ = U, U′ = ∅</td><td>outside nothing is everything</td></tr></table></div><h3>De Morgan’s laws</h3>
+<p>“Not (tea or coffee)” means: no tea <b>and</b> no coffee. So a prime on a bracket goes to both letters, and the <b>sign turns around</b>.</p><div class="f">(A ∪ B)′ = A′ ∩ B′<br>(A ∩ B)′ = A′ ∪ B′<small>∪ becomes ∩, and ∩ becomes ∪</small></div><div class="exm"><b>Example</b><p>U = {1, …, 6}, A = {2, 3}, B = {3, 4, 5}. Test (A ∪ B)′ = A′ ∩ B′.</p><div class="sol">A ∪ B = {2, 3, 4, 5}, so the left side is {1, 6}. A′ = {1, 4, 5, 6}, B′ = {1, 2, 6}, common: <b>{1, 6}</b>. It fits</div></div><h3>A useful trick</h3>
+<p>“In A, but not in B” is the same as “in A and in B′”. With this you can turn every minus into ∩.</p><div class="f">A − B = A ∩ B′</div><div class="exm"><b>Example</b><p>Make A ∩ (A ∪ B)′ simple.</p><div class="sol">(A ∪ B)′ = A′ ∩ B′. So A ∩ A′ ∩ B′ = ∅ ∩ B′. <b>Answer: ∅</b></div></div><div class="exm"><b>Example</b><p>Make (A ∪ B) ∩ (A ∪ B′) simple.</p><div class="sol">Take A out: A ∪ (B ∩ B′) = A ∪ ∅. <b>Answer: A</b></div></div></div><div class="side"></div></div></section>
+<section id="sheet" class="band" style="--c:var(--blue)"><div class="wrap"><h2>7. All formulas on one page</h2><p>Read this page the evening before the exam.</p><h3>Signs</h3><div class="scroll"><table><tr><th>Sign</th><th>Meaning</th></tr><tr><td>x ∈ A</td><td>x is an element of A</td></tr><tr><td>A ⊂ B</td><td>every element of A is in B</td></tr><tr><td>∅</td><td>the empty set</td></tr><tr><td>n(A)</td><td>number of elements</td></tr><tr><td>number of subsets</td><td>2ⁿ</td></tr><tr><td>proper subsets</td><td>2ⁿ − 1</td></tr></table></div><h3>Operations</h3><div class="scroll"><table><tr><th>Name</th><th>Formula</th></tr><tr><td>A ∪ B</td><td>in A or in B</td></tr><tr><td>A ∩ B</td><td>in A and in B</td></tr><tr><td>A − B</td><td>in A, not in B, = A ∩ B′</td></tr><tr><td>A′</td><td>U − A</td></tr><tr><td>disjoint</td><td>A ∩ B = ∅</td></tr></table></div><h3>Laws</h3><div class="scroll"><table><tr><th>Name</th><th>Formula</th></tr><tr><td>distributive</td><td>A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</td></tr><tr><td>distributive</td><td>A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)</td></tr><tr><td>De Morgan</td><td>(A ∪ B)′ = A′ ∩ B′</td></tr><tr><td>De Morgan</td><td>(A ∩ B)′ = A′ ∪ B′</td></tr><tr><td>complement</td><td>A ∪ A′ = U, A ∩ A′ = ∅</td></tr><tr><td>A ⊂ B</td><td>A ∪ B = B, A ∩ B = A</td></tr></table></div></div></section>
+<footer class="band"><div class="wrap">From NCERT Class 11 Mathematics, Chapter 1.</div></footer>
+<script>
+{
+const N={
+"n1": "Here are two rings. The fruits lie in the left one, the vegetables in the right one. Each ring is a set. You always know whether a thing is inside or outside.",
+"n2": "The smallest box holds the counting numbers one, two, three. In the next box zero and the minus numbers join them. Then come the fractions. The biggest box holds all real numbers, also the square root of two and pi.",
+"n3": "Each line goes from a to b. A full point means that the end belongs to the interval. An empty ring means that the end does not belong to it. A square bracket goes with a full point, a round one with a ring.",
+"n4": "First both rings are filled. That is A or B, the union. Then only the middle part is filled, where the rings overlap. That is A and B, the intersection.",
+"n5": "First you see A minus B: the ring A with a piece cut out. Then B minus A. These are two different parts, so the order matters.",
+"n6": "The box is the universal set. The ring is A. Everything in the box outside the ring is the complement of A."
+};
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("svg").forEach(s=>s.pauseAnimations&&s.pauseAnimations());
+const $=i=>document.getElementById(i),still=matchMedia("(prefers-reduced-motion: reduce)").matches,low=s=>s.replace(/([A-Za-zα-ω])_([A-Za-z0-9])/g,"$1<sub>$2</sub>");
+const Q=[
+["what", "", "Which one is a set?", ["the best players of cricket", "the difficult chapters of a book", "the days of a week", "the nice colours"], 2, "Only here everybody gives the same answer."],
+["what", "", "A = {1, 3, 5, 7}. Which is right?", ["{5} ∈ A", "4 ∈ A", "5 ∈ A", "7 ∉ A"], 2, "5 stands in the list. {5} is a set, not a number."],
+["what", "", "The letters of MISSISSIPPI as a set:", ["{M, I, S, S, P, P}", "{M, S, P}", "{M, I, S, I, P}", "{M, I, S, P}"], 3, "Nothing is written twice."],
+["what", "", "{x : x is a natural number and x² < 20} =", ["{0, 1, 2, 3, 4}", "{1, 2, 3, 4, 5}", "{1, 2, 3, 4}", "{−4, …, 4}"], 2, "4² = 16, 5² = 25. And N starts at 1."],
+["what", "", "{x : x is an integer and x² < 10} has how many elements?", ["3", "4", "6", "7"], 3, "−3 to 3."],
+["what", "", "{3, 6, 9, 12} in set-builder form:", ["{x : x = 3n, n ∈ N, n ≤ 4}", "{x : x = n + 3, n ∈ N}", "{x : x = 3n, n ∈ N}", "{x : x = 3ⁿ, n ≤ 4}"], 0, "3·1, 3·2, 3·3, 3·4. In C the list never ends."],
+["what", "", "{2, 5, 10, 17, 26} in set-builder form:", ["{x : x = 2n + 1, n ≤ 5}", "{x : x = n² − 1, n ≤ 5}", "{x : x = n² + 1, n ∈ N, n ≤ 5}", "{x : x = 3n − 1, n ≤ 5}"], 2, "1 + 1, 4 + 1, 9 + 1, …"],
+["what", "", "The set of prime divisors of 60 is:", ["{1, 2, 3, 5}", "{2, 3, 5}", "{2, 2, 3, 5}", "{2, 3, 4, 5, 6}"], 1, "60 = 2 · 2 · 3 · 5, and 1 is not prime."],
+["what", "", "Two-digit numbers with the digit sum 8: how many are there?", ["7", "9", "8", "10"], 2, "17, 26, 35, 44, 53, 62, 71, 80."],
+["what", "", "Which number is in R, but not in Q?", ["√5", "0.25", "−7", "<span class=\"fr\"><span>22</span><i class=\"sl\">/</i><span>7</span></span>"], 0, "<span class=\"fr\"><span>22</span><i class=\"sl\">/</i><span>7</span></span> is a fraction. √5 is not."],
+["what", "", "√<span class=\"rt\">16</span> belongs to:", ["only R", "N, Z, Q and R", "only the irrational numbers", "Z, but not N"], 1, "√<span class=\"rt\">16</span> = 4."],
+["what", "", "{x : x is an integer, |x| ≤ 2} =", ["{0, 1, 2}", "{1, 2}", "{−2, 2}", "{−2, −1, 0, 1, 2}"], 3, "The distance from 0 is at most 2."],
+["kind", "", "Which set is empty?", ["{x : x ∈ N, x < 1}", "{0}", "{∅}", "{x : x ∈ Z, x² = 0}"], 0, "N starts at 1. All the others have one element."],
+["kind", "", "Which of these sets is empty?", ["{x : x ∈ R, x² − 1 = 0}", "{x : x ∈ R, x² + 1 = 0}", "{x : x ∈ R, x + 1 = 0}", "{x : x ∈ R, x² = 0}"], 1, "A square is never −1."],
+["kind", "", "Which set is finite?", ["the numbers between 0 and 1", "the letters of all books in a library", "the multiples of 5", "the lines through one point"], 1, "Very many, but you can count them."],
+["kind", "", "Which set is infinite?", ["{x : x ∈ N, x < 1000}", "{x : x ∈ N, x is prime}", "{x : x ∈ Z, −5 < x < 5}", "the divisors of 100"], 1, "There is always a next prime number."],
+["kind", "", "n({x : x is a divisor of 36, x ∈ N}) =", ["9", "8", "6", "10"], 0, "1, 2, 3, 4, 6, 9, 12, 18, 36."],
+["kind", "", "Which set is equal to {1, 2, 3}?", ["{1, 2}", "{a, b, c}", "{3, 1, 2, 2}", "{0, 1, 2, 3}"], 2, "Order and repeats do not count."],
+["kind", "", "The letters of which word give the same set as LOYAL?", ["ROYAL", "LOAD", "ALLOY", "YEARLY"], 2, "Both: A, L, O, Y."],
+["kind", "", "{x : x² − 5x + 6 = 0} is equal to:", ["{−2, −3}", "{1, 6}", "{5, 6}", "{2, 3}"], 3, "(x − 2)(x − 3) = 0."],
+["kind", "", "How many elements has {1, {2, 3}, 4}?", ["4", "2", "1", "3"], 3, "{2, 3} counts as one thing."],
+["kind", "", "n(∅) and n({∅}) are:", ["0 and 0", "0 and 1", "1 and 1", "1 and 0"], 1, "The second bag has an empty bag inside."],
+["sub", "", "Which is right?", ["{1, 2} ⊂ {1, 2, 3}", "{1, 2} ∈ {1, 2, 3}", "1 ⊂ {1, 2, 3}", "{1, 4} ⊂ {1, 2, 3}"], 0, "⊂ stands between two sets."],
+["sub", "", "A = {a, {b, c}, d}. Which is right?", ["{b, c} ⊂ A", "b ∈ A", "{a, b} ⊂ A", "{b, c} ∈ A"], 3, "The pair {b, c} is one element."],
+["sub", "", "A set has 5 elements. How many subsets does it have?", ["25", "10", "32", "31"], 2, "2⁵."],
+["sub", "", "How many proper subsets has {p, q, r, s}?", ["15", "16", "8", "4"], 0, "2⁴ − 1."],
+["sub", "", "A set has 128 subsets. n(A) =", ["7", "8", "64", "6"], 0, "2⁷ = 128."],
+["sub", "", "A set A has 3 elements more than B. A has how many times as many subsets?", ["3", "8", "6", "9"], 1, "Each new element doubles the number: 2³."],
+["sub", "", "A has 56 subsets more than B. n(A) and n(B) are:", ["6 and 3", "7 and 4", "6 and 4", "8 and 3"], 0, "64 − 8."],
+["sub", "", "How many subsets of {1, 2, 3, 4} hold the 1?", ["4", "15", "7", "8"], 3, "1 is fixed, the other three are free: 2³."],
+["sub", "", "How many subsets has the empty set?", ["1", "0", "2", "none"], 0, "Only ∅ itself: 2⁰."],
+["sub", "", "{x : x ∈ R, 3 ≤ x < 9} is the interval:", ["(3, 9]", "[3, 9)", "(3, 9)", "[3, 9]"], 1, "3 belongs to it, 9 does not."],
+["sub", "", "The length of [−4, 7] is:", ["3", "10", "12", "11"], 3, "7 − (−4)."],
+["sub", "", "{x : x ∈ R, x ≤ 5} is:", ["[−∞, 5]", "(−∞, 5)", "[5, ∞)", "(−∞, 5]"], 3, "At ∞ always a round bracket."],
+["sub", "", "Which number is <b>not</b> in (2, 5]?", ["2.01", "2", "5", "4"], 1, "The round bracket leaves out the 2."],
+["sub", "", "How many integers are in (−2, 3)?", ["5", "6", "4", "infinitely many"], 2, "−1, 0, 1, 2."],
+["sub", "", "A ⊂ B and B ⊂ A. Then:", ["A = B", "A = ∅", "A and B are disjoint", "this cannot be"], 0, "Each element of one is in the other."],
+["sub", "", "Which statements are right?<br>A. ∅ ⊂ A for every set A<br>B. A ⊂ A for every set A<br>C. ∅ ∈ {1, 2}<br>D. {∅} = ∅", ["A and B only", "A and C only", "A, B and D only", "B and D only"], 0, "In {1, 2} there are only 1 and 2."],
+["ops", "", "A = {1, 2, 3, 4}, B = {3, 4, 5}. A ∪ B =", ["{1, 2, 3, 4, 5}", "{3, 4}", "{1, 2, 5}", "{1, 2, 3, 4, 3, 4, 5}"], 0, "All of them, each one once."],
+["ops", "", "A = multiples of 3, B = multiples of 5 (natural numbers). A ∩ B is the set of multiples of:", ["8", "3", "5", "15"], 3, "Divided by both."],
+["ops", "", "A = {x : x ∈ N, x < 7}, B = {x : x is prime, x < 10}. A ∩ B =", ["{2, 3, 5, 7}", "{1, 2, 3, 5}", "{2, 3}", "{2, 3, 5}"], 3, "7 is not in A, 1 is not prime."],
+["ops", "", "Which two sets are disjoint?", ["{1, 2, 3} and {3, 4}", "even numbers and prime numbers", "{1, 4, 7} and {2, 5, 8}", "{a, e} and {e, i}"], 2, "2 is even and prime."],
+["ops", "", "A ⊂ B. Then A ∪ B =", ["A", "∅", "B", "U"], 2, "The bigger one."],
+["ops", "", "A ∩ B = A. Then:", ["B ⊂ A", "A ⊂ B", "A = ∅", "A and B are disjoint"], 1, "All of A is common."],
+["ops", "", "A ∪ B = ∅. Then:", ["only one of them is ∅", "A and B are disjoint, but not empty", "A = U", "A = ∅ and B = ∅"], 3, "One single element would already stand in the union."],
+["ops", "", "A ∩ (A ∪ B) =", ["A", "B", "A ∪ B", "∅"], 0, "A lies inside A ∪ B."],
+["ops", "", "A = [0, 4], B = [2, 6]. A ∩ B =", ["[2, 4]", "(2, 4)", "[0, 6]", "{2, 3, 4}"], 0, "Both cover from 2 to 4, with the ends."],
+["ops", "", "A = (−1, 3), B = [3, 5]. A ∪ B =", ["(−1, 5)", "(−1, 5]", "[−1, 5]", "∅"], 1, "B brings the 3."],
+["ops", "", "A = (−1, 3), B = [3, 5]. A ∩ B =", ["{3}", "∅", "(−1, 5]", "[3, 3]"], 1, "3 is not in A."],
+["ops", "", "A = {1, 2, 3}, B = {3, 4}, C = {4, 5, 6}. A ∩ (B ∪ C) =", ["{3}", "{3, 4}", "∅", "{1, 2, 3}"], 0, "B ∪ C = {3, 4, 5, 6}."],
+["ops", "", "A = {1, 2, 3}, B = {3, 4}, C = {4, 5, 6}. A ∪ (B ∩ C) =", ["{1, 2, 3, 4}", "{4}", "{1, 2, 3}", "{1, 2, 3, 4, 5, 6}"], 0, "B ∩ C = {4}."],
+["ops", "", "A has 4 elements, B has 6. At least how many has A ∪ B?", ["6", "10", "4", "2"], 0, "If A lies inside B."],
+["ops", "", "A has 4 elements, B has 6. At most how many has A ∩ B?", ["6", "4", "10", "0"], 1, "Not more than the smaller set has."],
+["diff", "", "A = {3, 6, 9, 12, 15}, B = {6, 12, 18}. A − B =", ["{18}", "{3, 9, 15}", "{6, 12}", "{3, 9, 15, 18}"], 1, "Cross out 6 and 12."],
+["diff", "", "A = {3, 6, 9, 12, 15}, B = {6, 12, 18}. B − A =", ["{3, 9, 15}", "{18}", "{6, 12, 18}", "∅"], 1, "Only the 18 is not in A."],
+["diff", "", "A − B = A. Then:", ["A and B are disjoint", "A ⊂ B", "B ⊂ A", "A = B"], 0, "Nothing was taken away."],
+["diff", "", "A − B = ∅. Then:", ["B ⊂ A", "A and B are disjoint", "B = ∅", "A ⊂ B"], 3, "Everything was taken away."],
+["diff", "", "(A − B) ∪ (A ∩ B) =", ["B", "A ∪ B", "∅", "A"], 3, "The two parts of A."],
+["diff", "", "(A − B) ∩ (B − A) =", ["A ∩ B", "A ∪ B", "∅", "A"], 2, "These parts never overlap."],
+["diff", "", "A = [1, 6], B = (3, 9). A − B =", ["[1, 3)", "(3, 6]", "[1, 9)", "[1, 3]"], 3, "3 is not in B, so it stays."],
+["diff", "", "N − {x : x ∈ N, x is even} =", ["the even natural numbers", "the odd natural numbers", "Z", "∅"], 1, "The even ones go away."],
+["diff", "", "A = {1, 2, 3, 4, 5}, B = {2, 4}, C = {4, 5}. A − (B ∪ C) =", ["{1, 3}", "{1, 3, 5}", "{1, 2, 3}", "{1}"], 0, "Take away 2, 4 and 5."],
+["diff", "", "A = {1, 2, 3, 4, 5}, B = {2, 4}, C = {4, 5}. A − (B ∩ C) =", ["{1, 3}", "{4}", "{1, 2, 3, 5}", "{1, 2, 3}"], 2, "Only the 4 goes."],
+["comp", "", "U = {1, …, 9}, A = {2, 4, 6, 8}. A′ =", ["{1, 3, 5, 7, 9}", "{1, 3, 5, 7}", "∅", "{0, 1, 3, 5, 7, 9}"], 0, "0 is not in U."],
+["comp", "", "U = N. The complement of {x : x ≥ 7} is:", ["{1, …, 7}", "{0, 1, …, 6}", "{1, 2, 3, 4, 5, 6}", "{x : x > 7}"], 2, "x < 7."],
+["comp", "", "U = R. The complement of (−∞, 4) is:", ["(4, ∞)", "[4, ∞)", "(−∞, 4]", "{4}"], 1, "x < 4 is not true from 4 on."],
+["comp", "", "(A ∪ B)′ =", ["A′ ∪ B′", "(A ∩ B)′", "A ∩ B", "A′ ∩ B′"], 3, "De Morgan: the sign turns around."],
+["comp", "", "(A′ ∩ B′)′ =", ["A ∩ B", "A′ ∪ B′", "A ∪ B", "∅"], 2, "Open the bracket: (A′)′ ∪ (B′)′."],
+["comp", "", "A − B is the same as:", ["A ∩ B′", "A′ ∩ B", "A ∪ B′", "A′ − B′"], 0, "In A and not in B."],
+["comp", "", "B′ − A′ is the same as:", ["B − A", "A − B", "A ∩ B", "A′ ∪ B"], 1, "Not in B, but in A."],
+["comp", "", "U = {1, …, 8}, A = {1, 2, 3}, B = {3, 4, 5}. (A ∪ B)′ =", ["{6, 7, 8}", "{3}", "{1, 2, 4, 5}", "{1, 2, 4, 5, 6, 7, 8}"], 0, "A ∪ B = {1, …, 5}."],
+["comp", "", "U = {1, …, 8}, A = {1, 2, 3}, B = {3, 4, 5}. A′ ∪ B′ has how many elements?", ["3", "8", "5", "7"], 3, "It is (A ∩ B)′, all but the 3."],
+["comp", "", "A ⊂ B. Then:", ["A′ ⊂ B′", "A′ = B′", "B′ ⊂ A′", "A′ ∩ B′ = ∅"], 2, "Who is outside the big ring is outside the small one too."],
+["comp", "", "A ∪ (A′ ∩ B) =", ["A ∪ B", "A ∩ B", "A", "B"], 0, "(A ∪ A′) ∩ (A ∪ B) = U ∩ (A ∪ B)."],
+["comp", "", "(A ∩ B) ∪ (A ∩ B′) =", ["B", "U", "A", "∅"], 2, "Take A out: A ∩ (B ∪ B′) = A ∩ U."],
+["comp", "", "U has 50 elements, A has 18. n(A′) =", ["32", "18", "68", "50"], 0, "50 − 18."],
+["comp", "", "Match List I with List II.<br><b>List I</b><br>A. A ∪ A′<br>B. A ∩ A′<br>C. (A′)′<br>D. (A ∩ B)′<br><b>List II</b><br>I. A<br>II. A′ ∪ B′<br>III. U<br>IV. ∅", ["A-IV, B-III, C-I, D-II", "A-III, B-IV, C-II, D-I", "A-I, B-II, C-III, D-IV", "A-III, B-IV, C-I, D-II"], 3, "Everything, nothing, back again, De Morgan."]
+];
+let cur=null;
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}if(cur){cur.classList.remove("on");cur.textContent=cur.dataset.t;cur=null}}
+document.querySelectorAll(".say").forEach(b=>{b.dataset.t=b.textContent;b.addEventListener("click",()=>{
+  if(cur===b){stopSay();return}stopSay();
+  if(!("speechSynthesis" in window)){b.textContent="Audio not available here";return}
+  const u=new SpeechSynthesisUtterance(N[b.dataset.n]);u.rate=.82;u.lang="en-IN";
+  u.onend=()=>{if(cur===b)stopSay()};cur=b;b.classList.add("on");b.textContent="Stop";
+  try{speechSynthesis.speak(u)}catch(e){stopSay()}
+})});
+const esc=s=>s;
+const ans={};
+function card(x,i,n){const a=ans[i],done=a!==undefined;
+const opts=x[3].map((o,j)=>{let c="";if(done){if(j===x[4])c="ok";else if(j===a)c="no"}return`<button data-i="${i}" data-o="${j}" class="${c}">${"ABCD"[j]}. ${esc(o)}</button>`}).join("");
+const ex=done?`<div class="ex">${a===x[4]?'<b>Correct.</b>':'<b class="n">Not quite.</b> The answer is '+"ABCD"[x[4]]+"."} ${esc(x[5])}</div>`:"";
+const tag=x[1]?`<span class="tag py">${esc(x[1])} PYQ</span>`:"";
+return`<div class="q" data-n="${n}"><div class="h"><span>Q${n}</span>${tag}</div><p>${esc(x[2])}</p>${x[6]?`<div class="qfig">${x[6]}</div>`:""}<div class="opts">${opts}</div>${ex}</div>`}
+[...new Set(Q.map(x=>x[0]))].forEach(k=>{const box=document.createElement("div");box.className="qs";
+box.innerHTML=Q.map((x,i)=>[x,i]).filter(([x])=>x[0]===k).map(([x,i],j)=>card(x,i,j+1)).join("");document.getElementById(k).append(box)});
+document.addEventListener("click",e=>{const b=e.target.closest(".opts [data-o]");if(!b)return;const i=+b.dataset.i;if(ans[i]!==undefined)return;ans[i]=+b.dataset.o;
+const q=b.closest(".q");q.outerHTML=card(Q[i],i,+q.dataset.n)});
+}
+</script>
+<script src="my-score.js?v=2"></script>
+<link rel="stylesheet" href="same-format.css?v=11">
+<script src="same-format.js?v=26"></script>
+<script src="keep.js?v=8"></script>
+</body></html>

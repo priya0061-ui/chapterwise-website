@@ -1,0 +1,164 @@
+/* Makes the older chapters look the same as Coordination Compounds.
+   same-format.js moves the notes into this layout. Colours and fonts are copied from Coordination Compounds. */
+
+html.cc{
+  --bg:#f5f6fb; --surface:#ffffff; --ink:#151a2d; --muted:#5a6079; --line:#dde1ee; --line-strong:#b9bfd3; --on-c:#ffffff;
+  --luteo:#b87900; --luteo-soft:#fff2cf; --purpureo:#9a2b8b; --purpureo-soft:#f8e4f4; --praseo:#23824a; --praseo-soft:#ddf3e5;
+  --violeo:#6447d4; --violeo-soft:#ebe6ff; --prussian:#1d4fa8; --prussian-soft:#e1eafb;
+  --cc-ok:#1f8a4c; --cc-ok-soft:#dcf3e4; --cc-bad:#c23a3a; --cc-bad-soft:#fbe3e3; --hl:#ffe46b;
+  --display:"Fredoka","Segoe UI",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif; --mono:"Nunito",sans-serif;
+  /* the names the older pages use for the same things */
+  --card:var(--surface); --paper:var(--surface); --soft:var(--muted); --mute:var(--muted); --tint:var(--surface); --mark:var(--hl); --hl-y:var(--hl);
+  --f-display:var(--display); --f-body:var(--body); --f-mono:var(--mono);
+  scroll-padding-top:74px; scroll-behavior:smooth;
+}
+@media (prefers-color-scheme:dark){html.cc:not([data-theme="light"]){
+  --bg:#0e1120; --surface:#171b2e; --ink:#eef0f8; --muted:#a2a8c1; --line:#29304a; --line-strong:#454d6b; --on-c:#0e1120;
+  --luteo:#f2c14e; --luteo-soft:#33290f; --purpureo:#e57bd6; --purpureo-soft:#351831; --praseo:#62d08d; --praseo-soft:#122f20;
+  --violeo:#ab9dff; --violeo-soft:#241e45; --prussian:#7ea8ff; --prussian-soft:#152447;
+  --cc-ok:#5fd18f; --cc-ok-soft:#123222; --cc-bad:#ff8a8a; --cc-bad-soft:#3a1717; --hl:#6b5a12; color-scheme:dark}}
+html.cc[data-theme="dark"]{
+  --bg:#0e1120; --surface:#171b2e; --ink:#eef0f8; --muted:#a2a8c1; --line:#29304a; --line-strong:#454d6b; --on-c:#0e1120;
+  --luteo:#f2c14e; --luteo-soft:#33290f; --purpureo:#e57bd6; --purpureo-soft:#351831; --praseo:#62d08d; --praseo-soft:#122f20;
+  --violeo:#ab9dff; --violeo-soft:#241e45; --prussian:#7ea8ff; --prussian-soft:#152447;
+  --cc-ok:#5fd18f; --cc-ok-soft:#123222; --cc-bad:#ff8a8a; --cc-bad-soft:#3a1717; --hl:#6b5a12; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){html.cc{scroll-behavior:auto}}
+
+/* Chemistry and Physics chapters that already had this layout: their old colour names, pointed at the new colours */
+html.cc{--amb:var(--luteo);--amb-soft:var(--luteo-soft);--teal:var(--prussian);--teal-soft:var(--prussian-soft);--vio:var(--violeo);--vio-soft:var(--violeo-soft);--grn:var(--praseo);--grn-soft:var(--praseo-soft)}
+html.cc-recolour{--ok:var(--cc-ok);--ok-soft:var(--cc-ok-soft);--bad:var(--cc-bad);--bad-soft:var(--cc-bad-soft);--pos:var(--cc-bad);--pos-soft:var(--cc-bad-soft);--neg:var(--prussian);--neg-soft:var(--prussian-soft)}
+
+/* The old penguins and cats were different on every page. They stay hidden. */
+html.cc :is(#pens,#penBtn,#penbtn,#pengLayer,#pengBtn,#roam,.pet,.pets,.peng,.penguin,[id^="peng"],[class^="peng"]){display:none!important}
+
+.lu{--c:var(--luteo);--c-soft:var(--luteo-soft)} .pu{--c:var(--purpureo);--c-soft:var(--purpureo-soft)} .pr{--c:var(--praseo);--c-soft:var(--praseo-soft)}
+.vi{--c:var(--violeo);--c-soft:var(--violeo-soft)} .pb{--c:var(--prussian);--c-soft:var(--prussian-soft)}
+
+/* ---------- Pages that same-format.js has rebuilt ---------- */
+html.cc-built body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);overflow-x:clip}
+html.cc-built :is(h1,h2,h3,h4,summary,th,dt,button,.t0,.kq){font-family:var(--display)}
+html.cc-built :is(p,li,td,dd,button,input,label){letter-spacing:normal}
+.cc-wrap{max-width:900px;margin:0 auto;padding:0 16px}
+html.cc-built mark{background:var(--hl);color:var(--ink);padding:0 3px;border-radius:4px;font-weight:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+.cc-hero{padding-block:40px 28px;display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center}
+.cc-hero>*{min-width:0}
+.cc-eyebrow{font:600 12px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cc-hero h1{font-size:clamp(34px,7vw,54px);line-height:1.15;font-weight:800;margin:10px 0 0;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.cc-hero h1 span{display:block;background:linear-gradient(90deg,var(--prussian),var(--violeo),var(--purpureo),var(--luteo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cc-hero .cc-lead{margin:14px 0 0;color:var(--muted);max-width:46ch}
+.cc-legend{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:14px;font-size:13px;color:var(--muted);align-items:center}
+.cc-art{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:12px;overflow:hidden;font-size:13.5px;color:var(--muted)}
+.cc-art.dark{background:#17205c;color:#dfe5ff}
+.cc-art :is(svg.scene,svg){display:block;width:100%;height:auto;max-height:280px;margin:0}
+.cc-art .helix{height:240px}
+.cc-art button{margin-top:8px}
+@media (max-width:640px){.cc-hero{grid-template-columns:1fr}}
+
+.cc-toc{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.cc-toc .cc-wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none;align-items:center}
+.cc-toc .cc-wrap::-webkit-scrollbar{display:none}
+.cc-toc a{flex:none;text-decoration:none;color:var(--ink);font:600 13px/1 var(--body);padding:8px 12px;border-radius:999px;background:var(--c-soft);border:1px solid transparent}
+.cc-toc a:is(:hover,:focus-visible){border-color:var(--c);outline:none}
+.cc-toc a.done::after{content:" ✓";color:var(--c)}
+.cc-prog{flex:none;font:600 12px/1.3 var(--mono);color:var(--muted);padding-right:6px;white-space:nowrap}
+
+html.cc-built .cc-sec{display:block;max-width:900px;margin:0 auto;padding:34px 16px 8px;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;text-align:start}
+.cc-sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cc-n{width:36px;height:36px;border-radius:12px;background:var(--c);color:var(--on-c);display:grid;place-items:center;font:700 15px/1 var(--display);flex:none}
+html.cc-built .cc-sh h2{display:block;font-size:clamp(22px,4vw,28px);line-height:1.2;font-weight:700;flex:1;min-width:0;margin:0;color:var(--ink);text-wrap:balance}
+html.cc-built .cc-intro{margin:10px 0 0;color:var(--muted);max-width:68ch;font-size:16px;font-weight:400}
+.cc-stack{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+.cc-stack>*{min-width:0}
+
+html.cc-built .cc-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0;box-shadow:none}
+html.cc-built .cc-card>:first-child{margin-top:0} html.cc-built .cc-card>:last-child{margin-bottom:0}
+html.cc-built .cc-card :is(p,ul,ol){margin:0 0 10px} html.cc-built .cc-card :is(ul,ol){padding-left:20px} html.cc-built .cc-card li{margin:0 0 6px}
+html.cc-built .cc-card>:is(h3,h4){font-size:17px;line-height:1.3;font-weight:600;margin:0 0 8px;color:var(--ink);display:block}
+html.cc-built .cc-card>:is(h3,h4)::before{content:"";display:inline-block;margin-right:9px;vertical-align:1px;width:10px;height:10px;border-radius:3px;background:var(--c)}
+html.cc-built .cc-card>:is(h3,h4) span{display:contents}
+
+/* Highlight boxes */
+html.cc-built .cc-box{display:block;background:var(--c-soft);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);border-radius:14px;padding:14px 16px;margin:0;font-size:15.5px;color:var(--ink)}
+html.cc-built .cc-box>:first-child{margin-top:0} html.cc-built .cc-box>:last-child{margin-bottom:0}
+html.cc-built .cc-box :is(p,ul,ol){margin:6px 0}
+html.cc-built .cc-box>:is(b,strong,.lbl):first-child{color:var(--c);font-family:var(--display);font-weight:600;font-size:15.5px;letter-spacing:0;text-transform:none}
+html.cc-built .cc-box>:is(b.t,strong,.lbl):first-child{display:block}
+html.cc-built .cc-box table{background:var(--surface)}
+
+/* Tables */
+html.cc-built .cc-tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:block;margin:0;padding:0}
+html.cc-built .cc-sec table{border-collapse:collapse;width:100%;margin:0;font-size:14.5px;line-height:1.55}
+html.cc-built .cc-tbl table{min-width:min(480px,100%)}
+html.cc-built .cc-sec :is(th,td){border:0;border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
+html.cc-built .cc-sec th{font:600 12px/1.3 var(--body);letter-spacing:.02em;color:var(--muted);background:var(--c-soft)}
+html.cc-built .cc-sec tr:last-child td{border-bottom:0}
+html.cc-built .cc-cap{margin:-6px 4px 0;color:var(--muted);font-size:14.5px}
+
+/* Small cards side by side */
+html.cc-built .cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin:0}
+html.cc-built .cc-grid>*{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0;min-width:0}
+html.cc-built .cc-grid>*>:first-child{margin-top:0}
+html.cc-built .cc-grid .star{box-shadow:none;border:2px solid var(--c)}
+
+/* Diagrams: no second border inside a card */
+html.cc-built .cc-card :is(.fig,.art,figure){background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:8px 0 12px}
+html.cc-built .cc-card :is(.fig,.art,figure) svg{max-width:620px;margin-inline:auto}
+html.cc-built .cc-card .cc-grid{margin:10px 0}
+html.cc-built .eq,html.cc-built .f{font-family:var(--mono)}
+html.cc-built .cc-card .eq,html.cc-built .cc-card div.f{background:var(--c-soft);border-radius:12px;font-size:16px;font-weight:500;color:var(--ink)}
+html.cc-built :is(.say,.listen,.speak,.btns button,.row button,.btn,.secreset,.again,#qreset,.filters button,.cc-art button,.chips button){font:600 12.5px/1.2 var(--body);min-height:34px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--c);background:var(--surface);color:var(--c);cursor:pointer}
+html.cc-built :is(.say,.listen,.speak,.btns button,.row button,.btn,.filters button,.chips button):is(.on,:hover){background:var(--c);color:var(--on-c)}
+html.cc-built :is(.say,.listen,.speak) svg{width:15px;height:15px;display:inline-block;vertical-align:-2px;margin-right:4px}
+
+/* NCERT answers */
+html.cc-built .cc-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0}
+html.cc-built .cc-sec summary{cursor:pointer;font:600 15.5px/1.5 var(--body);min-height:0}
+
+/* Practice boxes */
+/* overflow-anchor: after a tap the question must stay where it is, also when the browser draws it again */
+html.cc-built .cc-practice{overflow-anchor:none;display:block;margin:6px 0 0;border:2px solid var(--c);border-radius:22px;padding:18px;background:color-mix(in srgb,var(--c-soft) 55%,var(--surface))}
+.cc-ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+html.cc-built .cc-ph h3{font-size:18px;line-height:1.3;font-weight:700;flex:1;min-width:0;margin:0;color:var(--ink)}
+.cc-reset{font:600 12px/1 var(--body);background:transparent;border:1px solid currentColor;color:var(--muted);padding:7px 10px;border-radius:999px;cursor:pointer}
+.lt.lt.lt .cc-reset{border-radius:4px;min-height:36px}
+.cc-score{font:700 13px/1 var(--mono);padding:8px 12px;border-radius:999px;background:var(--c);color:var(--on-c)}
+html.cc-built .cc-practice ol.qlist{list-style:none;margin:0;padding:0;display:block}
+html.cc-built .cc-q{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px;font-weight:400;box-shadow:none}
+html.cc-built .cc-q:last-child{margin-bottom:0}
+html.cc-built .cc-q :is(.qt,.qq,.stem,.q,.t,.h+p){font:600 16px/1.6 var(--body);margin:0}
+html.cc-built .cc-q .q{background:none;border:0;padding:0}
+html.cc-built .cc-q :is(.tag,.yr,.pyq){display:inline-block;font:700 10.5px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:6px;border:0;background:var(--hl);color:var(--ink);margin:0 6px 6px 0}
+html.cc-built .cc-q .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
+@media (max-width:560px){html.cc-built .cc-q .opts{grid-template-columns:1fr}}
+html.cc-built .cc-q .opts button{display:grid;grid-auto-flow:column;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;align-content:center;text-align:left;font:500 14.5px/1.4 var(--body);min-height:0;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;min-width:0}
+html.cc-built .cc-q .opts button>:is(b.cc-l,.k){flex:none;width:auto;height:auto;background:none;border-radius:0;font:700 14px/1.4 var(--mono);color:var(--muted)}
+html.cc-built .cc-q .opts button:hover{border-color:var(--c)}
+html.cc-built .cc-q .opts button:is(.right,.ok,.r){background:var(--cc-ok-soft);border-color:var(--cc-ok);color:var(--ink)}
+html.cc-built .cc-q .opts button:is(.wrong,.no,.w){background:var(--cc-bad-soft);border-color:var(--cc-bad);color:var(--ink)}
+html.cc-built .cc-q :is(.ex,.xp,.why,.sol){margin:10px 0 0;font-size:14.5px;padding:10px 12px;border:0;border-radius:10px;background:var(--c-soft);color:var(--ink)}
+html.cc-built :is(a,button,summary,input):focus-visible{outline:2px solid var(--c);outline-offset:2px}
+
+html.cc-built #my-score>div>div{border:1px solid var(--line)!important;background:var(--surface);border-radius:18px!important}
+html.cc-built #my-score>div>div b{font:800 34px/1.2 var(--display);color:var(--c)}
+html.cc-built footer{max-width:900px;margin:0 auto;padding:30px 16px 50px;color:var(--muted);font-size:13.5px;border:0;background:none}
+
+/* Leftovers from the older pages */
+html.cc-built :is(.cc-main,.cc-art) :is(b,strong,small,em):not(.katex *,.m *,svg *,.cc-l,.k){font-family:inherit}
+html.cc-built :is(.figtop b,.mini>b:first-child,.side b.t,.exm>b,.der>b,.box b.t){font-family:var(--display);font-size:15.5px;font-weight:600}
+html.cc-built .mini b:not(:first-child){display:inline;font-size:inherit;font-weight:700}
+html.cc-built .cc-card .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:600px){html.cc-built .cc-card .grid2{grid-template-columns:1fr}}
+html.cc-built .cc-hero{background:none;color:var(--ink);max-width:900px;margin:0 auto;padding:40px 16px 28px}
+html.cc-built .cc-hero h1{font-size:clamp(32px,5.6vw,50px)}
+html.cc-built .cc-hero .cc-lead{opacity:1;color:var(--muted);font-size:16px}
+html.cc-built .cc-toc{padding:0;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+html.cc-built .cc-main{max-width:none;margin:0;padding:0;display:block}
+html.cc-built .cc-sh h2{color:var(--ink)!important}
+html.cc-built .cc-grid .card{border-top:1px solid var(--line)!important}
+html.cc-built .cc-grid .card.star{border:2px solid var(--c)!important}
+html.cc :is(#pill,#askfab){display:none!important}
+
+/* PYQs: a yellow button at the top and a yellow link that comes first in the row of topics */
+.cc .cc-pyqgo{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 20px;border-radius:999px;background:#f2c14e;color:#0e1120;font:700 15px/1 "Nunito",sans-serif;text-decoration:none}
+.cc .cc-toc a.pyqs,.cc .cc-toc a.pyqs.done::after{background:#f2c14e;color:#0e1120}

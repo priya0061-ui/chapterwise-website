@@ -1,0 +1,15 @@
+// Drawings for The d- and f-Block Elements
+{
+const { T, tag, D, G } = F;
+const C = ["#ff6b6b", "#7da7ff", "#4fd68a"];
+const plot = (rows, y, x0, dx) => rows.map(([name, c, pts]) => G(name, D(pts.map((p, i) => `${i ? "L" : "M"}${x0 + (p[2] ?? i) * dx} ${y(p[1])}`).join(""), c, 3) + pts.map((p, i) => `<circle cx="${x0 + (p[2] ?? i) * dx}" cy="${y(p[1])}" r="4" fill="${c}"/>`).join(""))).join("");
+const names = (row, y, x0, dx, up) => row.map((p, i) => T(x0 + i * dx, y(p[1]) + up(i), p[0], 13)).join("");
+const M = [["Ti", 1.94], ["V", 2.0], ["Cr", 2.13], ["Mn", 1.52], ["Fe", 1.81], ["Co", 1.77], ["Ni", 1.73], ["Cu", 1.36]], M4 = [["Zr", 2.13], ["Nb", 2.75], ["Mo", 2.9], ["Tc", 2.43], ["Ru", 2.61], ["Rh", 2.24], ["Pd", 1.83], ["Ag", 1.24]], M5 = [["Hf", 2.51], ["Ta", 3.29], ["W", 3.7], ["Re", 3.46], ["Os", 3.31], ["Ir", 2.72], ["Pt", 2.04], ["Au", 1.34]];
+const ym = (v) => 290 - (v - 1) * 90, axis = (x, t, b, r) => D(`M${x} ${t}V${b}H${r}`, "#8f97b5", 2.5);
+Fig("dfMelt", axis(58, 20, 290, 450) + [1, 2, 3, 4].map((v) => T(34, ym(v) + 5, v * 1000, 13)).join("") + plot([["First row (3d)", C[0], M], ["Second row (4d)", C[1], M4], ["Third row (5d)", C[2], M5]], ym, 86, 48) + names(M5.slice(0, 7), ym, 86, 48, () => -10) + names(M4.slice(0, 6), ym, 86, 48, () => -10) + tag(412, 186, "Pd", 376, 214, 13) + T(422, 285, "Ag", 13) + T(440, 246, "Cu, Au", 13) + names(M.slice(0, 7), ym, 86, 48, () => 19) + T(254, 316, "along the row →", 13.5) + T(118, 14, "melting point in K", 13.5));
+const R = [["Sc", 164], ["Ti", 147], ["V", 135], ["Cr", 129], ["Mn", 137], ["Fe", 126], ["Co", 125], ["Ni", 125], ["Cu", 128], ["Zn", 137]], R4 = [180, 160, 146, 139, 136, 134, 134, 137, 144, 151].map((v) => ["", v]), R5 = [187, 159, 146, 139, 137, 135, 136, 139, 144, 151].map((v) => ["", v]);
+const yr = (v) => 270 - (v - 115) * 3.1;
+Fig("dfRadii", axis(56, 24, 270, 450) + [120, 140, 160, 180].map((v) => T(34, yr(v) + 5, v, 13)).join("") + plot([["Second row (4d)", C[1], R4], ["Third row (5d)", C[2], R5], ["First row (3d)", C[0], R]], yr, 80, 39) + R.map((p, i) => T(80 + i * 39, 290, p[0], 13)).join("") + T(114, 16, "atomic radius in pm", 13.5) + T(330, 76, "blue and green almost the same", 13.5) + D("M250 82L215 178", "#8f97b5", 1.4) + T(250, 252, "3d", 14) + T(122, 60, "5d", 14) + T(66, 92, "4d", 14));
+const E0 = [["Ti", -1.63], ["V", -1.18], ["Cr", -.9], ["Mn", -1.18], ["Fe", -.44], ["Co", -.28], ["Ni", -.25], ["Cu", .34], ["Zn", -.76]], ye = (v) => 80 - v * 100;
+Fig("dfEo", D("M40 80H446", "#8f97b5", 2) + E0.map(([n, v], i) => { const x = 50 + i * 44, y = ye(v), hot = { Mn: "Manganese", Cu: "Copper", Zn: "Zinc" }[n]; return G(hot || "The others", `<rect x="${x}" y="${Math.min(80, y)}" width="30" height="${Math.abs(y - 80)}" rx="3" fill="${v > 0 ? "#ff8f4d" : hot ? "#ffd34d" : "#7da7ff"}"/>`) + T(x + 15, v > 0 ? 98 : 70, n, 14) + T(x + 15, v > 0 ? y - 7 : y + 16, (v > 0 ? "+" : "−") + Math.abs(v).toFixed(2), 13); }).join("") + T(108, 22, "E° (M²⁺/M) in volt", 14) + T(18, 85, "0", 14));
+}

@@ -1,0 +1,127 @@
+// Questions for NCERT Biology Class 11, Chapter 13: Plant Growth and Development. The notes page uses this file.
+// Each question is: [question, [four options], right answer (0 = A, 1 = B, 2 = C, 3 = D), why]
+// "questions" are basic level and "neet" are NEET level. They are practice questions, not PYQs.
+// The topics called pyq are real exam questions, and the fifth part is the exam and year.
+
+window.NEW_QUESTIONS = window.NEW_QUESTIONS || {};
+NEW_QUESTIONS["plant-growth-development"] = {
+  growth: { title: "What growth is, and where it happens",
+    questions: [
+      ["Growth is an increase in size that is:", ["Always sudden", "Irreversible and permanent", "Reversible", "Temporary"], 1, "It also needs metabolic energy."],
+      ["Plants can grow throughout life because they have:", ["Meristems", "Vacuoles", "Stomata", "Chloroplasts"], 0, "Their cells divide and self-perpetuate."],
+      ["The increase in girth of a stem is due to:", ["Shoot apical meristem", "Leaf primordia", "Lateral meristems", "Root apical meristem"], 2, "Vascular cambium and cork cambium."],
+      ["The growth of a pollen tube is measured by its:", ["Cell number", "Area", "Length", "Dry weight"], 2, "Surface area is used for a leaf."],
+      ["One maize root apical meristem can make, per hour, more than:", ["17,500 cells", "1,750 cells", "175 cells", "3,50,000 cells"], 0, "This is growth as an increase in cell number."],
+    ],
+    neet: [
+      ["The growth of a watermelon cell is expressed as an increase in:", ["Length only", "Number", "Age", "Size"], 3, "It can become 3,50,000 times bigger."],
+      ["Assertion (A): Swelling of wood in water is not growth.<br>Reason (R): Growth is an irreversible increase that needs metabolic energy.", ["Both A and R are true, and R explains A", "Both A and R are true, but R does not explain A", "A is true, R is false", "A is false, R is true"], 0, "Wood shrinks again when it dries."],
+    ],
+  },
+  phases: { title: "The three phases of growth",
+    questions: [
+      ["The correct order from the root tip upwards is:", ["Maturation → elongation → meristematic", "Meristematic → maturation → elongation", "Meristematic → elongation → maturation", "Elongation → meristematic → maturation"], 2, "Cells divide, then enlarge, then mature."],
+      ["Increased vacuolation is a feature of the phase of:", ["Elongation", "Division", "Senescence", "Maturation"], 0, "Cells enlarge and lay down new wall."],
+      ["Cells with large nuclei, thin walls and many plasmodesmata belong to the phase that is:", ["Maturation", "Elongation", "Stationary", "Meristematic"], 3, "They are rich in protoplasm."],
+    ],
+    neet: [
+      ["In the parallel line technique, the zones that elongate most are:", ["Equal everywhere", "Just behind the apex", "In the root cap", "Farthest from the apex"], 1, "They are in the phase of elongation."],
+    ],
+  },
+  rates: { title: "Growth rates and the S-curve",
+    questions: [
+      ["Arithmetic growth gives a curve that is:", ["Sigmoid", "Circular", "Linear", "Exponential"], 2, "A root elongating at a constant rate is an example."],
+      ["The equation of arithmetic growth is:", ["W<sub>1</sub> = W<sub>0</sub>e<sup>rt</sup>", "L<sub>t</sub> = L<sub>0</sub> − rt", "L<sub>t</sub> = L<sub>0</sub> + rt", "W<sub>1</sub> = W<sub>0</sub> + e"], 2, "The other common one is for exponential growth."],
+      ["The slow phase at the start of a sigmoid curve is the:", ["Lag phase", "Stationary phase", "Exponential phase", "Log phase"], 0, "Growth is fast in the log phase."],
+      ["Growth slows down to a stationary phase because of:", ["Bright light", "Limited nutrients", "Too many meristems", "Extra oxygen"], 1, "The nutrient supply cannot last for ever."],
+      ["In W<sub>1</sub> = W<sub>0</sub>e<sup>rt</sup>, the efficiency index is:", ["W<sub>0</sub>", "t", "r", "e"], 2, "It is the ability to produce new plant material."],
+    ],
+    neet: [
+      ["After 3 rounds of geometric division, one cell gives:", ["6 cells", "8 cells", "4 cells", "3 cells"], 1, "2 × 2 × 2 = 8."],
+      ["Leaf A grows from 10 to 15 cm² and leaf B from 50 to 55 cm² in one day. Then:", ["A has the higher relative growth rate", "Their relative rates are equal", "A has the higher absolute rate", "B has the higher relative growth rate"], 0, "Both grew by 5 cm², but A started smaller."],
+      ["Statement I: In geometric growth both daughter cells keep the ability to divide.<br>Statement II: In arithmetic growth one daughter cell differentiates and matures.", ["Both statements are correct", "Both statements are incorrect", "Only statement I is correct", "Only statement II is correct"], 0, "That is why geometric growth is faster."],
+    ],
+  },
+  conditions: { title: "Conditions for growth",
+    questions: [
+      ["Extension growth of cells is helped by their:", ["Dormancy", "Dryness", "Flaccidity", "Turgidity"], 3, "So growth is closely linked to water."],
+      ["Oxygen is needed for growth because it helps to:", ["Carry water", "Close stomata", "Make cell walls", "Release metabolic energy"], 3, "Growth is an energy-using process."],
+      ["The medium for the enzyme activities of growth is:", ["Oxygen", "Water", "Light", "Cellulose"], 1, "Enzymes work in water."],
+    ],
+    neet: [
+      ["Nutrients are needed by plants mainly to:", ["Absorb light", "Reduce turgidity", "Break dormancy", "Synthesise protoplasm"], 3, "They also act as a source of energy."],
+    ],
+  },
+  differentiation: { title: "Differentiation, dedifferentiation, redifferentiation",
+    questions: [
+      ["Formation of cork cambium from parenchyma is an example of:", ["Differentiation", "Redifferentiation", "Senescence", "Dedifferentiation"], 3, "Mature cells regain the power to divide."],
+      ["Different leaves in air and in water are seen in:", ["Cotton", "Buttercup", "Larkspur", "Coriander"], 1, "This is heterophylly due to the environment."],
+      ["Heterophylly is an example of:", ["Abscission", "Dormancy", "Vernalisation", "Plasticity"], 3, "Plants form different structures in different conditions."],
+      ["While forming a tracheary element, the cell loses its:", ["Protoplasm", "Cell wall", "Lignin", "Shape"], 0, "Its walls become strong and lignocellulosic."],
+      ["Development is the sum of:", ["Growth and differentiation", "Water and nutrients", "Division and elongation", "Growth and senescence"], 0, "It covers all changes from germination to senescence."],
+    ],
+    neet: [
+      ["The final structure of a cell at maturity depends on its:", ["Age of the plant only", "Location", "Colour", "Water content only"], 1, "Cells pushed to the edge of a root become epidermis."],
+      ["Leaves of the juvenile plant differ from those of the mature plant in:", ["Mango", "Buttercup", "Larkspur", "Maize"], 2, "Cotton and coriander show this too."],
+    ],
+  },
+  discovery: { title: "Plant growth regulators and their discovery",
+    questions: [
+      ["Bakanae disease of rice led to the discovery of:", ["Gibberellins", "Auxins", "Cytokinins", "Ethylene"], 0, "It is caused by <i>Gibberella fujikuroi</i>."],
+      ["Auxin was isolated from oat coleoptile tips by:", ["F.W. Went", "Cousins", "Kurosawa", "Skoog"], 0, "The Darwins had observed bending in canary grass."],
+      ["Which regulator is a gas?", ["Kinetin", "Abscisic acid", "IAA", "Ethylene"], 3, "Its formula is C₂H₄."],
+      ["Abscisic acid is a derivative of:", ["Indole", "Adenine", "Terpenes", "Carotenoids"], 3, "Gibberellins are terpenes."],
+      ["Inhibitor-B, abscission II and dormin are all names of:", ["Ethylene", "NAA", "GA₃", "ABA"], 3, "They were proved chemically identical."],
+    ],
+    neet: [
+      ["The volatile substance from ripe oranges that ripened bananas was reported by:", ["H.H. Cousins", "E. Kurosawa", "F. Skoog", "Charles Darwin"], 0, "It was later identified as ethylene."],
+      ["Kinetin is a derivative of:", ["Indole", "Guanine", "Carotene", "Adenine"], 3, "Adenine is a purine."],
+    ],
+  },
+  effects: { title: "What each regulator does",
+    questions: [
+      ["Which regulator is the stress hormone?", ["Zeatin", "Abscisic acid", "Auxin", "Gibberellic acid"], 1, "It closes stomata and raises tolerance to stress."],
+      ["Removing the shoot tip makes a plant bushy because it removes:", ["Apical dominance", "Senescence", "Phototropism", "Dormancy"], 0, "Lateral buds can now grow."],
+      ["Dicot weeds are killed with:", ["GA₃", "Zeatin", "2,4-D", "Ethephon"], 2, "It does not affect mature monocots."],
+      ["Bolting in cabbage is promoted by:", ["Ethylene", "Cytokinins", "ABA", "Gibberellins"], 3, "Internodes elongate just before flowering."],
+      ["The natural cytokinin isolated from corn kernels is:", ["Ethephon", "Kinetin", "Zeatin", "IAA"], 2, "Kinetin does not occur naturally in plants."],
+      ["Which regulator is used most to ripen fruits?", ["Ethylene", "ABA", "Cytokinin", "Auxin"], 0, "Ethephon is its common source."],
+    ],
+    neet: [
+      ["Spraying sugarcane with gibberellins raises the yield because it:", ["Closes stomata", "Gives more female flowers", "Lengthens the stem", "Kills weeds"], 2, "The stem stores sugar."],
+      ["Which two act against each other in apical dominance?", ["ABA and ethylene", "Auxin and cytokinin", "Auxin and gibberellin", "Ethylene and gibberellin"], 1, "Cytokinins help to overcome it."],
+      ["Rapid internode elongation in deep water rice is promoted by:", ["Kinetin", "Ethylene", "ABA", "2,4-D"], 1, "It keeps the leaves above water."],
+      ["Match: ABA, ethephon, NAA.", ["Stomatal closure, rooting of cuttings, fruit ripening", "Stomatal closure, fruit ripening, rooting of cuttings", "Rooting of cuttings, fruit ripening, stomatal closure", "Fruit ripening, stomatal closure, rooting of cuttings"], 1, "Ethephon releases ethylene and NAA is a synthetic auxin."],
+    ],
+  },
+  pyqneet: { title: "NEET PYQs",
+    questions: [
+      ["Which of the following plant growth regulators promotes internode elongation prior to flowering in cabbage?", ["Abscisic acid", "Indole butyric acid", "Gibberellin", "Ethephon"], 2, "This is called bolting. It is also seen in beet.", "NEET 2026 re-exam"],
+      ["Which of the following plant growth regulators is used as herbicide?", ["Kinetin", "Gibberellin", "Abscisic acid", "2,4-D"], 3, "It kills dicot weeds but does not harm mature monocots.", "NEET 2026 re-exam"],
+      ["Length of the stem at time 0 is 20 cm. The arithmetic growth rate is 30 cm per day. What is the length of the stem at the end of the 7th day?", ["460 cm", "170 cm", "50 cm", "230 cm"], 3, "20 + (30 × 7) = 230 cm.", "NEET 2026 re-exam"],
+      ["Heterophyllous development in response to environment is an example of which of the following phenomena?", ["Redifferentiation", "Plasticity", "Elasticity", "Dedifferentiation"], 1, "Cotton, coriander and larkspur also show it.", "NEET 2026 (cancelled)"],
+      ["Read the following statements on plant growth and development.<br>(A) Parthenocarpy can be induced by auxins.<br>(B) Plant growth regulators can be involved in promotion as well as inhibition of growth.<br>(C) Dedifferentiation is a pre-requisite for re-differentiation.<br>(D) Abscisic acid is a plant growth promoter.<br>(E) Apical dominance promotes the growth of lateral buds.<br>Choose the option with all correct statements.", ["A, B, C only", "A, C, E only", "A, D, E only", "B, D, E only"], 0, "ABA mostly stops growth, and apical dominance stops the lateral buds from growing.", "NEET 2025"],
+      ["Which one of the following phytohormones promotes nutrient mobilization which helps in the delay of leaf senescence in plants?", ["Gibberellin", "Ethylene", "Abscisic acid", "Cytokinin"], 3, "Cytokinins keep leaves green for longer.", "NEET 2025"],
+      ["F. Skoog observed that callus proliferated from the internodal segments of tobacco stem when auxin was supplied with one of the following except", ["Extract of Vascular tissues", "Coconut milk", "Abscisic acid", "Yeast Extract"], 2, "ABA stops growth. The other three had the substance that helps cells to divide.", "NEET 2024 re-exam"],
+      ["Given below are some statements about plant growth regulators.<br>A. All GAs are acidic in nature.<br>B. Auxins are antagonists to GAs.<br>C. Zeatin was isolated from coconut milk.<br>D. Ethylene induces flowering in Mango.<br>E. Abscisic acid induces parthenocarpy.", ["A, C, D", "A, B, C", "B, D, E", "B, E"], 0, "Zeatin comes from maize and coconut milk. Auxins, not ABA, cause parthenocarpy.", "NEET 2024 re-exam"],
+      ["Auxin is used by gardeners to prepare weed-free lawns. But no damage is caused to grass as auxin", ["promotes apical dominance", "can help in cell division in grasses, to produce growth", "does not affect mature monocotyledonous plants", "promotes abscission of mature leaves only"], 2, "Grass is a monocot, and the weeds are mostly dicots.", "NEET 2024"],
+      ["Formation of interfascicular cambium from fully developed parenchyma cells is an example for", ["Differentiation", "Maturation", "Redifferentiation", "Dedifferentiation"], 3, "Cells that had stopped dividing start to divide again.", "NEET 2024"],
+      ["Spraying sugarcane crop with which of the following plant growth regulators, increases the length of stem, thus, increasing the yield?", ["Cytokinin", "Gibberellin", "Abscisic acid", "Auxin"], 1, "Sugar is stored in the stem, so a longer stem means more sugar.", "NEET 2024"],
+      ["The phenomenon which is influenced by auxin and also played a major role in its discovery", ["Phototropism", "Apical Dominance", "Root initiation", "Gravitropism"], 0, "Charles Darwin and his son Francis saw coleoptiles bend towards light.", "NEET 2023 Manipur"],
+      ["Which of the following statements is not correct?", ["Phase of cell elongation of plant cells is characterized by increased vacuolation", "Cells in the meristematic phase of growth exhibit abundant plasmodesmatal connections", "Plant growth is generally determinate", "Plant growth is measurable"], 2, "Plant growth is indeterminate, because plants keep their meristems.", "NEET 2023 Manipur"],
+      ["Spraying of which of the following phytohormone on juvenile conifers helps hastening the maturity period, that leads early seed production?", ["Abscisic Acid", "Gibberellic Acid", "Zeatin", "Indole-3-butyric Acid"], 1, "Gibberellins make young conifers mature faster.", "NEET 2023"],
+      ["Which hormone promotes internode or petiole elongation in deep water rice?", ["GA3", "Kinetin", "Ethylene", "2, 4-D"], 2, "Ethylene helps the leaves to stay above the water.", "NEET 2023"],
+      ["In tissue culture experiments, leaf mesophyll cells are put in a culture medium to form callus. This phenomenon may be called as", ["Differentiation", "Senescence", "Development", "Dedifferentiation"], 3, "The leaf cells get back their power to divide.", "NEET 2023"],
+      ["The ability of plants to follow different pathways in response to environment leading to formation of different kinds of structures is called", ["Plasticity", "Development", "Differentiation", "Redifferentiation"], 0, "An example is heterophylly, which means leaves of different shapes on one plant.", "NEET 2022 phase 2"],
+      ["Which of the following growth regulators is an adenine derivative?", ["Ethylene", "Cytokinin", "Auxin", "Abscisic acid"], 1, "Kinetin and zeatin are both made from adenine.", "NEET 2022 phase 2"],
+      ["Which one of the following plants does not show plasticity?", ["Cotton", "Buttercup", "Maize", "Coriander"], 2, "Cotton and coriander have different leaves when young and when mature. Buttercup changes in air and in water.", "NEET 2022"],
+      ["The gaseous plant growth regulator is used in plants to", ["help overcome apical dominance", "speed up the malting process", "promote root growth and roothair formation to increase the absorption surface", "kill dicotyledonous weeds in the fields"], 2, "The gas is ethylene.", "NEET 2022"],
+      ["Production of Cucumber has increased manifold in recent years. Application of which of the following phytohormones has resulted in this increased yield as the hormone is known to produce female flowers in the plants", ["Gibberellin", "ABA", "Cytokinin", "Ethylene"], 3, "More female flowers mean more cucumbers.", "NEET 2022"],
+      ["Fruit and leaf drop at early stages can be prevented by the application of", ["cytokinins", "ethylene", "gibberellic acid", "auxins"], 3, "Auxins also help older leaves and fruits to fall.", "NEET 2017"],
+      ["You are given a tissue with its potential for differentiation in an artificial culture. Which of the following pairs of hormones would you add to the medium to secure shoots as well as roots?", ["IAA and gibberellin", "Auxin and abscisic acid", "Gibberellin and abscisic acid", "Auxin and cytokinin"], 3, "More auxin gives roots, and more cytokinin gives shoots.", "NEET 2016 phase 2"],
+      ["The <i>Avena</i> curvature is used for bioassay of", ["ethylene", "ABA", "GA3", "IAA"], 3, "F.W. Went used oat seedlings to study auxin. IAA is an auxin.", "NEET 2016"],
+    ],
+    neet: [
+    ],
+  },
+};

@@ -1,0 +1,1259 @@
+<!doctype html><html><head>
+<script src="modes.js?v=37"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Electric Charges &amp; Fields Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..600&family=Nunito:ital,wght@0,400..800;1,400..800&display=swap">
+<style>
+/* Layout: one reading column. Soft, low-glare palette: warm paper, muted accents.  Red = positive charge, blue = negative, amber = field lines, plus teal/violet/green per topic. Notes, then a practice block per section, then a formula sheet. */
+:root{
+  --bg:#f3efe6; --surface:#fbf8f1; --ink:#3b3a40; --muted:#6f6b72; --line:#e4ddcf; --line-strong:#c9c0ae; --on-c:#fbf8f1;
+  --pos:#b8605a; --pos-soft:#f3e2dc;
+  --neg:#4f73a8; --neg-soft:#e1e8f0;
+  --amb:#a07a3a; --amb-soft:#f2e8d3;
+  --teal:#4b8a85; --teal-soft:#dfece8;
+  --vio:#7a6aa8; --vio-soft:#e8e3ef;
+  --grn:#5a8a5e; --grn-soft:#e1ecdc;
+  --ok:#5a8a5e; --ok-soft:#e1ecdc; --bad:#b8605a; --bad-soft:#f3e2dc;
+  --hl:#f4e3a6;
+  --display:"Fredoka", "Segoe UI", system-ui, sans-serif;
+  --body:"Nunito", "Segoe UI", system-ui, sans-serif;
+  --mono:"Nunito", sans-serif;
+  --c:var(--amb); --c-soft:var(--amb-soft);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#232220; --surface:#2c2b28; --ink:#e3ded3; --muted:#a8a296; --line:#3b3934; --line-strong:#57534b; --on-c:#232220;
+  --pos:#d9938b; --pos-soft:#3c2b28; --neg:#93acd2; --neg-soft:#28303b;
+  --amb:#d3b26f; --amb-soft:#383121; --teal:#8fbfb8; --teal-soft:#26332f;
+  --vio:#b2a6d4; --vio-soft:#302c39; --grn:#9cc29b; --grn-soft:#28332a;
+  --ok:#9cc29b; --ok-soft:#28332a; --bad:#d9938b; --bad-soft:#3c2b28; --hl:#5a4f2e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#232220; --surface:#2c2b28; --ink:#e3ded3; --muted:#a8a296; --line:#3b3934; --line-strong:#57534b; --on-c:#232220;
+  --pos:#d9938b; --pos-soft:#3c2b28; --neg:#93acd2; --neg-soft:#28303b;
+  --amb:#d3b26f; --amb-soft:#383121; --teal:#8fbfb8; --teal-soft:#26332f;
+  --vio:#b2a6d4; --vio-soft:#302c39; --grn:#9cc29b; --grn-soft:#28332a;
+  --ok:#9cc29b; --ok-soft:#28332a; --bad:#d9938b; --bad-soft:#3c2b28; --hl:#5a4f2e; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+p{margin:0}
+sub,sup{font-size:.72em;line-height:0}
+.f{font-family:var(--mono);font-size:.92em}
+.eq{font-family:var(--mono);font-weight:700;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:inline-block;margin-top:6px;max-width:100%;overflow-x:auto}
+mark{background:var(--hl);color:var(--ink);padding:0 3px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.star{display:inline-flex;align-items:center;gap:4px;font:700 10.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:6px;background:var(--hl);color:var(--ink);vertical-align:2px;margin-left:6px;white-space:nowrap}
+
+.ps{--c:var(--pos);--c-soft:var(--pos-soft)}
+.ng{--c:var(--neg);--c-soft:var(--neg-soft)}
+.am{--c:var(--amb);--c-soft:var(--amb-soft)}
+.tl{--c:var(--teal);--c-soft:var(--teal-soft)}
+.vi{--c:var(--vio);--c-soft:var(--vio-soft)}
+.gr{--c:var(--grn);--c-soft:var(--grn-soft)}
+
+/* hero */
+.hero{padding-block:40px 28px;display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center}
+.hero .eyebrow{font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(36px,7vw,60px);font-weight:800;margin-top:10px;letter-spacing:-.02em}
+.hero h1 .p{color:var(--pos)} .hero h1 .n{color:var(--neg)}
+.hero p.lead{margin-top:14px;color:var(--muted);max-width:44ch}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;font-size:13px;color:var(--muted);align-items:center}
+.hero-art{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:12px}
+.hero-art svg{width:100%;height:auto;display:block}
+.toggle{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+.toggle button{font:600 12.5px/1 var(--body);padding:8px 12px;border-radius:999px;border:1.5px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toggle button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+@media (max-width:680px){.hero{grid-template-columns:1fr}}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none;align-items:center}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font:600 13px/1 var(--body);padding:8px 12px;border-radius:999px;background:var(--c-soft);border:1px solid transparent}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--c);outline:none}
+nav.toc a.done::after{content:" ✓";color:var(--c)}
+nav.toc a.pyqs{background:var(--c,#ffe1a6);color:var(--on-c,#2b2140)}nav.toc a.pyqs.done::after{color:inherit}
+.prog{flex:none;font:600 12px/1.3 var(--mono);color:var(--muted);padding-right:6px;white-space:nowrap}
+
+/* sections */
+section{padding-block:34px 8px}
+.sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sh .n{width:36px;height:36px;border-radius:12px;background:var(--c);color:var(--on-c);display:grid;place-items:center;font:700 15px/1 var(--display);flex:none}
+.sh h2{font-size:clamp(23px,4vw,30px);font-weight:700;flex:1;min-width:0}
+.intro{margin-top:10px;color:var(--muted);max-width:68ch}
+.stack{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0}
+.card h3{font-size:18px;font-weight:700;margin-bottom:8px;}
+.card h3::before{content:"";display:inline-block;margin-right:9px;vertical-align:1px;width:10px;height:10px;border-radius:3px;background:var(--c)}.card h3 .star{margin-left:8px}
+.card ul,.card ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.grid3{grid-template-columns:1fr}}
+.key{background:var(--c-soft);border-radius:14px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.key b{color:var(--c)}
+.tip{display:flex;gap:10px;align-items:flex-start;background:var(--c-soft);border-radius:14px;padding:12px 14px;font-size:15px}
+.tip .tg{flex:none;font:700 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--c);color:var(--on-c);padding:5px 8px;border-radius:6px;margin-top:2px}
+.term{display:flex;flex-direction:column;gap:4px}
+.term>b{font-family:var(--display);font-weight:700;color:var(--c);font-size:17px}
+.term span{font-size:15px}
+.muted{color:var(--muted);font-size:14.5px}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:480px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px/1.3 var(--body);letter-spacing:.02em;color:var(--muted);background:var(--c-soft)}
+tr:last-child td{border-bottom:none}
+
+/* diagrams */
+.fig{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
+.fig svg{width:100%;height:auto;max-width:340px}
+.fig .cap{font-size:13.5px;color:var(--muted)}
+.fig .cap b{color:var(--ink);font-weight:600}
+svg text{fill:var(--ink);font:600 12px var(--body);text-anchor:middle;dominant-baseline:central}
+svg text.sm{font-size:10.5px;font-weight:500;fill:var(--muted)}
+svg text.w{fill:#fff;font-weight:800;font-size:13px}
+svg .fl{fill:none;stroke:var(--amb);stroke-width:1.4;opacity:.9}
+svg .ax{stroke:var(--line-strong);stroke-width:1.2;fill:none}
+svg .vec{stroke-width:2.4;fill:none;stroke-linecap:round}
+
+/* practice */
+.practice{margin-top:22px;border:2px solid var(--c);border-radius:22px;padding:18px;background:color-mix(in srgb,var(--c-soft) 55%,var(--surface))}
+.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ph h3{font-size:19px;flex:1;min-width:0}
+.score{font:700 13px/1 var(--mono);padding:8px 12px;border-radius:999px;background:var(--c);color:var(--on-c);font-variant-numeric:tabular-nums}
+.reset{font:600 12px/1 var(--body);background:transparent;border:1px solid var(--line-strong);color:var(--muted);padding:7px 10px;border-radius:999px;cursor:pointer}
+.qs{display:flex;flex-direction:column;gap:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.qtop{display:flex;gap:8px;align-items:flex-start}
+.qn{flex:none;font:700 12px/1 var(--mono);color:var(--c);padding-top:4px;min-width:30px}
+.qt{font-weight:600;flex:1;min-width:0}
+.tag{flex:none;font:700 10.5px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:6px;background:var(--line);color:var(--muted)}
+.tag.pyq{background:var(--hl);color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:8px;align-items:flex-start;text-align:left;font:500 14.5px/1.4 var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;min-width:0}
+.opt b{flex:none;font-family:var(--mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.right b{color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.wrong b{color:var(--bad)}
+.ex{margin-top:10px;font-size:14.5px;padding:10px 12px;border-radius:10px;background:var(--c-soft)}
+.ex strong{color:var(--c)}
+footer{padding-block:30px 50px;color:var(--muted);font-size:13.5px}
+.nc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.nc .nt{display:flex;gap:10px;align-items:flex-start}
+.nc .nn{flex:none;font:700 12px/1 var(--mono);background:var(--c);color:var(--on-c);padding:6px 8px;border-radius:8px}
+.nc .nq{font-weight:600;flex:1;min-width:0}
+.nc .topic{flex:none;font:700 10.5px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:6px;background:var(--c-soft);color:var(--c)}
+.nc details{margin-top:10px}
+.nc summary{cursor:pointer;font:600 13.5px/1 var(--body);color:var(--c);padding:8px 12px;border:1.5px solid var(--c);border-radius:999px;display:inline-block;list-style:none}
+.nc summary::-webkit-details-marker{display:none}
+.nc details[open] summary{background:var(--c);color:var(--on-c)}
+.nc ol{margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.nc .ans{margin-top:10px;font:700 15px/1.4 var(--mono);background:var(--hl);color:var(--ink);padding:8px 12px;border-radius:10px;display:inline-block}
+</style>
+
+<header class="wrap hero">
+  <div>
+    <div class="eyebrow">Class 12 Physics · NCERT based notes for NEET, CUET and boards</div>
+    <h1>Electric <span class="p">Charges</span> &amp; <span class="n">Fields</span></h1>
+    <p class="lead">The whole chapter with diagrams, a formula sheet, 18 solved numericals and 109 practice questions, then a CUET PYQs and a NEET PYQs section with 58 real questions.</p>
+    <div class="legend"><span><mark>Highlighted</mark> = must remember</span><span class="star" style="margin:0">★ High-yield</span><span class="tag pyq">PYQ</span><span>= real past question</span></div>
+  </div>
+  <div class="hero-art fig">
+    <svg id="hero" viewBox="0 0 420 250" role="img" aria-label="Electric field lines between two charges"></svg>
+    <div class="toggle" role="group" aria-label="Choose charges">
+      <button id="h-unlike" aria-pressed="true">+q and −q</button>
+      <button id="h-like" aria-pressed="false">+q and +q</button>
+    </div>
+    <div class="cap">Field lines, calculated from Coulomb's law</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap" id="toc">
+    <a href="#pyq2026" class="pyqs" data-s="pyq2026">★ CUET PYQs</a>
+    <a href="#neetjee" class="pyqs" data-s="neetjee">★ NEET PYQs</a>
+    <span class="prog" id="prog"></span>
+    <a href="#charge" class="ps" data-s="charge">1 · Charge</a>
+    <a href="#coulomb" class="ng" data-s="coulomb">2 · Coulomb</a>
+    <a href="#superposition" class="vi" data-s="superposition">3 · Superposition</a>
+    <a href="#field" class="am" data-s="field">4 · Field</a>
+    <a href="#lines" class="am" data-s="lines">5 · Field lines</a>
+    <a href="#flux" class="tl" data-s="flux">6 · Flux</a>
+    <a href="#dipole" class="vi" data-s="dipole">7 · Dipole</a>
+    <a href="#gauss" class="gr" data-s="gauss">8 · Gauss's law</a>
+    <a href="#apps" class="gr" data-s="apps">9 · Applications</a>
+    <a href="#formulas" class="ps" data-s="formulas">10 · Formulas</a>
+    <a href="#numericals" class="tl" data-s="numericals">11 · Numericals</a>
+    <a href="#results" class="tl" data-s="results">★ My score</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 CHARGE -->
+<section id="charge" class="ps">
+  <div class="sh"><div class="n">1</div><h2>Electric charge</h2></div>
+  <p class="intro">Charge is a basic property of matter, just like mass. There are only two kinds of charge, called <b>positive</b> and <b>negative</b> (Benjamin Franklin gave them these names). The most important rule is: <mark>like charges repel each other, and unlike charges attract each other.</mark> So two positive charges push each other away, but a positive and a negative charge pull towards each other.</p>
+  <p class="intro">Every object contains a huge number of positive protons and negative electrons. When the number of protons equals the number of electrons, the positive and negative charges cancel out, and we say the body is <b>neutral</b>. To "charge" a body, we disturb this balance: if we add extra electrons it becomes negative, and if we remove some electrons it becomes positive.</p>
+  <div class="stack">
+    <div class="grid2">
+      <div class="card"><h3>Conductors and insulators</h3><ul>
+        <li><b>Conductors</b> are materials in which charge can move around easily. If you put charge on one part of a conductor, it quickly spreads over the whole body. Examples are metals, the human body and the earth.</li>
+        <li><b>Insulators</b> are materials in which charge cannot move. If you put charge on one spot, it stays on that spot. Examples are glass, plastic, rubber and dry wood.</li>
+        <li><b>Earthing</b> (also called grounding) means connecting a charged body to the earth with a wire. The earth is so huge that any extra charge on the body flows into it, and the body becomes neutral.</li>
+      </ul></div>
+      <div class="card"><h3>Charging by friction (rubbing)</h3><p>When you rub two objects together, some <mark>electrons</mark> jump from one object to the other. Protons never move, because they are held tightly inside the nucleus. So the object that loses electrons becomes positive, and the object that gains them becomes equally negative.</p>
+        <ul><li>When a glass rod is rubbed with silk, the glass loses electrons and becomes <b>positive</b>. The silk becomes negative.</li><li>When a plastic rod is rubbed with wool or fur, the plastic gains electrons and becomes <b>negative</b>.</li><li>Since electrons have mass, a body that becomes negative actually gains a tiny amount of <b>mass</b>, and a body that becomes positive loses a tiny amount.</li></ul></div>
+    </div>
+    <div class="card"><h3>Charging by induction</h3>
+      <div class="grid2" style="align-items:center">
+        <div class="fig"><svg viewBox="0 0 320 150" role="img" aria-label="A positive rod pulls negative charges to the near side of a sphere and pushes positive charges to the far side">
+          <rect x="14" y="62" width="116" height="24" rx="12" fill="var(--pos-soft)" stroke="var(--pos)" stroke-width="1.5"/>
+          <text x="38" y="74" style="fill:var(--pos)">+</text><text x="60" y="74" style="fill:var(--pos)">+</text><text x="82" y="74" style="fill:var(--pos)">+</text><text x="104" y="74" style="fill:var(--pos)">+</text>
+          <circle cx="225" cy="74" r="50" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="2"/>
+          <text x="187" y="52" style="fill:var(--neg);font-size:16px">−</text><text x="181" y="74" style="fill:var(--neg);font-size:16px">−</text><text x="187" y="96" style="fill:var(--neg);font-size:16px">−</text>
+          <text x="263" y="52" style="fill:var(--pos);font-size:16px">+</text><text x="269" y="74" style="fill:var(--pos);font-size:16px">+</text><text x="263" y="96" style="fill:var(--pos);font-size:16px">+</text>
+          <text x="72" y="104" class="sm">charged rod</text><text x="225" y="138" class="sm">metal sphere: near side −, far side +</text>
+        </svg></div>
+        <ol>
+          <li>Bring a charged rod close to a metal sphere, but <b>do not let it touch</b>. Suppose the rod is positive. It attracts the free electrons in the sphere, so they gather on the side nearest to the rod. The far side is left with extra positive charge.</li>
+          <li>Now connect the far side of the sphere to the earth. The positive charge on the far side is cancelled by electrons that flow up from the earth.</li>
+          <li>Remove the earth wire first, and only then take the rod away. (If you remove the rod first, the charges will simply go back to how they were.)</li>
+          <li>The sphere is now left with a charge that is <mark>opposite to the rod's charge</mark>. A positive rod gives a negative sphere. The rod never touched the sphere, so the rod does not lose any of its own charge.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="card"><h3>Charging by conduction (contact)</h3>
+      <div class="grid2" style="align-items:center">
+        <div class="fig"><svg viewBox="0 0 320 150" role="img" aria-label="A negatively charged sphere touches a neutral sphere and both end up negative">
+          <circle cx="80" cy="70" r="42" fill="var(--neg-soft)" stroke="var(--neg)" stroke-width="2"/>
+          <text x="62" y="62" style="fill:var(--neg);font-size:16px">−</text><text x="86" y="62" style="fill:var(--neg);font-size:16px">−</text><text x="62" y="88" style="fill:var(--neg);font-size:16px">−</text><text x="86" y="88" style="fill:var(--neg);font-size:16px">−</text>
+          <circle cx="164" cy="70" r="42" fill="var(--neg-soft)" stroke="var(--neg)" stroke-width="2"/>
+          <text x="148" y="62" style="fill:var(--neg);font-size:16px">−</text><text x="172" y="62" style="fill:var(--neg);font-size:16px">−</text><text x="160" y="88" style="fill:var(--neg);font-size:16px">−</text>
+          <text x="122" y="138" class="sm">touching: electrons flow across</text>
+          <text x="262" y="64" class="sm">both end up</text><text x="262" y="82" class="sm">negative</text>
+        </svg></div>
+        <ol>
+          <li><b>Touch</b> a charged body to a neutral conductor.</li>
+          <li>Because they are touching, charge flows from the charged body into the neutral one, until both of them share it.</li>
+          <li>So the neutral body ends up with the <mark>same sign</mark> of charge as the charged body. A negative body gives a negative charge, and a positive body gives a positive charge.</li>
+          <li>The charged body <b>loses</b> some of its charge, because part of it has moved across. The total charge is still the same as before, since charge is only shared, not created.</li>
+          <li>If the two bodies are <b>identical</b> conducting spheres, they share the charge equally. Each one ends up with half of the total: (q₁ + q₂)/2.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>Friction</th><th>Conduction</th><th>Induction</th></tr></thead>
+      <tbody>
+        <tr><td><b>Do the bodies touch?</b></td><td>Yes, they are rubbed together</td><td>Yes, they touch</td><td><mark>No, they never touch</mark></td></tr>
+        <tr><td><b>Which bodies?</b></td><td>Usually insulators</td><td>Conductors</td><td>Conductors</td></tr>
+        <tr><td><b>Sign of the new charge</b></td><td>The two bodies get opposite charges</td><td><mark>Same</mark> sign as the charging body</td><td><mark>Opposite</mark> sign to the charging body</td></tr>
+        <tr><td><b>Does the charging body lose charge?</b></td><td>—</td><td>Yes, it shares some of its charge</td><td><b>No</b>, so it can be used again and again</td></tr>
+      </tbody></table></div>
+    <div class="grid2">
+      <div class="card"><h3>Gold-leaf electroscope</h3><p>This is a simple device used to <mark>check whether a body is charged</mark>. It has a metal rod with a metal disc on top, and two very thin gold leaves hanging at the bottom, all kept inside a glass box.</p><p style="margin-top:8px">When a charged body touches the disc, some charge flows down the rod into both leaves. Now both leaves have the same kind of charge, so they <b>repel each other and spread apart</b>. The more charge there is, the wider the leaves open.</p></div>
+      <div class="card"><h3>Attraction does not prove a body is charged<span class="star">★ PYQ trap</span></h3><p>A charged comb can pick up tiny bits of paper, even though the paper is neutral. This happens because the comb pulls opposite charge to the near side of each bit of paper (this is induction). The near side is then attracted more strongly than the far side is pushed away. So a charged body can attract a <b>neutral</b> body too.</p><p style="margin-top:8px">This means that if two bodies attract, one of them might just be neutral. <mark>Only repulsion is a sure test</mark>: if a body is repelled by a charged body, it must be charged, and with the same sign.</p></div>
+    </div>
+    <h3 style="margin:6px 0 -4px">Three basic properties of charge</h3>
+    <div class="grid3">
+      <div class="card term"><b>1. Additivity</b><span>The total charge of a body is found by simply adding up all the charges on it, keeping their signs. For example, +3e and −5e together give −2e. Because charge has a size and a sign but no direction, it is a <b>scalar</b>.</span></div>
+      <div class="card term"><b>2. Conservation</b><span>The total charge of an isolated system <mark>always stays the same</mark>. Charge can move from one body to another, but it can never be created or destroyed. When you rub glass with silk, the glass becomes positive by exactly as much as the silk becomes negative.</span></div>
+      <div class="card term"><b>3. Quantisation<span class="star">★</span></b><span>Charge always comes in whole-number packets of e, the charge of one electron. Any charge must be <mark>q = ne</mark>, where n is a whole number (1, 2, 3…) and e = 1.6 × 10⁻¹⁹ C. You can never have 1.5e, because a body cannot gain or lose half an electron.</span></div>
+    </div>
+    <div class="tip"><span class="tg">Trick</span><span>To check whether a charge is possible, divide it by 1.6 × 10⁻¹⁹. If you get a whole number, the charge is possible; if not, it is impossible. Also remember that 1 coulomb is about <mark>6.25 × 10¹⁸ electrons</mark>. Everyday charges contain so many electrons that one e is tiny in comparison, so we can treat everyday charge as continuous and ignore quantisation.</span></div>
+  <!--figures--><div class="card nf"><h3>Diagram: gold-leaf electroscope</h3><div class="nf-pic" id="elScope" data-art data-h="304" data-label="A charged rod touches the knob and the two gold leaves move apart"></div><p class="nf-tip">Tap a part of the picture, or tap its line below.</p><ol class="nf-list"><li data-n="Charged rod"><b>Charged rod:</b> touches the knob. Here it is negative.</li><li data-n="Metal knob"><b>Metal knob:</b> takes some of the charge.</li><li data-n="Metal rod"><b>Metal rod:</b> leads the charge down to the leaves.</li><li data-n="Rubber stopper"><b>Rubber stopper:</b> does not conduct, so the charge cannot run away.</li><li data-n="Gold leaves"><b>Gold leaves:</b> very thin and light. Both get the <mark>same kind of charge</mark>, so they push each other apart.</li><li data-n="Glass jar"><b>Glass jar:</b> keeps the wind away from the leaves.</li></ol><p>More charge pushes the leaves farther apart. But you cannot see whether the charge is + or −.</p></div><!--/figures--></div>
+  <div class="practice" data-sec="charge"></div>
+</section>
+
+<!-- 2 COULOMB -->
+<section id="coulomb" class="ng">
+  <div class="sh"><div class="n">2</div><h2>Coulomb's law<span class="star">★ High-yield</span></h2></div>
+  <p class="intro">Coulomb's law tells us how strong the force is between two charges. The force gets <b>bigger when the charges are bigger</b>, because it depends on the product q₁ × q₂. The force gets <b>weaker very quickly as the charges move apart</b>, because it depends on 1/r². So if you double the distance, the force becomes four times weaker.</p>
+  <div class="stack">
+    <div class="grid2" style="align-items:center">
+      <div class="card">
+        <div class="eq">F = k q₁q₂ / r²</div><br>
+        <div class="eq">k = 1/(4πε₀) = 9 × 10⁹ N m² C⁻²</div><br>
+        <div class="eq">ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻²</div>
+        <p class="muted" style="margin-top:10px">ε₀ is called the permittivity of free space. It is just a fixed constant of nature. The force always acts along the straight line joining the two charges.</p>
+      </div>
+      <div class="fig"><svg viewBox="0 0 300 150" role="img" aria-label="Like charges repel, unlike charges attract">
+        <g id="cl-like"></g>
+      </svg><div class="cap">Like charges push apart · unlike charges pull together</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>In a medium</h3><p>If the two charges are placed in a material like water or oil instead of air, the force between them becomes weaker. How much weaker depends on a number called the dielectric constant K (also called relative permittivity ε<sub>r</sub>):</p><div class="eq">F<sub>medium</sub> = F<sub>air</sub> / K</div><p class="muted" style="margin-top:8px">For example, water has K ≈ 80, so the same two charges feel only 1/80 of the force they would feel in air. For vacuum, K = 1, and air is almost the same as vacuum.</p></div>
+      <div class="card"><h3>Key points</h3><ul>
+        <li>Coulomb's law in this form works for <mark>point charges that are not moving</mark>. A point charge means a charge whose size is tiny compared with the distance between the charges.</li>
+        <li>The two charges always feel <b>equal and opposite forces</b>, even if one charge is much bigger than the other. This is Newton's third law. The bigger charge does not push harder; the two pushes are the same size.</li>
+        <li>The electric force between two protons is about <mark>10³⁶ times</mark> stronger than the gravitational force between them. That is why gravity is ignored in these questions.</li>
+        <li>Vector form: <span class="f">F₁₂ = k q₁q₂ r̂₁₂ / r²</span>. Here F₁₂ means the force on q₁ due to q₂, and r̂₁₂ is a unit vector pointing from q₂ towards q₁. If q₁q₂ is positive (like charges) the force points away from q₂, and if it is negative (unlike charges) the force points towards q₂.</li>
+        <li><b>Definition of 1 coulomb</b>: it is the charge which, when placed 1 m away from an equal charge in vacuum, repels it with a force of <mark>9 × 10⁹ N</mark>.</li>
+        <li>The force between two charges does <b>not change</b> if other charges are brought nearby. The other charges simply add their own separate forces.</li>
+      </ul></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>What changes</th><th>New force</th></tr></thead>
+      <tbody>
+        <tr><td>The distance is doubled</td><td>F/4, because F ∝ 1/r²</td></tr>
+        <tr><td>The distance is halved</td><td>4F</td></tr>
+        <tr><td>One charge is doubled</td><td>2F</td></tr>
+        <tr><td>Both charges are doubled</td><td>4F</td></tr>
+        <tr><td>One charge is doubled, and you want the force to stay the same</td><td>The distance must become <mark>√2 times</mark> bigger</td></tr>
+        <tr><td>Two identical spheres are touched and then put back</td><td>First give each sphere half of the total charge, then use the formula again</td></tr>
+      </tbody></table></div>
+  <!--more--><div class="card"><h3>Two charged balls on threads</h3><p>Two equal balls hang from one point and push each other apart. For each: <mark>tan θ = F/mg</mark>. If the charges differ but the masses are equal, both angles are <b>still equal</b>, because the two forces are equal.</p><p>Put them in a liquid and the angle stays the same: <mark>K = ρ/(ρ − σ)</mark>, where ρ is the density of the ball and σ that of the liquid.</p></div><!--/more--><!--more--><div class="card"><h3>Two hanging balls that lose charge</h3><p>Two equal charged balls hang from one point on long threads, a small distance x apart. The push kq²/x² is balanced by mg × x/2L. So <mark>q<sup>2</sup> goes as x<sup>3</sup></mark>. When charge slowly leaks away, the balls come closer.</p><p>If the charge leaks at a steady rate, use q ∝ x<sup>3/2</sup>. Then dq/dt ∝ x<sup>1/2</sup> × v stays the same, so v goes as 1/√x.</p></div><!--/more--></div>
+  <div class="practice" data-sec="coulomb"></div>
+</section>
+
+<!-- 3 SUPERPOSITION -->
+<section id="superposition" class="vi">
+  <div class="sh"><div class="n">3</div><h2>Forces between many charges</h2></div>
+  <p class="intro">When there are three or more charges, each charge feels a separate force from every other charge. The <mark>principle of superposition</mark> says: work out each force on its own, using Coulomb's law as if the other charges were not there, and then add all these forces together <b>as vectors</b>. Adding as vectors means you must take their directions into account, not just their sizes.</p>
+  <div class="stack">
+    <div class="grid3">
+      <div class="card term"><b>Forces in the same direction</b><span>Just add their sizes. If they point in opposite directions, subtract the smaller one from the bigger one.</span></div>
+      <div class="card term"><b>Forces at 90° to each other</b><span>Use Pythagoras: F = √(F₁² + F₂²). Two equal forces at 90° give <mark>√2 F</mark>.</span></div>
+      <div class="card term"><b>Forces at any angle θ</b><span>F = √(F₁² + F₂² + 2F₁F₂ cos θ), where θ is the angle between the two forces. Two equal forces at 60° give <mark>√3 F</mark>.</span></div>
+    </div>
+    <div class="card"><h3>Example: three equal charges on a triangle</h3><div class="fig"><svg viewBox="0 0 300 270" role="img" aria-label="Three equal charges at the corners of an equilateral triangle; the top charge feels two forces F at 60 degrees whose resultant is root 3 F pointing away from the triangle">
+<line x1="142" y1="118" x2="78" y2="230" stroke="var(--line-strong)" stroke-width="1.5"/>
+<line x1="158" y1="118" x2="222" y2="230" stroke="var(--line-strong)" stroke-width="1.5"/>
+<line x1="86" y1="243" x2="214" y2="243" stroke="var(--line-strong)" stroke-width="1.5"/>
+<text x="96" y="170" class="sm">a</text><text x="204" y="170" class="sm">a</text><text x="150" y="258" class="sm">a</text>
+<line x1="158" y1="91" x2="180" y2="53" stroke="var(--grn)" stroke-width="2.5" marker-end="url(#mG)"/>
+<line x1="142" y1="91" x2="120" y2="53" stroke="var(--grn)" stroke-width="2.5" marker-end="url(#mG)"/>
+<line x1="150" y1="89" x2="150" y2="20" stroke="var(--amb)" stroke-width="3.5" marker-end="url(#mA)"/>
+<path d="M162 84 A24 24 0 0 0 138 84" fill="none" stroke="var(--muted)" stroke-width="1"/>
+<text x="196" y="62" style="fill:var(--grn)">F</text><text x="104" y="62" style="fill:var(--grn)">F</text>
+<text x="186" y="22" style="fill:var(--amb)">√3 F</text><text x="122" y="96" class="sm">60°</text>
+<circle cx="150" cy="105" r="14" fill="var(--pos-soft)" stroke="var(--pos)" stroke-width="1.5"/><text x="150" y="105" style="fill:var(--pos)">+q</text>
+<circle cx="70" cy="243" r="14" fill="var(--pos-soft)" stroke="var(--pos)" stroke-width="1.5"/><text x="70" y="243" style="fill:var(--pos)">+q</text>
+<circle cx="230" cy="243" r="14" fill="var(--pos-soft)" stroke="var(--pos)" stroke-width="1.5"/><text x="230" y="243" style="fill:var(--pos)">+q</text>
+</svg><div class="cap">Each push F = kq²/a². Sideways parts cancel, so <b>net = 2F cos 30° = √3 F</b></div></div></div>
+    <div class="card"><h3>Where is the net force on a third charge zero?<span class="star">★ High-yield</span></h3>
+      <p>We want a point where the pushes or pulls from the two charges are equal in size and opposite in direction, so they cancel.</p>
+      <ul>
+        <li><b>Like charges</b> (both + or both −): the zero point lies <mark>between</mark> the two charges. It is closer to the smaller charge, because you need to be nearer to the weaker charge for its force to match the stronger one.</li>
+        <li><b>Unlike charges</b> (one + and one −): the zero point lies <mark>outside</mark> the pair, on the side of the smaller charge. Between them, both forces point the same way, so they can never cancel there.</li>
+        <li>If the two charges are equal and unlike (+q and −q), there is no such point at all, except very far away at infinity.</li>
+        <li>To find the exact point, write the two forces as equal and solve for the distance. For charges q and 4q, the distances come out in the ratio 1 : 2.</li>
+      </ul>
+      <p class="muted" style="margin-top:8px">Example: +4q and +q are 30 cm apart. Let x be the distance from 4q. Then 4/x² = 1/(30 − x)². Taking square roots, 2(30 − x) = x, so x = 20 cm from 4q, which is 10 cm from q.</p>
+      <div class="grid2"><div data-fig="between"></div><div data-fig="outQ"></div></div>
+    </div>
+    <div class="tip"><span class="tg">Classic</span><span>Two equal charges q sit at the two ends of a line, and a charge Q is placed exactly in the middle. For all three charges to stay in balance, Q must be <mark>Q = −q/4</mark>.</span></div>
+  <!--more--><div class="card"><h3>When one charge is missing</h3><p>Equal charges at <b>all</b> corners of a regular shape give zero force at the centre. Take one away, and the force has the size of <mark>one charge alone</mark>. If all the charges are positive, it points towards the empty corner.</p><p>Example: 1 µC at five corners of a hexagon of side 10 cm, and 1 µC at the centre. F = kq²/r² = 9 × 10<sup>9</sup> × 10<sup>−12</sup>/0.01 = <b>0.9 N</b>.</p></div><!--/more--></div>
+  <div class="practice" data-sec="superposition"></div>
+</section>
+
+<!-- 4 FIELD -->
+<section id="field" class="am">
+  <div class="sh"><div class="n">4</div><h2>Electric field</h2></div>
+  <p class="intro">Every charge creates an invisible region of influence around itself, called its <b>electric field</b>. Any other charge that enters this region feels a force. The electric field at a point tells you how much force a charge of +1 C would feel if you placed it there, and in which direction.</p>
+  <div class="stack">
+    <div class="grid2">
+      <div class="card"><h3>Definitions</h3>
+        <div class="eq">E = F / q₀</div><br><div class="eq">E = kq / r² (point charge)</div><br><div class="eq">F = qE</div>
+        <p class="muted" style="margin-top:10px">The first formula says: field = force ÷ the small test charge that feels it. The second gives the field at distance r from a charge q. The third says that a charge q placed in a field E feels a force qE. The unit is <mark>N C⁻¹, which is the same as V m⁻¹</mark>. Its dimensions are [M L T⁻³ A⁻¹]. E has a direction, so it is a <b>vector</b>.</p></div>
+      <div class="card"><h3>Key points</h3><ul>
+        <li>The field points <b>away from a positive charge</b> and <b>towards a negative charge</b>. (Think of it as the direction a small positive charge would be pushed.)</li>
+        <li>For a point charge, the field gets weaker with distance as <mark>E ∝ 1/r²</mark>. So if you double the distance, the field becomes a quarter.</li>
+        <li>The test charge q₀ used to measure the field must be very small. Otherwise it would push or pull the original charges and change the very field we are trying to measure.</li>
+        <li>A positive charge is pushed <b>in the same direction</b> as E. An electron, being negative, is pushed <b>in the opposite direction</b> to E.</li>
+        <li>A proton and an electron in the same field feel forces of equal size (because their charges are equal in size). But the electron is about 1836 times lighter, so its acceleration is about 1836 times larger.</li>
+      </ul></div>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="var(--amb)"/></marker>
+<marker id="mP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="var(--pos)"/></marker>
+<marker id="mN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="var(--neg)"/></marker>
+<marker id="mG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="var(--grn)"/></marker>
+<marker id="mV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="var(--vio)"/></marker>
+</defs></svg>
+    <div class="grid2"><div class="fig"><svg viewBox="0 0 320 170" role="img" aria-label="Field arrows point away from a positive charge and towards a negative charge">
+<line x1="98.5" y1="85.7" x2="133.6" y2="100.2" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="87.7" y1="96.5" x2="102.2" y2="131.6" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="72.3" y1="96.5" x2="57.8" y2="131.6" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="61.5" y1="85.7" x2="26.4" y2="100.2" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="61.5" y1="70.3" x2="26.4" y2="55.8" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="72.3" y1="59.5" x2="57.8" y2="24.4" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="87.7" y1="59.5" x2="102.2" y2="24.4" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="98.5" y1="70.3" x2="133.6" y2="55.8" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><circle cx="80" cy="78" r="14" fill="var(--pos-soft)" stroke="var(--pos)" stroke-width="1.5"/><text x="80" y="78" style="fill:var(--pos)">+q</text>
+<line x1="295.4" y1="101.0" x2="260.3" y2="86.4" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="263.0" y1="133.4" x2="248.4" y2="98.3" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="217.0" y1="133.4" x2="231.6" y2="98.3" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="184.6" y1="101.0" x2="219.7" y2="86.4" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="184.6" y1="55.0" x2="219.7" y2="69.6" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="217.0" y1="22.6" x2="231.6" y2="57.7" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="263.0" y1="22.6" x2="248.4" y2="57.7" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><line x1="295.4" y1="55.0" x2="260.3" y2="69.6" stroke="var(--amb)" stroke-width="2" marker-end="url(#mA)"/><circle cx="240" cy="78" r="14" fill="var(--neg-soft)" stroke="var(--neg)" stroke-width="1.5"/><text x="240" y="78" style="fill:var(--neg)">−q</text>
+<text x="80" y="156" class="sm">away from +</text><text x="240" y="156" class="sm">towards −</text></svg><div class="cap"><b>Direction of E</b> around a point charge</div></div><div class="fig"><svg viewBox="0 0 340 200" role="img" aria-label="At the midpoint of two equal like charges the fields cancel; at the midpoint of plus q and minus q they add towards minus q">
+<line x1="58" y1="50" x2="282" y2="50" stroke="var(--line-strong)" stroke-dasharray="3 4"/>
+<circle cx="40" cy="50" r="14" fill="var(--pos-soft)" stroke="var(--pos)" stroke-width="1.5"/><text x="40" y="50" style="fill:var(--pos)">+q</text><circle cx="300" cy="50" r="14" fill="var(--pos-soft)" stroke="var(--pos)" stroke-width="1.5"/><text x="300" y="50" style="fill:var(--pos)">+q</text>
+<circle cx="170" cy="50" r="4" fill="var(--ink)"/>
+<line x1="174" y1="50" x2="226" y2="50" stroke="var(--amb)" stroke-width="2.5" marker-end="url(#mA)"/>
+<line x1="166" y1="50" x2="114" y2="50" stroke="var(--vio)" stroke-width="2.5" marker-end="url(#mV)"/>
+<text x="230" y="32" class="sm">E₁ (from left)</text><text x="110" y="32" class="sm">E₂ (from right)</text>
+<text x="170" y="76" style="fill:var(--grn)">cancel → E = 0</text>
+<line x1="58" y1="140" x2="282" y2="140" stroke="var(--line-strong)" stroke-dasharray="3 4"/>
+<circle cx="40" cy="140" r="14" fill="var(--pos-soft)" stroke="var(--pos)" stroke-width="1.5"/><text x="40" y="140" style="fill:var(--pos)">+q</text><circle cx="300" cy="140" r="14" fill="var(--neg-soft)" stroke="var(--neg)" stroke-width="1.5"/><text x="300" y="140" style="fill:var(--neg)">−q</text>
+<circle cx="170" cy="140" r="4" fill="var(--ink)"/>
+<line x1="174" y1="134" x2="226" y2="134" stroke="var(--amb)" stroke-width="2.5" marker-end="url(#mA)"/>
+<line x1="174" y1="146" x2="226" y2="146" stroke="var(--vio)" stroke-width="2.5" marker-end="url(#mV)"/>
+<text x="170" y="170" style="fill:var(--grn)">add → 2kq/a², towards −q</text>
+<text x="105" y="122" class="sm">a</text><text x="235" y="122" class="sm">a</text>
+</svg><div class="cap">Field at the <b>midpoint</b>: like charges vs unlike charges</div></div></div>
+    <div class="grid2">
+      <div class="key"><b>Two equal like charges:</b> at the midpoint, the field from the left charge points right and the field from the right charge points left. They are equal and opposite, so they cancel and the field is <mark>zero</mark>.</div>
+      <div class="key"><b>+q and −q, a distance 2a apart:</b> at the midpoint, the field from +q points away from it (towards −q), and the field from −q points towards −q too. Both point the same way, so they add up to <mark>2kq/a²</mark>, towards −q.</div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Field of a group of charges</h3><p>When there are many charges, find the field from each charge separately at the point, and then add these fields as vectors (this is superposition again):</p><div class="eq">E = E₁ + E₂ + … = Σ kqᵢ r̂ᵢ / rᵢ²</div><p class="muted" style="margin-top:8px">If the charge is spread out continuously (like on a rod), imagine cutting it into tiny pieces, each with charge dq. Find the field from each piece and add them all up using integration: E = k∫ dq r̂ / r².</p></div>
+      <div class="card"><h3>A charge moving in a uniform field<span class="star">★</span></h3><ul>
+        <li>In a uniform field, the force qE is the same everywhere, so the acceleration a = qE/m is constant. This means you can use the usual equations of motion (v = u + at and so on).</li>
+        <li>If the charge starts from rest, it moves in a <b>straight line</b>: along E if it is positive, and against E if it is negative.</li>
+        <li>If the charge enters at 90° to the field with speed u, it keeps moving forward at speed u but is also pushed sideways. Its path becomes a <mark>parabola</mark>, just like a ball thrown sideways under gravity. The sideways shift after moving a distance x forward is y = qEx² / (2mu²).</li>
+        <li>Let an electron and a proton fall through the same height in the same field. The force is equal. But the electron is about 1836 times lighter, so it speeds up much more. It takes far less time.</li>
+      </ul></div>
+    </div>
+    <div class="card"><div class="fig"><svg viewBox="0 0 320 210" role="img" aria-label="An electron enters a uniform downward field horizontally and curves upward along a parabola">
+<rect x="30" y="20" width="260" height="8" rx="3" fill="var(--pos-soft)" stroke="var(--pos)"/><text x="304" y="24" style="fill:var(--pos)">+</text>
+<rect x="30" y="160" width="260" height="8" rx="3" fill="var(--neg-soft)" stroke="var(--neg)"/><text x="304" y="164" style="fill:var(--neg)">−</text>
+<line x1="70" y1="36" x2="70" y2="150" stroke="var(--amb)" stroke-width="1.5" opacity=".7" marker-end="url(#mA)"/><line x1="130" y1="36" x2="130" y2="150" stroke="var(--amb)" stroke-width="1.5" opacity=".7" marker-end="url(#mA)"/><line x1="190" y1="36" x2="190" y2="150" stroke="var(--amb)" stroke-width="1.5" opacity=".7" marker-end="url(#mA)"/><line x1="250" y1="36" x2="250" y2="150" stroke="var(--amb)" stroke-width="1.5" opacity=".7" marker-end="url(#mA)"/><text x="280" y="96" class="sm" style="text-anchor:start">E</text>
+<path d="M30 110 Q160 110 286 46" fill="none" stroke="var(--neg)" stroke-width="2.5" stroke-dasharray="6 4"/>
+<circle cx="30" cy="110" r="6" fill="var(--neg)"/><text x="30" y="110" class="w" style="font-size:9px">e</text>
+<line x1="8" y1="128" x2="40" y2="128" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#mG)"/><text x="24" y="140" class="sm">u</text>
+<line x1="100" y1="100" x2="100" y2="70" stroke="var(--grn)" stroke-width="3" marker-end="url(#mG)"/><text x="100" y="60" style="fill:var(--grn)">F = eE</text>
+<text x="160" y="190" class="sm">E points down, so the electron is pushed up: a parabola</text>
+</svg><div class="cap">Electron entering a <b>uniform field</b> at 90°</div></div></div>
+    <div class="card"><h3>Why the idea of a field is useful</h3><p>The field lets us explain how two charges can affect each other without touching. The first charge creates a field, and the second charge feels that field where it is. If a charge moves, the change in its field spreads out at the speed of light. This shows that the field is something real, not just a trick for calculations.</p></div>
+  <!--more--><div class="card"><h3>The field of a charged ring</h3><div class="fig"><svg style="max-width:560px" viewBox="0 0 400 292" role="img" aria-label="A charged ring with the field on its axis, and the graph of the field, which is biggest at R over root 2"><ellipse cx="74" cy="84" rx="32" ry="56" fill="none" stroke="#c98a4b" stroke-width="6"/><circle cx="106.0" cy="84.0" r="7" fill="#e8473a"/><path d="M102.2,84.0h7.7M106.0,80.2v7.7" stroke="#fff" stroke-width="1.8"/><circle cx="99.9" cy="116.9" r="7" fill="#e8473a"/><path d="M96.0,116.9h7.7M99.9,113.1v7.7" stroke="#fff" stroke-width="1.8"/><circle cx="83.9" cy="137.3" r="7" fill="#e8473a"/><path d="M80.0,137.3h7.7M83.9,133.4v7.7" stroke="#fff" stroke-width="1.8"/><circle cx="64.1" cy="137.3" r="7" fill="#e8473a"/><path d="M60.3,137.3h7.7M64.1,133.4v7.7" stroke="#fff" stroke-width="1.8"/><circle cx="48.1" cy="116.9" r="7" fill="#e8473a"/><path d="M44.3,116.9h7.7M48.1,113.1v7.7" stroke="#fff" stroke-width="1.8"/><circle cx="42.0" cy="84.0" r="7" fill="#e8473a"/><path d="M38.1,84.0h7.7M42.0,80.2v7.7" stroke="#fff" stroke-width="1.8"/><circle cx="48.1" cy="51.1" r="7" fill="#e8473a"/><path d="M44.3,51.1h7.7M48.1,47.2v7.7" stroke="#fff" stroke-width="1.8"/><circle cx="64.1" cy="30.7" r="7" fill="#e8473a"/><path d="M60.3,30.7h7.7M64.1,26.9v7.7" stroke="#fff" stroke-width="1.8"/><circle cx="83.9" cy="30.7" r="7" fill="#e8473a"/><path d="M80.0,30.7h7.7M83.9,26.9v7.7" stroke="#fff" stroke-width="1.8"/><circle cx="99.9" cy="51.1" r="7" fill="#e8473a"/><path d="M96.0,51.1h7.7M99.9,47.2v7.7" stroke="#fff" stroke-width="1.8"/><path d="M14,84H390" stroke="var(--muted)" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/><path d="M74,84V28" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="80" y="64"  style="text-anchor:start;fill:var(--ink);font-size:15px;dominant-baseline:auto">R</text><path d="M74,84L230,84" stroke="var(--ink)" stroke-width="1" fill="none" stroke-linejoin="round" /><text x="152" y="106"  style="text-anchor:middle;fill:var(--ink);font-size:16px;dominant-baseline:auto">x</text><circle cx="230" cy="84" r="6" fill="var(--pos)"/><text x="230" y="68"  style="text-anchor:middle;fill:var(--pos);font-size:16px;dominant-baseline:auto">P</text><path d="M238,84L330,84M321.0,79.7L330,84L321.0,88.3" stroke="var(--neg)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="290" y="70"  style="text-anchor:middle;fill:var(--neg);font-size:14px;dominant-baseline:auto">E along the axis</text><path d="M40,166V262H390" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="34" y="160"  style="text-anchor:middle;fill:var(--muted);font-size:15px;dominant-baseline:auto">E</text><text x="384" y="282"  style="text-anchor:middle;fill:var(--muted);font-size:15px;dominant-baseline:auto">x</text><path d="M40.0,262.0L42.0,257.1L44.0,252.2L46.0,247.3L48.0,242.5L50.0,237.8L52.0,233.2L54.0,228.8L56.0,224.5L58.0,220.4L60.0,216.4L62.0,212.7L64.0,209.2L66.0,205.8L68.0,202.7L70.0,199.8L72.0,197.2L74.0,194.8L76.0,192.6L78.0,190.6L80.0,188.8L82.0,187.2L84.0,185.9L86.0,184.7L88.0,183.7L90.0,182.9L92.0,182.3L94.0,181.8L96.0,181.4L98.0,181.2L100.0,181.2L102.0,181.2L104.0,181.4L106.0,181.7L108.0,182.0L110.0,182.5L112.0,183.0L114.0,183.6L116.0,184.2L118.0,184.9L120.0,185.7L122.0,186.5L124.0,187.3L126.0,188.2L128.0,189.1L130.0,190.0L132.0,191.0L134.0,191.9L136.0,192.9L138.0,193.9L140.0,194.9L142.0,195.9L144.0,196.9L146.0,197.9L148.0,198.9L150.0,199.9L152.0,200.9L154.0,201.8L156.0,202.8L158.0,203.8L160.0,204.7L162.0,205.7L164.0,206.6L166.0,207.6L168.0,208.5L170.0,209.4L172.0,210.2L174.0,211.1L176.0,212.0L178.0,212.8L180.0,213.7L182.0,214.5L184.0,215.3L186.0,216.1L188.0,216.8L190.0,217.6L192.0,218.3L194.0,219.1L196.0,219.8L198.0,220.5L200.0,221.2L202.0,221.9L204.0,222.5L206.0,223.2L208.0,223.8L210.0,224.4L212.0,225.0L214.0,225.6L216.0,226.2L218.0,226.8L220.0,227.4L222.0,227.9L224.0,228.5L226.0,229.0L228.0,229.5L230.0,230.0L232.0,230.5L234.0,231.0L236.0,231.5L238.0,232.0L240.0,232.4L242.0,232.9L244.0,233.3L246.0,233.8L248.0,234.2L250.0,234.6L252.0,235.0L254.0,235.4L256.0,235.8L258.0,236.2L260.0,236.6L262.0,236.9L264.0,237.3L266.0,237.6L268.0,238.0L270.0,238.3L272.0,238.7L274.0,239.0L276.0,239.3L278.0,239.6L280.0,239.9L282.0,240.2L284.0,240.5L286.0,240.8L288.0,241.1L290.0,241.4L292.0,241.7L294.0,241.9L296.0,242.2L298.0,242.5L300.0,242.7L302.0,243.0L304.0,243.2L306.0,243.5L308.0,243.7L310.0,243.9L312.0,244.2L314.0,244.4L316.0,244.6L318.0,244.8L320.0,245.0L322.0,245.3L324.0,245.5L326.0,245.7L328.0,245.9L330.0,246.1L332.0,246.2L334.0,246.4L336.0,246.6L338.0,246.8L340.0,247.0L342.0,247.2L344.0,247.3L346.0,247.5L348.0,247.7L350.0,247.8L352.0,248.0L354.0,248.2L356.0,248.3L358.0,248.5L360.0,248.6L362.0,248.8L364.0,248.9L366.0,249.1L368.0,249.2L370.0,249.3L372.0,249.5L374.0,249.6L376.0,249.8L378.0,249.9L380.0,250.0" stroke="var(--neg)" stroke-width="3.5" fill="none" stroke-linejoin="round" /><path d="M100,181V262" stroke="var(--pos)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="4 4"/><text x="100" y="282"  style="text-anchor:middle;fill:var(--pos);font-size:15px;dominant-baseline:auto">R/√2</text><text x="200" y="188"  style="text-anchor:start;fill:var(--ink);font-size:14px;dominant-baseline:auto">biggest here, then it falls</text><circle r="6" fill="var(--amb)"><animate attributeName="cx" dur="7s" repeatCount="indefinite" values="40.0;42.1;48.3;58.5;72.5;89.8;110.1;132.8;157.5;183.4;210.0;236.6;262.5;287.2;309.9;330.2;347.5;361.5;371.7;377.9;380.0;377.9;371.7;361.5;347.5;330.2;309.9;287.2;262.5;236.6;210.0;183.4;157.5;132.8;110.1;89.8;72.5;58.5;48.3;42.1;40.0" /><animate attributeName="cy" dur="7s" repeatCount="indefinite" values="262.0;256.8;241.7;219.3;196.6;183.0;182.5;191.4;203.5;215.0;224.4;231.6;237.0;241.0;243.9;246.1;247.6;248.7;249.5;249.9;250.0;249.9;249.5;248.7;247.6;246.1;243.9;241.0;237.0;231.6;224.4;215.0;203.5;191.4;182.5;183.0;196.6;219.3;241.7;256.8;262.0" /></circle></svg><p class="cap">At the centre the pushes from opposite sides cancel. Far away the ring acts like one point charge.</p></div><p>On the axis, at distance x from the centre: <mark>E = kQx/(x² + R²)<sup>3/2</sup></mark></p><ul><li>At the centre E = <b>0</b>.</li><li>It is biggest at <mark>x = R/√2</mark>.</li><li>Very far away it is kQ/x².</li></ul><p>Example: Q = 5 nC, R = 3 cm, x = 4 cm. Then √(x² + R²) = 5 cm. E = 45 × 0.04/(0.05)³ = <b>1.44 × 10<sup>4</sup> N/C</b>.</p></div><!--/more--><!--more--><div class="card"><h3>A drop that hangs in the air</h3><p>The weight pulls a small charged drop down, and the electric field can pull it up. The drop stays still when both are equal: <mark>qE = mg</mark>. If the drop is in oil, the oil also pushes it up. Then qE = weight − upthrust.</p></div><div class="card"><h3>The field of a half circle</h3><p>A thin wire is bent into a half circle of radius a. It carries the charge λ on each metre. For each small piece on the left there is one on the right, and their sideways fields cancel. Only the parts along the middle line add up. The field at the centre is <mark>E = 2kλ/a = λ/(2πε₀a)</mark>.</p></div><!--/more--></div>
+  <div class="practice" data-sec="field"></div>
+</section>
+
+<!-- 5 FIELD LINES -->
+<section id="lines" class="am">
+  <div class="sh"><div class="n">5</div><h2>Electric field lines</h2></div>
+  <p class="intro">Field lines are imaginary lines that we draw to picture an electric field. At every point on a field line, the direction of the line (its tangent) shows the direction of the field there. The four drawings below are calculated from Coulomb's law, not just sketched.</p>
+  <div class="stack">
+    <div class="card"><div class="grid4" id="lines-gallery"></div></div>
+    <div class="card"><h3>Properties of field lines<span class="star">★ High-yield</span></h3><ol>
+      <li>Field lines <mark>start on positive charges</mark> and <mark>end on negative charges</mark>. If there is only one charge, the lines go off to infinity, or come in from infinity.</li>
+      <li>Two field lines <mark>never cross each other</mark>. At any point, the electric field has only one direction, and a field line shows that direction. If two lines crossed, the field at the crossing point would have two different directions at the same time, which is impossible.</li>
+      <li>Where the lines are <b>closer together</b>, the field is <b>stronger</b>. Where they are spread out, the field is weaker.</li>
+      <li>Field lines of charges at rest <mark>never form closed loops</mark>. They always begin on a positive charge and end on a negative one, so they cannot come back to where they started.</li>
+      <li>Field lines always meet the surface of a conductor at <b>90°</b> (straight on). There are no field lines inside a conductor, because the field inside it is zero.</li>
+      <li>A <b>uniform field</b> (the same strength and direction everywhere) is drawn as straight, parallel lines with equal gaps between them.</li>
+      <li>The number of lines coming out of a charge is proportional to the size of the charge. So if +2q has 10 lines leaving it, a charge of size q has 5.</li>
+    </ol></div>
+    <div class="tip"><span class="tg">Neutral point</span><span>For two equal positive charges, the field is zero exactly at the midpoint, because the two fields cancel there. That is why no field line passes through the midpoint, as you can see in the third drawing.</span></div>
+    <div data-fig="midLike"></div>
+  <!--more--><div class="card"><h3>Unequal charges</h3><ul><li>The number of lines tells the size: <mark>q₁/q₂ = n₁/n₂</mark>.</li><li>For +4q and −q, only some of the lines from +4q end on −q. The others go to infinity.</li><li>The neutral point lies on the side with fewer lines (the smaller charge).</li></ul></div><div class="card"><h3>Which picture is wrong?</h3><div class="tbl" style="overflow-x:auto"><table style="min-width:0"><thead><tr><th>Picture</th><th>Why it cannot be a field of charges at rest</th></tr></thead><tbody><tr><td>Two lines crossing</td><td>two directions at one point</td></tr><tr><td>A closed loop</td><td>the field would do work round a loop</td></tr><tr><td>Lines inside a metal</td><td>E = 0 inside</td></tr><tr><td>Lines meeting a metal at a slant</td><td>they must meet it at 90°</td></tr><tr><td>A line that starts in empty space</td><td>it must start on a + charge</td></tr></tbody></table></div></div><!--/more--></div>
+  <div class="practice" data-sec="lines"></div>
+</section>
+
+<!-- 6 FLUX -->
+<section id="flux" class="tl">
+  <div class="sh"><div class="n">6</div><h2>Electric flux</h2></div>
+  <p class="intro">Electric flux tells us <b>how many electric field lines pass through a surface</b>. More lines passing through means more flux, and fewer lines means less flux.</p>
+  <p class="intro">The flux depends on three things:</p>
+  <ul class="intro" style="margin-top:6px">
+    <li><b>How strong the field is.</b> A stronger field is drawn with more lines packed together, so more of them pass through the surface.</li>
+    <li><b>How big the surface is.</b> A bigger surface catches more lines.</li>
+    <li><b>How the surface is tilted.</b> If the surface faces the lines straight on, the most lines pass through it. If you tilt it, fewer lines pass through, but some still do. Now turn the surface until it lies parallel to the lines. The lines slide along it and none passes through. The flux is zero.</li>
+  </ul>
+  <div class="fig" style="margin-top:14px"><svg viewBox="0 0 340 155" role="img" aria-label="Three surfaces in the same field: facing the lines, tilted, and parallel to the lines"><line x1="14" y1="36" x2="106" y2="36" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="14" y1="52" x2="106" y2="52" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="14" y1="68" x2="106" y2="68" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="14" y1="84" x2="106" y2="84" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="14" y1="100" x2="106" y2="100" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="60.0" y1="36.0" x2="60.0" y2="104.0" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><text x="60" y="128" style="fill:var(--grn)">most flux</text><text x="60" y="144" class="sm">faces the lines</text><line x1="124" y1="36" x2="216" y2="36" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="124" y1="52" x2="216" y2="52" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="124" y1="68" x2="216" y2="68" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="124" y1="84" x2="216" y2="84" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="124" y1="100" x2="216" y2="100" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="146.0" y1="46.0" x2="194.0" y2="94.0" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><text x="170" y="128" style="fill:var(--grn)">less flux</text><text x="170" y="144" class="sm">tilted</text><line x1="234" y1="36" x2="326" y2="36" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="234" y1="52" x2="326" y2="52" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="234" y1="68" x2="326" y2="68" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="234" y1="84" x2="326" y2="84" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="234" y1="100" x2="326" y2="100" stroke="var(--amb)" stroke-width="1.5" marker-end="url(#mA)"/><line x1="246.0" y1="70.0" x2="314.0" y2="70.0" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><text x="280" y="128" style="fill:var(--grn)">zero flux</text><text x="280" y="144" class="sm">parallel to the lines</text></svg><div class="cap">Same field, same surface, only the tilt changes</div></div>
+  <div class="stack">
+    <div class="grid2" style="align-items:center">
+      <div class="fig"><svg viewBox="0 0 260 190" role="img" aria-label="A tilted surface with its area vector normal to it, and horizontal field lines crossing at angle theta to the area vector">
+        <g id="flux-fig"></g>
+      </svg><div class="cap">θ is measured from the <b>area vector</b>, which is normal to the surface</div></div>
+      <div class="card">
+        <div class="eq">Φ = E · A = EA cos θ</div>
+        <ul style="margin-top:10px">
+          <li>Here θ is <b>not</b> measured from the surface. It is the angle between the field E and the <b>area vector</b> A. The area vector is an arrow drawn <b>perpendicular (normal) to the surface</b>, with a length equal to the area. For a closed surface it points outward.</li>
+          <li>The unit of flux is <mark>N m² C⁻¹</mark> (which is also V m). Flux has no direction, so it is a <b>scalar</b>.</li>
+          <li>The flux is largest when θ = 0°. This means the area vector points along the field, so the surface faces the lines straight on.</li>
+          <li>The flux is <b>zero</b> when θ = 90°. This means the area vector is at 90° to the field, so the surface itself lies parallel to the lines, and nothing passes through. (cos 90° = 0.)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip"><span class="tg">Trap</span><span>Sometimes a question gives the angle between E and the <b>surface itself</b>, not the area vector. In that case, first subtract it from 90°. For example, "the surface is at 60° to E" means θ = 90° − 60° = 30° from the area vector.<span class="star">★ PYQ trap</span></span></div>
+    <div class="key"><b>Vector form:</b> if E = 2î + 3ĵ N/C passes through an area A = 5ĵ m², take the dot product: Φ = (2)(0) + (3)(5) = <mark>15 N m²/C</mark>. Only the part of E that points along A goes through the surface.</div>
+  <!--more--><div class="card"><h3>Curved surfaces in a uniform field</h3><p>Look at the <mark>flat shape that the field sees</mark>.</p><div class="tbl" style="overflow-x:auto"><table style="min-width:0"><thead><tr><th>Surface</th><th>Flux</th></tr></thead><tbody><tr><td>Hemisphere of radius R, field along its axis</td><td>πR²E through the curved part</td></tr><tr><td>Cylinder, field along its axis</td><td>πR²E in, πR²E out, total 0</td></tr><tr><td>Cone (radius R, height h), field sideways</td><td>ERh goes in, ERh comes out</td></tr></tbody></table></div></div><div class="card"><h3>When the field is not the same everywhere</h3><p>Example (NCERT): Eₓ = 800√x, and a cube of side a = 0.1 m has faces at x = a and x = 2a. Find the flux and the charge inside.</p><ol><li>Left face: 800√0.1 × 0.01 goes in. Right face: 800√0.2 × 0.01 comes out.</li><li>Net flux = 8(0.447 − 0.316) = <b>1.05 N m²/C</b>.</li><li>Charge = ε₀ × flux = 8.85 × 10<sup>−12</sup> × 1.05 = <b>9.3 × 10<sup>−12</sup> C</b>.</li></ol></div><!--/more--></div>
+  <div class="practice" data-sec="flux"></div>
+</section>
+
+<!-- 7 DIPOLE -->
+<section id="dipole" class="vi">
+  <div class="sh"><div class="n">7</div><h2>Electric dipole<span class="star">★ High-yield</span></h2></div>
+  <p class="intro">An electric dipole is a pair of equal and opposite charges, +q and −q, kept a small distance 2a apart. Its total charge is zero (+q − q = 0), but it still produces an electric field, because the two charges are at different places.</p>
+  <div class="stack">
+    <div class="grid2" style="align-items:center">
+      <div class="card">
+        <div class="eq">p = q × 2a</div>
+        <ul style="margin-top:10px">
+          <li>p is called the <b>dipole moment</b>. It equals one of the charges multiplied by the distance between them. Its unit is <b>C m</b>, and it is a vector.</li>
+          <li>Its direction is <mark>from −q to +q</mark> (inside the dipole, from the negative charge to the positive charge).</li>
+          <li><b>Polar molecules</b>, such as H₂O and HCl, have a dipole moment all the time, because their positive and negative charges sit at different places.</li>
+          <li><b>Non-polar molecules</b>, such as CO₂ and CH₄, normally have p = 0. But if you put them in an electric field, their charges get pulled slightly apart, giving them an <mark>induced dipole</mark>.</li>
+        </ul>
+      </div>
+      <div class="fig"><svg viewBox="0 0 340 200" role="img" aria-label="Dipole with the axial field along p and the equatorial field opposite to p">
+        <g id="dip-fig"></g>
+      </svg><div class="cap">Axial field is <b>along p</b> · equatorial field is <b>opposite p</b></div></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Point</th><th>Exact field</th><th>Short dipole (r much bigger than a)</th><th>Direction</th></tr></thead>
+      <tbody>
+        <tr><td><b>On the axis</b> (the line through both charges)</td><td class="f">2kpr / (r² − a²)²</td><td class="f"><mark>2kp / r³</mark></td><td>Same direction as p</td></tr>
+        <tr><td><b>On the equatorial line</b> (the line through the middle, at 90° to the axis)</td><td class="f">kp / (r² + a²)^(3/2)</td><td class="f"><mark>kp / r³</mark></td><td>Opposite to p</td></tr>
+      </tbody></table></div>
+    <div class="grid2">
+      <div class="key"><b>Axial field : equatorial field = 2 : 1</b> when both points are at the same distance from the dipole.</div>
+      <div class="key"><b>A dipole's field falls as 1/r³</b>, which is faster than a single charge's 1/r². So if you double the distance, the dipole's field becomes 1/8 of what it was.</div>
+    </div>
+    <div class="grid2" style="align-items:center">
+      <div class="fig"><svg viewBox="0 0 300 190" role="img" aria-label="Dipole at angle theta in a uniform field, with equal and opposite forces forming a couple">
+        <g id="torque-fig"></g>
+      </svg><div class="cap">Equal and opposite forces form a <b>couple</b></div></div>
+      <div class="card"><h3>A dipole in a uniform field</h3>
+        <div class="eq">τ = p × E,  |τ| = pE sin θ</div>
+        <ul style="margin-top:10px">
+          <li>The +q end is pushed one way and the −q end is pushed the opposite way with an equal force. So the <mark>net force is zero</mark>, and the dipole does not move as a whole. But because the two forces act at different points, they twist it. This twist is called a torque.</li>
+          <li>The torque always tries to turn p until it lines up with E.</li>
+          <li>The torque is largest when θ = 90° (p at right angles to E). It is zero when θ = 0° or 180°.</li>
+          <li>At θ = 0° the dipole is in <b>stable</b> equilibrium: if you nudge it, it swings back. At θ = 180° it is in <b>unstable</b> equilibrium: if you nudge it, it flips round.</li>
+          <li>In a <b>non-uniform</b> field, the two forces are not equal, so there is a net force as well as a torque.</li>
+        </ul>
+        <div class="eq" style="margin-top:10px">U = −pE cos θ = −p · E</div>
+        <ul style="margin-top:10px">
+          <li>U is the potential energy of the dipole. It is lowest (−pE) when θ = 0°, which is why that is the stable position. It is highest (+pE) at θ = 180°.</li>
+          <li>The work needed to turn the dipole from angle θ₁ to angle θ₂ is <mark>W = pE(cos θ₁ − cos θ₂)</mark>. Turning it from 0° to 90° needs pE, and turning it from 0° to 180° needs 2pE.</li>
+        </ul></div>
+    </div>
+  </div>
+  <div class="practice" data-sec="dipole"></div>
+</section>
+
+<!-- 8 GAUSS -->
+<section id="gauss" class="gr">
+  <div class="sh"><div class="n">8</div><h2>Gauss's law<span class="star">★ High-yield</span></h2></div>
+  <p class="intro">Gauss's law says: if you draw any closed surface (like an imaginary balloon), the total electric flux coming out of it equals the total charge inside it divided by ε₀. Charges outside the surface do not count.</p>
+  <div class="stack">
+    <div class="grid2" style="align-items:center">
+      <div class="card">
+        <div class="eq">Φ = ∮ E · dA = q<sub>enclosed</sub> / ε₀</div>
+        <ul style="margin-top:10px">
+          <li>It works for <mark>any closed surface</mark> of any shape or size. Such an imaginary surface is called a Gaussian surface.</li>
+          <li>A charge <b>outside</b> the surface adds <mark>zero</mark> net flux. Every field line from it that goes into the surface also comes out again. (It does still change the field E at points on the surface.)</li>
+          <li>If the total charge inside is zero, the net flux is zero. This does not mean the field is zero; it only means as much field goes in as comes out.</li>
+          <li>A whole dipole inside a surface gives zero net flux, because +q − q = 0.</li>
+          <li>The Gaussian surface should not pass through a point charge, because the field right at a point charge is not defined.</li>
+        </ul>
+      </div>
+      <div class="fig"><svg viewBox="0 0 220 190" role="img" aria-label="Gaussian sphere around a point charge with field lines passing outward">
+        <g id="gauss-fig"></g>
+      </svg><div class="cap">Flux depends only on the <b>charge inside</b></div></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Where the charge q is placed</th><th>Flux</th></tr></thead>
+      <tbody>
+        <tr><td>At the centre of a cube, through the whole cube</td><td class="f">q/ε₀</td></tr>
+        <tr><td>At the centre of a cube, through <b>one face</b> (the 6 faces share it equally)</td><td class="f"><mark>q/6ε₀</mark></td></tr>
+        <tr><td>At a corner of a cube, through the cube (8 such cubes would surround the charge)</td><td class="f">q/8ε₀</td></tr>
+        <tr><td>At the centre of one face, through the cube (half the charge's field goes into the cube)</td><td class="f">q/2ε₀</td></tr>
+        <tr><td>Outside the surface</td><td class="f">0</td></tr>
+      </tbody></table></div>
+    <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))"><div class="card fig"><svg viewBox="0 0 200 170" role="img" aria-label="Charge at the centre of the cube"><rect x="40" y="25" width="120" height="120" fill="var(--grn-soft)" stroke="var(--grn)" stroke-width="2"/><line x1="109.7" y1="87.6" x2="146.4" y2="97.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="107.1" y1="92.1" x2="133.9" y2="118.9" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="102.6" y1="94.7" x2="112.4" y2="131.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="97.4" y1="94.7" x2="87.6" y2="131.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="92.9" y1="92.1" x2="66.1" y2="118.9" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="90.3" y1="87.6" x2="53.6" y2="97.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="90.3" y1="82.4" x2="53.6" y2="72.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="92.9" y1="77.9" x2="66.1" y2="51.1" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="97.4" y1="75.3" x2="87.6" y2="38.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="102.6" y1="75.3" x2="112.4" y2="38.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="107.1" y1="77.9" x2="133.9" y2="51.1" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="109.7" y1="82.4" x2="146.4" y2="72.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><circle cx="100" cy="85" r="6" fill="var(--pos)"/></svg><div class="cap"><b>Charge at the centre of the cube</b></div><div class="eq">Φ = q/ε₀</div><p class="muted">The cube surrounds the charge completely, so every field line leaves through it.</p></div><div class="card fig"><svg viewBox="0 0 200 170" role="img" aria-label="Through one face only"><rect x="40" y="25" width="120" height="120" fill="none" stroke="var(--line-strong)" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="160" y1="25" x2="160" y2="145" stroke="var(--grn)" stroke-width="5"/><line x1="109.7" y1="87.6" x2="146.4" y2="97.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="107.1" y1="92.1" x2="133.9" y2="118.9" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="102.6" y1="94.7" x2="112.4" y2="131.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="97.4" y1="94.7" x2="87.6" y2="131.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="92.9" y1="92.1" x2="66.1" y2="118.9" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="90.3" y1="87.6" x2="53.6" y2="97.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="90.3" y1="82.4" x2="53.6" y2="72.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="92.9" y1="77.9" x2="66.1" y2="51.1" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="97.4" y1="75.3" x2="87.6" y2="38.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="102.6" y1="75.3" x2="112.4" y2="38.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="107.1" y1="77.9" x2="133.9" y2="51.1" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="109.7" y1="82.4" x2="146.4" y2="72.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><circle cx="100" cy="85" r="6" fill="var(--pos)"/></svg><div class="cap"><b>Through one face only</b></div><div class="eq">Φ = q/6ε₀</div><p class="muted">The charge is in the middle, so its lines are shared equally by all 6 faces (the green edge is one face). One face gets 1/6.</p></div><div class="card fig"><svg viewBox="0 0 200 170" role="img" aria-label="Charge at a corner"><rect x="30" y="15" width="70" height="70" fill="none" stroke="var(--line-strong)" stroke-width="1.2" stroke-dasharray="4 4"/><rect x="100" y="15" width="70" height="70" fill="none" stroke="var(--line-strong)" stroke-width="1.2" stroke-dasharray="4 4"/><rect x="30" y="85" width="70" height="70" fill="none" stroke="var(--line-strong)" stroke-width="1.2" stroke-dasharray="4 4"/><rect x="100" y="85" width="70" height="70" fill="var(--grn-soft)" stroke="var(--grn)" stroke-width="2"/><line x1="108.7" y1="87.3" x2="138.6" y2="95.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="106.4" y1="91.4" x2="128.3" y2="113.3" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="102.3" y1="93.7" x2="110.4" y2="123.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="97.7" y1="93.7" x2="89.6" y2="123.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="93.6" y1="91.4" x2="71.7" y2="113.3" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="91.3" y1="87.3" x2="61.4" y2="95.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="91.3" y1="82.7" x2="61.4" y2="74.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="93.6" y1="78.6" x2="71.7" y2="56.7" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="97.7" y1="76.3" x2="89.6" y2="46.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="102.3" y1="76.3" x2="110.4" y2="46.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="106.4" y1="78.6" x2="128.3" y2="56.7" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="108.7" y1="82.7" x2="138.6" y2="74.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><circle cx="100" cy="85" r="6" fill="var(--pos)"/><text x="135" y="140" class="sm" style="fill:var(--grn)">our cube</text></svg><div class="cap"><b>Charge at a corner</b></div><div class="eq">Φ = q/8ε₀</div><p class="muted">8 cubes meet at a corner and together surround the charge (only 4 show in this flat drawing). Our cube gets 1 of the 8 shares.</p></div><div class="card fig"><svg viewBox="0 0 200 170" role="img" aria-label="Charge at the centre of a face"><rect x="20" y="25" width="80" height="120" fill="none" stroke="var(--line-strong)" stroke-width="1.2" stroke-dasharray="4 4"/><rect x="100" y="25" width="80" height="120" fill="var(--grn-soft)" stroke="var(--grn)" stroke-width="2"/><line x1="108.7" y1="87.3" x2="144.4" y2="96.9" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="106.4" y1="91.4" x2="132.5" y2="117.5" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="102.3" y1="93.7" x2="111.9" y2="129.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="97.7" y1="93.7" x2="88.1" y2="129.4" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="93.6" y1="91.4" x2="67.5" y2="117.5" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="91.3" y1="87.3" x2="55.6" y2="96.9" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="91.3" y1="82.7" x2="55.6" y2="73.1" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="93.6" y1="78.6" x2="67.5" y2="52.5" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="97.7" y1="76.3" x2="88.1" y2="40.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="102.3" y1="76.3" x2="111.9" y2="40.6" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="106.4" y1="78.6" x2="132.5" y2="52.5" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="108.7" y1="82.7" x2="144.4" y2="73.1" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><circle cx="100" cy="85" r="6" fill="var(--pos)"/><text x="150" y="40" class="sm" style="fill:var(--grn)">our cube</text></svg><div class="cap"><b>Charge at the centre of a face</b></div><div class="eq">Φ = q/2ε₀</div><p class="muted">Half the lines go into our cube and half go the other way. Imagine a second cube on the other side: the two cubes share the flux equally.</p></div><div class="card fig"><svg viewBox="0 0 200 170" role="img" aria-label="Charge outside the surface"><rect x="70" y="25" width="100" height="120" fill="var(--grn-soft)" stroke="var(--grn)" stroke-width="2"/><line x1="14" y1="60" x2="190" y2="60" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="14" y1="85" x2="190" y2="85" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><line x1="14" y1="110" x2="190" y2="110" stroke="var(--amb)" stroke-width="1.6" marker-end="url(#mA)"/><circle cx="22" cy="40" r="7" fill="var(--pos)"/><text x="40" y="22" class="sm">q outside</text><text x="70" y="160" class="sm">in (−)</text><text x="170" y="160" class="sm">out (+)</text></svg><div class="cap"><b>Charge outside the surface</b></div><div class="eq">Φ = 0</div><p class="muted">Every line that enters the cube also leaves it. Lines going in count as minus, lines coming out count as plus, so they cancel.</p></div></div>
+    <div class="card"><h3>Charge spread out over a line, a surface or a volume</h3>
+      <div class="grid3">
+        <div class="term"><b>Linear charge density λ</b><span>Charge per unit length, λ = q/L. Unit C m⁻¹. Used for a charged wire.</span></div>
+        <div class="term"><b>Surface charge density σ</b><span>Charge per unit area, σ = q/A. Unit C m⁻². Used for a charged sheet.</span></div>
+        <div class="term"><b>Volume charge density ρ</b><span>Charge per unit volume, ρ = q/V. Unit C m⁻³. Used for a charged solid ball.</span></div>
+      </div></div>
+  </div>
+  <div class="practice" data-sec="gauss"></div>
+</section>
+
+<!-- 9 APPLICATIONS -->
+<section id="apps" class="gr">
+  <div class="sh"><div class="n">9</div><h2>Applications of Gauss's law<span class="star">★ High-yield</span></h2></div>
+  <p class="intro">To use Gauss's law, choose a Gaussian surface with the same shape as the charge (a cylinder around a wire, a sphere around a ball, and so on). Then the field has the same size all over the surface, so the flux is simply E × area. Set this equal to q<sub>enclosed</sub>/ε₀ and solve for E.</p>
+  <div class="stack">
+    <div class="grid3">
+      <div class="card fig"><svg viewBox="0 0 200 170" role="img" aria-label="Cylindrical Gaussian surface around a long straight wire"><g id="g-wire"></g></svg>
+        <div class="cap"><b>Infinite straight wire</b><br>Gaussian cylinder</div><div class="eq">E = λ / (2πε₀r)</div><p class="muted">E ∝ 1/r</p></div>
+      <div class="card fig"><svg viewBox="0 0 200 170" role="img" aria-label="Pillbox Gaussian surface through an infinite plane sheet"><g id="g-sheet"></g></svg>
+        <div class="cap"><b>Infinite plane sheet</b><br>Gaussian pillbox</div><div class="eq">E = σ / (2ε₀)</div><p class="muted"><mark>Independent of distance</mark></p></div>
+      <div class="card fig"><svg viewBox="0 0 200 170" role="img" aria-label="Thin spherical shell with Gaussian spheres inside and outside"><g id="g-shell"></g></svg>
+        <div class="cap"><b>Thin spherical shell</b><br>Gaussian spheres</div><div class="eq">r &gt; R: E = kq/r²</div><p class="muted">r &lt; R: <mark>E = 0</mark></p></div>
+    </div>
+    <div class="grid2" style="align-items:center">
+      <div class="fig"><svg viewBox="0 0 320 200" role="img" aria-label="Graph of E against r for a thin charged shell: zero inside, maximum at R, then falling as one over r squared"><g id="shell-graph"></g></svg><div class="cap">E against r for a charged <b>thin shell</b></div></div>
+      <div class="card"><h3>More results to remember</h3><ul>
+        <li>For two large parallel sheets with charges <b>+σ and −σ</b>, the field <mark>between them is σ/ε₀</mark> (their fields add), and the field outside them is 0 (their fields cancel).<div data-fig="sheets"></div></li>
+        <li>Just outside the surface of a charged conductor, the field is <mark>E = σ/ε₀</mark>, pointing straight out of the surface (at 90°).</li>
+        <li>Inside a conductor the field is always zero, and any extra charge given to it moves to its <b>outer surface</b>.</li>
+        <li>Outside a charged shell, the field is the same as if all its charge were a single point charge at the centre.</li>
+        <li><b>Electrostatic shielding</b>: the field inside a hollow conductor is always zero, whatever happens outside. That is why you are safe inside a car during a lightning storm.</li>
+      </ul></div>
+    </div>
+  <!--more--><div class="card"><h3>Thin sheet or metal plate?</h3><div class="tbl" style="overflow-x:auto"><table style="min-width:0"><thead><tr><th>What</th><th>Field</th></tr></thead><tbody><tr><td>Thin sheet with σ</td><td>σ/2ε₀</td></tr><tr><td>Thick metal plate with σ on <b>each</b> face</td><td>σ/ε₀</td></tr><tr><td>Two sheets σ₁ and σ₂, outside</td><td>(σ₁ + σ₂)/2ε₀</td></tr><tr><td>Two sheets σ₁ and σ₂, between them</td><td>(σ₁ − σ₂)/2ε₀</td></tr></tbody></table></div></div><div class="card"><h3>A charge inside a hollow metal</h3><p>Put +q in the hole of a neutral metal shell. The inner wall gets <mark>−q</mark> and the outer wall gets <mark>+q</mark>. If the shell already had a charge Q, the outer wall has Q + q.</p></div><div class="card"><h3>The graphs: how the field gets weaker</h3><p>Walk away from a charged body. How quickly does its field get weaker? That depends on the shape of the body.</p><div class="tbl" style="overflow-x:auto"><table style="min-width:0"><thead><tr><th>Charged body</th><th>E outside</th><th>Graph</th></tr></thead><tbody><tr><td>point or ball</td><td>1/r²</td><td>falls quickly</td></tr><tr><td>long line</td><td>1/r</td><td>falls more slowly</td></tr><tr><td>very large flat sheet</td><td>does not change</td><td>flat line</td></tr><tr><td>dipole, far away</td><td>1/r³</td><td>falls very quickly</td></tr></tbody></table></div><div class="fig"><svg style="max-width:330px" viewBox="0 0 300 220" role="img" aria-label="Sheet flat, line falling, point falling faster"><path d="M46.0,24V180M46,180.0H284" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="46" y="17"  style="text-anchor:middle;fill:var(--muted);font-size:15px;dominant-baseline:auto">E</text><text x="288" y="202"  style="text-anchor:end;fill:var(--muted);font-size:15px;dominant-baseline:auto">r</text><path d="M79.4,41.1L82.6,64.0L85.7,81.7L88.9,95.7L92.0,106.8L95.2,115.9L98.3,123.4L101.5,129.7L104.6,134.9L107.8,139.4L111.0,143.3L114.1,146.6L117.3,149.5L120.4,152.0L123.6,154.2L126.7,156.2L129.9,158.0L133.0,159.5L136.2,160.9L139.4,162.2L142.5,163.4L145.7,164.4L148.8,165.3L152.0,166.2L155.1,167.0L158.3,167.7L161.4,168.4L164.6,169.0L167.8,169.5L170.9,170.1L174.1,170.5L177.2,171.0L180.4,171.4L183.5,171.8L186.7,172.2L189.8,172.5L193.0,172.8L196.2,173.1L199.3,173.4L202.5,173.7L205.6,173.9L208.8,174.1L211.9,174.4L215.1,174.6L218.2,174.8L221.4,175.0L224.5,175.1L227.7,175.3L230.9,175.5L234.0,175.6L237.2,175.8L240.3,175.9L243.5,176.0L246.6,176.1L249.8,176.3L252.9,176.4L256.1,176.5L259.3,176.6L262.4,176.7L265.6,176.8L268.7,176.9" stroke="var(--pos)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M71.5,49.1L74.8,64.0L78.1,75.9L81.4,85.6L84.7,93.6L88.0,100.4L91.2,106.2L94.5,111.2L97.8,115.5L101.1,119.4L104.4,122.8L107.7,125.8L111.0,128.6L114.2,131.0L117.5,133.3L120.8,135.3L124.1,137.2L127.4,139.0L130.7,140.5L134.0,142.0L137.3,143.4L140.5,144.7L143.8,145.8L147.1,147.0L150.4,148.0L153.7,149.0L157.0,149.9L160.3,150.8L163.5,151.6L166.8,152.4L170.1,153.1L173.4,153.8L176.7,154.4L180.0,155.1L183.3,155.7L186.6,156.2L189.8,156.8L193.1,157.3L196.4,157.8L199.7,158.3L203.0,158.7L206.3,159.2L209.6,159.6L212.8,160.0L216.1,160.4L219.4,160.7L222.7,161.1L226.0,161.4L229.3,161.8L232.6,162.1L235.9,162.4L239.1,162.7L242.4,163.0L245.7,163.3L249.0,163.5L252.3,163.8L255.6,164.1L258.9,164.3L262.1,164.5L265.4,164.8L268.7,165.0" stroke="var(--neg)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M46.0,108.0L268.7,108.0" stroke="var(--grn)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="227" y="101"  style="text-anchor:middle;fill:var(--grn);font-size:15px;dominant-baseline:auto">sheet</text><text x="204" y="152"  style="text-anchor:middle;fill:var(--neg);font-size:15px;dominant-baseline:auto">line</text><text x="143" y="174"  style="text-anchor:middle;fill:var(--pos);font-size:15px;dominant-baseline:auto">point</text></svg><p class="cap">Sheet: flat. Line: falls. Point: falls faster.</p></div><div class="fig"><svg style="max-width:330px" viewBox="0 0 220 190" role="img" aria-label="Zero inside, a jump, then falling"><path d="M46.0,24V150M46,150.0H204" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="46" y="17"  style="text-anchor:middle;fill:var(--muted);font-size:15px;dominant-baseline:auto">E</text><text x="208" y="172"  style="text-anchor:end;fill:var(--muted);font-size:15px;dominant-baseline:auto">r</text><path d="M46.0,150.0L106.8,150.0" stroke="var(--pos)" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M106.8,150.0L106.8,54.0" stroke="var(--pos)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/><path d="M106.8,54.0L108.2,58.3L109.6,62.4L111.1,66.1L112.5,69.7L113.9,73.0L115.3,76.1L116.7,79.1L118.1,81.8L119.6,84.4L121.0,86.9L122.4,89.2L123.8,91.4L125.2,93.5L126.7,95.5L128.1,97.3L129.5,99.1L130.9,100.8L132.3,102.4L133.8,103.9L135.2,105.4L136.6,106.8L138.0,108.1L139.4,109.3L140.8,110.6L142.3,111.7L143.7,112.8L145.1,113.9L146.5,114.9L147.9,115.9L149.4,116.8L150.8,117.7L152.2,118.5L153.6,119.4L155.0,120.1L156.5,120.9L157.9,121.6L159.3,122.4L160.7,123.0L162.1,123.7L163.5,124.3L165.0,124.9L166.4,125.5L167.8,126.1L169.2,126.6L170.6,127.2L172.1,127.7L173.5,128.2L174.9,128.6L176.3,129.1L177.7,129.6L179.2,130.0L180.6,130.4L182.0,130.8L183.4,131.2L184.8,131.6L186.2,132.0L187.7,132.3L189.1,132.7L190.5,133.0L191.9,133.3" stroke="var(--pos)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="107" y="168"  style="text-anchor:middle;fill:var(--amb);font-size:16px;dominant-baseline:auto">R</text></svg><p class="cap">A charged <b>hollow</b> ball. Inside zero. At R it jumps to the biggest value, then 1/r².</p></div><div class="fig"><svg style="max-width:330px" viewBox="0 0 220 190" role="img" aria-label="A line up to R, then falling"><path d="M46.0,24V150M46,150.0H204" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="46" y="17"  style="text-anchor:middle;fill:var(--muted);font-size:15px;dominant-baseline:auto">E</text><text x="208" y="172"  style="text-anchor:end;fill:var(--muted);font-size:15px;dominant-baseline:auto">r</text><path d="M46.0,150.0L47.5,147.6L49.0,145.2L50.6,142.8L52.1,140.4L53.6,138.0L55.1,135.6L56.6,133.2L58.2,130.8L59.7,128.4L61.2,126.0L62.7,123.6L64.2,121.2L65.8,118.8L67.3,116.4L68.8,114.0L70.3,111.6L71.8,109.2L73.4,106.8L74.9,104.4L76.4,102.0L77.9,99.6L79.4,97.2L81.0,94.8L82.5,92.4L84.0,90.0L85.5,87.6L87.0,85.2L88.6,82.8L90.1,80.4L91.6,78.0L93.1,75.6L94.6,73.2L96.2,70.8L97.7,68.4L99.2,66.0L100.7,63.6L102.2,61.2L103.8,58.8L105.3,56.4L106.8,54.0L108.3,58.6L109.8,62.9L111.4,66.9L112.9,70.7L114.4,74.1L115.9,77.4L117.4,80.5L119.0,83.3L120.5,86.0L122.0,88.6L123.5,90.9L125.0,93.2L126.6,95.3L128.1,97.3L129.6,99.2L131.1,101.0L132.6,102.7L134.2,104.3L135.7,105.9L137.2,107.3L138.7,108.7L140.2,110.0L141.8,111.3L143.3,112.5L144.8,113.6L146.3,114.7L147.8,115.8L149.4,116.8L150.9,117.7L152.4,118.7L153.9,119.5L155.4,120.4L157.0,121.2L158.5,122.0L160.0,122.7L161.5,123.4L163.0,124.1L164.6,124.8L166.1,125.4L167.6,126.0L169.1,126.6L170.6,127.2L172.2,127.7L173.7,128.2L175.2,128.7L176.7,129.2L178.2,129.7L179.8,130.2L181.3,130.6L182.8,131.0L184.3,131.5L185.8,131.9L187.4,132.2L188.9,132.6L190.4,133.0L191.9,133.3" stroke="var(--grn)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="107" y="168"  style="text-anchor:middle;fill:var(--amb);font-size:16px;dominant-baseline:auto">R</text><path d="M106.8,150.0L106.8,54.0" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/></svg><p class="cap">A ball charged <b>all through</b>. Inside, E grows in a line with r, because more and more charge is below you. Outside 1/r².</p></div><div class="fig"><svg style="max-width:330px" viewBox="0 0 220 190" role="img" aria-label="A line through zero"><path d="M46.0,24V150M46,150.0H204" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linejoin="round" /><text x="46" y="17"  style="text-anchor:middle;fill:var(--muted);font-size:15px;dominant-baseline:auto">F</text><text x="208" y="172"  style="text-anchor:end;fill:var(--muted);font-size:15px;dominant-baseline:auto">1/r²</text><path d="M46.0,150.0L185.8,49.2" stroke="var(--amb)" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><p class="cap">Coulomb's law. Against 1/r² the force is a straight line with the slope kq₁q₂.</p></div></div><!--/more--></div>
+  <div class="practice" data-sec="apps"></div>
+</section>
+
+<!-- 10 FORMULAS -->
+<section id="formulas" class="ps">
+  <div class="sh"><div class="n">10</div><h2>Formula sheet &amp; mixed practice</h2></div>
+  <div class="stack">
+    <div class="tbl"><table>
+      <thead><tr><th>Quantity</th><th>Formula</th><th>Unit</th></tr></thead>
+      <tbody>
+        <tr><td>Quantisation</td><td class="f">q = ne, e = 1.6 × 10⁻¹⁹ C</td><td>C</td></tr>
+        <tr><td>Coulomb's law</td><td class="f">F = kq₁q₂/r², k = 9 × 10⁹</td><td>N</td></tr>
+        <tr><td>In a medium</td><td class="f">F = F₀/K</td><td>N</td></tr>
+        <tr><td>Field of a point charge</td><td class="f">E = kq/r²</td><td>N C⁻¹</td></tr>
+        <tr><td>Force in a field</td><td class="f">F = qE</td><td>N</td></tr>
+        <tr><td>Flux</td><td class="f">Φ = EA cos θ</td><td>N m² C⁻¹</td></tr>
+        <tr><td>Dipole moment</td><td class="f">p = q(2a)</td><td>C m</td></tr>
+        <tr><td>Dipole, axial</td><td class="f">E = 2kp/r³</td><td>N C⁻¹</td></tr>
+        <tr><td>Dipole, equatorial</td><td class="f">E = kp/r³</td><td>N C⁻¹</td></tr>
+        <tr><td>Torque on dipole</td><td class="f">τ = pE sin θ</td><td>N m</td></tr>
+        <tr><td>Dipole energy</td><td class="f">U = −pE cos θ</td><td>J</td></tr>
+        <tr><td>Work to rotate dipole</td><td class="f">W = pE(cos θ₁ − cos θ₂)</td><td>J</td></tr>
+        <tr><td>Conduction (identical spheres)</td><td class="f">each = (q₁ + q₂)/2</td><td>C</td></tr>
+        <tr><td>Gauss's law</td><td class="f">Φ = q<sub>enc</sub>/ε₀</td><td>N m² C⁻¹</td></tr>
+        <tr><td>Infinite wire</td><td class="f">E = λ/(2πε₀r) = 2kλ/r</td><td>N C⁻¹</td></tr>
+        <tr><td>Infinite sheet</td><td class="f">E = σ/(2ε₀)</td><td>N C⁻¹</td></tr>
+        <tr><td>Thin shell</td><td class="f">E = kq/r² outside, 0 inside</td><td>N C⁻¹</td></tr>
+        <tr><td>Near a conductor</td><td class="f">E = σ/ε₀</td><td>N C⁻¹</td></tr>
+      </tbody></table></div>
+  </div>
+  <div class="practice" data-sec="formulas"></div>
+</section>
+
+<!-- 11 NUMERICALS -->
+<section id="numericals" class="tl">
+  <div class="sh"><div class="n">11</div><h2>Numericals, step by step<span class="star">★ High-yield</span></h2></div>
+  <p class="intro">18 numericals, one or more for every topic. Try each one first, then open the solution. Use k = 9 × 10⁹ N m² C⁻², e = 1.6 × 10⁻¹⁹ C, ε₀ = 8.85 × 10⁻¹² and g = 10 m/s².</p>
+  <div class="tip" style="margin-top:14px"><span class="tg">Method</span><span>1. Convert everything to SI: μC → × 10⁻⁶, nC → × 10⁻⁹, cm → × 10⁻². 2. Write the formula. 3. Substitute. 4. Do the powers of 10 separately from the numbers.</span></div>
+  <div class="stack" id="num-list"></div>
+</section>
+
+<!-- 12 PYQ 2026 -->
+<section id="pyq2026" class="am">
+  <div class="sh"><div class="n">12</div><h2>CUET PYQs<span class="star">★ PYQ</span></h2></div>
+  <p class="intro">Real CUET questions on this chapter (2025 and 2026), newest first. The wording may be slightly different from the printed paper.</p>
+  <div class="practice" data-sec="pyq26"></div>
+</section>
+
+<section id="neetjee" class="pu">
+  <div class="sh"><div class="n">13</div><h2>NEET PYQs<span class="star">★ PYQ</span></h2></div>
+  <p class="intro">Real NEET and AIPMT questions on this chapter (2000 to 2026), newest first, each with the working in the explanation.</p>
+  <div class="practice" data-sec="neetjee"></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="tl">
+  <div class="sh"><div class="n">★</div><h2>My score</h2></div>
+  <p class="intro">This shows how you are doing across all the practice questions. It updates every time you answer a question, and the percentages are worked out only from the questions you have actually attempted.</p>
+  <div class="res-top">
+    <svg class="res-ring" viewBox="0 0 140 140" role="img" aria-label="Overall accuracy"><circle cx="70" cy="70" r="58" fill="none" stroke="var(--line)" stroke-width="14"/><circle id="res-arc" cx="70" cy="70" r="58" fill="none" stroke="var(--c)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="364.4" stroke-dashoffset="364.4"/><text id="res-pct" x="70" y="64" style="font-size:28px;font-weight:800">0%</text><text x="70" y="92" class="sm">accuracy</text></svg>
+    <div class="res-stats">
+      <div class="res-stat"><b id="res-att">0</b><span>of <span id="res-tot">148</span> questions attempted</span></div>
+      <div class="res-stat"><b id="res-right" style="color:var(--ok)">0</b><span>correct</span></div>
+      <div class="res-stat"><b id="res-wrong" style="color:var(--bad)">0</b><span>wrong</span></div>
+      <div class="res-msg" id="res-msg">Start answering questions above, and your score will appear here.</div>
+    </div>
+  </div>
+  <div class="tbl" style="margin-top:18px"><table class="res-tbl">
+    <thead><tr><th>Section</th><th>Attempted</th><th>Correct</th><th style="min-width:150px">Accuracy</th><th>How it's going</th></tr></thead>
+    <tbody id="res-body"></tbody></table></div>
+</section>
+
+</main>
+<footer class="wrap">From NCERT Class 12 Physics, Chapter 1.</footer>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(parent,x,y,s,cls,style){const t=el("text",{x,y},parent);if(cls)t.setAttribute("class",cls);if(style)t.setAttribute("style",style);t.textContent=s;return t;}
+function arrow(parent,x1,y1,x2,y2,col,w){
+  el("line",{x1,y1,x2,y2,stroke:col,"stroke-width":w||2.4,"stroke-linecap":"round"},parent);
+  const a=Math.atan2(y2-y1,x2-x1),h=8;
+  el("polygon",{points:`${x2},${y2} ${x2-h*Math.cos(a-0.45)},${y2-h*Math.sin(a-0.45)} ${x2-h*Math.cos(a+0.45)},${y2-h*Math.sin(a+0.45)}`,fill:col},parent);
+}
+function chargeDot(parent,x,y,q,r){
+  el("circle",{cx:x,cy:y,r:r||11,fill:q>0?"var(--pos)":"var(--neg)"},parent);
+  txt(parent,x,y+(q>0?0:-1),q>0?"+":"−","w");
+}
+
+/* field lines, traced numerically from Coulomb's law */
+function fieldLines(svg,charges,opt){
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height,n0=opt.n||12,rot=opt.rot||0;
+  const E=(x,y)=>{let ex=0,ey=0;for(const c of charges){const dx=x-c.x,dy=y-c.y,r2=dx*dx+dy*dy;if(r2<4)return null;const r=Math.sqrt(r2),f=c.q/(r2*r);ex+=f*dx;ey+=f*dy;}return[ex,ey];};
+  const pos=charges.filter(c=>c.q>0),src=pos.length?pos:charges,dir=pos.length?1:-1;
+  const g=el("g",{},svg);
+  src.forEach(s=>{
+    const n=Math.round(n0*Math.abs(s.q));
+    for(let i=0;i<n;i++){
+      const ang=2*Math.PI*i/n+rot; let x=s.x+13*Math.cos(ang),y=s.y+13*Math.sin(ang); const pts=[[x,y]];
+      for(let k=0;k<700;k++){
+        const e=E(x,y); if(!e)break; const m=Math.hypot(e[0],e[1]); if(m<1e-9)break;
+        x+=dir*2*e[0]/m; y+=dir*2*e[1]/m; pts.push([x,y]);
+        if(x<-30||x>W+30||y<-30||y>H+30)break;
+        let hit=false; for(const c of charges){if(c!==s&&c.q*s.q<0&&Math.hypot(x-c.x,y-c.y)<11){hit=true;break;}} if(hit)break;
+        if(k>40&&Math.hypot(x-pts[pts.length-21][0],y-pts[pts.length-21][1])<6)break;
+      }
+      if(pts.length<4)continue;
+      el("path",{d:"M"+pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L"),class:"fl"},g);
+      const idx=Math.min(pts.length-2,opt.arrowAt||22); const [ax,ay]=pts[idx]; const e=E(ax,ay);
+      if(e && ax>0&&ax<W&&ay>0&&ay<H){const a=Math.atan2(e[1],e[0]),h=6;el("polygon",{points:`${ax+h*Math.cos(a)},${ay+h*Math.sin(a)} ${ax+h*Math.cos(a+2.5)},${ay+h*Math.sin(a+2.5)} ${ax+h*Math.cos(a-2.5)},${ay+h*Math.sin(a-2.5)}`,fill:"var(--amb)"},g);}
+    }
+  });
+  charges.forEach(c=>chargeDot(svg,c.x,c.y,c.q,opt.r||11));
+}
+const hero=document.getElementById("hero");
+function drawHero(like){fieldLines(hero,[{x:150,y:125,q:1},{x:270,y:125,q:like?1:-1}],{n:16,rot:like?Math.PI/16:0,arrowAt:26,r:13});
+  document.getElementById("h-unlike").setAttribute("aria-pressed",!like);document.getElementById("h-like").setAttribute("aria-pressed",like);}
+document.getElementById("h-unlike").addEventListener("click",()=>drawHero(false));
+document.getElementById("h-like").addEventListener("click",()=>drawHero(true));
+drawHero(false);
+
+const gal=document.getElementById("lines-gallery");
+[["Single +q","Lines point outward",[{x:100,y:85,q:1}],0],
+ ["Single −q","Lines point inward",[{x:100,y:85,q:-1}],0],
+ ["Two +q","Neutral point in the middle",[{x:68,y:85,q:1},{x:132,y:85,q:1}],Math.PI/12],
+ ["Dipole","Lines run from + to −",[{x:68,y:85,q:1},{x:132,y:85,q:-1}],0]
+].forEach(([name,cap,ch,rot])=>{
+  const f=document.createElement("div");f.className="fig";
+  const svg=el("svg",{viewBox:"0 0 200 170",role:"img","aria-label":name+" field lines"});f.appendChild(svg);
+  const c=document.createElement("div");c.className="cap";c.innerHTML=`<b>${name}</b><br>${cap}`;f.appendChild(c);gal.appendChild(f);
+  fieldLines(svg,ch,{n:12,rot,arrowAt:16,r:10});
+});
+
+/* Coulomb figure */
+(function(){const g=document.getElementById("cl-like");
+  chargeDot(g,105,40,1);chargeDot(g,195,40,1);arrow(g,92,40,52,40,"var(--ink)");arrow(g,208,40,248,40,"var(--ink)");
+  txt(g,150,40,"repel","sm");
+  chargeDot(g,85,108,1);chargeDot(g,215,108,-1);arrow(g,98,108,138,108,"var(--ink)");arrow(g,202,108,162,108,"var(--ink)");
+  txt(g,150,132,"attract","sm");
+  el("line",{x1:85,y1:70,x2:215,y2:70,stroke:"var(--line-strong)","stroke-dasharray":"3 3"},g);
+})();
+
+/* flux figure */
+(function(){const g=document.getElementById("flux-fig");
+  for(const y of [55,95,135]) arrow(g,20,y,240,y,"var(--amb)",1.6);
+  txt(g,248,40,"E","",'font-size:14px;fill:var(--amb);font-weight:800');
+  el("line",{x1:100,y1:35,x2:160,y2:155,stroke:"var(--teal)","stroke-width":6,"stroke-linecap":"round",opacity:.85},g);
+  const cx=130,cy=95,nx=0.894,ny=-0.447; arrow(g,cx,cy,cx+70*nx,cy+70*ny,"var(--ink)",2.4);
+  txt(g,cx+70*nx+14,cy+70*ny-6,"A","",'font-size:14px;font-weight:800');
+  const r=34,a1=Math.atan2(ny,nx); el("path",{d:`M${cx+r} ${cy} A${r} ${r} 0 0 0 ${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}`,fill:"none",stroke:"var(--vio)","stroke-width":2},g);
+  txt(g,cx+44,cy-9,"θ","",'fill:var(--vio);font-size:14px;font-weight:800');
+  txt(g,96,172,"surface","sm");
+})();
+
+/* dipole field figure */
+(function(){const g=document.getElementById("dip-fig");
+  el("line",{x1:20,y1:100,x2:330,y2:100,class:"ax","stroke-dasharray":"4 4"},g);
+  el("line",{x1:170,y1:190,x2:170,y2:12,class:"ax","stroke-dasharray":"4 4"},g);
+  chargeDot(g,130,100,-1);chargeDot(g,210,100,1);
+  arrow(g,135,130,205,130,"var(--vio)",2.4);txt(g,170,145,"p","",'fill:var(--vio);font-weight:800;font-size:14px');
+  el("circle",{cx:290,cy:100,r:4,fill:"var(--ink)"},g);arrow(g,294,100,330,100,"var(--amb)",2.6);
+  txt(g,290,82,"axial: 2kp/r³","",'font-size:11px');
+  el("circle",{cx:170,cy:36,r:4,fill:"var(--ink)"},g);arrow(g,166,36,122,36,"var(--amb)",2.6);
+  txt(g,238,30,"equatorial: kp/r³","",'font-size:11px');
+  txt(g,26,88,"axis","sm");txt(g,186,190,"equatorial line","sm",'text-anchor:start');
+})();
+
+/* torque figure */
+(function(){const g=document.getElementById("torque-fig");
+  for(const y of [25,65,125,165]) arrow(g,15,y,285,y,"var(--line-strong)",1.2);
+  txt(g,278,10,"E","",'fill:var(--muted);font-weight:800');
+  const cx=150,cy=95,L=52,th=35*Math.PI/180; const px=cx+L*Math.cos(th),py=cy-L*Math.sin(th),nx=cx-L*Math.cos(th),ny=cy+L*Math.sin(th);
+  el("line",{x1:nx,y1:ny,x2:px,y2:py,stroke:"var(--ink)","stroke-width":2.5},g);
+  el("line",{x1:cx-60,y1:cy,x2:cx+80,y2:cy,stroke:"var(--line-strong)","stroke-dasharray":"4 4"},g);
+  arrow(g,px+12,py,px+62,py,"var(--pos)",2.6);arrow(g,nx-12,ny,nx-62,ny,"var(--neg)",2.6);
+  chargeDot(g,px,py,1);chargeDot(g,nx,ny,-1);
+  txt(g,px+40,py-14,"qE","",'fill:var(--pos);font-weight:800');txt(g,nx-40,ny+16,"−qE","",'fill:var(--neg);font-weight:800');
+  const r=30; el("path",{d:`M${cx+r} ${cy} A${r} ${r} 0 0 0 ${cx+r*Math.cos(th)} ${cy-r*Math.sin(th)}`,fill:"none",stroke:"var(--vio)","stroke-width":2},g);
+  txt(g,cx+40,cy-11,"θ","",'fill:var(--vio);font-weight:800;font-size:14px');
+})();
+
+/* Gauss sphere */
+(function(){const g=document.getElementById("gauss-fig");const cx=110,cy=95;
+  for(let i=0;i<12;i++){const a=i*Math.PI/6;arrow(g,cx+16*Math.cos(a),cy+16*Math.sin(a),cx+88*Math.cos(a),cy+88*Math.sin(a),"var(--amb)",1.4);}
+  el("circle",{cx,cy,r:58,fill:"color-mix(in srgb,var(--grn) 12%,transparent)",stroke:"var(--grn)","stroke-width":2,"stroke-dasharray":"6 4"},g);
+  chargeDot(g,cx,cy,1,12);
+  txt(g,cx+50,cy+66,"Gaussian surface","sm");
+})();
+
+/* Gaussian surfaces */
+(function(){let g=document.getElementById("g-wire");
+  el("line",{x1:100,y1:8,x2:100,y2:162,stroke:"var(--pos)","stroke-width":5},g);
+  el("ellipse",{cx:100,cy:45,rx:46,ry:12,fill:"none",stroke:"var(--grn)","stroke-width":2},g);
+  el("ellipse",{cx:100,cy:125,rx:46,ry:12,fill:"none",stroke:"var(--grn)","stroke-width":2,"stroke-dasharray":"5 4"},g);
+  el("line",{x1:54,y1:45,x2:54,y2:125,stroke:"var(--grn)","stroke-width":2},g);el("line",{x1:146,y1:45,x2:146,y2:125,stroke:"var(--grn)","stroke-width":2},g);
+  arrow(g,146,85,188,85,"var(--amb)",2);arrow(g,54,85,12,85,"var(--amb)",2);
+  el("line",{x1:100,y1:85,x2:146,y2:85,stroke:"var(--muted)","stroke-dasharray":"3 3"},g);txt(g,122,75,"r","",'font-size:12px');
+  txt(g,112,14,"λ","",'fill:var(--pos);font-weight:800;font-size:14px');
+  g=document.getElementById("g-sheet");
+  el("polygon",{points:"88,10 112,30 112,160 88,140",fill:"var(--pos-soft)",stroke:"var(--pos)","stroke-width":1.5},g);
+  el("ellipse",{cx:58,cy:85,rx:9,ry:22,fill:"none",stroke:"var(--grn)","stroke-width":2},g);
+  el("ellipse",{cx:142,cy:85,rx:9,ry:22,fill:"none",stroke:"var(--grn)","stroke-width":2},g);
+  el("line",{x1:58,y1:63,x2:142,y2:63,stroke:"var(--grn)","stroke-width":2},g);el("line",{x1:58,y1:107,x2:142,y2:107,stroke:"var(--grn)","stroke-width":2},g);
+  arrow(g,49,85,12,85,"var(--amb)",2);arrow(g,151,85,188,85,"var(--amb)",2);
+  txt(g,100,161,"σ","",'fill:var(--pos);font-weight:800;font-size:14px');
+  g=document.getElementById("g-shell");
+  el("circle",{cx:100,cy:82,r:74,fill:"none",stroke:"var(--grn)","stroke-width":2,"stroke-dasharray":"6 4"},g);
+  el("circle",{cx:100,cy:82,r:46,fill:"var(--pos-soft)",stroke:"var(--pos)","stroke-width":3},g);
+  el("circle",{cx:100,cy:82,r:24,fill:"none",stroke:"var(--grn)","stroke-width":2,"stroke-dasharray":"5 4"},g);
+  txt(g,100,82,"E = 0","",'font-size:11px');
+  txt(g,100,160,"outside: E = kq/r²","",'font-size:11px');
+})();
+
+/* shell graph, to scale: E = Emax (R/r)^2 outside */
+(function(){const g=document.getElementById("shell-graph");const ox=44,oy=170,R=70,Em=125;
+  arrow(g,ox,oy,305,oy,"var(--line-strong)",1.5);arrow(g,ox,oy,ox,18,"var(--line-strong)",1.5);
+  txt(g,300,184,"r","",'font-weight:800');txt(g,26,22,"E","",'font-weight:800');
+  el("line",{x1:ox,y1:oy-1,x2:ox+R,y2:oy-1,stroke:"var(--grn)","stroke-width":3.5},g);
+  el("line",{x1:ox+R,y1:oy,x2:ox+R,y2:oy-Em,stroke:"var(--grn)","stroke-width":1.5,"stroke-dasharray":"4 4"},g);
+  let d=""; for(let r=R;r<=255;r+=3){const y=oy-Em*(R/r)**2;d+=(d?"L":"M")+(ox+r)+" "+y.toFixed(1)+" ";}
+  el("path",{d,fill:"none",stroke:"var(--grn)","stroke-width":3.5,"stroke-linecap":"round"},g);
+  txt(g,ox+R,184,"R");txt(g,ox+34,oy-14,"E = 0 inside","sm");txt(g,ox+R+64,oy-Em+10,"E ∝ 1/r²","sm",'text-anchor:start');
+  el("circle",{cx:ox+R,cy:oy-Em,r:4.5,fill:"var(--grn)"},g);txt(g,ox+R-28,oy-Em,"kq/R²","sm");
+})();
+
+/* ---------- 100 practice questions ---------- */
+const Q={
+charge:[
+ {q:"A neutral metal sphere is touched with a negatively charged rod. The sphere becomes:",o:["Positive","Negative","Neutral","Positive on one side, negative on the other"],a:1,e:"Conduction: electrons flow across on contact, so the sphere gets the same sign as the rod."},
+ {q:"A positively charged rod is brought near a neutral metal sphere, without touching it. The sphere is connected to earth, the earth wire is removed, and then the rod is taken away. What charge does the sphere have now, and what happens to the rod?",o:["Sphere is positive; rod loses some charge","Sphere is negative; rod loses some charge","Sphere is negative; rod keeps all its charge","Sphere is positive; rod keeps all its charge"],a:2,e:"This is charging by induction. The + rod pulls electrons to the near side of the sphere and pushes + charge to the far side. Earthing lets that far-side + charge be cancelled by electrons coming up from the earth. So the sphere is left negative, the opposite sign to the rod. The rod never touched the sphere, so it keeps all its charge. (In conduction, by touching, the sphere would get the same sign and the rod would lose some charge.)"},
+ {q:"Identical spheres A (+12 μC) and B (neutral) are touched. Then B touches identical neutral C. The final charge on C is:",o:["+6 μC","+4 μC","+3 μC","+12 μC"],a:2,e:"A and B share: +6 μC each. B and C share 6 μC: +3 μC each."},
+ {q:"The only sure test that a body is charged is:",o:["It attracts a charged body","It attracts small bits of paper","It repels a known charged body","It conducts electricity"],a:2,e:"A charged body can attract a neutral one by induction, so attraction proves nothing. Only repulsion is a sure test."},
+ {q:"How many electrons make up a charge of 1 C?",o:["6.25 × 10¹⁸","1.6 × 10¹⁹","6.25 × 10¹⁹","1.6 × 10⁻¹⁹"],a:0,e:"n = q/e = 1/(1.6 × 10⁻¹⁹) = 6.25 × 10¹⁸."},
+ {q:"Which charge is NOT possible on a body?",o:["3.2 × 10⁻¹⁹ C","4.8 × 10⁻¹⁹ C","2.4 × 10⁻¹⁹ C","1.6 × 10⁻¹⁸ C"],a:2,e:"2.4 × 10⁻¹⁹ / 1.6 × 10⁻¹⁹ = 1.5, which isn't a whole number. Charge is quantised."},
+ {q:"A neutral body loses 5 × 10¹² electrons. Its charge becomes:",o:["+8 × 10⁻⁷ C","−8 × 10⁻⁷ C","+3.2 × 10⁻⁷ C","−3.2 × 10⁻⁷ C"],a:0,e:"Losing electrons makes it positive. q = 5 × 10¹² × 1.6 × 10⁻¹⁹ = 8 × 10⁻⁷ C."},
+ {q:"A glass rod rubbed with silk becomes:",o:["Negative, by gaining electrons","Positive, by losing electrons","Positive, by gaining protons","Neutral"],a:1,e:"Electrons move from glass to silk. Protons never move in rubbing."},
+ {q:"Conservation of charge means:",o:["Charge can't be divided","The total charge of an isolated system stays constant","Charge always comes in multiples of e","Like charges repel"],a:1,e:"Charge can move between bodies, but the total for an isolated system never changes."},
+ {q:"Which is NOT a property of electric charge?",o:["Additivity","Conservation","Quantisation","It changes with the body's speed"],a:3,e:"Charge does not depend on speed. The other three are the basic properties."},
+ {q:"In charging by induction, the charge left on the body is:",o:["Same as the inducing charge","Opposite to the inducing charge","Always negative","Always zero"],a:1,e:"Opposite charge gathers on the near side and stays after the like charge is earthed away."},
+ {q:"When a body is charged negatively by rubbing, its mass:",o:["Increases slightly","Decreases slightly","Stays exactly the same","Doubles"],a:0,e:"It gains electrons, and electrons have mass, so the mass rises by a tiny amount."},
+ {q:"Quantisation of charge can be ignored for large everyday charges because:",o:["e is very small compared with those charges","Large charges aren't quantised","Electrons stop moving","Conservation fails"],a:0,e:"A microcoulomb holds trillions of e, so the steps are too small to notice."}
+],
+coulomb:[
+ {q:"Force between two charges of 1 μC each, 10 cm apart in air:",o:["0.9 N","9 N","0.09 N","90 N"],a:0,e:"F = 9 × 10⁹ × 10⁻⁶ × 10⁻⁶ / (0.1)² = 9 × 10⁻³ / 10⁻² = 0.9 N."},
+ {q:"If the distance between two charges is halved, the force becomes:",o:["F/2","2F","4F","F/4"],a:2,e:"F ∝ 1/r². Halving r multiplies F by 4."},
+ {q:"Two charges in air feel force F. In a medium of dielectric constant 4, the force is:",o:["4F","F/4","F/2","F"],a:1,e:"F(medium) = F(air)/K = F/4."},
+ {q:"The SI unit of ε₀ is:",o:["C² N⁻¹ m⁻²","N m² C⁻²","C N⁻¹ m⁻¹","N C⁻²"],a:0,e:"From F = q²/(4πε₀r²), ε₀ = q²/(Fr²), so C² N⁻¹ m⁻²."},
+ {q:"The value of 1/(4πε₀) is:",o:["9 × 10⁹ N m² C⁻²","8.85 × 10⁻¹² N m² C⁻²","9 × 10⁻⁹ N m² C⁻²","1.6 × 10⁻¹⁹ N m² C⁻²"],a:0,e:"k = 9 × 10⁹ N m² C⁻². 8.85 × 10⁻¹² is ε₀ itself."},
+ {q:"Two identical metal spheres carry +6 μC and −2 μC and attract with force F. They are touched and put back at the same distance. The new force is:",o:["F/3, attractive","F/3, repulsive","3F, repulsive","Zero"],a:1,e:"Total +4 μC splits to +2 μC each. Old product 12, new product 4, so F/3. Both are now positive, so they repel."},
+ {q:"The electric force between two protons is about how many times the gravitational force?",o:["10³⁶","10¹²","10⁻³⁶","1"],a:0,e:"Electric force is about 10³⁶ times stronger for two protons."},
+ {q:"Coulomb's law in its basic form applies to:",o:["Moving charges","Point charges at rest","Only large charged bodies","Only charges in water"],a:1,e:"It is a law for stationary point charges."},
+ {q:"Water has dielectric constant 80. The force between two charges in water compared with air is:",o:["80 times","1/80","Same","1/√80"],a:1,e:"F(water) = F(air)/80."},
+ {q:"Charges q and 3q are a distance r apart. The force on q compared with the force on 3q is:",o:["3 times","1/3","Equal and opposite","Equal and in the same direction"],a:2,e:"By Newton's third law, the forces are equal and opposite whatever the charges."},
+ {q:"The force F between two charges is drawn against 1/r². The line goes down, below zero. The charges are:",o:["one positive, one negative", "both positive", "both negative", "both zero"],a:0,e:"The slope is kq₁q₂. It is negative only for unlike charges."}
+],
+superposition:[
+ {q:"A charge is placed at the midpoint of two equal like charges. The net force on it is:",o:["Zero","Double","Half","Towards one charge"],a:0,e:"The two equal forces act in opposite directions and cancel.",f:"midLike"},
+ {q:"+4q and +q are 30 cm apart. The net force on a third charge is zero at a point:",o:["10 cm from +4q","20 cm from +4q","15 cm from +4q","Outside, 30 cm from +q"],a:1,e:"Like charges, so the point is between them. 4/x² = 1/(30 − x)² gives 2(30 − x) = x, so x = 20 cm.",f:"between"},
+ {q:"Three charges q sit at the corners of an equilateral triangle of side a. The net force on each charge is:",o:["kq²/a²","√2 kq²/a²","√3 kq²/a²","2kq²/a²"],a:2,e:"Two equal forces at 60° give 2F cos 30° = √3 F.",f:"tri"},
+ {q:"Equal charges q sit at all four corners of a square. The net force on a charge Q at the centre is:",o:["Zero","4kqQ/a²","√2 kqQ/a²","2kqQ/a²"],a:0,e:"Opposite corners pull equally in opposite directions, so everything cancels.",f:"square"},
+ {q:"Two charges +q are each a distance a from a third charge +q, and the two forces on it are at 90°. The net force on the third charge is:",o:["2kq²/a²","√2 kq²/a²","kq²/a²","Zero"],a:1,e:"Two equal perpendicular forces give √(F² + F²) = √2 F.",f:"ninety"},
+ {q:"The principle of superposition says the net force on a charge is:",o:["The largest single force","The vector sum of the individual forces","The scalar sum of all forces","Always zero"],a:1,e:"Each force is found separately, then they are added as vectors."},
+ {q:"Two charges q sit at the ends of a line, with Q at its midpoint. For all three to be in equilibrium, Q equals:",o:["−q/2","−q/4","+q/4","−q"],a:1,e:"Force on an end charge: kq²/d² + 4kqQ/d² = 0, so Q = −q/4."},
+ {q:"+3 μC and −3 μC are 10 cm apart. The force on a +1 μC charge at the midpoint is:",o:["21.6 N","10.8 N","Zero","5.4 N"],a:0,e:"Each force is 9 × 10⁹ × 3 × 10⁻⁶ × 10⁻⁶ / (0.05)² = 10.8 N. Both point towards −3 μC, so 21.6 N."},
+ {q:"Equal charges +q sit at five corners of a regular hexagon of side a. One corner is empty. The force on +q at the centre is:",o:["zero", "5kq²/a²", "kq²/a², towards the empty corner", "kq²/a², away from the empty corner"],a:2,e:"With all six corners filled the force is zero. So the five push with the size of one charge, towards the empty corner."}
+],
+field:[
+ {q:"An electron enters a uniform electric field at right angles to the field. Its path inside the field is:",o:["A straight line","A circle","A parabola","A helix"],a:2,e:"A constant sideways force and a constant forward speed give a parabola, like a ball thrown horizontally."},
+ {q:"The electric field 30 cm from a 2 μC charge is:",o:["2 × 10⁵ N/C","6 × 10⁴ N/C","2 × 10⁴ N/C","6 × 10⁵ N/C"],a:0,e:"E = 9 × 10⁹ × 2 × 10⁻⁶ / (0.3)² = 1.8 × 10⁴ / 0.09 = 2 × 10⁵ N/C."},
+ {q:"The SI unit of electric field is:",o:["N C","V m","N C⁻¹","C N⁻¹"],a:2,e:"E = F/q, so N C⁻¹. V m⁻¹ is the same unit."},
+ {q:"An electron is in a field of 1000 N/C. The force on it is:",o:["1.6 × 10⁻¹⁶ N, along the field","1.6 × 10⁻¹⁶ N, opposite to the field","1.6 × 10⁻²² N, opposite","1.6 × 10⁻¹⁹ N, along the field"],a:1,e:"F = eE = 1.6 × 10⁻¹⁹ × 10³. A negative charge is pushed against E."},
+ {q:"The field of a point charge varies with distance as:",o:["1/r","1/r²","1/r³","r"],a:1,e:"E = kq/r²."},
+ {q:"The field at distance r from a point charge is E. At 2r it is:",o:["E/2","2E","E/4","4E"],a:2,e:"E ∝ 1/r², so doubling r gives E/4."},
+ {q:"The field at the midpoint of two equal like charges is:",o:["Zero","Maximum","2kq/r²","kq/r²"],a:0,e:"The fields are equal and opposite there.",f:"midLike"},
+ {q:"+q and −q are 2a apart. The field at the midpoint is:",o:["Zero","kq/a², towards +q","2kq/a², towards −q","2kq/a², towards +q"],a:2,e:"Each gives kq/a², and both point towards −q, so they add to 2kq/a².",f:"midUnlike"},
+ {q:"A proton and an electron are in the same uniform field. Which is true?",o:["Same force, same acceleration","Same force size, electron accelerates more","Proton feels more force","Electron feels more force"],a:1,e:"F = eE is the same size, but the electron is about 1836 times lighter."},
+ {q:"Dimensions of electric field:",o:["[M L T⁻³ A⁻¹]","[M L T⁻² A⁻¹]","[M L² T⁻³ A⁻¹]","[M L T⁻³ A]"],a:0,e:"E = F/q = [M L T⁻²]/[A T] = [M L T⁻³ A⁻¹]."},
+ {q:"A test charge should be very small because:",o:["It is easier to measure","It must not disturb the source charges","Large charges have no field","The field depends on it"],a:1,e:"A big test charge would push the source charges and change the field being measured."},
+ {q:"A 2 μC charge feels a force of 0.4 N. The field there is:",o:["8 × 10⁻⁷ N/C","2 × 10⁵ N/C","5 × 10⁻⁶ N/C","2 × 10⁻⁵ N/C"],a:1,e:"E = F/q = 0.4 / (2 × 10⁻⁶) = 2 × 10⁵ N/C."}
+],
+lines:[
+ {q:"Electric field lines:",o:["Start on − and end on +","Start on + and end on −","Form closed loops","Run parallel to a conductor's surface"],a:1,e:"They leave positive charges and end on negative ones."},
+ {q:"Two field lines never cross because:",o:["They repel","E would have two directions at one point","They are always parallel","The charge is quantised"],a:1,e:"Only one direction of E is possible at any point."},
+ {q:"Electrostatic field lines:",o:["Always form closed loops","Never form closed loops","Form loops only in conductors","Form loops near a dipole"],a:1,e:"They begin and end on charges, so they can't close on themselves."},
+ {q:"Where field lines are closer together, the field is:",o:["Weaker","Stronger","Zero","Reversed"],a:1,e:"Line density shows field strength."},
+ {q:"Field lines meet the surface of a charged conductor at:",o:["0°","45°","90°","Any angle"],a:2,e:"Any part of E along the surface would move charges, so at equilibrium E is normal."},
+ {q:"A uniform field is shown by lines that are:",o:["Radial","Curved","Parallel and equally spaced","Closed circles"],a:2,e:"Same direction and same strength everywhere."},
+ {q:"For two equal positive charges, the neutral point (E = 0) is:",o:["At the midpoint","At either charge","At infinity only","Nowhere"],a:0,e:"The two fields cancel exactly at the midpoint.",f:"midLike"},
+ {q:"If +2q has 10 field lines leaving it, how many end on −q?",o:["5","10","20","2"],a:0,e:"The number of lines is proportional to the charge."},
+ {q:"10 lines leave charge A and 5 lines enter charge B. The ratio of their sizes, A : B, is:",o:["1 : 2", "2 : 1", "4 : 1", "1 : 1"],a:1,e:"The number of lines goes as the size of the charge."},
+ {q:"Which picture could be the field of charges at rest?",o:["a closed loop", "two lines that cross", "lines passing through the inside of a metal", "lines from a + charge that meet a metal plate at 90°"],a:3,e:"Lines meet a metal at 90°. They never cross, never close on themselves, and never go inside a metal."}
+],
+flux:[
+ {q:"Electric flux through a surface is zero when E is:",o:["Normal to the surface","Parallel to the surface","At 45°","Very large"],a:1,e:"Then E is at 90° to the area vector, and cos 90° = 0."},
+ {q:"The SI unit of electric flux is:",o:["N C⁻¹","N m² C⁻¹","N m C⁻²","C m"],a:1,e:"Φ = EA, so N C⁻¹ × m²."},
+ {q:"E = 3 × 10³ î N/C. The flux through a square of side 10 cm whose plane is parallel to the yz-plane is:",o:["30 N m²/C","300 N m²/C","3 N m²/C","Zero"],a:0,e:"The area vector is along x, so Φ = 3 × 10³ × 0.01 = 30 N m²/C."},
+ {q:"In the same field, the square is turned so its normal makes 60° with the x-axis. The flux becomes:",o:["30 N m²/C","15 N m²/C","26 N m²/C","Zero"],a:1,e:"Φ = 30 × cos 60° = 15 N m²/C."},
+ {q:"Net flux through a closed surface placed in a uniform field, with no charge inside, is:",o:["Positive","Negative","Zero","Infinite"],a:2,e:"Every line that enters also leaves."},
+ {q:"E = (2î + 3ĵ) N/C passes through an area A = 5ĵ m². The flux is:",o:["10 N m²/C","15 N m²/C","25 N m²/C","Zero"],a:1,e:"Φ = E · A = 3 × 5 = 15 N m²/C."},
+ {q:"Flux through a flat surface is maximum when the angle between E and the area vector is:",o:["0°","45°","90°","180°"],a:0,e:"cos 0° = 1 is the largest value."},
+ {q:"A hemisphere of radius R is in a uniform field E along its axis. The flux through the curved part is:",o:["πR²E", "2πR²E", "4πR²E", "zero"],a:0,e:"The field sees a flat circle of area πR²."},
+ {q:"A cylinder lies with its axis along a uniform field. The net flux through its whole closed surface is:",o:["zero", "πR²E", "2πR²E", "2πRLE"],a:0,e:"What goes in at one end comes out at the other."}
+],
+dipole:[
+ {q:"The potential energy of a dipole p in a uniform field E is lowest when the angle between p and E is:",o:["0°","90°","180°","45°"],a:0,e:"U = −pE cos θ is lowest (−pE) at θ = 0°. That is the stable position."},
+ {q:"Which molecule has no permanent dipole moment?",o:["H₂O","HCl","CO₂","NH₃"],a:2,e:"CO₂ is linear (O=C=O), so the two bond dipoles cancel. It is non-polar."},
+ {q:"The dipole moment vector points:",o:["From +q to −q","From −q to +q","Perpendicular to the axis","Along the field always"],a:1,e:"By convention, p runs from the negative charge to the positive one.",f:"pdir"},
+ {q:"SI unit of dipole moment:",o:["C m","C/m","N m","C m²"],a:0,e:"p = q × 2a, so coulomb × metre."},
+ {q:"Charges ±3 nC are 2 mm apart. The dipole moment is:",o:["6 × 10⁻¹² C m","6 × 10⁻⁹ C m","3 × 10⁻¹² C m","1.5 × 10⁻¹² C m"],a:0,e:"p = 3 × 10⁻⁹ × 2 × 10⁻³ = 6 × 10⁻¹² C m."},
+ {q:"The field on the axis of a short dipole at distance r is:",o:["kp/r³","2kp/r³","kp/r²","2kp/r²"],a:1,e:"Axial field = 2kp/r³ when r ≫ a."},
+ {q:"At the same distance, axial field : equatorial field for a short dipole is:",o:["1 : 1","1 : 2","2 : 1","4 : 1"],a:2,e:"2kp/r³ against kp/r³."},
+ {q:"The field on the equatorial line of a dipole points:",o:["Along p","Opposite to p","Away from the dipole","Towards the dipole"],a:1,e:"The equatorial field is antiparallel to p.",f:"equat"},
+ {q:"Far from a dipole, its field falls off as:",o:["1/r","1/r²","1/r³","1/r⁴"],a:2,e:"The two charges partly cancel, so the field drops faster than a single charge's."},
+ {q:"Torque on a dipole in a uniform field is maximum when the angle between p and E is:",o:["0°","45°","90°","180°"],a:2,e:"τ = pE sin θ is largest at sin 90° = 1."},
+ {q:"A dipole p = 4 × 10⁻⁹ C m is at 30° to a field of 5 × 10⁴ N/C. The torque is:",o:["1 × 10⁻⁴ N m","2 × 10⁻⁴ N m","1.73 × 10⁻⁴ N m","4 × 10⁻⁴ N m"],a:0,e:"τ = 4 × 10⁻⁹ × 5 × 10⁴ × 0.5 = 1 × 10⁻⁴ N m."},
+ {q:"A dipole in a non-uniform field feels:",o:["Only torque","Only net force","Possibly both a net force and a torque","Nothing"],a:2,e:"The two forces are no longer equal, so a net force can appear along with torque."},
+ {q:"A dipole is in stable equilibrium in a uniform field when p is:",o:["Parallel to E","Antiparallel to E","Perpendicular to E","At 45° to E"],a:0,e:"At θ = 0° the torque is zero, and a small twist brings it back."},
+ {q:"The axial field of a short dipole at distance r is E. At 2r it becomes:",o:["E/2","E/4","E/8","E/16"],a:2,e:"E ∝ 1/r³, so doubling r gives E/8."}
+],
+gauss:[
+ {q:"Gauss's law states that the flux through a closed surface is:",o:["qε₀","q/ε₀","q/4πε₀","Zero always"],a:1,e:"Φ = q(enclosed)/ε₀."},
+ {q:"A charge q sits at the centre of a cube. The flux through one face is:",o:["q/ε₀","q/6ε₀","q/8ε₀","6q/ε₀"],a:1,e:"By symmetry the total q/ε₀ splits equally over 6 faces."},
+ {q:"A charge sits outside a closed surface. The net flux through the surface is:",o:["q/ε₀","Zero","−q/ε₀","Depends on the surface shape"],a:1,e:"Every line that enters leaves again."},
+ {q:"The flux through a Gaussian surface depends on:",o:["Its shape","Its size","Only the charge enclosed","The charges outside"],a:2,e:"Shape, size and outside charges don't change the net flux."},
+ {q:"The radius of a Gaussian sphere around a fixed charge is doubled. The flux:",o:["Doubles","Halves","Becomes 4 times","Stays the same"],a:3,e:"The enclosed charge hasn't changed."},
+ {q:"The SI unit of linear charge density λ is:",o:["C m","C m⁻¹","C m⁻²","C m⁻³"],a:1,e:"λ = charge per unit length."},
+ {q:"Surface charge density is defined as:",o:["q/L","q/A","q/V","qA"],a:1,e:"σ = charge per unit area."},
+ {q:"A closed surface encloses +3 μC and −1 μC. The net flux is (ε₀ = 8.85 × 10⁻¹²):",o:["2.26 × 10⁵ N m²/C","4.52 × 10⁵ N m²/C","1.13 × 10⁵ N m²/C","Zero"],a:0,e:"Φ = 2 × 10⁻⁶ / 8.85 × 10⁻¹² ≈ 2.26 × 10⁵ N m²/C."},
+ {q:"A charge q is at a corner of a cube. The flux through the cube is:",o:["q/ε₀","q/6ε₀","q/8ε₀","q/24ε₀"],a:2,e:"Eight such cubes would surround the corner, so this cube gets 1/8 of the total."},
+ {q:"Gauss's law is valid for:",o:["Only spherical surfaces","Only cubes","Any closed surface","Only open surfaces"],a:2,e:"Any closed surface works. The trick is choosing one that makes E easy."},
+ {q:"An electric dipole is enclosed by a closed surface. The net flux is:",o:["2q/ε₀","q/ε₀","Zero","Depends on p"],a:2,e:"The net charge inside is +q − q = 0."}
+],
+apps:[
+ {q:"The field of an infinite line charge at distance r is:",o:["λ/(2πε₀r)","λ/(4πε₀r²)","λ/(2ε₀)","λ/(ε₀r)"],a:0,e:"A cylindrical Gaussian surface gives E(2πrl) = λl/ε₀."},
+ {q:"The field near an infinite plane sheet with charge density σ is:",o:["σ/ε₀","σ/(2ε₀), independent of distance","σ/(2ε₀r)","σ/(4πε₀r²)"],a:1,e:"A pillbox gives 2EA = σA/ε₀. Distance drops out."},
+ {q:"The field inside a uniformly charged thin spherical shell is:",o:["kq/R²","kq/r²","Zero","Infinite"],a:2,e:"A Gaussian sphere inside encloses no charge."},
+ {q:"Outside a charged thin shell at distance r from its centre, the field is:",o:["Zero","kq/r²","kq/R²","kq/r"],a:1,e:"It behaves as if all the charge were at the centre."},
+ {q:"Two large parallel sheets carry +σ and −σ. The field between them is:",o:["Zero","σ/(2ε₀)","σ/ε₀","2σ/ε₀"],a:2,e:"Between them the two fields add: σ/2ε₀ + σ/2ε₀. Outside they cancel.",f:"sheets"},
+ {q:"The field just outside a charged conductor with surface density σ is:",o:["σ/(2ε₀)","σ/ε₀","Zero","2σ/ε₀"],a:1,e:"Inside is zero, so all the flux goes outward through one face of the pillbox."},
+ {q:"A long wire has λ = 2 μC/m. The field 20 cm from it is:",o:["1.8 × 10⁵ N/C","9 × 10⁴ N/C","3.6 × 10⁵ N/C","1.8 × 10⁴ N/C"],a:0,e:"E = 2kλ/r = 2 × 9 × 10⁹ × 2 × 10⁻⁶ / 0.2 = 1.8 × 10⁵ N/C."},
+ {q:"A large sheet has σ = 1.77 × 10⁻⁶ C/m². The field near it is (ε₀ = 8.85 × 10⁻¹²):",o:["1 × 10⁵ N/C","2 × 10⁵ N/C","5 × 10⁴ N/C","1 × 10⁶ N/C"],a:0,e:"E = σ/2ε₀ = 1.77 × 10⁻⁶ / 1.77 × 10⁻¹¹ = 1 × 10⁵ N/C."},
+ {q:"For a charged thin shell, the graph of E against r is:",o:["Constant everywhere","Zero inside, then falls as 1/r² outside","Rises linearly inside, then falls","Zero everywhere"],a:1,e:"E = 0 for r < R, jumps to kq/R² at the surface, then falls as 1/r²."},
+ {q:"Extra charge given to a conductor resides:",o:["At its centre","Spread through its volume","On its outer surface","On its inner surface"],a:2,e:"E = 0 inside, so by Gauss's law no charge can sit inside."},
+ {q:"E of a charged body is zero up to r = R, jumps to its biggest value there, and then falls as 1/r². The body is:",o:["a point charge", "a long charged wire", "a charged hollow ball", "a large charged sheet"],a:2,e:"No field inside a hollow ball. Outside it acts like a point charge."},
+ {q:"E of a long charged wire is drawn against 1/r. The graph is:",o:["a line through zero", "a falling curve", "a flat line", "a parabola"],a:0,e:"E = λ/(2πε₀r), so E is proportional to 1/r."},
+ {q:"The field near a very large charged sheet is drawn against the distance. The graph is:",o:["a falling curve", "a line through zero", "a flat line", "a curve like 1/r²"],a:2,e:"E = σ/2ε₀ has no r in it."},
+ {q:"For a charged hollow ball (R = 10 cm) E is 100 N/C at 20 cm. At 40 cm it is:",o:["50 N/C", "25 N/C", "100 N/C", "200 N/C"],a:1,e:"Twice the distance gives a quarter: 1/r²."}
+],
+formulas:[
+ {q:"Why is a person inside a car safe during lightning?",o:["Rubber tyres insulate the car","The field inside a hollow conductor is zero","Glass blocks charge","The car is earthed"],a:1,e:"This is electrostatic shielding: charge stays on the outer metal body."},
+ {q:"A charged particle enters a uniform field at right angles to it. Its path is:",o:["A straight line","A circle","A parabola","A helix"],a:2,e:"Constant force in one direction and steady speed in the other gives a parabola, like a thrown ball."},
+ {q:"Which of these is a scalar?",o:["Electric field","Electric force","Electric flux","Dipole moment"],a:2,e:"Flux is E · A, a dot product, so it is a scalar."},
+ {q:"The field at the surface of a charged sphere of radius 10 cm is 4.5 × 10⁵ N/C. Its charge is:",o:["5 × 10⁻⁷ C","5 × 10⁻⁶ C","4.5 × 10⁻⁷ C","5 × 10⁻⁸ C"],a:0,e:"q = Er²/k = 4.5 × 10⁵ × 0.01 / 9 × 10⁹ = 5 × 10⁻⁷ C."},
+ {q:"The field on the axis of a charged ring of radius R is biggest at the distance:",o:["R", "0", "R/√2", "√2R"],a:2,e:"At the centre it is zero, far away it is small, and it is biggest at R/√2."},
+ {q:"+q is kept in the hole of a neutral hollow metal ball. The charge on its outer surface is:",o:["−q", "zero", "+q", "+2q"],a:2,e:"The inner wall gets −q. The ball is neutral, so the outer surface has +q."}
+],
+pyq26:[
+ {t:"CUET 2026",q:"A circular sheet of radius 10 cm is in a uniform field of 5 × 10⁵ N/C, with its plane at 60° to the field. The flux through it is:",o:["1.36 × 10² N m²/C","1.36 × 10⁴ N m²/C","0.515 × 10² N m²/C","0.515 × 10⁴ N m²/C"],a:1,e:"Plane at 60° means the area vector is at 30°. Φ = 5 × 10⁵ × π(0.1)² × cos 30° ≈ 1.36 × 10⁴.",f:"fluxang"},
+ {t:"CUET 2026",q:"A dipole p is in a uniform field E. Which are correct? (i) torque = p × E (ii) potential energy = p · E (iii) net force = 0",o:["All three","(i) and (iii) only","(i) only","(i) and (ii) only"],a:1,e:"The energy is −p · E, with a minus sign, so (ii) is wrong. (i) and (iii) are right."},
+ {t:"CUET 2026",q:"+8 μC is at x = 2 cm and −2 μC is at x = 4 cm. The ratio of flux through origin-centred spheres of radii 3 cm and 5 cm is:",o:["4 : 1","3 : 4","4 : 3","4 : 5"],a:2,e:"The 3 cm sphere encloses +8 μC. The 5 cm sphere encloses +8 − 2 = 6 μC. Ratio 8 : 6 = 4 : 3."},
+ {t:"CUET 2026",q:"Two infinite parallel line charges +λ and −λ are R apart. The net field at the midpoint is:",o:["Zero","2λ/(πε₀R)","λ/(πε₀R)","λ/(2πε₀R)"],a:1,e:"Each gives λ/(2πε₀ × R/2) = λ/(πε₀R), and both point the same way, so 2λ/(πε₀R)."},
+ {t:"CUET 2026",q:"Assertion: there is no net charge inside a conductor. Reason: free charges between capacitor plates feel a force and drift.",o:["Both true, R explains A","Both true, R doesn't explain A","A true, R false","A false, R true"],a:1,e:"Both statements are true, but R is about charges between plates, not why a conductor has no charge inside."},
+ {t:"CUET 2026 · May 12",q:"Negatively charged A is repelled by B. Object C is attracted to B. The charge on C is most likely:",o:["Neutral or negative","Negative only","Neutral or positive","Positive only"],a:2,e:"A repels B, so B is negative. A negative B attracts positive bodies, and also neutral ones by induction."},
+ {t:"CUET 2026 · May 12",q:"Charges 36 μC and −9 μC are 30 cm apart. The electric field is zero at a distance from the 36 μC charge of:",o:["10 cm","20 cm","60 cm","30 cm"],a:2,e:"Unlike charges, so the point is outside, beyond the smaller charge. 36/x² = 9/(x − 30)² gives 6(x − 30) = 3x, so x = 60 cm.",f:"out36"},
+ {t:"CUET 2026 · May 12",q:"An infinite line charge produces a field of 9 × 10⁴ N/C at 2 cm. Its linear charge density is:",o:["0.01 μC/m","0.1 μC/m","1 μC/m","2 μC/m"],a:1,e:"E = 2kλ/r, so λ = Er/2k = 9 × 10⁴ × 0.02 / 1.8 × 10¹⁰ = 10⁻⁷ C/m = 0.1 μC/m."},
+ {t:"CUET 2026 · May 12",q:"A 20 g body with +50 μC hangs from a string in a horizontal field of 10 kV/m. The angle of the string with the vertical is:",o:["tan⁻¹(2.50)","tan⁻¹(3.00)","tan⁻¹(3.50)","sin⁻¹(2.50)"],a:0,e:"tan θ = qE/mg = (50 × 10⁻⁶ × 10⁴)/(0.02 × 10) = 0.5/0.2 = 2.5.",f:"pend"},
+ {t:"CUET 2026 · May 12",q:"The transfer of a whole number of ______ is evidence that charge is quantised.",o:["Photons","Nuclei","Electrons","Neutrons"],a:2,e:"Charging always moves a whole number of electrons, so q = ne."},
+ {t:"CUET 2026 · May 12",q:"A copper ball (density 8 g/cc, diameter 1 cm) is in oil (density 0.8 g/cc). It stays suspended in an upward field of 600π V/m. Its charge is:",o:["2 × 10⁻⁶ C","2 × 10⁻⁵ C","1 × 10⁻⁵ C","1 × 10⁻⁶ C"],a:1,e:"qE + buoyancy = weight, so qE = V(ρ − σ)g. V = (4/3)π(0.005)³ = (π/6) × 10⁻⁶ m³. qE = (π/6) × 10⁻⁶ × 7200 × 10 = 0.012π N. q = 0.012π/600π = 2 × 10⁻⁵ C."},
+ {t:"CUET 2026 · May 12",q:"A dipole points along a non-uniform field. The net force F and torque τ on it are:",o:["F = 0, τ = 0","F ≠ 0, τ = 0","F = 0, τ ≠ 0","F ≠ 0, τ ≠ 0"],a:1,e:"p is parallel to E, so sin θ = 0 and τ = 0. The field differs at the two charges, so the forces don't cancel."},
+ {t:"CUET 2026 · May 15",q:"A dipole p lies along a field E. The work done to turn it through 180° is:",o:["pE","+2pE","−2pE","Zero"],a:1,e:"W = pE(cos 0° − cos 180°) = pE(1 + 1) = 2pE."},
+ {t:"CUET 2026 · May 15",q:"The unit of electric flux in SI base units is:",o:["kg⁻¹ m³ s⁻³ A⁻¹","kg m³ s³ A⁻¹","kg m³ s⁻³ A","kg m³ s⁻³ A⁻¹"],a:3,e:"N m² C⁻¹ = (kg m s⁻²)(m²)/(A s) = kg m³ s⁻³ A⁻¹."},
+ {t:"CUET 2026 · May 18",q:"Two protons in a helium nucleus are 3.0 × 10⁻¹⁵ m apart. The force between them is:",o:["20.6 N","25.6 N","15.6 N","12.6 N"],a:1,e:"F = 9 × 10⁹ × (1.6 × 10⁻¹⁹)² / (3 × 10⁻¹⁵)² = 2.304 × 10⁻²⁸ / 9 × 10⁻³⁰ = 25.6 N."},
+ {t:"CUET 2026 · May 18",q:"An electron's acceleration under a Coulomb force is 2.5 × 10²² m/s². A proton's acceleration under the same force is nearly:",o:["1.6 × 10⁻¹⁹ m/s²","9.1 × 10³¹ m/s²","1.5 × 10¹⁹ m/s²","1.6 × 10²⁷ m/s²"],a:2,e:"Same force, so a ∝ 1/m. a(p) = 2.5 × 10²² / 1836 ≈ 1.4 × 10¹⁹ m/s². The nearest option is C."},
+ {t:"CUET 2026 · May 18",q:"If the charge on an object is doubled, its electric field becomes:",o:["Half","Double","Unchanged","Thrice"],a:1,e:"E = kq/r², so E ∝ q."},
+ {t:"CUET 2026 · May 18",q:"Which statement about electric field lines is NOT true?",o:["They start at + and end at −","Two lines never cross","Electrostatic lines don't form closed loops","They can't be treated as continuous curves"],a:3,e:"Field lines are continuous curves without breaks, so D is the false statement."},
+ {t:"CUET 2026 · May 18",q:"Two infinite parallel sheets carry +σ and −σ. The field between them is:",o:["σ/2ε₀","σ/ε₀","Zero","Depends on the point"],a:1,e:"Between the sheets both fields point the same way: σ/2ε₀ + σ/2ε₀ = σ/ε₀.",f:"sheets"},
+ {t:"CUET 2026 · May 20",q:"Two small insulating spheres are rubbed together and placed 1 cm apart. They attract with 0.1 N. About how many electrons moved?",o:["5 × 10¹¹","2 × 10¹¹","2 × 10¹⁰","1 × 10¹²"],a:1,e:"Equal and opposite charges q. q² = Fr²/k = 0.1 × 10⁻⁴ / 9 × 10⁹ ≈ 1.11 × 10⁻¹⁵, so q ≈ 3.3 × 10⁻⁸ C. n = q/e ≈ 2 × 10¹¹."},
+ {t:"CUET 2026 · May 20",q:"Which are correct about Gauss's law? (A) It holds only for spheres. (B) The Gaussian surface shouldn't pass through a discrete charge. (C) Net flux is zero if no charge is enclosed. (D) Charge near the surface must be zero.",o:["(B) only","(A) and (D) only","(B) and (C) only","(A) and (C) only"],a:2,e:"It holds for any closed surface, so A is false. Charges near or outside the surface are allowed, so D is false. B and C are true."},
+ {t:"CUET 2026 · May 20",q:"Two electrons 1 cm apart repel with 2.3 × 10⁻²⁴ N. Two protons 5 cm apart will:",o:["Repel with 2.3 × 10⁻²⁴ N","Attract with 2.3 × 10⁻²⁴ N","Repel with 9.2 × 10⁻²⁶ N","Attract with 4.6 × 10⁻²⁵ N"],a:2,e:"Protons have the same size of charge, and like charges repel. Distance × 5 means force ÷ 25: 2.3 × 10⁻²⁴/25 = 9.2 × 10⁻²⁶ N."},
+ {t:"CUET 2026 · May 31",q:"+4 μC and +9 μC are 3 m apart in vacuum. The force between them is:",o:["0.018 N","0.036 N","0.054 N","0.072 N"],a:1,e:"F = 9 × 10⁹ × 36 × 10⁻¹² / 9 = 0.036 N."},
+ {t:"CUET 2025",q:"A body has x electrons and y protons. Its net charge is:",o:["−(x + y)e","(x + y)e","(x − y)e","(y − x)e"],a:3,e:"Protons give +ye and electrons give −xe, so the net charge is (y − x)e."},
+ {t:"CUET 2025",q:"Two charges are a distance d apart. One charge is doubled. To keep the force the same, the separation should become:",o:["2d","d/2","√2 d","d/√2"],a:2,e:"F ∝ q₁q₂/r². Doubling q needs r² doubled, so r = √2 d."},
+ {t:"CUET 2025",q:"Two like charges 1 m apart in air repel with 9 N. One charge is 1 C. The other is (k = 9 × 10⁹):",o:["1 C","0.1 C","0.01 C","10⁻⁹ C"],a:3,e:"9 = 9 × 10⁹ × 1 × q / 1², so q = 10⁻⁹ C."},
+ {t:"CUET 2025",q:"Charges +Q and −4Q are 60 cm apart. Where should a third charge go so that the net force on it is zero?",o:["15 cm from +Q","20 cm from −4Q","60 cm from +Q","45 cm from −4Q"],a:2,e:"For unlike charges, the point is outside, beside the smaller charge. Q/x² = 4Q/(x + 60)² gives x + 60 = 2x, so x = 60 cm from +Q.",f:"outQ"},
+ {t:"CUET 2025",q:"The net flux through a cube is 1.05 N m² C⁻¹. The total charge inside is:",o:["9.29 × 10⁻¹¹ C","9.27 × 10⁻¹⁰ C","9.22 × 10⁻⁶ C","9.29 × 10⁻¹² C"],a:3,e:"q = ε₀Φ = 8.854 × 10⁻¹² × 1.05 ≈ 9.29 × 10⁻¹² C."}
+],
+neetjee:[
+ {t:"NEET 2026",q:"Which statements are correct?<br>A. Inside a conductor, the electrostatic field is zero.<br>B. The field at the surface of a charged conductor does not depend on its surface charge density.<br>C. The interior of a charged conductor can have no excess charge in the static situation.<br>D. At the surface of a charged conductor, the field is normal to the surface at every point.<br>E. The electrostatic potential is zero everywhere inside a charged conductor.",o:["A, B and D only", "A, C and E only", "A, C and D only", "C, D and E only"],a:2,e:"A, C and D are true. B is false: the field at the surface is σ/ε₀, so it does depend on σ. E is false: the potential inside is constant, but it need not be zero."},
+ {t:"NEET 2025",q:"Two identical charged conducting spheres A and B repel each other with force F. A third identical sphere, uncharged, touches A, then touches B, and is then removed. The new force between A and B is:",o:["F/2","3F/8","3F/5","2F/3"],a:1,e:"Let each sphere start with charge q. The third sphere touches A, so they share equally: A keeps q/2. It then touches B carrying q/2, so B and it share q + q/2 = 3q/2, giving B 3q/4. The new force depends on (q/2)(3q/4) = 3q²/8, so it is 3F/8."},
+ {t:"NEET 2024",q:"A particle of mass m and charge q starts from rest in a uniform electric field E. Its kinetic energy after time t is:",o:["Eqm/t","E²q²t²/2m","2E²t²/qm","Eq²m/2t²"],a:1,e:"The force is qE, so the acceleration is a = qE/m. After time t, the speed is v = at = qEt/m. So KE = ½mv² = ½m(qEt/m)² = q²E²t²/2m."},
+ {t:"NEET 2024",q:"A metal cube of side 5 cm carries a charge of 6 μC. The average surface charge density is:",o:["0.125 × 10⁻³ C/m²","0.25 × 10⁻³ C/m²","4 × 10⁻³ C/m²","0.4 × 10⁻³ C/m²"],a:3,e:"On a conductor, charge sits on the outer surface. A cube has 6 faces, so the area is 6 × (0.05)² = 0.015 m². σ = 6 × 10⁻⁶ / 0.015 = 4 × 10⁻⁴ = 0.4 × 10⁻³ C/m²."},
+ {t:"NEET 2024",q:"A dipole of moment 5 × 10⁻⁶ C m lies along a uniform field of 4 × 10⁵ N/C. It is then turned through 60°. The change in its potential energy is:",o:["1.0 J","1.2 J","1.5 J","0.8 J"],a:0,e:"U = −pE cos θ. The change from 0° to 60° is pE(cos 0° − cos 60°) = pE(1 − ½) = ½ × 5 × 10⁻⁶ × 4 × 10⁵ = ½ × 2 = 1.0 J."},
+ {t:"NEET 2023",q:"According to Gauss's law, the electric flux through a closed surface depends on:",o:["The area of the surface","The charge enclosed by the surface","The shape of the surface","The volume enclosed by the surface"],a:1,e:"Φ = q(enclosed)/ε₀. Only the charge inside matters. The size and shape of the surface do not change the total flux."},
+ {t:"NEET 2023",q:"A charge of Q μC is placed at the centre of a cube. The flux through one face is:",o:["(Q/ε₀) × 10⁻⁶","(2Q/3ε₀) × 10⁻³","(Q/6ε₀) × 10⁻³","(Q/6ε₀) × 10⁻⁶"],a:3,e:"The total flux is (Q × 10⁻⁶)/ε₀, because the charge is in microcoulombs. The charge is at the centre, so the 6 faces share it equally: one face gets (Q/6ε₀) × 10⁻⁶."},
+ {t:"NEET 2023",q:"If ∮E·dS = 0 over a closed surface, then:",o:["the magnitude of the field on the surface is constant", "all the charges must be inside the surface", "the field inside the surface is uniform", "the number of field lines entering the surface equals the number leaving it"],a:3,e:"Zero total flux means the charge inside adds up to zero. Every field line that goes in also comes out."},
+ {t:"NEET 2021",q:"Polar molecules are molecules that:",o:["Get a dipole moment only when no magnetic field is present","Have a permanent electric dipole moment","Have zero dipole moment","Get a dipole moment only in an electric field, by charge displacement"],a:1,e:"In a polar molecule (like H₂O), the positive and negative charge centres do not coincide, so it has a dipole moment all the time. Option D describes non-polar molecules, which only get an induced dipole."},
+ {t:"NEET 2020",q:"The acceleration of an electron due to its attraction to a proton 1.6 Å away is (mₑ ≈ 9 × 10⁻³¹ kg, e = 1.6 × 10⁻¹⁹ C, 1/4πε₀ = 9 × 10⁹):",o:["10²⁵ m/s²", "10²⁴ m/s²", "10²³ m/s²", "10²² m/s²"],a:3,e:"F = 9 × 10⁹ × (1.6 × 10⁻¹⁹)² / (1.6 × 10⁻¹⁰)² = 9 × 10⁹ × 10⁻¹⁸ = 9 × 10⁻⁹ N. a = F/m = 9 × 10⁻⁹ / 9 × 10⁻³¹ = 10²² m/s²."},
+ {t:"NEET 2020",q:"The electric field at a point on the equatorial line, at a distance r from the centre of a short dipole of moment p, is:",o:["−p/4πε₀r³", "p/4πε₀r³", "2p/4πε₀r³", "−p/4πε₀r²"],a:0,e:"On the equatorial line the field has size p/4πε₀r³ and points opposite to p, so E = −p/4πε₀r³."},
+ {t:"NEET 2020",q:"A spherical conductor of radius 10 cm has a charge of 3.2 × 10⁻⁷ C spread evenly. The field at 15 cm from its centre is (1/4πε₀ = 9 × 10⁹):",o:["1.28 × 10⁵ N/C", "1.28 × 10⁶ N/C", "1.28 × 10⁷ N/C", "1.28 × 10⁴ N/C"],a:0,e:"Outside, the sphere acts like a point charge at its centre. E = 9 × 10⁹ × 3.2 × 10⁻⁷ / (0.15)² = 2880 / 0.0225 = 1.28 × 10⁵ N/C."},
+ {t:"NEET 2019",q:"A hollow metal sphere of radius R is uniformly charged. The electric field at distance r from its centre:",o:["Increases with r for both r < R and r > R","Is zero for r < R, and decreases with r for r > R","Is zero for r < R, and increases with r for r > R","Decreases with r for both r < R and r > R"],a:1,e:"Inside a charged shell, no charge is enclosed, so E = 0. Outside, it acts like a point charge at the centre, so E = kQ/r², which decreases as r increases."},
+ {t:"NEET 2019",q:"Charges +Q (on A) and −Q (on B) attract with force F. If 25% of A's charge is moved to B, the new force is:",o:["F","9F/16","16F/9","4F/3"],a:1,e:"25% of Q is Q/4. A becomes Q − Q/4 = 3Q/4. B becomes −Q + Q/4 = −3Q/4. The force depends on the product: (3/4)(3/4) = 9/16, so the new force is 9F/16."},
+ {t:"NEET 2019",q:"A sphere encloses an electric dipole with charges ±3 × 10⁻⁶ C. The total electric flux through the sphere is:",o:["6 × 10⁻⁶ N m²/C", "−3 × 10⁻⁶ N m²/C", "zero", "3 × 10⁻⁶ N m²/C"],a:2,e:"Gauss's law: flux = charge inside / ε₀. The charge inside is +3 − 3 = 0 μC, so the flux is zero."},
+ {t:"NEET 2019",q:"Two parallel infinite line charges, +λ and −λ C/m, are 2R apart in free space. The field midway between them is:",o:["2λ/πε₀R", "zero", "λ/πε₀R", "λ/2πε₀R"],a:2,e:"Each line gives λ/2πε₀R at the midpoint. Both fields point the same way (away from + and towards −), so they add: λ/πε₀R."},
+ {t:"NEET 2018",q:"An electron falls from rest through a height h in a uniform upward field E. The field is then reversed, and a proton falls from rest through the same height. Compared with the proton, the electron's time of fall is:",o:["Smaller","5 times greater","10 times greater","Equal"],a:0,e:"Both feel a force eE of the same size, pushing them downward. (Gravity is negligible.) Acceleration a = eE/m, and the time to fall h is t = √(2h/a) = √(2hm/eE). The electron's mass is much smaller, so its time is smaller."},
+ {t:"NEET 2018",q:"A toy car with charge q moves on a frictionless surface in a uniform field. It goes from 0 to 6 m/s in 1 s. The field is then reversed and kept that way for 2 more seconds. The average velocity and average speed from 0 to 3 s are:",o:["2 m/s, 4 m/s","1 m/s, 3 m/s","1 m/s, 3.5 m/s","1.5 m/s, 3 m/s"],a:1,e:"The acceleration is 6 m/s². In the 1st second it travels 3 m forward. After the reversal, it slows from 6 to 0 in 1 s, going 3 m more. In the last second it speeds back to 6 m/s the other way, going 3 m back. Displacement = 3 + 3 − 3 = 3 m, and distance = 9 m. So average velocity = 3/3 = 1 m/s, and average speed = 9/3 = 3 m/s."},
+ {t:"NEET 2017",q:"Suppose a proton's charge is (e + Δe) while an electron's is −e. If the electric force and the gravitational force between two hydrogen atoms (far apart) cancel, Δe is of the order of (m(H) = 1.67 × 10⁻²⁷ kg):",o:["10⁻²⁰ C","10⁻²³ C","10⁻³⁷ C","10⁻⁴⁷ C"],a:2,e:"Each atom has a tiny leftover charge Δe. They repel with kΔe²/d², and they attract by gravity with Gm²/d². Set these equal: Δe = m√(G/k) = 1.67 × 10⁻²⁷ × √(6.67 × 10⁻¹¹ / 9 × 10⁹) ≈ 1.67 × 10⁻²⁷ × 8.6 × 10⁻¹¹ ≈ 1.4 × 10⁻³⁷ C."},
+ {t:"NEET 2016",q:"Two identical charged spheres hang from a common point on light strings. They slowly leak charge at a constant rate, so they come closer at speed v. When they are x apart, v varies as:",o:["v ∝ x⁻¹","v ∝ x^(1/2)","v ∝ x","v ∝ x^(−1/2)"],a:3,e:"For small angles, the balance kq²/x² = mg·(x/2L) gives q² ∝ x³, so q ∝ x^(3/2). Charge leaks at a constant rate, so dq/dt is constant. Then (3/2)x^(1/2)·(dx/dt) is constant, which means v = dx/dt ∝ x^(−1/2)."},
+ {t:"NEET 2016",q:"A dipole makes 30° with a field of 2 × 10⁵ N/C and feels a torque of 4 N m. If the dipole length is 2 cm, the charge is:",o:["8 mC","6 mC","4 mC","2 mC"],a:3,e:"τ = pE sin θ = q × d × E × sin θ. So q = 4 / (0.02 × 2 × 10⁵ × 0.5) = 4 / 2000 = 2 × 10⁻³ C = 2 mC."},
+ {t:"AIPMT 2015",q:"The electric field in a region points radially outward and is E = Ar. The charge inside a sphere of radius a centred at the origin is:",o:["4πε₀Aa³", "ε₀Aa³", "4πε₀Aa²", "Aε₀a²"],a:0,e:"At r = a, E = Aa. Flux = E × 4πa² = 4πAa³ = q/ε₀, so q = 4πε₀Aa³."},
+ {t:"NEET 2013",q:"A charge q is placed at the centre of the line joining two equal charges Q. The three charges are in equilibrium if q is:",o:["−Q/4", "Q/4", "−Q/2", "Q/2"],a:0,e:"For each end charge, the push from the other Q (at 2x) must cancel the pull of q (at x): kQ²/4x² = −kQq/x², so q = −Q/4."},
+ {t:"AIPMT 2012",q:"A point charge q is at one corner of a cube of side a. The flux through the cube is:",o:["2q/ε₀", "q/8ε₀", "q/ε₀", "6qa²/2ε₀"],a:1,e:"Eight such cubes put together would have q at their centre and carry q/ε₀ in all. One cube gets an eighth: q/8ε₀."},
+ {t:"AIPMT 2011",q:"A charge Q is inside a Gaussian sphere of radius R. If the radius is doubled, the outward flux will:",o:["increase four times", "be reduced to half", "remain the same", "be doubled"],a:2,e:"Flux = Q/ε₀ depends only on the charge inside, not on the size of the surface."},
+ {t:"AIPMT 2010",q:"Two positive ions, each with charge q, are a distance d apart and repel with force F. The number of electrons missing from each ion is (e = charge of an electron):",o:["4πε₀Fd²/e²", "√(4πε₀Fe²/d²)", "√(4πε₀Fd²/e²)", "4πε₀Fd²/q²"],a:2,e:"F = q²/4πε₀d², so q = √(4πε₀Fd²). The number missing is n = q/e = √(4πε₀Fd²/e²)."},
+ {t:"AIPMT 2010",q:"The field at a distance 3R/2 from the centre of a charged conducting spherical shell of radius R is E. The field at R/2 from the centre is:",o:["zero", "E", "E/2", "E/3"],a:0,e:"R/2 is inside the shell. The charge sits on the shell, so the field inside is zero."},
+ {t:"AIPMT 2001",q:"A dipole of moment p is placed in a uniform field E. The torque on it is:",o:["τ = p · E", "τ = p × E", "τ = p + E", "τ = p − E"],a:1,e:"The torque is the cross product τ = p × E, with size pE sin θ."},
+ {t:"AIPMT 2000",q:"A semicircle of radius a carries a line charge λ. The electric field at its centre O is:",o:["2λ/ε₀a", "λπ/ε₀a", "λ/2πε₀a", "λ/πε₀a"],a:2,e:"The sideways parts cancel and the parts along the middle line add up: E = 2kλ/a = λ/2πε₀a."},
+ {t:"AIPMT 1999",q:"When air between two charges is replaced by a medium of dielectric constant K, the force between them (same distance):",o:["decreases K times", "increases K times", "stays the same", "becomes 1/K² times"],a:0,e:"In a medium F = q₁q₂/4πε₀Kr², so the force becomes F/K."}
+]};
+
+/* step-by-step numericals */
+const NUM=[
+ {tp:"Charge",q:"How many electrons must be removed from a neutral body to give it a charge of +3.2 μC?",s:["Use q = ne, so n = q/e.","n = 3.2 × 10⁻⁶ / 1.6 × 10⁻¹⁹","Numbers: 3.2/1.6 = 2. Powers: 10⁻⁶ / 10⁻¹⁹ = 10¹³."],a:"n = 2 × 10¹³ electrons"},
+ {tp:"Coulomb",q:"Find the force between +2 μC and −3 μC placed 30 cm apart in air.",s:["F = k q₁q₂ / r², with r = 0.3 m.","q₁q₂ = 2 × 10⁻⁶ × 3 × 10⁻⁶ = 6 × 10⁻¹²","F = 9 × 10⁹ × 6 × 10⁻¹² / 0.09 = 0.054 / 0.09","Unlike charges, so the force is attractive."],a:"F = 0.6 N, attractive"},
+ {tp:"Coulomb",q:"The same two charges are now placed in oil of dielectric constant 3 at the same distance. Find the force.",s:["In a medium, F = F(air)/K.","F = 0.6 / 3"],a:"F = 0.2 N"},
+ {tp:"Coulomb",q:"Identical metal spheres carry +8 μC and −2 μC and attract with force F. They are touched and put back. Find the new force.",s:["Total charge = 8 − 2 = +6 μC, shared equally: +3 μC each.","Old product of charges = 8 × 2 = 16. New product = 3 × 3 = 9.","Same distance, so F' = (9/16) F.","Both are now positive, so they repel."],a:"F' = 9F/16, repulsive"},
+ {tp:"Superposition",q:"Charges +1 μC and +9 μC are 40 cm apart. Where is the electric field zero?",s:["Like charges, so the point is between them, nearer the smaller charge.","Let it be x from 1 μC: k(1)/x² = k(9)/(40 − x)²","Take square roots: 1/x = 3/(40 − x), so 40 − x = 3x","x = 10 cm"],a:"10 cm from +1 μC (30 cm from +9 μC)"},
+ {tp:"Superposition",q:"Three charges of 1 μC each sit at the corners of an equilateral triangle of side 10 cm. Find the net force on one charge.",s:["Each force: F = 9 × 10⁹ × 10⁻¹² / (0.1)² = 0.9 N","The two forces are 60° apart.","Net = √(F² + F² + 2F² cos 60°) = √3 F","√3 × 0.9 ≈ 1.56 N"],a:"F(net) ≈ 1.56 N"},
+ {tp:"Field",q:"Find the electric field 5 cm from a 5 nC point charge.",s:["E = kq/r², with q = 5 × 10⁻⁹ C and r = 0.05 m.","E = 9 × 10⁹ × 5 × 10⁻⁹ / 2.5 × 10⁻³","= 45 / 2.5 × 10⁻³"],a:"E = 1.8 × 10⁴ N/C"},
+ {tp:"Field",q:"An electron is placed in a uniform field of 2 × 10⁴ N/C. Find its acceleration (m = 9.1 × 10⁻³¹ kg).",s:["F = eE = 1.6 × 10⁻¹⁹ × 2 × 10⁴ = 3.2 × 10⁻¹⁵ N","a = F/m = 3.2 × 10⁻¹⁵ / 9.1 × 10⁻³¹","Direction: opposite to E, because the electron is negative."],a:"a ≈ 3.5 × 10¹⁵ m/s², opposite to E"},
+ {tp:"Field",q:"A 10 g ball carrying 2 μC hangs from a thread in a horizontal field of 5 × 10⁴ N/C. Find the angle of the thread with the vertical.",s:["Electric force (sideways) = qE = 2 × 10⁻⁶ × 5 × 10⁴ = 0.1 N","Weight (down) = mg = 0.01 × 10 = 0.1 N","tan θ = qE/mg = 0.1/0.1 = 1"],a:"θ = 45°"},
+ {tp:"Field",q:"An oil drop of mass 1.6 × 10⁻¹⁵ kg stays still in an upward field of 5 × 10⁴ N/C. Find its charge and how many electrons it has lost.",s:["Balanced, so qE = mg.","q = mg/E = 1.6 × 10⁻¹⁵ × 10 / 5 × 10⁴ = 3.2 × 10⁻¹⁹ C","n = q/e = 3.2 × 10⁻¹⁹ / 1.6 × 10⁻¹⁹ = 2","The force on it must be upward, along E, so the drop is positive. It has lost 2 electrons."],a:"q = 3.2 × 10⁻¹⁹ C (2e)"},
+ {tp:"Flux",q:"A uniform field of 200 N/C passes through a flat area of 0.5 m². The area vector makes 60° with the field. Find the flux.",s:["Φ = EA cos θ","Φ = 200 × 0.5 × cos 60° = 100 × 0.5"],a:"Φ = 50 N m²/C"},
+ {tp:"Dipole",q:"±2 nC charges are 4 mm apart in a field of 10⁵ N/C, at 90° to it. Find p and the torque.",s:["p = q × 2a = 2 × 10⁻⁹ × 4 × 10⁻³ = 8 × 10⁻¹² C m","τ = pE sin 90° = 8 × 10⁻¹² × 10⁵ × 1"],a:"p = 8 × 10⁻¹² C m, τ = 8 × 10⁻⁷ N m"},
+ {tp:"Dipole",q:"A short dipole has p = 10⁻⁹ C m. Find the field 30 cm away on its axis and on its equatorial line.",s:["Axial: E = 2kp/r³ = 2 × 9 × 10⁹ × 10⁻⁹ / (0.3)³ = 18 / 0.027","Equatorial: E = kp/r³, which is half the axial value."],a:"Axial ≈ 667 N/C, equatorial ≈ 333 N/C"},
+ {tp:"Dipole",q:"A dipole p = 4 × 10⁻⁹ C m lies along a field of 5 × 10⁴ N/C. Find the work needed to turn it through 180°.",s:["W = pE(cos θ₁ − cos θ₂) with θ₁ = 0°, θ₂ = 180°","W = pE(1 − (−1)) = 2pE","W = 2 × 4 × 10⁻⁹ × 5 × 10⁴"],a:"W = 4 × 10⁻⁴ J"},
+ {tp:"Gauss",q:"A 5 μC charge sits at the centre of a cube. Find the total flux and the flux through one face.",s:["Total: Φ = q/ε₀ = 5 × 10⁻⁶ / 8.85 × 10⁻¹²","= 5.65 × 10⁵ N m²/C","One face: divide by 6."],a:"Total 5.65 × 10⁵, one face ≈ 9.4 × 10⁴ N m²/C"},
+ {tp:"Gauss",q:"A long wire has λ = 5 μC/m. Find the field 10 cm away.",s:["E = λ/(2πε₀r) = 2kλ/r","E = 2 × 9 × 10⁹ × 5 × 10⁻⁶ / 0.1 = 9 × 10⁴ / 0.1"],a:"E = 9 × 10⁵ N/C"},
+ {tp:"Gauss",q:"A large sheet has σ = 8.85 × 10⁻⁸ C/m². Find the field near it.",s:["E = σ/(2ε₀)","E = 8.85 × 10⁻⁸ / (2 × 8.85 × 10⁻¹²) = 10⁴ / 2"],a:"E = 5 × 10³ N/C"},
+ {tp:"Gauss",q:"A thin shell of radius 10 cm carries 4 μC. Find the field at 20 cm and at 5 cm from its centre.",s:["At 20 cm (outside): E = kq/r² = 9 × 10⁹ × 4 × 10⁻⁶ / 0.04 = 3.6 × 10⁴ / 0.04","At 5 cm (inside): no charge is enclosed, so E = 0."],a:"9 × 10⁵ N/C at 20 cm; 0 at 5 cm"}
+];
+document.getElementById("num-list").innerHTML=NUM.map((n,i)=>`<div class="nc"><div class="nt"><span class="nn">N${i+1}</span><span class="nq">${n.q}</span><span class="topic">${n.tp}</span></div><details><summary>Show step-by-step solution</summary><ol>${n.s.map(x=>`<li>${x}</li>`).join("")}</ol><div class="ans">${n.a}</div></details></div>`).join("");
+
+const LETTERS="ABCD";
+const SKEY="ecf-notes-answers";
+let ans={}; try{ans=JSON.parse(localStorage.getItem(SKEY)||"{}")||{};}catch(e){ans={};}
+const TITLES={charge:"Practice: electric charge",coulomb:"Practice: Coulomb's law",superposition:"Practice: superposition",field:"Practice: electric field",lines:"Practice: field lines",flux:"Practice: electric flux",dipole:"Practice: electric dipole",gauss:"Practice: Gauss's law",apps:"Practice: applications of Gauss's law",formulas:"Mixed practice",pyq26:"CUET PYQs",neetjee:"NEET PYQs"};
+let qnum=0;
+document.querySelectorAll(".practice").forEach(box=>{
+  const sec=box.dataset.sec; const list=Q[sec]||[];
+  box.innerHTML=`<div class="ph"><h3>${TITLES[sec]} · ${list.length} questions</h3><span class="score" id="sc-${sec}"></span><button class="reset" data-sec="${sec}">Reset</button></div><div class="qs"></div>`;
+  const qs=box.querySelector(".qs");
+  list.forEach((it,i)=>{
+    qnum++; const id=`${sec}-${i}`;
+    const d=document.createElement("div"); d.className="q";
+    d.innerHTML=`<div class="qtop"><span class="qn">${qnum}.</span><span class="qt">${it.q}</span>${it.t?`<span class="tag pyq">${it.t}</span>`:`<span class="tag">Practice</span>`}</div>
+      <div class="opts">${it.o.map((op,k)=>`<button class="opt" data-k="${k}"><b>${LETTERS[k]}</b><span>${op}</span></button>`).join("")}</div>
+      <div class="ex" hidden></div>`;
+    qs.appendChild(d);
+    d.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{ans[id]=+b.dataset.k;save();show(d,it,ans[id]);score();}));
+    if(ans[id]!==undefined) show(d,it,ans[id]);
+  });
+});
+function show(d,it,k){
+  d.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;b.classList.toggle("right",j===it.a);b.classList.toggle("wrong",j===k&&k!==it.a);});
+  const ex=d.querySelector(".ex"); ex.hidden=false;
+  ex.innerHTML=`<strong>${k===it.a?"Correct!":"Answer: "+LETTERS[it.a]+"."}</strong> ${it.e}${it.f&&window.QFIG&&QFIG[it.f]?QFIG[it.f]():""}`;
+}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(ans));}catch(e){}}
+let right=0;
+function score(){
+  right=0;
+  Object.keys(Q).forEach(sec=>{let r=0;Q[sec].forEach((it,i)=>{if(ans[`${sec}-${i}`]===it.a)r++;});right+=r;const s=document.getElementById("sc-"+sec);if(s)s.textContent=`${r}/${Q[sec].length}`;});
+  // PYQs past the first 10 are put away by modes.js (they are on the PYQ page), so they do not count
+  const shown=box=>[...box.querySelectorAll(".opts")].filter(o=>!o.closest("[hidden]"));
+  const ok=o=>o.querySelector(".right")&&!o.querySelector(".wrong");
+  document.querySelectorAll(".practice").forEach(box=>{const s=box.querySelector("[id^=sc-]");if(s){const q=shown(box);s.textContent=`${q.filter(ok).length}/${q.length}`;}});
+  right=shown(document).filter(ok).length;qshown=shown(document).length;
+  paint();if(window.renderResults)renderResults();
+}
+let qshown=0;addEventListener("pyqs-trimmed",()=>score());
+document.querySelectorAll(".reset").forEach(b=>b.addEventListener("click",()=>{
+  const sec=b.dataset.sec; Q[sec].forEach((it,i)=>delete ans[`${sec}-${i}`]); save();
+  b.closest(".practice").querySelectorAll(".q").forEach(d=>{d.querySelectorAll(".opt").forEach(o=>{o.disabled=false;o.classList.remove("right","wrong");});const ex=d.querySelector(".ex");ex.hidden=true;ex.innerHTML="";});
+  score();
+}));
+
+function paint(){
+  document.getElementById("prog").textContent=`${right}/${qshown||qnum} right`;
+}
+score();
+</script>
+
+<!-- read questions aloud -->
+<style>
+.say-btn{flex:none;width:32px;height:32px;margin-top:-4px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--c,var(--ink));display:grid;place-items:center;cursor:pointer;padding:0}
+.say-btn svg{width:16px;height:16px}
+.say-btn:hover{border-color:var(--c,var(--ink))}
+.say-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.say-btn.on{background:var(--c,var(--ink));color:var(--on-c);border-color:var(--c,var(--ink))}
+.qt,.nq{cursor:pointer}
+.reading{background:var(--hl);border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+</style>
+<script>
+(function(){
+const SUP={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"minus "};
+const SUB={"₀":" nought","₁":" 1","₂":" 2","₃":" 3"};
+function speakable(html){
+  const d=document.createElement("div");d.innerHTML=html;let t=d.textContent;
+  t=t.replace(/10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,(m,p)=>"10 to the power "+[...p].map(c=>SUP[c]).join("")+" ");
+  t=t.replace(/([A-Za-z\)])²/g,"$1 squared ").replace(/([A-Za-z\)])³/g,"$1 cubed ");
+  t=t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>" to the power "+[...m].map(c=>SUP[c]).join("")+" ");
+  t=t.replace(/[₀₁₂₃]/g,c=>SUB[c]);
+  const W=[["μC"," microcoulomb"],["nC"," nanocoulomb"],["N/C"," newton per coulomb"],["V/m"," volt per metre"],["kV/m"," kilovolt per metre"],["C/m²"," coulomb per square metre"],["C/m"," coulomb per metre"],["m/s"," metre per second"],["N m"," newton metre"],["ε","epsilon"],["λ","lambda"],["σ","sigma"],["θ","theta"],["Φ","phi"],["φ","phi"],["π","pi"],["τ","tau"],["ρ","rho"],["Δ","delta"],["√","root "],["×"," times "],["÷"," divided by "],["−"," minus "],["±"," plus or minus "],["≠"," is not equal to "],["≈"," approximately "],["∝"," is proportional to "],["→"," to "],["°"," degrees"],["·"," "],["r̂","r cap"],["/"," by "],["="," equals "]];
+  W.forEach(([a,b])=>t=t.split(a).join(b));
+  t=t.replace(/(\d)\s*cm\b/g,"$1 centimetre").replace(/(\d)\s*mm\b/g,"$1 millimetre").replace(/(\d)\s*m\b/g,"$1 metre").replace(/(\d)\s*N\b/g,"$1 newton").replace(/(\d)\s*C\b/g,"$1 coulomb").replace(/(\d)\s*g\b/g,"$1 gram");
+  return t.replace(/\s+/g," ").trim();
+}
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+let tts=null,current=null;
+if(window.claude&&window.claude.use){window.claude.use("tts").then(t=>{tts=t;if(t)t.onState(({state})=>{if(state==="idle")done()})}).catch(()=>{})}
+function done(){if(current){current.btn.classList.remove("on");current.txt.classList.remove("reading");current=null}}
+function stop(){try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}done()}
+function read(btn,txt,text){
+  const same=current&&current.btn===btn;stop();if(same)return;
+  current={btn,txt};btn.classList.add("on");txt.classList.add("reading");
+  if(tts){tts.speak(text,{rate:.9,language:"en"}).catch(()=>fallback(text))}else fallback(text);
+}
+function fallback(text){
+  try{const u=new SpeechSynthesisUtterance(text);u.rate=.9;u.lang="en-IN";u.onend=done;u.onerror=done;speechSynthesis.speak(u)}catch(e){done()}
+}
+function textFor(card){
+  const q=card.querySelector(".qt,.nq");let s=speakable(q.innerHTML);
+  const opts=[...card.querySelectorAll(".opt")];
+  if(opts.length)s+=". "+opts.map(o=>"Option "+o.querySelector("b").textContent+": "+speakable(o.querySelector("span").innerHTML)).join(". ")+".";
+  return s;
+}
+function addButtons(){
+  document.querySelectorAll(".q .qtop, .nc .nt").forEach(top=>{
+    if(top.querySelector(".say-btn"))return;
+    const b=document.createElement("button");b.type="button";b.className="say-btn";b.innerHTML=ICON;b.setAttribute("aria-label","Read this question aloud");
+    top.appendChild(b);
+  });
+}
+addButtons();
+document.addEventListener("click",e=>{
+  const hit=e.target.closest(".say-btn,.qt,.nq");if(!hit)return;
+  const card=hit.closest(".q,.nc");if(!card)return;
+  const btn=card.querySelector(".say-btn"),txt=card.querySelector(".qt,.nq");
+  read(btn,txt,textFor(card));
+});
+})();
+</script>
+
+<!-- diagrams shown inside question explanations -->
+<style>
+.qfig{display:block;width:100%;max-width:360px;height:auto;margin:12px auto 2px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+</style>
+<script>
+(function(){
+const P="var(--pos)",N="var(--neg)",A="var(--amb)",V="var(--vio)",G="var(--grn)";
+const svg=(h,body,label)=>`<svg class="qfig" viewBox="0 0 340 ${h}" role="img" aria-label="${label}">${body}</svg>`;
+const ch=(x,y,t,neg)=>`<circle cx="${x}" cy="${y}" r="15" fill="var(--${neg?"neg":"pos"}-soft)" stroke="var(--${neg?"neg":"pos"})" stroke-width="1.5"/><text x="${x}" y="${y}" style="fill:var(--${neg?"neg":"pos"});font-size:11px">${t}</text>`;
+const ar=(x1,y1,x2,y2,c,m,w=2.5)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" marker-end="url(#${m})"/>`;
+const tx=(x,y,t,c,cls)=>`<text x="${x}" y="${y}" ${cls?`class="${cls}"`:""} ${c?`style="fill:${c}"`:""}>${t}</text>`;
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="var(--ink)"/>`;
+const dash=(x1,x2,y)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--line-strong)" stroke-dasharray="3 4"/>`;
+window.QFIG={
+ midLike:()=>svg(130,dash(55,285,60)+ch(40,60,"+q")+ch(300,60,"+q")+dot(170,60)+ar(174,60,226,60,A,"mA")+ar(166,60,114,60,V,"mV")+
+   tx(232,38,"push from left +q",A,"sm")+tx(108,38,"push from right +q",V,"sm")+tx(170,92,"equal and opposite → they cancel",G)+tx(170,112,"so E = 0 at the midpoint (neutral point)","var(--muted)","sm"),"Two equal positive charges with equal and opposite fields cancelling at the midpoint"),
+ midUnlike:()=>svg(130,dash(55,285,60)+ch(40,60,"+q")+ch(300,60,"−q",1)+dot(170,60)+ar(174,54,226,54,A,"mA")+ar(174,66,226,66,V,"mV")+
+   tx(110,38,"+q pushes away →",A,"sm")+tx(240,38,"−q pulls towards it →",V,"sm")+tx(170,92,"same direction → they add",G)+tx(170,112,"E = kq/a² + kq/a² = 2kq/a², towards −q","var(--muted)","sm"),"Plus q and minus q with both fields at the midpoint pointing towards minus q"),
+ outQ:()=>svg(150,dash(40,300,70)+dot(40,70)+ch(150,70,"+Q")+ch(260,70,"−4Q",1)+ar(36,70,0+6,70,A,"mA")+ar(44,70,90,70,V,"mV")+
+   tx(40,46,"zero point",null,"sm")+tx(95,92,"60 cm",null,"sm")+tx(205,92,"60 cm",null,"sm")+tx(170,118,"+Q pushes it left, −4Q pulls it right: equal sizes, so they cancel",G,"sm")+tx(170,136,"It lies outside, on the side of the smaller charge (+Q)","var(--muted)","sm"),"The zero-force point for +Q and −4Q lies 60 cm beyond +Q, outside the pair"),
+ out36:()=>svg(150,dash(40,300,70)+ch(40,70,"36μC")+ch(150,70,"−9μC",1)+dot(260,70)+ar(264,70,306,70,A,"mA")+ar(256,70,214,70,V,"mV")+
+   tx(260,46,"E = 0 here",null,"sm")+tx(95,92,"30 cm",null,"sm")+tx(205,92,"30 cm",null,"sm")+tx(170,118,"36 μC pushes right, −9 μC pulls left: equal sizes, so they cancel",G,"sm")+tx(170,136,"The point is 60 cm from 36 μC, beyond the smaller charge","var(--muted)","sm"),"The zero-field point lies 30 cm beyond the minus 9 microcoulomb charge, 60 cm from the 36 microcoulomb charge"),
+ between:()=>svg(140,dash(55,285,60)+ch(40,60,"+4q")+ch(280,60,"+q")+dot(200,60)+ar(204,60,246,60,A,"mA")+ar(196,60,154,60,V,"mV")+
+   tx(120,82,"20 cm",null,"sm")+tx(240,82,"10 cm",null,"sm")+tx(170,110,"Like charges: the zero point is between them,",G,"sm")+tx(170,126,"closer to the smaller charge (+q)","var(--muted)","sm"),"For +4q and +q, the zero-force point lies between them, 20 cm from 4q and 10 cm from q"),
+ tri:()=>svg(240,`<line x1="170" y1="80" x2="100" y2="200" stroke="var(--line-strong)"/><line x1="170" y1="80" x2="240" y2="200" stroke="var(--line-strong)"/><line x1="100" y1="200" x2="240" y2="200" stroke="var(--line-strong)"/>`+
+   ar(178,66,198,32,G,"mG")+ar(162,66,142,32,G,"mG")+ar(170,64,170,24,A,"mA",3.5)+ch(170,80,"+q")+ch(100,200,"+q")+ch(240,200,"+q")+
+   tx(212,40,"F",G)+tx(128,40,"F",G)+tx(170,12,"net = √3 F",A,"sm")+tx(170,230,"Two pushes F at 60°; sideways parts cancel",G,"sm"),"Triangle of three charges; two forces F at 60 degrees give root 3 F"),
+ square:()=>svg(200,`<rect x="100" y="30" width="140" height="140" fill="none" stroke="var(--line-strong)"/>`+ch(100,30,"q")+ch(240,30,"q")+ch(100,170,"q")+ch(240,170,"q")+
+   ar(162,92,136,66,A,"mA",2)+ar(178,108,204,134,A,"mA",2)+ar(178,92,204,66,V,"mV",2)+ar(162,108,136,134,V,"mV",2)+dot(170,100)+tx(186,100,"Q",null)+
+   tx(170,192,"Opposite corners cancel each other → net force 0",G,"sm"),"Four equal charges at the corners of a square; the forces on a charge at the centre cancel in opposite pairs"),
+ ninety:()=>svg(190,ch(80,140,"+q")+ch(80,40,"+q")+ch(200,140,"+q")+`<line x1="95" y1="140" x2="185" y2="140" stroke="var(--line-strong)" stroke-dasharray="3 4"/><line x1="80" y1="55" x2="80" y2="125" stroke="var(--line-strong)" stroke-dasharray="3 4"/>`+
+   ar(215,140,280,140,G,"mG")+ar(200,125,200,70,G,"mG")+ar(212,128,262,78,A,"mA",3.5)+tx(286,152,"F",G)+tx(188,80,"F",G)+tx(276,72,"√2 F",A)+`<path d="M200 128 h10 v12" fill="none" stroke="var(--muted)"/>`+
+   tx(170,178,"Two equal pushes at 90°: net = √(F² + F²) = √2 F",G,"sm"),"Two equal forces at 90 degrees on a charge give a resultant root 2 F along the diagonal"),
+ pdir:()=>svg(110,ch(110,50,"−q",1)+ch(230,50,"+q")+ar(130,50,212,50,A,"mA",3)+tx(170,30,"p",A)+tx(170,88,"p points from −q to +q (inside the dipole)",G,"sm"),"Dipole moment arrow points from minus q to plus q"),
+ equat:()=>svg(190,ch(110,140,"−q",1)+ch(230,140,"+q")+ar(130,140,212,140,A,"mA",2)+tx(170,160,"p",A)+dot(170,50)+
+   ar(166,46,140,10,P,"mP")+ar(166,54,140,90,N,"mN")+ar(164,50,104,50,G,"mG",3.5)+tx(214,30,"away from +q",P,"sm")+tx(214,92,"towards −q",N,"sm")+tx(80,40,"net",G)+
+   tx(170,182,"Up and down parts cancel; what is left points opposite to p",G,"sm"),"At a point on the equatorial line, the field from plus q points away and from minus q points towards it; the resultant points opposite to p"),
+ fluxang:()=>svg(190,ar(30,60,120,60,A,"mA",1.5)+ar(30,100,120,100,A,"mA",1.5)+ar(30,140,120,140,A,"mA",1.5)+tx(40,44,"E",A)+
+   `<line x1="140" y1="160" x2="210" y2="40" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>`+ar(175,100,245,140,G,"mG",2.5)+tx(258,150,"area vector",G,"sm")+
+   `<line x1="175" y1="100" x2="250" y2="100" stroke="var(--line-strong)" stroke-dasharray="3 4"/><path d="M215 100 A40 40 0 0 1 210 119" fill="none" stroke="var(--muted)"/>`+tx(232,112,"30°",null,"sm")+tx(196,30,"surface",null,"sm")+
+   tx(170,180,"Surface at 60° to E → area vector at 90° − 60° = 30° to E",G,"sm"),"Tilted surface with its area vector at 30 degrees to the field"),
+ sheets:()=>svg(170,`<rect x="110" y="20" width="8" height="110" rx="2" fill="var(--pos-soft)" stroke="var(--pos)"/><rect x="222" y="20" width="8" height="110" rx="2" fill="var(--neg-soft)" stroke="var(--neg)"/>`+tx(114,10,"+σ",P)+tx(226,10,"−σ",N)+
+   ar(124,55,214,55,A,"mA")+ar(124,85,214,85,V,"mV")+tx(170,44,"from +σ",A,"sm")+tx(170,100,"from −σ",V,"sm")+
+   ar(100,60,58,60,A,"mA",2)+ar(58,85,100,85,V,"mV",2)+ar(240,60,282,60,A,"mA",2)+ar(282,85,240,85,V,"mV",2)+tx(70,112,"cancel: 0",null,"sm")+tx(270,112,"cancel: 0",null,"sm")+
+   tx(170,150,"Between: σ/2ε₀ + σ/2ε₀ = σ/ε₀",G,"sm"),"Two oppositely charged sheets: fields add between them and cancel outside"),
+ pend:()=>svg(200,`<line x1="120" y1="10" x2="220" y2="10" stroke="var(--ink)" stroke-width="3"/><line x1="170" y1="10" x2="170" y2="150" stroke="var(--line-strong)" stroke-dasharray="3 4"/><line x1="170" y1="10" x2="230" y2="110" stroke="var(--ink)" stroke-width="1.5"/>`+
+   `<path d="M170 50 A40 40 0 0 0 190 44" fill="none" stroke="var(--muted)"/>`+tx(184,62,"θ",null,"sm")+`<circle cx="230" cy="110" r="10" fill="var(--pos-soft)" stroke="var(--pos)"/>`+
+   ar(242,110,298,110,A,"mA")+ar(230,122,230,176,V,"mV")+tx(304,98,"qE = 0.5 N",A,"sm")+tx(266,180,"mg = 0.2 N",V,"sm")+
+   tx(120,190,"tan θ = qE / mg = 2.5",G,"sm"),"Charged ball on a string pushed sideways by qE and down by mg; tan theta equals qE over mg")
+};
+document.querySelectorAll("[data-fig]").forEach(d=>{const f=QFIG[d.dataset.fig];if(f)d.innerHTML=f()});
+})();
+</script>
+
+<!-- percentage score -->
+<style>
+.res-top{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.res-ring{width:140px;height:140px;flex:none}
+.res-ring #res-arc{transition:stroke-dashoffset .6s}
+.res-stats{flex:1;min-width:220px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.res-stat{display:flex;flex-direction:column;gap:2px}
+.res-stat b{font:800 28px/1 var(--display);font-variant-numeric:tabular-nums}
+.res-stat span{font-size:13px;color:var(--muted)}
+.res-msg{grid-column:1/-1;font-size:15px;padding:10px 12px;border-radius:12px;background:var(--c-soft)}
+.res-tbl td{vertical-align:middle;font-variant-numeric:tabular-nums}
+.res-bar{display:flex;align-items:center;gap:8px}
+.res-bar i{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:block}
+.res-bar i b{display:block;height:100%;border-radius:99px}
+.pill{font:700 11.5px/1 var(--body);padding:5px 8px;border-radius:99px;white-space:nowrap}
+.pill.good{background:var(--ok-soft);color:var(--ok)}.pill.mid{background:var(--amb-soft);color:var(--amb)}.pill.low{background:var(--bad-soft);color:var(--bad)}.pill.none{background:var(--line);color:var(--muted)}
+@media (max-width:520px){.res-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.res-stat b{font-size:22px}}
+</style>
+<script>
+window.renderResults=function(){
+  const NAMES={charge:"1 · Electric charge",coulomb:"2 · Coulomb's law",superposition:"3 · Superposition",field:"4 · Electric field",lines:"5 · Field lines",flux:"6 · Flux",dipole:"7 · Dipole",gauss:"8 · Gauss's law",apps:"9 · Applications",formulas:"10 · Mixed practice",pyq26:"12 · CUET PYQs",neetjee:"13 · NEET PYQs"};
+  let A=0,R=0,rows="";const weak=[];const TOT=Object.values(Q).reduce((n,a)=>n+a.length,0);
+  Object.keys(Q).forEach(sec=>{
+    let a=0,r=0;Q[sec].forEach((it,i)=>{const v=ans[`${sec}-${i}`];if(v!==undefined){a++;if(v===it.a)r++;}});
+    A+=a;R+=r;const pct=a?Math.round(r/a*100):null;
+    const col=pct===null?"var(--line)":pct>=80?"var(--ok)":pct>=50?"var(--amb)":"var(--bad)";
+    const pill=pct===null?'<span class="pill none">Not started</span>':pct>=80?'<span class="pill good">Strong</span>':pct>=50?'<span class="pill mid">Getting there</span>':'<span class="pill low">Revise this</span>';
+    if(pct!==null&&pct<50)weak.push(NAMES[sec]);
+    rows+=`<tr><td>${NAMES[sec]||sec}</td><td>${a}/${Q[sec].length}</td><td>${r}</td><td><div class="res-bar"><i><b style="width:${pct||0}%;background:${col}"></b></i><span>${pct===null?"–":pct+"%"}</span></div></td><td>${pill}</td></tr>`;
+    const sc=document.getElementById("sc-"+sec);if(sc)sc.textContent=`${r}/${Q[sec].length}`+(a?` · ${pct}%`:"");
+  });
+  const pct=A?Math.round(R/A*100):0;
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  set("res-att",A);set("res-right",R);set("res-wrong",A-R);set("res-pct",pct+"%");
+  const arc=document.getElementById("res-arc");if(arc){arc.style.strokeDashoffset=364.4*(1-pct/100);arc.style.stroke=!A?"var(--line)":pct>=80?"var(--ok)":pct>=50?"var(--amb)":"var(--bad)"}
+  const msg=!A?"Start answering questions above, and your score will appear here.":
+    (pct>=80?`Great work! You got ${pct}% of your attempted questions right.`:pct>=50?`Good going, ${pct}% right so far. Revise the sections marked "Getting there" or "Revise this" and try their questions again.`:`${pct}% right so far. That's okay, this is how you find the gaps. Read the notes for the sections marked "Revise this", then press Reset on those and try again.`)+
+    (weak.length?` Weakest: ${weak.join(", ")}.`:"")+(A<TOT?` You still have ${TOT-A} questions left to try.`:" You've attempted every question!");
+  set("res-msg",msg);
+  const b=document.getElementById("res-body");if(b)b.innerHTML=rows;
+};
+renderResults();
+</script>
+
+<link rel="stylesheet" href="same-format.css?v=11">
+<script>document.documentElement.classList.add("cc","cc-recolour")</script>
+<!--figjs--><script src="art.js?v=5"></script><script src="figures.js?v=3"></script><script src="electric-charges-fields.figures.js?v=4"></script><!--/figjs--><script src="keep.js?v=8"></script>
+</body></html>

@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="modes.js?v=37"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>d- and f-Block Purr-fect Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..600&family=Nunito:ital,wght@0,400..800;1,400..800&display=swap">
+<style>
+:root{
+  --bg:#f6f4ff; --paper:#ffffff; --ink:#2a2546; --muted:#6b6590; --line:#e3def7;
+  --grape:#7c5cff; --mint:#16b896; --sky:#2d8cf0; --peach:#ff7a59; --sun:#f6b500; --rose:#ef4f8b;
+  --hl-y:#fff1a8; --hl-p:#ffd9ec; --hl-g:#cff6e8; --hl-b:#d6eaff;
+  --tint-grape:#efeaff; --tint-mint:#e2f8f1; --tint-sky:#e3f0fe; --tint-peach:#ffece6; --tint-sun:#fff5d6; --tint-rose:#ffe6ef;
+  --cat1:#ffb36b; --cat2:#9aa3b5; --cat3:#3b3550;
+  --f-display:"Fredoka","Nunito",system-ui,sans-serif; --f-body:"Nunito",system-ui,sans-serif; --f-mono:"Nunito",ui-monospace,Menlo,monospace;
+}
+@media all{:root:not(.lt){
+  --bg:#17142a; --paper:#221e3a; --ink:#ece9ff; --muted:#a9a3cc; --line:#37315a;
+  --grape:#a48bff; --mint:#3fd9b3; --sky:#6db3ff; --peach:#ff9a7f; --sun:#ffd04d; --rose:#ff7eaa;
+  --hl-y:#5a4b10; --hl-p:#5a2340; --hl-g:#164a3c; --hl-b:#1d3b5e;
+  --tint-grape:#2c2552; --tint-mint:#183a33; --tint-sky:#1a2f4a; --tint-peach:#3d2620; --tint-sun:#3a3115; --tint-rose:#3d1f2d; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;
+  background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:22px 22px;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:900px;margin:0 auto;padding-block:28px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:700}
+h2{font-size:1.55rem;font-weight:600}
+h3{font-size:1.15rem;font-weight:600;margin-top:6px}
+p{margin:0}
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--paper);border-radius:22px;padding:24px;border:2px solid var(--line)}
+.hero .txt{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grape);font-weight:700}
+.hero .pets{display:flex;gap:6px}
+.hint{font-size:.88rem;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{font-family:var(--f-display);font-weight:500;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:999px;background:var(--paper);border:2px solid var(--line);font-size:.92rem}
+.toc a:hover,.toc a:focus-visible{border-color:var(--grape);outline:none}
+section.note{background:var(--paper);border-radius:22px;padding:22px;border:2px solid var(--line);display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+section.note>header{display:flex;align-items:center;gap:12px}
+section.note>header .num{font-family:var(--f-mono);font-weight:700;font-size:.8rem;padding:3px 9px;border-radius:8px;color:#fff;flex:none}
+.c-grape .num{background:var(--grape)} .c-grape h2{color:var(--grape)}
+.c-mint .num{background:var(--mint)} .c-mint h2{color:var(--mint)}
+.c-sky .num{background:var(--sky)} .c-sky h2{color:var(--sky)}
+.c-peach .num{background:var(--peach)} .c-peach h2{color:var(--peach)}
+.c-sun .num{background:var(--sun);color:#3a2a00} .c-sun h2{color:var(--sun)}
+.c-rose .num{background:var(--rose)} .c-rose h2{color:var(--rose)}
+section.note>header .pet{margin-left:auto}
+ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
+mark{background:var(--hl-y);color:inherit;padding:0 4px;border-radius:4px}
+mark.p{background:var(--hl-p)} mark.g{background:var(--hl-g)} mark.b{background:var(--hl-b)}
+.f{font-family:var(--f-mono);font-size:.95em}
+.box{border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.box .lbl{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.box.formula{background:var(--tint-grape);border:2px dashed var(--grape)} .box.formula .lbl{color:var(--grape)}
+.box.exc{background:var(--tint-rose);border:2px dashed var(--rose)} .box.exc .lbl{color:var(--rose)}
+.box.tip{background:var(--tint-mint);border:2px dashed var(--mint)} .box.tip .lbl{color:var(--mint)}
+.box.eq{background:var(--tint-sky)} .box.eq .lbl{color:var(--sky)}
+.big{font-family:var(--f-mono);font-weight:700;font-size:1.05rem;overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid2>*{min-width:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border-bottom:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--f-display);font-weight:600;background:var(--tint-sky)}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+svg.dia{width:100%;height:auto;max-width:600px;display:block;margin:0 auto}
+svg.dia text{font-family:var(--f-body);font-size:12px;fill:var(--ink)}
+.cap{font-size:.85rem;color:var(--muted);text-align:center}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{display:flex;align-items:center;gap:8px;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-size:.9rem}
+.sw i{width:26px;height:26px;border-radius:50%;display:block;border:2px solid rgba(0,0,0,.08)}
+.sw i.none{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 6px)}
+/* pets */
+.pet{position:relative;flex:none;width:58px;height:58px;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.pet.lg{width:84px;height:84px}
+.pet svg{width:100%;height:100%;display:block;transition:transform .15s}
+.pet:hover svg{transform:rotate(-6deg) scale(1.06)}
+.pet:focus-visible{outline:3px solid var(--grape);outline-offset:3px}
+.pet.bounce svg{animation:boing .5s}
+@keyframes boing{0%{transform:scale(1)}30%{transform:scale(1.22,.85)}55%{transform:scale(.9,1.12)}80%{transform:scale(1.05)}100%{transform:scale(1)}}
+.bubble{position:absolute;bottom:92%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-family:var(--f-display);font-weight:600;font-size:.85rem;padding:3px 10px;border-radius:12px;white-space:nowrap;pointer-events:none;animation:pop 1s forwards;z-index:5}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,6px)}15%{opacity:1;transform:translate(-50%,0)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}
+@media (prefers-reduced-motion:reduce){.pet.bounce svg,.bubble{animation:none}.pet:hover svg{transform:none}}
+/* practice */
+.practice{border-top:2px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.practice .phead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.practice .phead h3{margin:0}
+.tscore{margin-left:auto;font-family:var(--f-mono);font-weight:700;font-size:.85rem;color:var(--mint);font-variant-numeric:tabular-nums}
+.qlist{display:flex;flex-direction:column;gap:14px;list-style:none;padding:0;margin:0}
+.q{border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.q .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.q .qn{font-family:var(--f-mono);font-weight:700;color:var(--muted)}
+.tag.real{background:var(--tint-rose);border-color:var(--rose)}
+.tag{font-family:var(--f-mono);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--tint-sun);border:1.5px solid var(--sun)}
+.q .stem{font-weight:600;min-width:0}
+.speak{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-display);font-weight:500;font-size:.85rem;color:var(--grape);background:var(--tint-grape);border:2px solid transparent;border-radius:999px;padding:4px 12px 4px 8px;cursor:pointer}
+.speak svg{width:18px;height:18px;flex:none}
+.speak:hover{border-color:var(--grape)}
+.speak.on{background:var(--grape);color:#fff}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.opt{text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;min-width:0}
+.opt:hover:not(:disabled){border-color:var(--grape)}
+.opt:focus-visible,.speak:focus-visible,.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.opt.right{background:var(--hl-g);border-color:var(--mint)}
+.opt.wrong{background:var(--hl-p);border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.sol{background:var(--tint-sun);border-radius:12px;padding:10px 12px;font-size:.93rem}
+.sol b{font-family:var(--f-display)}
+/* score pill */
+.pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 16px;font-family:var(--f-mono);font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums;text-decoration:none;box-shadow:0 6px 20px rgba(40,30,90,.25);white-space:nowrap}
+.pill .ok{color:#7ff0c9}.pill .no{color:#ffa3c4}
+/* results */
+.res{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:20px;align-items:center}
+@media (max-width:560px){.res{grid-template-columns:1fr;justify-items:center}}
+.ring{position:relative;width:170px;height:170px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--f-display)}
+.ring .pct b{font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.ring .pct span{font-size:.8rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-family:var(--f-display);font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem}
+.stat.r{background:var(--tint-mint)} .stat.w{background:var(--tint-rose)} .stat.u{background:var(--tint-sky)}
+.msg{font-family:var(--f-display);font-weight:600;font-size:1.1rem;margin-top:10px}
+.bars{display:flex;flex-direction:column;gap:8px}
+.barrow{display:grid;grid-template-columns:150px 1fr 80px;gap:10px;align-items:center;font-size:.9rem}
+@media (max-width:560px){.barrow{grid-template-columns:110px 1fr 64px}}
+.track{height:14px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--mint);transition:width .4s}
+.barrow .v{font-family:var(--f-mono);font-size:.8rem;text-align:right;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font-family:var(--f-display);font-weight:600;border:2px solid var(--grape);background:var(--grape);color:#fff;padding:8px 16px;border-radius:999px;cursor:pointer;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--grape)}
+footer{color:var(--muted);font-size:.85rem;text-align:center}
+/* periodic table */
+.ptwrap{overflow-x:auto;padding-bottom:4px}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(28px,1fr));gap:3px;min-width:560px}
+.el{font:inherit;border:0;border-radius:6px;padding:3px 0 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.05;color:#2a2546;transition:opacity .2s,transform .15s}
+.el small{font-size:.55rem;font-family:var(--f-mono)}
+.el b{font-family:var(--f-display);font-size:.82rem;font-weight:600}
+.el.s{background:#bfe0ff}.el.p{background:#c9f2df}.el.d{background:#d9cdff}.el.f1{background:#ffd4c4}.el.f2{background:#ffc9dc}
+.el.nt{background:repeating-linear-gradient(45deg,#d9cdff 0 5px,#ece6ff 5px 9px)}
+.el.dim{opacity:.18}
+.el.sel{outline:3px solid var(--ink);transform:scale(1.12);z-index:2}
+.el:focus-visible{outline:3px solid var(--sky)}
+.ptlab{font-family:var(--f-mono);font-size:.6rem;color:var(--muted);display:flex;align-items:center;justify-content:flex-end;padding-right:3px;text-align:right;line-height:1.1}
+.ptgap{height:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:16px;height:16px;border-radius:4px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--f-display);font-weight:500;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:5px 13px;border-radius:999px;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--grape);border-color:var(--grape);color:#fff}
+.elinfo{background:var(--tint-grape);border-radius:14px;padding:12px 14px;min-height:64px}
+.elinfo .big{font-size:1.3rem}
+.mn{display:flex;flex-direction:column;gap:12px}
+.mncard{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.mncard h4{margin:0;font-family:var(--f-display);font-size:1.02rem;font-weight:600}
+.mncard .line{font-family:var(--f-display);font-size:1.08rem;font-weight:500}
+.mncard .line u{text-decoration:none;font-weight:700;color:var(--grape);background:var(--tint-grape);border-radius:4px;padding:0 2px}
+.keys{display:flex;flex-wrap:wrap;gap:4px}
+.keys span{font-family:var(--f-mono);font-size:.78rem;background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:1px 6px}
+/* roaming cats */
+#roam{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+.rc{position:absolute;left:0;top:0;width:78px;height:56px;pointer-events:auto;cursor:pointer;border:0;background:none;padding:0;will-change:transform}
+.rc .body{width:100%;height:100%;display:block}
+.rc.left .body{transform:scaleX(-1)}
+.rc .legA,.rc .legB{transform-box:fill-box;transform-origin:50% 0}
+.rc.walk .legA{animation:stepA .42s infinite alternate ease-in-out}
+.rc.walk .legB{animation:stepB .42s infinite alternate ease-in-out}
+.rc .tail{transform-box:fill-box;transform-origin:100% 100%;animation:swish 1.6s infinite alternate ease-in-out}
+@keyframes stepA{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes stepB{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes swish{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+.rc.hop .body{animation:hop .45s}
+.rc.left.hop .body{animation:hopL .45s}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+@keyframes hopL{0%,100%{transform:scaleX(-1) translateY(0)}40%{transform:scaleX(-1) translateY(-14px)}}
+.roamtoggle{align-self:flex-start;font-family:var(--f-display);font-weight:500;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 12px;border-radius:999px;cursor:pointer;font-size:.88rem}
+@media (prefers-reduced-motion:reduce){.rc .legA,.rc .legB,.rc .body,.rc .tail{animation:none!important}}
+</style></head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="txt">
+      <span class="eyebrow">Class 12 Chemistry · NCERT based notes for NEET, CUET and boards</span>
+      <h1>The d- and f-Block Elements</h1>
+      <p>The whole chapter explained from scratch, like you're opening it for the first time. Every topic ends with practice questions you can tap to answer, and your score adds up at the bottom.</p>
+      <p class="hint">⚠️ Pink dashed boxes are <b>exceptions</b>. They're also collected together in one big box at the end. Tap any cat for a meow 🐾</p>
+      <button class="roamtoggle" id="roamtoggle" aria-pressed="true">Hide roaming cats</button>
+    </div>
+    <div class="pets">
+      <button class="pet lg" data-c="1" aria-label="Orange cat, tap to hear a meow"></button>
+      <button class="pet lg" data-c="3" aria-label="Black cat, tap to hear a meow"></button>
+    </div>
+  </div>
+
+  <div class="box eq"><span class="lbl">Syllabus (CUET = NCERT Class 12)</span>
+    <p>Where these elements stand, their electrons, the general properties of transition elements, K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> and KMnO<sub>4</sub>, lanthanoids (with the lanthanoid contraction), actinoids, and uses.</p>
+    <p><b>About PYQs:</b> the <b>real</b> CUET questions from this chapter are in their own section, <a href="#pyq">📜 CUET PYQs</a>, each labelled with its year. Real NEET questions are in <a href="#pyqneet">📜 NEET PYQs</a>. Inside the topics, the yellow <b>PYQ-style</b> tag marks practice questions on the themes CUET keeps repeating (their wording is not from the papers).</p>
+  </div>
+
+  <nav class="toc" aria-label="Topics">
+    <a href="#t1">1 · Basics</a><a href="#pt">🗺️ Periodic table + tricks</a><a href="#t2">2 · Configuration</a><a href="#allconf">2½ · All configurations</a><a href="#t3">3 · Properties</a><a href="#t4">4 · K₂Cr₂O₇ &amp; KMnO₄</a><a href="#t5">5 · Lanthanoids</a><a href="#t6">6 · Actinoids</a><a href="#t7">7 · Uses</a><a href="#exc">⚠️ Exceptions</a><a href="#pyq">CUET PYQs</a><a href="#pyqneet">NEET PYQs</a><a href="#results">📊 My score</a>
+  </nav>
+
+  <!-- 1 -->
+  <section class="note c-grape" id="t1">
+    <header><span class="num">01</span><h2>What are d- and f-block elements?</h2><button class="pet" data-c="2" aria-label="Grey cat, tap to hear a meow"></button></header>
+    <p>The periodic table has blocks. The block of an element depends on where its <mark>last electron</mark> goes: into an s, p, d or f orbital.</p><!--first-time--><div class="card read"><h3><span>Start here: a building with floors</span></h3><p>Think of an atom as a building. The electrons live on floors (shells), and each floor has rooms called <b>s, p, d and f</b>. The block of an element is simply the room that its <b>last electron</b> moved into.</p><ul><li>Last electron in a <b>d</b> room: <mark>d-block</mark>. Iron, copper, silver and gold are here.</li><li>Last electron in an <b>f</b> room: <mark>f-block</mark>. Uranium is here.</li></ul><p>These are the metals of daily life: rails, wires, coins, jewellery.</p></div><div class="card read"><h3><span>Three words to know first</span></h3><ul><li><b>d subshell:</b> five little boxes. Each box takes two electrons, so it is full with 10 (written d¹⁰).</li><li><b>f subshell:</b> seven boxes, so it is full with 14 (f¹⁴).</li><li><b>Unpaired electron:</b> an electron that sits alone in its box. Almost everything special in this chapter comes from these lonely electrons.</li></ul></div><!--/first-time-->
+    <svg class="dia" viewBox="0 0 600 250" role="img" aria-label="Periodic table blocks: s on the left, d in the middle, p on the right, f as two rows at the bottom">
+      <rect x="20" y="20" width="70" height="150" rx="8" fill="var(--tint-sky)" stroke="var(--sky)" stroke-width="2"/>
+      <text x="55" y="92" text-anchor="middle" style="font-weight:700;fill:var(--sky);font-size:16px">s</text>
+      <text x="55" y="112" text-anchor="middle">groups 1–2</text>
+      <rect x="100" y="60" width="300" height="110" rx="8" fill="var(--tint-grape)" stroke="var(--grape)" stroke-width="3"/>
+      <text x="250" y="110" text-anchor="middle" style="font-weight:700;fill:var(--grape);font-size:16px">d-block (transition)</text>
+      <text x="250" y="132" text-anchor="middle">groups 3–12 · last e⁻ in (n−1)d</text>
+      <rect x="410" y="20" width="170" height="150" rx="8" fill="var(--tint-mint)" stroke="var(--mint)" stroke-width="2"/>
+      <text x="495" y="92" text-anchor="middle" style="font-weight:700;fill:var(--mint);font-size:16px">p</text>
+      <text x="495" y="112" text-anchor="middle">groups 13–18</text>
+      <rect x="100" y="190" width="420" height="24" rx="6" fill="var(--tint-peach)" stroke="var(--peach)" stroke-width="2"/>
+      <text x="310" y="207" text-anchor="middle" style="font-weight:700">Lanthanoids · 4f · Ce(58)–Lu(71)</text>
+      <rect x="100" y="218" width="420" height="24" rx="6" fill="var(--tint-rose)" stroke="var(--rose)" stroke-width="2"/>
+      <text x="310" y="235" text-anchor="middle" style="font-weight:700">Actinoids · 5f · Th(90)–Lr(103)</text>
+      <text x="40" y="222" style="fill:var(--peach);font-weight:700">f-block</text>
+    </svg>
+    <p class="cap">d-block sits in the middle; the two f-block rows are pulled out and placed at the bottom.</p>
+    <h3>Transition elements</h3>
+    <p>A <mark class="b">transition element</mark> has a <b>d subshell that is not full</b>, either in the atom or in one of its common ions. "Transition" means "in between": these elements stand between the s-block and the p-block, and they behave in between too.</p>
+    <div class="scroll"><table>
+      <tr><th>Series</th><th>Elements</th><th>Period</th></tr>
+      <tr><td>3d</td><td>Sc to Zn</td><td class="n">4</td></tr>
+      <tr><td>4d</td><td>Y to Cd</td><td class="n">5</td></tr>
+      <tr><td>5d</td><td>La, then Hf to Hg</td><td class="n">6</td></tr>
+      <tr><td>6d</td><td>Ac, then Rf to Cn</td><td class="n">7</td></tr>
+    </table></div>
+    <div class="box exc"><span class="lbl">⚠️ Exception</span>
+      <p><b>Zn, Cd and Hg are NOT transition elements.</b> Their d subshell is full (d¹⁰) in the atom <b>and</b> in the +2 ion. So they do not have coloured ions or many oxidation states.</p>
+      <div class="scroll"><table>
+        <tr><th>Element</th><th>Atom</th><th>Common ion</th><th>d subshell</th></tr>
+        <tr><td>Zn (30)</td><td class="f">[Ar] 3d¹⁰ 4s²</td><td class="f">Zn²⁺: [Ar] 3d¹⁰</td><td>Full in both ❌</td></tr>
+        <tr><td>Cd (48)</td><td class="f">[Kr] 4d¹⁰ 5s²</td><td class="f">Cd²⁺: [Kr] 4d¹⁰</td><td>Full in both ❌</td></tr>
+        <tr><td>Hg (80)</td><td class="f">[Xe] 4f¹⁴ 5d¹⁰ 6s²</td><td class="f">Hg²⁺: [Xe] 4f¹⁴ 5d¹⁰</td><td>Full in both ❌</td></tr>
+      </table></div>
+    </div>
+    <div class="box exc"><span class="lbl">⚠️ Exception</span>
+      <p><b>Cu, Ag and Au ARE transition elements</b>, although their atoms end in d¹⁰. Look at the ions, there the d subshell is not full: Cu²⁺ is 3d⁹, <b>Ag²⁺ is 4d⁹</b> and Au³⁺ is 5d⁸. <i>(Silver is often asked.)</i></p>
+      <div class="scroll"><table>
+        <tr><th>Element</th><th>Atom</th><th>Ion</th><th>d subshell in ion</th></tr>
+        <tr><td>Cu (29)</td><td class="f">[Ar] 3d¹⁰ 4s¹</td><td class="f">Cu²⁺: [Ar] 3d⁹</td><td>Incomplete ✅</td></tr>
+        <tr><td>Ag (47)</td><td class="f">[Kr] 4d¹⁰ 5s¹</td><td class="f">Ag²⁺: [Kr] 4d⁹</td><td>Incomplete ✅</td></tr>
+        <tr><td>Au (79)</td><td class="f">[Xe] 4f¹⁴ 5d¹⁰ 6s¹</td><td class="f">Au³⁺: [Xe] 4f¹⁴ 5d⁸</td><td>Incomplete ✅</td></tr>
+      </table></div>
+      <p class="hint">Remember: the ion loses its outer s electron(s) first, then d electrons.</p>
+    </div>
+    <h3>Inner transition elements</h3>
+    <p>The f-block elements are called <mark>inner transition elements</mark>, because their last electron goes <b>two shells inside</b> the outermost shell. Call the outermost shell <b>n</b>:</p>
+    <div class="scroll"><table>
+      <tr><th>Block</th><th>Last electron goes into</th><th>Example (period 6, so n = 6)</th></tr>
+      <tr><td>s-block</td><td class="f"><b>ns</b> (outermost shell)</td><td class="f">Ba: [Xe] <b>6s²</b></td></tr>
+      <tr><td>p-block</td><td class="f"><b>np</b> (outermost shell)</td><td class="f">Pb: [Xe] 4f¹⁴ 5d¹⁰ 6s² <b>6p²</b></td></tr>
+      <tr><td>d-block</td><td class="f"><b>(n−1)d</b>, one shell inside</td><td class="f">Hf: [Xe] 4f¹⁴ <b>5d²</b> 6s²</td></tr>
+      <tr><td>f-block</td><td class="f"><b>(n−2)f</b>, two shells inside</td><td class="f">Ce: [Xe] <b>4f¹</b> 5d¹ 6s²</td></tr>
+    </table></div>
+    <p>So d-block elements fill (n−1)d, one shell inside. f-block elements fill (n−2)f, two shells inside. That is why they are the "<b>inner</b>" ones. For actinoids n = 7, so they fill <b>5f</b>. Example: U is [Rn] <b>5f³</b> 6d¹ 7s².</p>
+    <p>There are two series:</p>
+    <ul>
+      <li><b>Lanthanoids:</b> the 14 elements after lanthanum, Ce (58) to Lu (71). The 4f orbitals fill.</li>
+      <li><b>Actinoids:</b> the 14 elements after actinium, Th (90) to Lr (103). The 5f orbitals fill.</li>
+    </ul>
+    <div class="box eq" style="border:2px solid var(--sky)"><span class="lbl">📘 More points to know</span>
+      <ul>
+        <li>The d orbitals <b>stick out to the edge of the atom</b> more than s and p orbitals, so they are strongly affected by surroundings. That's why these elements show many oxidation states, coloured ions, complexes, catalysis and paramagnetism.</li>
+        <li>In a <b>row</b>, transition elements are more alike than other elements in a row are.</li>
+        <li><b>Zn, Cd, Hg and Cn</b> are all (n−1)d¹⁰ns². They are not transition elements, but we study them together with the others, as the last ones of each row.</li>
+        <li><b>Example:</b> Sc is a transition element (3d¹). Zn is not (3d¹⁰ in the atom and in the ion).</li>
+      </ul>
+    </div>
+    <div class="practice" data-topic="1"></div>
+  </section>
+
+  <!-- PERIODIC TABLE + TRICKS -->
+  <section class="note c-sky" id="pt">
+    <header><span class="num">1½</span><h2>The periodic table + tricks to learn it</h2><button class="pet" data-c="1" aria-label="Orange cat, tap to hear a meow"></button></header>
+    <p>Tap any element to see its details. Use the buttons to <mark>light up one series at a time</mark>, so you can see exactly where it sits.</p>
+    <div class="chips" role="group" aria-label="Highlight a series">
+      <button class="chip" data-hl="all" aria-pressed="true">Everything</button>
+      <button class="chip" data-hl="d" aria-pressed="false">Whole d-block</button>
+      <button class="chip" data-hl="3d" aria-pressed="false">3d</button>
+      <button class="chip" data-hl="4d" aria-pressed="false">4d</button>
+      <button class="chip" data-hl="5d" aria-pressed="false">5d</button>
+      <button class="chip" data-hl="f1" aria-pressed="false">Lanthanoids</button>
+      <button class="chip" data-hl="f2" aria-pressed="false">Actinoids</button>
+      <button class="chip" data-hl="nt" aria-pressed="false">Not transition (Zn, Cd, Hg)</button>
+    </div>
+    <div class="ptwrap"><div class="pt" id="ptgrid" aria-label="Periodic table"></div></div>
+    <div class="legend">
+      <span><i style="background:#bfe0ff"></i>s-block</span>
+      <span><i style="background:#d9cdff"></i>d-block</span>
+      <span><i style="background:repeating-linear-gradient(45deg,#d9cdff 0 4px,#ece6ff 4px 7px)"></i>d-block, not transition</span>
+      <span><i style="background:#c9f2df"></i>p-block</span>
+      <span><i style="background:#ffd4c4"></i>Lanthanoids</span>
+      <span><i style="background:#ffc9dc"></i>Actinoids</span>
+    </div>
+    <div class="elinfo" id="elinfo" aria-live="polite"><p class="hint">Tap an element above to see its name, atomic number, block and (for 3d metals) its configuration.</p></div>
+
+    <h3>🧠 Trick 1: Find the atomic number from the group</h3>
+    <p>You do not have to learn every atomic number. Add the group number to a fixed "starting number" for the row:</p>
+    <div class="scroll"><table>
+      <tr><th>Series</th><th>Rule</th><th>Example</th></tr>
+      <tr><td>3d (period 4)</td><td><b>Z = 18 + group</b></td><td>Fe is group 8 → Z = 26</td></tr>
+      <tr><td>4d (period 5)</td><td><b>Z = 36 + group</b></td><td>Ag is group 11 → Z = 47</td></tr>
+      <tr><td>5d (Hf onwards)</td><td><b>Z = 68 + group</b></td><td>Pt is group 10 → Z = 78</td></tr>
+    </table></div>
+    <p class="hint">Why 18 and 36? They're the noble gases Ar and Kr, which end the row before. For 5d, the 14 lanthanoids push everything forward by 14, so it's 54 + 14 = 68.</p>
+
+    <h3>🧠 Trick 2: Group number = d + s electrons</h3>
+    <p>For groups 3 to 12, <mark class="g">group number = (n−1)d electrons + ns electrons</mark>. Mn is 3d⁵4s² → 5 + 2 = 7 → group 7. It even works for the "odd" ones: Cr 3d⁵4s¹ → 6, Cu 3d¹⁰4s¹ → 11. So if you know the group, you can write the configuration in seconds.</p>
+
+    <h3>🧠 Trick 3: Funny sentences for each series</h3>
+    <p>The <u style="text-decoration:none;font-weight:700;color:var(--grape)">purple letters</u> are the element symbols, in order.</p>
+    <div class="mn">
+      <div class="mncard"><h4>3d series · Z 21 → 30</h4>
+        <p class="line"><u>Sc</u>ared <u>Ti</u>ny <u>V</u>ampires <u>Cr</u>y, <u>M</u>ea<u>n</u> <u>Fe</u>at <u>Co</u>ws <u>Ni</u>bble <u>Cu</u>rly <u>Z</u>ucchi<u>n</u>i</p>
+        <div class="keys"><span>Sc</span><span>Ti</span><span>V</span><span>Cr</span><span>Mn</span><span>Fe</span><span>Co</span><span>Ni</span><span>Cu</span><span>Zn</span></div></div>
+      <div class="mncard"><h4>4d series · Z 39 → 48</h4>
+        <p class="line"><u>Y</u>our <u>Z</u>any <u>N</u>eigh<u>b</u>our <u>Mo</u>cks <u>T</u>e<u>c</u>h; <u>Ru</u>de <u>Rh</u>inos <u>P</u>a<u>d</u> <u>Ag</u>ain, <u>C</u>u<u>d</u>dly</p>
+        <div class="keys"><span>Y</span><span>Zr</span><span>Nb</span><span>Mo</span><span>Tc</span><span>Ru</span><span>Rh</span><span>Pd</span><span>Ag</span><span>Cd</span></div></div>
+      <div class="mncard"><h4>5d series · La (57), then Hf → Hg (72 → 80)</h4>
+        <p class="line"><u>La</u>zy <u>H</u>al<u>f</u>-asleep <u>Ta</u>ilors <u>W</u>eave <u>Re</u>d <u>Os</u>trich <u>Ir</u>is <u>P</u>a<u>t</u>terns for <u>Au</u>nty's <u>H</u>u<u>g</u></p>
+        <div class="keys"><span>La</span><span>Hf</span><span>Ta</span><span>W</span><span>Re</span><span>Os</span><span>Ir</span><span>Pt</span><span>Au</span><span>Hg</span></div></div>
+      <div class="mncard"><h4>Lanthanoids · Z 58 → 71</h4>
+        <p class="line"><u>Ce</u>leb <u>Pr</u>ince's <u>N</u>ee<u>d</u>y <u>P</u>u<u>m</u>pkin <u>Sm</u>iles; <u>Eu</u>ropean <u>G</u>ran<u>d</u>ma <u>T</u>a<u>b</u>la <u>Dy</u>namite <u>Ho</u>sts <u>Er</u>ic's <u>T</u>ea<u>m</u> <u>Y</u>ear<u>b</u>ook <u>Lu</u>nch</p>
+        <div class="keys"><span>Ce</span><span>Pr</span><span>Nd</span><span>Pm</span><span>Sm</span><span>Eu</span><span>Gd</span><span>Tb</span><span>Dy</span><span>Ho</span><span>Er</span><span>Tm</span><span>Yb</span><span>Lu</span></div></div>
+      <div class="mncard"><h4>Actinoids · Z 90 → 103 (Hinglish)</h4>
+        <p class="line"><u>Th</u>oda <u>Pa</u>ani <u>U</u>thao, <u>N</u>e<u>p</u>al <u>Pu</u>ne <u>Am</u>erica <u>C</u>ha<u>m</u>-cham; <u>B</u>a<u>k</u>ery <u>C</u>a<u>f</u>e <u>Es</u>kimo <u>F</u>ar<u>m</u> <u>M</u>a<u>d</u>, <u>No</u> <u>L</u>a<u>r</u>ry!</p>
+        <div class="keys"><span>Th</span><span>Pa</span><span>U</span><span>Np</span><span>Pu</span><span>Am</span><span>Cm</span><span>Bk</span><span>Cf</span><span>Es</span><span>Fm</span><span>Md</span><span>No</span><span>Lr</span></div></div>
+    </div>
+
+    <h3>🧠 Trick 4: The later actinoids are named after people and places</h3>
+    <div class="scroll"><table>
+      <tr><th>Element</th><th>Named after</th></tr>
+      <tr><td>Am · Americium</td><td>America</td></tr>
+      <tr><td>Cm · Curium</td><td>Marie and Pierre Curie</td></tr>
+      <tr><td>Bk · Berkelium / Cf · Californium</td><td>Berkeley, California (where they were made)</td></tr>
+      <tr><td>Es · Einsteinium / Fm · Fermium</td><td>Einstein, Fermi</td></tr>
+      <tr><td>Md · Mendelevium / No · Nobelium / Lr · Lawrencium</td><td>Mendeleev, Nobel, Lawrence</td></tr>
+    </table></div>
+    <div class="box tip"><span class="lbl">Number anchors to remember</span>
+      <ul>
+        <li>3d = <b>21–30</b>, 4d = <b>39–48</b>, 5d = <b>57, 72–80</b>.</li>
+        <li>Lanthanoids = <b>58–71</b>, actinoids = <b>90–103</b>. Both are 14 elements, and the two series are exactly <b>32</b> apart (58 + 32 = 90).</li>
+        <li>La (57) and Ac (89) are the "doorways": the f-series start right after them.</li>
+        <li>Each d-row's last element is a non-transition metal: <b>Zn (30), Cd (48), Hg (80)</b>, all 30-48-80.</li>
+      </ul>
+    </div>
+    <div class="practice" data-topic="8"></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="note c-mint" id="t2">
+    <header><span class="num">02</span><h2>Electronic configuration</h2><button class="pet" data-c="1" aria-label="Orange cat, tap to hear a meow"></button></header><!--first-time--><div class="card read"><h3><span>Start here: how to read 3d⁶ 4s²</span></h3><p>"3d⁶ 4s²" is only an address. It says: <b>6 electrons in the 3d rooms and 2 electrons in the 4s room</b>. [Ar] in front means "and everything inside is the same as in argon".</p><ol><li>When the building is <b>filled</b>, 4s comes before 3d.</li><li>When electrons <b>leave</b>, the ones in 4s go first, because 4s is the outer floor. <mark>Last floor in, first out</mark> is the rule for ions.</li></ol></div><!--/first-time-->
+    <div class="box formula"><span class="lbl">General formulas</span>
+      <div class="big">d-block: (n−1)d¹⁻¹⁰ ns¹⁻²</div>
+      <div class="big">f-block: (n−2)f¹⁻¹⁴ (n−1)d⁰⁻¹ ns²</div>
+    </div>
+    <p><b>n</b> is the outermost shell. The d orbital lies one shell further <i>inside</i>, so we write <b>(n−1)d</b>. In period 4 the outermost shell is 4 (4s), and 3d is filled.</p>
+    <h3>The 3d series, one by one</h3>
+    <div class="scroll"><table>
+      <tr><th>Element</th><th>Symbol</th><th>Configuration (after [Ar])</th></tr>
+      <tr><td>Scandium</td><td>Sc</td><td class="n">3d¹ 4s²</td></tr>
+      <tr><td>Titanium</td><td>Ti</td><td class="n">3d² 4s²</td></tr>
+      <tr><td>Vanadium</td><td>V</td><td class="n">3d³ 4s²</td></tr>
+      <tr><td>Chromium</td><td>Cr</td><td class="n"><mark class="p">3d⁵ 4s¹</mark> ⚠️</td></tr>
+      <tr><td>Manganese</td><td>Mn</td><td class="n">3d⁵ 4s²</td></tr>
+      <tr><td>Iron</td><td>Fe</td><td class="n">3d⁶ 4s²</td></tr>
+      <tr><td>Cobalt</td><td>Co</td><td class="n">3d⁷ 4s²</td></tr>
+      <tr><td>Nickel</td><td>Ni</td><td class="n">3d⁸ 4s²</td></tr>
+      <tr><td>Copper</td><td>Cu</td><td class="n"><mark class="p">3d¹⁰ 4s¹</mark> ⚠️</td></tr>
+      <tr><td>Zinc</td><td>Zn</td><td class="n">3d¹⁰ 4s²</td></tr>
+    </table></div>
+    <svg class="dia" viewBox="0 0 600 200" role="img" aria-label="Orbital boxes: chromium expected 3d4 4s2 but actual 3d5 4s1; copper expected 3d9 4s2 but actual 3d10 4s1">
+      <g id="obx"></g>
+    </svg>
+    <p class="cap">One electron moves from 4s to 3d, so that 3d becomes half full (d⁵) or full (d¹⁰).</p>
+    <div class="box exc"><span class="lbl">⚠️ Exception: Cr and Cu</span>
+      <p>You would expect Cr to be 3d⁴4s². But it is <b>3d⁵4s¹</b>. Cu is not 3d⁹4s² but <b>3d¹⁰4s¹</b>. The reason: <mark>half-full (d⁵) and full (d¹⁰) subshells are extra stable</mark>. The electrons are spread evenly (symmetry), and many electrons with the same spin can change places (exchange energy). Both make the atom more comfortable.</p>
+    </div>
+    <h3>Writing configurations of ions</h3>
+    <p>Many students lose marks here. <mark>A transition metal gives away its 4s electrons FIRST, and only then its 3d electrons.</mark></p>
+    <ul>
+      <li>Fe is 3d⁶4s². Fe²⁺ loses both 4s electrons → <b>3d⁶</b>. Fe³⁺ loses one more, from 3d → <b>3d⁵</b>.</li>
+      <li>Cu is 3d¹⁰4s¹. Cu⁺ is <b>3d¹⁰</b>. Cu²⁺ is <b>3d⁹</b>.</li>
+      <li>Mn is 3d⁵4s². Mn²⁺ is <b>3d⁵</b>.</li>
+    </ul>
+    <div class="box exc"><span class="lbl">⚠️ Exceptions in the 4d and 5d series</span>
+      <p>In the heavier rows (n−1)d and ns are even closer in energy. So there are more strange ones. Know these:</p>
+      <ul>
+        <li><b>Pd = 4d¹⁰ 5s⁰</b>, the most famous one: no s electron at all!</li>
+        <li>Ag = 4d¹⁰ 5s¹, Au = 5d¹⁰ 6s¹ (same pattern as Cu).</li>
+        <li>Mo = 4d⁵ 5s¹ (same pattern as Cr). Pt = 5d⁹ 6s¹.</li>
+        <li>Nb = 4d⁴ 5s¹, Ru = 4d⁷ 5s¹, Rh = 4d⁸ 5s¹.</li>
+      </ul>
+    </div>
+    <div class="box tip"><span class="lbl">Quick trick</span><p>Write the atom. Take away the 4s electrons, then 3d electrons. To count the unpaired ones, draw five boxes and put one electron in each box before you make pairs.</p></div>
+    <div class="practice" data-topic="2"></div>
+  </section>
+
+
+  <!-- ALL CONFIGURATIONS -->
+  <section class="note c-mint" id="allconf">
+    <header><span class="num">2½</span><h2>Configuration of every d- and f-block element</h2><button class="pet" data-c="3" aria-label="Black cat, tap to hear a meow"></button></header>
+    <p>Here is every d- and f-block element, to look things up. <mark class="p">Pink ⚠️</mark> means: this one does not follow the simple pattern. Only the outer electrons are shown.</p>
+    <div class="box tip"><span class="lbl">How to learn these fast</span>
+      <ul>
+        <li><b>d-block:</b> the normal pattern is <b>(n−1)d<sup>x</sup> ns²</b>, where x = group number − 2. Learn only the exceptions: <b>Cr, Cu</b> (3d); <b>Nb, Mo, Tc, Ru, Rh, Pd, Ag</b> (4d, the row with the most); <b>Pt, Au</b> (5d); <b>Rg</b> (6d).</li>
+        <li>From <b>Hf onwards</b> write 4f¹⁴ before 5d; from <b>Rf onwards</b> write 5f¹⁴ before 6d.</li>
+        <li><b>Lanthanoids:</b> normal pattern is <b>4f<sup>n</sup> 6s²</b>. Only <b>La, Ce, Gd, Lu</b> keep a 5d¹ electron (<mark class="g">green</mark>): empty, half-filled (Gd 4f⁷) and full (Lu 4f¹⁴) 4f sets are stable.</li>
+        <li><b>All Ln³⁺ are simply 4f<sup>n</sup></b>: count from La³⁺ = 4f⁰ up to Lu³⁺ = 4f¹⁴.</li>
+        <li><b>Actinoids:</b> the early ones (Ac–Np) and Cm, Lr keep a 6d¹ (Th has 6d², no 5f at all). From Pu onward it's mostly <b>5f<sup>n</sup> 7s²</b>.</li>
+      </ul>
+    </div>
+    <h3>3d series (period 4) · core [Ar]</h3>
+    <div class="scroll"><table>
+      <tr><th>Z</th><th>Element</th><th>Configuration</th></tr>
+      <tr><td class="n">21</td><td><b>Sc</b> · Scandium</td><td class="f">[Ar] 3d¹ 4s²</td></tr>
+      <tr><td class="n">22</td><td><b>Ti</b> · Titanium</td><td class="f">[Ar] 3d² 4s²</td></tr>
+      <tr><td class="n">23</td><td><b>V</b> · Vanadium</td><td class="f">[Ar] 3d³ 4s²</td></tr>
+      <tr><td class="n">24</td><td><b>Cr</b> · Chromium</td><td class="f">[Ar] <mark class="p">3d⁵ 4s¹</mark> ⚠️</td></tr>
+      <tr><td class="n">25</td><td><b>Mn</b> · Manganese</td><td class="f">[Ar] 3d⁵ 4s²</td></tr>
+      <tr><td class="n">26</td><td><b>Fe</b> · Iron</td><td class="f">[Ar] 3d⁶ 4s²</td></tr>
+      <tr><td class="n">27</td><td><b>Co</b> · Cobalt</td><td class="f">[Ar] 3d⁷ 4s²</td></tr>
+      <tr><td class="n">28</td><td><b>Ni</b> · Nickel</td><td class="f">[Ar] 3d⁸ 4s²</td></tr>
+      <tr><td class="n">29</td><td><b>Cu</b> · Copper</td><td class="f">[Ar] <mark class="p">3d¹⁰ 4s¹</mark> ⚠️</td></tr>
+      <tr><td class="n">30</td><td><b>Zn</b> · Zinc</td><td class="f">[Ar] 3d¹⁰ 4s²</td></tr>
+    </table></div>
+    <p class="hint">Cr and Cu: half-filled 3d⁵ and full 3d¹⁰ are extra stable.</p>
+    <h3>4d series (period 5) · core [Kr]</h3>
+    <div class="scroll"><table>
+      <tr><th>Z</th><th>Element</th><th>Configuration</th></tr>
+      <tr><td class="n">39</td><td><b>Y</b> · Yttrium</td><td class="f">[Kr] 4d¹ 5s²</td></tr>
+      <tr><td class="n">40</td><td><b>Zr</b> · Zirconium</td><td class="f">[Kr] 4d² 5s²</td></tr>
+      <tr><td class="n">41</td><td><b>Nb</b> · Niobium</td><td class="f">[Kr] <mark class="p">4d⁴ 5s¹</mark> ⚠️</td></tr>
+      <tr><td class="n">42</td><td><b>Mo</b> · Molybdenum</td><td class="f">[Kr] <mark class="p">4d⁵ 5s¹</mark> ⚠️</td></tr>
+      <tr><td class="n">43</td><td><b>Tc</b> · Technetium</td><td class="f">[Kr] <mark class="p">4d⁶ 5s¹</mark> ⚠️</td></tr>
+      <tr><td class="n">44</td><td><b>Ru</b> · Ruthenium</td><td class="f">[Kr] <mark class="p">4d⁷ 5s¹</mark> ⚠️</td></tr>
+      <tr><td class="n">45</td><td><b>Rh</b> · Rhodium</td><td class="f">[Kr] <mark class="p">4d⁸ 5s¹</mark> ⚠️</td></tr>
+      <tr><td class="n">46</td><td><b>Pd</b> · Palladium</td><td class="f">[Kr] <mark class="p">4d¹⁰ 5s⁰</mark> ⚠️</td></tr>
+      <tr><td class="n">47</td><td><b>Ag</b> · Silver</td><td class="f">[Kr] <mark class="p">4d¹⁰ 5s¹</mark> ⚠️</td></tr>
+      <tr><td class="n">48</td><td><b>Cd</b> · Cadmium</td><td class="f">[Kr] 4d¹⁰ 5s²</td></tr>
+    </table></div>
+    <p class="hint">The 4d row has the most strange ones. Pd (4d¹⁰ 5s⁰) is the only one without an outer s electron.</p>
+    <h3>5d series (period 6) · core [Xe]</h3>
+    <div class="scroll"><table>
+      <tr><th>Z</th><th>Element</th><th>Configuration</th></tr>
+      <tr><td class="n">57</td><td><b>La</b> · Lanthanum</td><td class="f">[Xe] 5d¹ 6s²</td></tr>
+      <tr><td class="n">72</td><td><b>Hf</b> · Hafnium</td><td class="f">[Xe] 4f¹⁴ 5d² 6s²</td></tr>
+      <tr><td class="n">73</td><td><b>Ta</b> · Tantalum</td><td class="f">[Xe] 4f¹⁴ 5d³ 6s²</td></tr>
+      <tr><td class="n">74</td><td><b>W</b> · Tungsten</td><td class="f">[Xe] 4f¹⁴ 5d⁴ 6s²</td></tr>
+      <tr><td class="n">75</td><td><b>Re</b> · Rhenium</td><td class="f">[Xe] 4f¹⁴ 5d⁵ 6s²</td></tr>
+      <tr><td class="n">76</td><td><b>Os</b> · Osmium</td><td class="f">[Xe] 4f¹⁴ 5d⁶ 6s²</td></tr>
+      <tr><td class="n">77</td><td><b>Ir</b> · Iridium</td><td class="f">[Xe] 4f¹⁴ 5d⁷ 6s²</td></tr>
+      <tr><td class="n">78</td><td><b>Pt</b> · Platinum</td><td class="f">[Xe] <mark class="p">4f¹⁴ 5d⁹ 6s¹</mark> ⚠️</td></tr>
+      <tr><td class="n">79</td><td><b>Au</b> · Gold</td><td class="f">[Xe] <mark class="p">4f¹⁴ 5d¹⁰ 6s¹</mark> ⚠️</td></tr>
+      <tr><td class="n">80</td><td><b>Hg</b> · Mercury</td><td class="f">[Xe] 4f¹⁴ 5d¹⁰ 6s²</td></tr>
+    </table></div>
+    <p class="hint">La comes before the lanthanoids, so it has no 4f electrons. Hf onwards has a full 4f¹⁴.</p>
+    <h3>6d series (period 7) · core [Rn]</h3>
+    <div class="scroll"><table>
+      <tr><th>Z</th><th>Element</th><th>Configuration</th></tr>
+      <tr><td class="n">89</td><td><b>Ac</b> · Actinium</td><td class="f">[Rn] 6d¹ 7s²</td></tr>
+      <tr><td class="n">104</td><td><b>Rf</b> · Rutherfordium</td><td class="f">[Rn] 5f¹⁴ 6d² 7s²</td></tr>
+      <tr><td class="n">105</td><td><b>Db</b> · Dubnium</td><td class="f">[Rn] 5f¹⁴ 6d³ 7s²</td></tr>
+      <tr><td class="n">106</td><td><b>Sg</b> · Seaborgium</td><td class="f">[Rn] 5f¹⁴ 6d⁴ 7s²</td></tr>
+      <tr><td class="n">107</td><td><b>Bh</b> · Bohrium</td><td class="f">[Rn] 5f¹⁴ 6d⁵ 7s²</td></tr>
+      <tr><td class="n">108</td><td><b>Hs</b> · Hassium</td><td class="f">[Rn] 5f¹⁴ 6d⁶ 7s²</td></tr>
+      <tr><td class="n">109</td><td><b>Mt</b> · Meitnerium</td><td class="f">[Rn] 5f¹⁴ 6d⁷ 7s²</td></tr>
+      <tr><td class="n">110</td><td><b>Ds</b> · Darmstadtium</td><td class="f">[Rn] 5f¹⁴ 6d⁸ 7s²</td></tr>
+      <tr><td class="n">111</td><td><b>Rg</b> · Roentgenium</td><td class="f">[Rn] <mark class="p">5f¹⁴ 6d¹⁰ 7s¹</mark> ⚠️</td></tr>
+      <tr><td class="n">112</td><td><b>Cn</b> · Copernicium</td><td class="f">[Rn] 5f¹⁴ 6d¹⁰ 7s²</td></tr>
+    </table></div>
+    <p class="hint">Ac comes before the actinoids; Rf onwards has a full 5f¹⁴. These are rarely asked.</p>
+    <h3>Lanthanum and lanthanoids · core [Xe]</h3>
+    <div class="scroll"><table>
+      <tr><th>Z</th><th>Element</th><th>Atom (Ln)</th><th>Ln²⁺</th><th>Ln³⁺</th><th>Ln⁴⁺</th></tr>
+      <tr><td class="n">57</td><td><b>La</b> · Lanthanum</td><td class="f"><mark class='g'>5d¹ 6s²</mark></td><td class="f">5d¹</td><td class="f">4f⁰</td><td class="f">–</td></tr>
+      <tr><td class="n">58</td><td><b>Ce</b> · Cerium</td><td class="f"><mark class='g'>4f¹ 5d¹ 6s²</mark></td><td class="f">4f²</td><td class="f">4f¹</td><td class="f">4f⁰</td></tr>
+      <tr><td class="n">59</td><td><b>Pr</b> · Praseodymium</td><td class="f">4f³ 6s²</td><td class="f">4f³</td><td class="f">4f²</td><td class="f">4f¹</td></tr>
+      <tr><td class="n">60</td><td><b>Nd</b> · Neodymium</td><td class="f">4f⁴ 6s²</td><td class="f">4f⁴</td><td class="f">4f³</td><td class="f">4f²</td></tr>
+      <tr><td class="n">61</td><td><b>Pm</b> · Promethium</td><td class="f">4f⁵ 6s²</td><td class="f">4f⁵</td><td class="f">4f⁴</td><td class="f">–</td></tr>
+      <tr><td class="n">62</td><td><b>Sm</b> · Samarium</td><td class="f">4f⁶ 6s²</td><td class="f">4f⁶</td><td class="f">4f⁵</td><td class="f">–</td></tr>
+      <tr><td class="n">63</td><td><b>Eu</b> · Europium</td><td class="f">4f⁷ 6s²</td><td class="f">4f⁷</td><td class="f">4f⁶</td><td class="f">–</td></tr>
+      <tr><td class="n">64</td><td><b>Gd</b> · Gadolinium</td><td class="f"><mark class='g'>4f⁷ 5d¹ 6s²</mark></td><td class="f">4f⁷ 5d¹</td><td class="f">4f⁷</td><td class="f">–</td></tr>
+      <tr><td class="n">65</td><td><b>Tb</b> · Terbium</td><td class="f">4f⁹ 6s²</td><td class="f">4f⁹</td><td class="f">4f⁸</td><td class="f">4f⁷</td></tr>
+      <tr><td class="n">66</td><td><b>Dy</b> · Dysprosium</td><td class="f">4f¹⁰ 6s²</td><td class="f">4f¹⁰</td><td class="f">4f⁹</td><td class="f">4f⁸</td></tr>
+      <tr><td class="n">67</td><td><b>Ho</b> · Holmium</td><td class="f">4f¹¹ 6s²</td><td class="f">4f¹¹</td><td class="f">4f¹⁰</td><td class="f">–</td></tr>
+      <tr><td class="n">68</td><td><b>Er</b> · Erbium</td><td class="f">4f¹² 6s²</td><td class="f">4f¹²</td><td class="f">4f¹¹</td><td class="f">–</td></tr>
+      <tr><td class="n">69</td><td><b>Tm</b> · Thulium</td><td class="f">4f¹³ 6s²</td><td class="f">4f¹³</td><td class="f">4f¹²</td><td class="f">–</td></tr>
+      <tr><td class="n">70</td><td><b>Yb</b> · Ytterbium</td><td class="f">4f¹⁴ 6s²</td><td class="f">4f¹⁴</td><td class="f">4f¹³</td><td class="f">–</td></tr>
+      <tr><td class="n">71</td><td><b>Lu</b> · Lutetium</td><td class="f"><mark class='g'>4f¹⁴ 5d¹ 6s²</mark></td><td class="f">4f¹⁴ 5d¹</td><td class="f">4f¹⁴</td><td class="f">–</td></tr>
+    </table></div>
+    <p class="hint">"–" means that this ion is not in the list. The +4 ions Ce (4f⁰) and Tb (4f⁷), and the +2 ions Eu²⁺ (4f⁷) and Yb²⁺ (4f¹⁴), all reach an empty, half-full or full 4f set.</p>
+    <h3>Actinium and actinoids · core [Rn]</h3>
+    <div class="scroll"><table>
+      <tr><th>Z</th><th>Element</th><th>Atom (M)</th><th>M³⁺</th><th>M⁴⁺</th></tr>
+      <tr><td class="n">89</td><td><b>Ac</b> · Actinium</td><td class="f"><mark class='g'>6d¹ 7s²</mark></td><td class="f">5f⁰</td><td class="f">–</td></tr>
+      <tr><td class="n">90</td><td><b>Th</b> · Thorium</td><td class="f"><mark class='g'>6d² 7s²</mark></td><td class="f">5f¹</td><td class="f">5f⁰</td></tr>
+      <tr><td class="n">91</td><td><b>Pa</b> · Protactinium</td><td class="f"><mark class='g'>5f² 6d¹ 7s²</mark></td><td class="f">5f²</td><td class="f">5f¹</td></tr>
+      <tr><td class="n">92</td><td><b>U</b> · Uranium</td><td class="f"><mark class='g'>5f³ 6d¹ 7s²</mark></td><td class="f">5f³</td><td class="f">5f²</td></tr>
+      <tr><td class="n">93</td><td><b>Np</b> · Neptunium</td><td class="f"><mark class='g'>5f⁴ 6d¹ 7s²</mark></td><td class="f">5f⁴</td><td class="f">5f³</td></tr>
+      <tr><td class="n">94</td><td><b>Pu</b> · Plutonium</td><td class="f">5f⁶ 7s²</td><td class="f">5f⁵</td><td class="f">5f⁴</td></tr>
+      <tr><td class="n">95</td><td><b>Am</b> · Americium</td><td class="f">5f⁷ 7s²</td><td class="f">5f⁶</td><td class="f">5f⁵</td></tr>
+      <tr><td class="n">96</td><td><b>Cm</b> · Curium</td><td class="f"><mark class='g'>5f⁷ 6d¹ 7s²</mark></td><td class="f">5f⁷</td><td class="f">5f⁶</td></tr>
+      <tr><td class="n">97</td><td><b>Bk</b> · Berkelium</td><td class="f">5f⁹ 7s²</td><td class="f">5f⁸</td><td class="f">5f⁷</td></tr>
+      <tr><td class="n">98</td><td><b>Cf</b> · Californium</td><td class="f">5f¹⁰ 7s²</td><td class="f">5f⁹</td><td class="f">5f⁸</td></tr>
+      <tr><td class="n">99</td><td><b>Es</b> · Einsteinium</td><td class="f">5f¹¹ 7s²</td><td class="f">5f¹⁰</td><td class="f">5f⁹</td></tr>
+      <tr><td class="n">100</td><td><b>Fm</b> · Fermium</td><td class="f">5f¹² 7s²</td><td class="f">5f¹¹</td><td class="f">5f¹⁰</td></tr>
+      <tr><td class="n">101</td><td><b>Md</b> · Mendelevium</td><td class="f">5f¹³ 7s²</td><td class="f">5f¹²</td><td class="f">5f¹¹</td></tr>
+      <tr><td class="n">102</td><td><b>No</b> · Nobelium</td><td class="f">5f¹⁴ 7s²</td><td class="f">5f¹³</td><td class="f">5f¹²</td></tr>
+      <tr><td class="n">103</td><td><b>Lr</b> · Lawrencium</td><td class="f"><mark class='g'>5f¹⁴ 6d¹ 7s²</mark></td><td class="f">5f¹⁴</td><td class="f">5f¹³</td></tr>
+    </table></div>
+    <p class="hint">Am (5f⁷ 7s²) and Cm (5f⁷ 6d¹ 7s²) mirror Eu and Gd: the half-filled f⁷ set is stable again.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="note c-sky" id="t3">
+    <header><span class="num">03</span><h2>General properties of transition elements</h2><button class="pet" data-c="3" aria-label="Black cat, tap to hear a meow"></button></header>
+    <p>This is the <mark>biggest and most-asked</mark> part of the chapter. Take it slowly, one small heading at a time.</p><!--first-time--><div class="card read"><h3><span>Start here: why are these metals so similar?</span></h3><p>In a row of the periodic table every new electron usually goes to the <b>outside</b> of the atom. Here it goes <b>inside</b>, into the d rooms. The outside looks the same every time. So the neighbours Fe, Co and Ni behave almost like brothers and sisters.</p></div><div class="card read"><h3><span>Three ideas explain this whole topic</span></h3><ol><li><mark>Lonely d electrons</mark>. They hold the metal together (hard, high melting), they make it magnetic, and they make its salts coloured.</li><li><mark>4s and 3d have nearly the same energy</mark>. So an atom can lose 2, 3, 4 or more electrons. That gives many oxidation states.</li><li><mark>Empty, half-full and full are comfortable</mark>. d⁰, d⁵ and d¹⁰ are extra stable. Whenever a value looks strange, look for one of these three.</li></ol><ul><li><b>Oxidation state:</b> how many electrons the atom has given away. Fe²⁺ has given 2, so it is +2.</li></ul></div><!--/first-time-->
+
+    <h3>5A. Metallic character</h3>
+    <p>All transition elements are <b>metals</b>. They are hard, melt and boil at high temperatures and conduct well. Why so hard? In other metals only the outer electrons hold the atoms together. Here <mark class="b">the unpaired d electrons help too</mark>. More unpaired electrons → stronger hold → higher melting point. So the melting points rise to the middle of the row (about d⁵) and then fall.</p>
+    <div class="box exc"><span class="lbl">⚠️ Exception</span>
+      <p><b>Mn and Tc melt lower than expected.</b> Their half-full d⁵ is comfortable, so these electrons do not like to help. Zn is low too, because it has no unpaired d electrons. <b>Zn, Cd and Hg are not very hard</b>, and <b>Hg is a liquid</b> at room temperature.</p>
+    </div>
+
+    <div class="box eq" style="border:2px solid var(--sky)"><span class="lbl">📘 More points to know</span>
+      <ul>
+        <li>They are <b>strong</b> when you pull them (high tensile strength). You can draw them into <b>wires</b> (ductile) and beat them into <b>sheets</b> (malleable). They conduct heat and electricity and they <b>shine</b>.</li>
+        <li>Most have one of the usual metal lattices (bcc, hcp, ccp: three ways to stack balls). Not <b>Zn, Cd, Hg and Mn</b>.</li>
+        <li>The melting point is highest at about <b>d⁵</b>, because one unpaired electron in every d orbital holds best.</li>
+        <li>Metals whose atoms are very hard to pull apart (high enthalpy of atomisation) are often <b>noble</b>: they hardly react.</li>
+        <li><b>Zn has the lowest enthalpy of atomisation (126 kJ/mol)</b>: no 3d electron helps to hold the atoms together.</li>
+      </ul>
+    </div>
+    <h3>5B. Atomic and ionic size</h3>
+    <p>Along the 3d row the atoms <b>first get a little smaller, then stay almost the same</b>. Two things happen at each step: one more proton pulls (smaller), and one more inner d electron pushes the outer ones away (bigger). At first the pull wins a little. Later both are equal.</p>
+    <p>🌟 <mark>4d and 5d elements of one group have almost the same size</mark>, for example Zr (160 pm) and Hf (159 pm). You would expect the lower one to be bigger. The reason is the <b>lanthanoid contraction</b>: the 14 lanthanoids come in between, and atoms get smaller step by step along them.</p>
+
+    <h3>5C. Ionisation enthalpy</h3>
+    <p><b>Ionisation enthalpy</b> is the energy needed to pull an electron away. It <b>grows only slowly</b> along the row. In the s- and p-block it grows fast. Here the new d electrons stand between the nucleus and the outer electrons and hide part of the pull.</p>
+    <div class="box exc"><span class="lbl">⚠️ Exception</span>
+      <p><b>Cr and Cu</b> hold their <b>second</b> electron very tightly: Cr⁺ is d⁵ and Cu⁺ is d¹⁰, and nobody likes to break these. <b>Zn</b> holds even the first one tightly, because its 4s² is full.</p>
+    </div>
+
+    <div class="box eq" style="border:2px solid var(--sky)"><span class="lbl">📘 More points to know</span>
+      <ul>
+        <li>For the 1st, 2nd, 3rd electron the energy <b>does not rise as steeply</b> as in other elements. So these atoms can lose different numbers of electrons.</li>
+        <li>Two places break the steady rise: the 2nd ionisation of <b>Mn</b> (gives Mn²⁺) and the 3rd of <b>Fe</b> (gives Fe³⁺). Both are easier than expected, because both ions are d⁵.</li>
+        <li>The reason is <b>exchange energy</b>: half-full and full sets are extra stable. So <b>the third ionisation enthalpy of Fe is lower than that of Mn</b>. Fe²⁺ (d⁶) → d⁵ is easy. Mn²⁺ (d⁵) → d⁴ is hard.</li>
+        <li><b>Zn</b> gives its 2nd electron fairly easily (it becomes d¹⁰). <b>Cu, Ni and Zn</b> hold the 3rd one tightly, so they rarely go above +2.</li>
+        <li>So whenever these values jump, think of d⁰, d⁵ and d¹⁰.</li>
+      </ul>
+    </div>
+    <h3>5D. Oxidation states 🌈</h3>
+    <p>Transition elements show <mark>many oxidation states</mark>. The (n−1)d and ns electrons have <b>nearly the same energy</b>. So the atom can give away only the s electrons, or some d electrons as well.</p>
+    <svg class="dia" viewBox="0 0 600 240" role="img" aria-label="Highest oxidation state across the 3d series: Sc 3, Ti 4, V 5, Cr 6, Mn 7, Fe 6, Co 4, Ni 4, Cu 2, Zn 2. Peak at manganese.">
+      <g id="oxbars"></g>
+    </svg>
+    <p class="cap">Highest common oxidation state rises to Mn (+7), then falls as d electrons pair up.</p>
+    <ul>
+      <li>The most common state is <b>+2</b> (losing both 4s electrons).</li>
+      <li><b>Mn shows +7</b>, the highest in the 3d series (as in KMnO<sub>4</sub>).</li>
+      <li>High states need <b>oxygen or fluorine</b> as a partner. Both are small and pull electrons strongly: MnO<sub>4</sub>⁻ (+7), CrO<sub>4</sub>²⁻ (+6).</li>
+    </ul>
+    <div class="box eq"><span class="lbl">More points to know</span>
+      <ul>
+        <li><b>Going down a group, high states become more stable</b>: Mo(VI) and W(VI) are more stable than Cr(VI). In the <mark>p-block it is the opposite</mark>: there the heavy ones like low states (inert pair effect).</li>
+        <li><b>State 0</b> is possible too, in compounds with CO: in <span class="f">Ni(CO)₄</span> and <span class="f">Fe(CO)₅</span> the metal has the state <b>0</b>.</li>
+        <li>High states also live in ions with oxygen (<b>oxocations</b>): V(V) as VO₂⁺, V(IV) as VO²⁺, Ti(IV) as TiO²⁺.</li>
+        <li>The states of one metal usually go up in steps of <b>one</b> (Fe²⁺/Fe³⁺, Cu⁺/Cu²⁺). In the p-block they go in steps of <b>two</b>.</li>
+      </ul>
+    </div>
+    <div class="box exc"><span class="lbl">⚠️ Exception</span>
+      <p><b>Sc shows only +3</b> and <b>Zn shows only +2</b>. In the 4d/5d series, <b>Ru and Os reach +8</b> (OsO<sub>4</sub>).</p>
+    </div>
+
+    <div class="box eq" style="border:2px solid var(--sky)"><span class="lbl">📘 More points to know</span>
+      <ul>
+        <li><b>Mn has the most states</b> of the 3d row: all from +2 to +7.</li>
+        <li>At the ends of the row there are only a few. <b>Sc and Ti</b> have too few electrons to give. <b>Cu and Zn</b> have too many d electrons, paired and held tightly. <b>Sc(II) is practically unknown</b>, and <b>Ti(IV) is more stable than Ti(III) or Ti(II)</b>.</li>
+        <li>Up to Mn, the highest state = <b>all s and d electrons are used</b>: TiO₂ (+4), VO₂⁺ (+5), CrO₄²⁻ (+6), MnO₄⁻ (+7). After Mn it falls suddenly: Fe(II, III), Co(II, III), Ni(II), Cu(I, II), Zn(II).</li>
+        <li>Cr(VI) in dichromate is a <b>strong oxidiser</b>, because it wants to go down. MoO₃ and WO₃ are not: for the heavier metals +6 is comfortable.</li>
+        <li><b>Which one shows only one state?</b> Scandium: only +3.</li>
+      </ul>
+    </div>
+    <h3>5E. Standard electrode potentials (E°)</h3>
+    <p>E° tells you <b>how much an ion wants electrons</b>. Very positive: it takes them eagerly. Negative: the metal would rather give electrons away. Learn these cases:</p>
+    <p><b>E°(M²⁺/M) along the row:</b> it slowly becomes <b>less negative</b>, because it gets harder to pull electrons away. Three metals are <b>more negative than expected</b>:</p>
+    <ul>
+      <li><b>Mn</b>: Mn²⁺ is d⁵, half full.</li>
+      <li><b>Zn</b>: Zn²⁺ is d¹⁰, full.</li>
+      <li><b>Ni</b>: water holds Ni²⁺ most strongly. It has the <mark>most negative hydration enthalpy</mark> of the row (hydration = water molecules gather round the ion and energy comes out).</li>
+    </ul>
+    <p><b>With acid:</b> all metals of the first row <b>except Cu</b> react with 1 M H⁺ and give H₂. Some, like Ti and V, do nothing with dilute acids at room temperature. A thin oxide skin protects them. We call this <b>passive</b>.</p>
+
+    <div class="box exc"><span class="lbl">⚠️ Exception</span>
+      <ul>
+        <li><b>Cu is the only positive one: E°(Cu²⁺/Cu) = +0.34 V.</b> So copper <b>cannot make H<sub>2</sub> from dilute acids</b>. Pulling copper atoms apart costs a lot (high atomisation energy), and water gives too little back (low hydration energy).</li>
+        <li><b>Mn²⁺ (d⁵) and Zn²⁺ (d¹⁰)</b> are extra stable, so their E° values are more negative than expected.</li>
+        <li><b>Mn³⁺ is a strong oxidising agent</b>: it wants one electron to become the comfortable Mn²⁺. <b>Cr²⁺ is a strong reducing agent</b>: it wants to give one away and become Cr³⁺ (t₂g³, a half-full lower set).</li>
+      </ul>
+    </div>
+
+    <div class="box eq" style="border:2px solid var(--sky)"><span class="lbl">📘 More points to know</span>
+      <ul>
+        <li>Cu reacts only with acids that <b>oxidise</b>: nitric acid and hot conc. H₂SO₄.</li>
+        <li><b>E°(M³⁺/M²⁺) in one look:</b> low means that +3 is the comfortable state. Low for <b>Sc</b> (Sc³⁺ is like a noble gas) and <b>Fe</b> (Fe³⁺ is d⁵). It is also low for <b>V</b>; NCERT links this with V²⁺, which has a half-full t₂g level. High for <b>Mn</b> (Mn²⁺ is d⁵) and highest for <b>Zn</b> (it would have to break d¹⁰).</li>
+        <li><b>Mn³⁺ and Co³⁺</b> are the strongest oxidising agents in water. <b>Ti²⁺, V²⁺ and Cr²⁺</b> are strong reducing agents. They even make H₂ from dilute acid: <span class="f">2Cr²⁺ + 2H⁺ → 2Cr³⁺ + H₂</span>.</li>
+        <li><b>Why is E°(Mn³⁺/Mn²⁺) so positive?</b> Taking the third electron from Mn (d⁵ → d⁴) costs a lot. So Mn(III) is rare.</li>
+        <li><b>Why does E°(M²⁺/M) jump up and down?</b> Because IE₁ + IE₂ is not regular, and because Mn and V atoms are much easier to pull apart (low sublimation enthalpy).</li>
+        <li><b>Which is the stronger reducing agent, Cr²⁺ or Fe²⁺?</b> Cr²⁺. It goes from d⁴ to d³, the stable t₂g³. Fe²⁺ only goes from d⁶ to d⁵.</li>
+        <li><b>Why are the highest states found in oxides and fluorides?</b> O and F are small and pull electrons very strongly.</li>
+      </ul>
+    </div>
+    <h3>5F. Magnetic properties 🧲</h3>
+    <p>An unpaired electron is like a <b>tiny magnet</b>. With <b>unpaired electrons</b> a substance is pulled towards a magnet: <mark class="g">paramagnetic</mark>. If <b>all electrons are in pairs</b>, the tiny magnets cancel. The substance is pushed away very weakly: <mark class="b">diamagnetic</mark>.</p>
+    <div class="box formula"><span class="lbl">Spin-only magnetic moment</span>
+      <div class="big">μ = √[n(n+2)] BM</div>
+      <p>n is the number of unpaired electrons. BM (Bohr magneton) is the unit for these tiny magnets.</p>
+    </div>
+    <div class="scroll"><table>
+      <tr><th>n (unpaired)</th><th>μ (BM)</th><th>Example ions</th></tr>
+      <tr><td class="n">0</td><td class="n">0</td><td>Sc³⁺, Ti⁴⁺, Cu⁺, Zn²⁺</td></tr>
+      <tr><td class="n">1</td><td class="n">1.73</td><td>Ti³⁺, Cu²⁺</td></tr>
+      <tr><td class="n">2</td><td class="n">2.83</td><td>V³⁺, Ni²⁺</td></tr>
+      <tr><td class="n">3</td><td class="n">3.87</td><td>Cr³⁺, Co²⁺</td></tr>
+      <tr><td class="n">4</td><td class="n">4.90</td><td>Fe²⁺, Mn³⁺</td></tr>
+      <tr><td class="n">5</td><td class="n">5.92</td><td><mark>Mn²⁺, Fe³⁺</mark></td></tr>
+    </table></div>
+    <p><b>Example:</b> Fe³⁺ is 3d⁵. Five boxes, one electron in each, so n = 5. μ = √(5 × 7) = √35 ≈ <b>5.92 BM</b>. Mn²⁺ and Fe³⁺ (both d⁵) are the <b>strongest</b> among the common 3d ions.</p>
+
+    <div class="box eq" style="border:2px solid var(--sky)"><span class="lbl">📘 More points to know</span>
+      <ul>
+        <li><b>Ferromagnetic</b> substances, like iron, are pulled very strongly. It is <b>paramagnetism in its extreme form</b>.</li>
+        <li>An electron is a magnet for two reasons: it <b>spins</b>, and it <b>moves round</b> the nucleus (orbital). In 3d ions the second part is switched off (<b>quenched</b>). So the spin-only formula works. One unpaired electron gives <b>1.73 BM</b>.</li>
+        <li><b>Try two:</b> M²⁺ with Z = 25 is Mn²⁺, d⁵ → 5.92 BM. M²⁺ with Z = 27 is Co²⁺, d⁷, 3 unpaired → √15 ≈ <b>3.87 BM</b>.</li>
+        <li>Measured values are close to this for most ions. They are higher for Fe²⁺ (5.3–5.5), Co²⁺ (4.4–5.2) and Cu²⁺ (1.8–2.2).</li>
+      </ul>
+    </div>
+    <h3>5G. Coloured ions 🎨</h3>
+    <p>If an ion has <b>unpaired d electrons</b>, one of them can jump from a lower d orbital to a higher one (a <mark>d–d transition</mark>). For this jump it takes one colour out of white light. We see <b>the colour that is left</b>. With d⁰ there is no electron to jump, and with d¹⁰ there is no free place. So these ions are <b>colourless</b>.</p>
+    <div class="swatches">
+      <span class="sw"><i style="background:#3b8fe0"></i>Cu²⁺ blue</span>
+      <span class="sw"><i style="background:#e8c13a"></i>Fe³⁺ yellow</span>
+      <span class="sw"><i style="background:#3fb36b"></i>Ni²⁺ green</span>
+      <span class="sw"><i style="background:#f5c6d6"></i>Mn²⁺ pale pink</span>
+      <span class="sw"><i style="background:#8a5cc7"></i>Cr³⁺ violet</span>
+      <span class="sw"><i class="none"></i>Sc³⁺, Ti⁴⁺, Cu⁺, Zn²⁺ colourless</span>
+    </div>
+    <h3>Colours of 3d ions in water</h3>
+    <div class="scroll"><table>
+      <tr><th>Unpaired / config</th><th>Ion</th><th>Colour</th></tr>
+      <tr><td>3d⁰</td><td>Sc³⁺, Ti⁴⁺</td><td>Colourless</td></tr>
+      <tr><td>3d¹</td><td>Ti³⁺</td><td>Purple</td></tr>
+      <tr><td>3d¹</td><td>V⁴⁺</td><td>Blue</td></tr>
+      <tr><td>3d²</td><td>V³⁺</td><td>Green</td></tr>
+      <tr><td>3d³</td><td>V²⁺</td><td>Violet</td></tr>
+      <tr><td>3d³</td><td>Cr³⁺</td><td>Violet</td></tr>
+      <tr><td>3d⁴</td><td>Mn³⁺</td><td>Violet</td></tr>
+      <tr><td>3d⁴</td><td>Cr²⁺</td><td>Blue</td></tr>
+      <tr><td>3d⁵</td><td>Mn²⁺</td><td>Pink</td></tr>
+      <tr><td>3d⁵</td><td>Fe³⁺</td><td>Yellow</td></tr>
+      <tr><td>3d⁶</td><td>Fe²⁺</td><td>Green</td></tr>
+      <tr><td>3d⁶ / 3d⁷</td><td>Co³⁺ / Co²⁺</td><td>Blue / Pink</td></tr>
+      <tr><td>3d⁸</td><td>Ni²⁺</td><td>Green</td></tr>
+      <tr><td>3d⁹</td><td>Cu²⁺</td><td>Blue</td></tr>
+      <tr><td>3d¹⁰</td><td>Zn²⁺</td><td>Colourless</td></tr>
+    </table></div>
+    <p class="hint">You see the <b>opposite</b> (complementary) colour of the light that was taken. The colour also depends on the ligands around the ion.</p>
+    <div class="box exc"><span class="lbl">⚠️ Exception</span>
+      <p><b>KMnO<sub>4</sub> is deep purple although Mn is +7 (d⁰).</b> No d electron can jump here. Instead an electron jumps <b>from O to Mn</b>. This is called <b>charge transfer</b>. <b>K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub></b> (Cr +6, d⁰) is orange for the same reason.</p>
+    </div>
+
+    <h3>5H. Formation of complexes</h3>
+    <p>In a complex, other molecules or ions (<b>ligands</b>) give electron pairs to the metal ion. Transition metals are good at this, because they have <mark class="b">small ions with a high charge</mark> (a strong pull) and <b>empty d orbitals</b> (free places for the pairs). Examples: [Fe(CN)<sub>6</sub>]³⁻, [Fe(CN)<sub>6</sub>]⁴⁻, [Cu(NH<sub>3</sub>)<sub>4</sub>]²⁺, [PtCl<sub>4</sub>]²⁻.</p>
+
+    <h3>5I. Catalytic properties ⚙️</h3>
+    <p>A <b>catalyst</b> makes a reaction faster and is not used up. Transition metals can do it for two reasons: they can <b>change their oxidation state</b> easily, and they can <b>form complexes</b>. On a solid catalyst the reacting molecules <mark>stick to the surface atoms</mark> (with the help of 3d and 4s electrons). There they are <b>crowded together</b>, and their old bonds get <b>weaker</b>. So less energy is needed to start (lower activation energy).</p>
+    <div class="scroll"><table>
+      <tr><th>Catalyst</th><th>Used in</th></tr>
+      <tr><td><b>Fe</b></td><td>Haber process (NH<sub>3</sub>)</td></tr>
+      <tr><td><b>V<sub>2</sub>O<sub>5</sub></b></td><td>Contact process (H<sub>2</sub>SO<sub>4</sub>)</td></tr>
+      <tr><td><b>Ni</b></td><td>Hydrogenation of oils</td></tr>
+      <tr><td><b>Pt / Rh</b></td><td>Catalytic converters, Ostwald process <i>(extra, not in NCERT)</i></td></tr>
+      <tr><td><b>TiCl<sub>4</sub> + Al(CH<sub>3</sub>)<sub>3</sub></b> (Ziegler–Natta)</td><td>Making polythene</td></tr>
+    </table></div>
+
+    <div class="box eq"><span class="lbl">How a catalyst works by changing oxidation state</span>
+      <p>Iron(III) helps iodide and persulphate to react:</p>
+      <div class="big">2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂</div>
+      <div class="big">2Fe²⁺ + S₂O₈²⁻ → 2Fe³⁺ + 2SO₄²⁻</div>
+      <p>Fe³⁺ is used up in step 1 and comes back in step 2. So it is never lost. Without it, two negative ions (I⁻ and S₂O₈²⁻) would have to meet. They push each other away, so that is slow.</p>
+    </div>
+
+    <h3>5J. Using E° values</h3>
+    <p>E°(M²⁺/M) is a sum of three steps: pull the metal apart into atoms (<b>atomisation</b>), pull two electrons off (<b>ionisation</b>), and put the ion in water (<b>hydration</b>). The first two cost energy, the last gives it back. If the cost is high and little comes back, E° is less negative.</p>
+    <div class="scroll"><table>
+      <tr><th>Question</th><th>Answer</th><th>Why</th></tr>
+      <tr><td>Stability of M³⁺ in acid</td><td><b>Cr³⁺ &gt; Fe³⁺ &gt; Mn³⁺</b></td><td>E°(M³⁺/M²⁺): Cr −0.41, Fe +0.77, Mn +1.57 V. More negative → M³⁺ harder to reduce → more stable.</td></tr>
+      <tr><td>Ease of oxidising the metal to M²⁺</td><td><b>Mn &gt; Cr &gt; Fe</b></td><td>E°(M²⁺/M): Mn −1.18, Cr −0.90, Fe −0.44 V. More negative → easier to oxidise.</td></tr>
+      <tr><td>Oxidising power</td><td><b>MnO₄⁻ &gt; Cr₂O₇²⁻</b></td><td>E°: MnO₄⁻/Mn²⁺ = +1.52 V, Cr₂O₇²⁻/Cr³⁺ = +1.33 V.</td></tr>
+    </table></div>
+    <div class="box eq"><span class="lbl">Cu(I) and Co(III): stable in some places, not others</span>
+      <ul>
+        <li><b>Cu is the 3d metal that shows +1 most often</b> (d¹⁰). Cu(I) is stable in <b>solids and complexes</b> (Cu₂O, CuCl, CuI), but not in water.</li>
+        <li><b>Co(III)</b> is a strong oxidiser in water. With <b>strong-field ligands</b> (like NH₃ or CN⁻) it becomes very stable.</li>
+        <li><b>Disproportionation</b>: one part of the element is oxidised and another part of the same element is reduced. 2Cu⁺ → Cu²⁺ + Cu; 3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H₂O.</li>
+      </ul>
+    </div>
+
+    <h3>5K. Interstitial compounds</h3>
+    <p>Metal atoms are packed like balls in a box, with small gaps between them. Tiny atoms like <b>H, C and N</b> can sit in these gaps (interstices): TiC, Fe<sub>3</sub>C, Mn<sub>4</sub>N, Fe<sub>3</sub>H, VH<sub>0.56</sub>, TiH<sub>1.7</sub>. How many gaps are filled can vary. So the numbers are often not whole (<mark>non-stoichiometric</mark>). They are <b>neither really ionic nor really covalent</b>. Four properties:</p><ol><li>They melt at <b>higher temperatures than the pure metals</b>.</li><li>They are <b>very hard</b>. Some borides are almost as hard as diamond.</li><li>They still <b>conduct electricity</b> like a metal.</li><li>They <b>hardly react</b> with anything (chemically inert).</li></ol><p class="hint">Do not look for a normal oxidation state in these formulas. There is none.</p>
+
+    <h3>5L. Alloys</h3>
+    <p>An alloy is a mixture of metals. Atoms of one metal take places of the other. That works well when the two sizes are similar, within about <b>15%</b>. Transition metals have <b>similar sizes</b>, so they mix easily. The alloys are hard and often melt at high temperatures.</p><ul><li><b>Steels:</b> iron with Cr, V, W, Mo or Mn. Stainless steel is one of them.</li><li>With non-transition metals: <b>brass</b> (Cu + Zn), <b>bronze</b> (Cu + Sn).</li></ul>
+
+    <h3>5M. Enthalpy of atomisation and density</h3>
+    <p><b>Enthalpy of atomisation</b> is the energy needed to pull a metal apart into single atoms. It is <mark>high</mark> here, because many unpaired electrons hold the atoms together. It is highest in the <b>middle</b> of each row. <b>4d and 5d metals have even higher values than 3d</b>, because they form more metal–metal bonds. So W and Pt melt at very high temperatures.</p>
+    <p><b>Density</b> grows from Sc to Cu: the atoms get smaller and heavier.</p>
+    <div class="box tip"><span class="lbl">Link it</span><p>If it costs a lot to pull the atoms apart, the metal does not like to become ions. It is a poor reducing agent. This is one reason why E° of Cu is positive.</p></div>
+
+    <h3>5N. Trends in E°(M³⁺/M²⁺)</h3>
+    <p>This number tells you which ion is comfortable, +3 or +2. Look for d⁰, d⁵ and d¹⁰:</p>
+    <div class="scroll"><table>
+      <tr><th>Couple</th><th>E° value</th><th>What it means</th></tr>
+      <tr><td>Mn³⁺/Mn²⁺</td><td>Very high (+1.57 V)</td><td>Mn²⁺ (d⁵) is very stable, so <b>Mn³⁺ is a strong oxidising agent</b></td></tr>
+      <tr><td>Co³⁺/Co²⁺</td><td>Very high (+1.97 V)</td><td>Co³⁺ is a strong oxidising agent in water</td></tr>
+      <tr><td>Fe³⁺/Fe²⁺</td><td>Low (+0.77 V)</td><td>Fe³⁺ (d⁵) is extra stable, so Fe²⁺ is fairly easily oxidised</td></tr>
+      <tr><td>Cr³⁺/Cr²⁺</td><td>Negative (−0.41 V)</td><td>Cr³⁺ (t₂g³) is stable, so <b>Cr²⁺ is a strong reducing agent</b></td></tr>
+      <tr><td>Sc, Zn</td><td>—</td><td>Sc is stable only as Sc³⁺ (d⁰); Zn only as Zn²⁺ (d¹⁰)</td></tr>
+    </table></div>
+    <div class="box exc"><span class="lbl">⚠️ Exception: Cu⁺ in water</span>
+      <p>Cu⁺ (3d¹⁰) looks stable. But in water two of them react with each other: <span class="f">2Cu⁺ → Cu²⁺ + Cu</span> (<b>disproportionation</b>). Water holds Cu²⁺ much more strongly than Cu⁺ (more negative <b>hydration enthalpy</b>). This gives back more than the second electron costs. So <mark>Cu²⁺ is more stable than Cu⁺ in water</mark>.</p>
+    </div>
+
+    <h3>5O. Stability of higher oxidation states (halides and oxides)</h3>
+    <ul>
+      <li><b>Fluorine</b> brings out high states: TiF₄, VF₅, CrF₆. It is small and pulls strongly.</li>
+      <li><b>Oxygen is even better</b>. The highest fluoride of Mn is MnF₄, but the highest oxide is <b>Mn₂O₇</b> (+7). Oxygen can form <b>double bonds</b> with the metal, fluorine cannot.</li>
+      <li>Cu(II) iodide does not exist: <span class="f">2Cu²⁺ + 4I⁻ → Cu₂I₂ + I₂</span>. I⁻ gives its electron to Cu²⁺.</li>
+    </ul>
+    <p><b>Ions where the metal has the state of its group number:</b> VO₄³⁻ (V +5), CrO₄²⁻ and Cr₂O₇²⁻ (Cr +6), MnO₄⁻ (Mn +7).</p>
+    <div class="box eq" style="border:2px solid var(--sky)"><span class="lbl">📘 More points to know</span>
+      <ul>
+        <li><b>Halides:</b> the highest are TiX₄, VF₅ and CrF₆. Mn(+7) has no simple halide, only <b>MnO₃F</b>. After Mn there are only two trihalides: <b>FeX₃ and CoF₃</b>.</li>
+        <li>Why does F make high states stable? Its crystals hold together very strongly (<b>lattice energy</b>, CoF₃), or its bonds are very strong (<b>bond enthalpy</b>, VF₅ and CrF₆). The other V(V) halides react with water to <b>VOX₃</b>. Fluorides with low states, like VX₂ and CuX, are unstable.</li>
+        <li><b>Oxides:</b> from Sc₂O₃ to Mn₂O₇ the highest oxide has the state of the <b>group number</b>. After group 7 nothing is higher than <b>Fe₂O₃</b>. <b>Ferrate(VI), FeO₄²⁻</b>, forms in alkali, but it soon breaks down to Fe₂O₃ and O₂.</li>
+        <li>In <b>Mn₂O₇</b> each Mn sits in a tetrahedron of O atoms, and one O joins the two (<b>Mn–O–Mn bridge</b>). Tetrahedral [MO₄]ⁿ⁻ ions are known for V(V), Cr(VI), Mn(V), Mn(VI) and Mn(VII).</li>
+        <li><b>All these metals except Sc form an oxide MO</b>, and it is ionic. The higher the state, the more covalent the oxide. Mn₂O₇ is a green oil, and CrO₃ and V₂O₅ melt easily.</li>
+        <li>With water, the acidic oxides give acids: <b>Mn₂O₇ → HMnO₄</b>, <b>CrO₃ → H₂CrO₄ and H₂Cr₂O₇</b>.</li>
+        <li>Vanadium shows the change nicely: <b>V₂O₃ is basic, V₂O₄ less basic, V₂O₅ amphoteric</b> (it reacts with acids and with bases). V₂O₄ with acid gives VO²⁺. V₂O₅ gives VO₄³⁻ with alkali and VO₂⁺ with acid.</li>
+        <li><b>Oxidising power:</b> <b>VO₂⁺ &lt; Cr₂O₇²⁻ &lt; MnO₄⁻</b>. The ions that they turn into get more and more stable in this order.</li>
+      </ul>
+    </div>
+    <div class="box formula"><span class="lbl">Oxides: nature changes with oxidation state</span>
+      <p>Low oxidation state → <b>basic</b> oxide. Middle → <b>amphoteric</b>. High → <b>acidic</b> (covalent).</p>
+      <div class="scroll"><table>
+        <tr><th>Metal</th><th>Basic</th><th>Amphoteric</th><th>Acidic</th></tr>
+        <tr><td>Cr</td><td>CrO (+2)</td><td>Cr₂O₃ (+3)</td><td>CrO₃ (+6)</td></tr>
+        <tr><td>Mn</td><td>MnO (+2)</td><td>MnO₂ (+4)</td><td>Mn₂O₇ (+7), green oily liquid</td></tr>
+        <tr><td>V</td><td>—</td><td>V₂O₅ (+5), mostly acidic</td><td>—</td></tr>
+      </table></div>
+    </div>
+    <!--figures--><div class="card nf"><h3>Diagram: melting points</h3><div class="nf-pic" id="dfMelt" data-art data-h="326" data-label="Melting points of the three rows of transition metals rise to the middle and then fall"></div><p class="nf-tip">Tap a part of the picture, or tap its line below.</p><ol class="nf-list"><li data-n="First row (3d)"><b>First row (3d):</b> highest at Cr. <mark>Mn drops down</mark>, because its half-full d⁵ holds its electrons back.</li><li data-n="Second row (4d)"><b>Second row (4d):</b> highest at Mo. Tc drops down for the same reason.</li><li data-n="Third row (5d)"><b>Third row (5d):</b> highest at <mark>tungsten, W</mark>. It has the highest melting point of all metals.</li></ol><p>Each row rises to the middle, where the number of unpaired electrons is biggest, and then falls.</p></div><div class="card nf"><h3>Diagram: atomic radii</h3><div class="nf-pic" id="dfRadii" data-art data-h="300" data-label="Atomic radii of the three rows of transition metals"></div><p class="nf-tip">Tap a part of the picture, or tap its line below.</p><ol class="nf-list"><li data-n="First row (3d)"><b>First row (3d):</b> the atoms get smaller at first, then stay almost equal, and grow a little at the end.</li><li data-n="Second row (4d)"><b>Second row (4d):</b> bigger than the first row, as you expect.</li><li data-n="Third row (5d)"><b>Third row (5d):</b> <mark>almost the same size as the second row</mark>. This is because of the lanthanoid contraction. Zr is 160 pm, Hf is 159 pm.</li></ol></div><div class="card nf"><h3>Diagram: E° of M²⁺/M</h3><p>Down means negative: the metal gives its electrons away easily.</p><div class="nf-pic" id="dfEo" data-art data-h="268" data-label="Bars of the standard electrode potentials from titanium to zinc"></div><p class="nf-tip">Tap a part of the picture, or tap its line below.</p><ol class="nf-list"><li data-n="Copper"><b>Copper:</b> the <mark>only positive one</mark>, +0.34 V. So copper does not push H₂ out of acids.</li><li data-n="Manganese"><b>Manganese:</b> more negative than expected, because Mn²⁺ has a comfortable half-full d⁵.</li><li data-n="Zinc"><b>Zinc:</b> more negative than expected, because Zn²⁺ has a full d¹⁰.</li><li data-n="The others"><b>The others:</b> slowly become less negative along the row.</li></ol></div><!--/figures--><div class="practice" data-topic="3"></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="note c-peach" id="t4">
+    <header><span class="num">04</span><h2>K₂Cr₂O₇ and KMnO₄</h2><button class="pet" data-c="2" aria-label="Grey cat, tap to hear a meow"></button></header><!--first-time--><div class="card read"><h3><span>Start here: two coloured helpers</span></h3><p>Both are salts that love to <b>take electrons</b> from others. Something that takes electrons is an <mark>oxidising agent</mark>.</p><ul><li><b>K₂Cr₂O₇</b> (potassium dichromate) is <b>orange</b>. After it has taken electrons it turns <b>green</b>.</li><li><b>KMnO₄</b> (potassium permanganate) is <b>purple</b>. After it has taken electrons in acid it becomes <b>almost colourless</b>.</li></ul><p>So your eye can see when the reaction is over. That is why both are used in the lab.</p></div><!--/first-time-->
+    <h3>6A. Potassium dichromate, K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> 🟠</h3>
+    <ul>
+      <li><b>Colour:</b> orange crystals. <b>Cr oxidation state:</b> +6.</li>
+      <li><b>How it is made</b> from chromite ore (FeCr<sub>2</sub>O<sub>4</sub>): (1) melt it with Na<sub>2</sub>CO<sub>3</sub> in air → yellow sodium chromate. (2) Add acid → orange sodium dichromate. (3) Add KCl → potassium dichromate.</li>
+      <li><b>Structure:</b> two CrO<sub>4</sub> tetrahedra <b>share one oxygen</b> (Cr–O–Cr bridge).</li>
+    </ul>
+    <svg class="dia" viewBox="0 0 600 120" role="img" aria-label="Yellow chromate turns to orange dichromate when acid is added, and back to yellow when base is added">
+      <rect x="20" y="30" width="170" height="60" rx="14" fill="#f7d33a"/>
+      <text x="105" y="58" text-anchor="middle" style="font-weight:700;fill:#3a2a00">2CrO₄²⁻</text>
+      <text x="105" y="78" text-anchor="middle" style="fill:#3a2a00">chromate (yellow)</text>
+      <rect x="410" y="30" width="170" height="60" rx="14" fill="#f08a24"/>
+      <text x="495" y="58" text-anchor="middle" style="font-weight:700;fill:#fff">Cr₂O₇²⁻</text>
+      <text x="495" y="78" text-anchor="middle" style="fill:#fff">dichromate (orange)</text>
+      <path d="M200 50 H395" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#a1)"/>
+      <path d="M400 72 H205" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#a1)"/>
+      <defs><marker id="a1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--ink)"/></marker></defs>
+      <text x="300" y="42" text-anchor="middle" style="font-weight:700;fill:var(--rose)">+ H⁺ (acid)</text>
+      <text x="300" y="94" text-anchor="middle" style="font-weight:700;fill:var(--sky)">+ OH⁻ (base)</text>
+      <text x="300" y="115" text-anchor="middle" style="fill:var(--muted)">Cr is +6 on both sides → NOT redox</text>
+    </svg>
+    <div class="box formula"><span class="lbl">As an oxidising agent (in acid)</span>
+      <div class="big">Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O</div>
+      <p>Orange turns <mark class="g">green</mark> (Cr³⁺). It takes electrons from I⁻ (→ I<sub>2</sub>), Fe²⁺ (→ Fe³⁺), H<sub>2</sub>S (→ S) and Sn²⁺ (→ Sn⁴⁺).</p>
+    </div>
+
+    <div class="box eq" style="border:2px solid var(--sky)"><span class="lbl">📘 More points to know</span>
+      <ul>
+        <li>K₂Cr₂O₇ is used to make <b>leather</b> and many <b>azo compounds</b> (dyes).</li>
+        <li>You can melt chromite with sodium <b>or potassium</b> carbonate, with plenty of air. The yellow Na₂CrO₄ gets <b>H₂SO₄</b>, and orange <b>Na₂Cr₂O₇·2H₂O</b> crystals form.</li>
+        <li>Why add KCl? <b>Sodium dichromate dissolves better</b> than potassium dichromate. So the potassium salt falls out as crystals.</li>
+        <li><b>Shapes:</b> chromate CrO₄²⁻ is one <b>tetrahedron</b>. Dichromate is two that share a corner. The <b>Cr–O–Cr angle is 126°</b>.</li>
+        <li><b>Acid or base changes the colour:</b> 2CrO₄²⁻ + 2H⁺ → Cr₂O₇²⁻ + H₂O (acid makes it orange) and Cr₂O₇²⁻ + 2OH⁻ → 2CrO₄²⁻ + H₂O (base makes it yellow). So <b>a higher pH turns dichromate into yellow chromate</b>.</li>
+        <li>The <b>sodium</b> salt is an oxidising agent in <b>organic chemistry</b>. The <b>potassium</b> salt is a <b>primary standard</b>: so pure and stable that you can weigh it and trust the amount.</li>
+        <li>E° = <b>1.33 V</b>. Full equation with iron: <span class="f">Cr₂O₇²⁻ + 14H⁺ + 6Fe²⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O</span>.</li>
+        <li>Half-reactions: 6I⁻ → 3I₂ + 6e⁻; 3Sn²⁺ → 3Sn⁴⁺ + 6e⁻; 3H₂S → 6H⁺ + 3S + 6e⁻; 6Fe²⁺ → 6Fe³⁺ + 6e⁻.</li>
+      </ul>
+    </div>
+    <h3>6B. Potassium permanganate, KMnO<sub>4</sub> 🟣</h3>
+    <ul>
+      <li><b>Colour:</b> deep purple. <b>Mn oxidation state:</b> +7.</li>
+      <li><b>How it is made</b> from pyrolusite (MnO<sub>2</sub>): (1) melt it with KOH and an oxidising agent → green potassium manganate (K<sub>2</sub>MnO<sub>4</sub>). (2) This is oxidised, or it disproportionates → purple KMnO<sub>4</sub>.</li>
+      <li><b>Structure:</b> MnO<sub>4</sub>⁻ is a <b>tetrahedron</b>. Permanganate (d⁰) has no unpaired electron: <b>diamagnetic</b>. Manganate MnO<sub>4</sub>²⁻ (d¹) has one: <b>paramagnetic</b>.</li>
+    </ul>
+    <p>🌟 <mark>What KMnO<sub>4</sub> does depends on whether the solution is acidic, neutral or basic.</mark> This is asked a lot!</p>
+    <svg class="dia" viewBox="0 0 600 230" role="img" aria-label="MnO4 minus with Mn plus 7 goes to Mn2+ in acid gaining 5 electrons, MnO2 in neutral gaining 3, and MnO4 2 minus in strongly basic gaining 1">
+      <rect x="215" y="10" width="170" height="54" rx="14" fill="#7a2a9c"/>
+      <text x="300" y="34" text-anchor="middle" style="font-weight:700;fill:#fff;font-size:14px">MnO₄⁻</text>
+      <text x="300" y="52" text-anchor="middle" style="fill:#f3dcff">Mn = +7 (purple)</text>
+      <path d="M260 66 L110 140" stroke="var(--rose)" stroke-width="3" marker-end="url(#a2)"/>
+      <path d="M300 66 V140" stroke="var(--sun)" stroke-width="3" marker-end="url(#a3)"/>
+      <path d="M340 66 L490 140" stroke="var(--sky)" stroke-width="3" marker-end="url(#a4)"/>
+      <defs>
+        <marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--rose)"/></marker>
+        <marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--sun)"/></marker>
+        <marker id="a4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--sky)"/></marker>
+      </defs>
+      <text x="150" y="96" text-anchor="end" style="fill:var(--rose);font-weight:700">Acidic</text>
+      <text x="308" y="108" style="fill:var(--sun);font-weight:700">Neutral</text>
+      <text x="452" y="96" style="fill:var(--sky);font-weight:700">Strongly basic</text>
+      <rect x="20" y="146" width="170" height="72" rx="14" fill="var(--tint-rose)" stroke="var(--rose)" stroke-width="2"/>
+      <text x="105" y="172" text-anchor="middle" style="font-weight:700;font-size:14px">Mn²⁺</text>
+      <text x="105" y="190" text-anchor="middle">+7 → +2</text>
+      <text x="105" y="208" text-anchor="middle" style="font-weight:700">gains 5e⁻</text>
+      <rect x="215" y="146" width="170" height="72" rx="14" fill="var(--tint-sun)" stroke="var(--sun)" stroke-width="2"/>
+      <text x="300" y="172" text-anchor="middle" style="font-weight:700;font-size:14px">MnO₂</text>
+      <text x="300" y="190" text-anchor="middle">+7 → +4</text>
+      <text x="300" y="208" text-anchor="middle" style="font-weight:700">gains 3e⁻</text>
+      <rect x="410" y="146" width="170" height="72" rx="14" fill="var(--tint-sky)" stroke="var(--sky)" stroke-width="2"/>
+      <text x="495" y="172" text-anchor="middle" style="font-weight:700;font-size:14px">MnO₄²⁻</text>
+      <text x="495" y="190" text-anchor="middle">+7 → +6</text>
+      <text x="495" y="208" text-anchor="middle" style="font-weight:700">gains 1e⁻</text>
+    </svg>
+    <div class="scroll"><table>
+      <tr><th>Medium</th><th>Half-reaction</th></tr>
+      <tr><td><b>Acidic</b></td><td class="f">MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</td></tr>
+      <tr><td><b>Neutral / weakly basic</b></td><td class="f">MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻</td></tr>
+      <tr><td><b>Strongly basic</b></td><td class="f">MnO₄⁻ + e⁻ → MnO₄²⁻</td></tr>
+    </table></div>
+    <p><b>In acid it changes:</b> Fe²⁺ → Fe³⁺, oxalate → CO<sub>2</sub>, I⁻ → I<sub>2</sub>, H<sub>2</sub>S → S, SO<sub>2</sub> → sulphate. <b>In neutral solution:</b> I⁻ → <mark>iodate (IO<sub>3</sub>⁻)</mark>, thiosulphate → sulphate.</p>
+    <div class="box exc"><span class="lbl">⚠️ Exception</span>
+      <p><b>Never use HCl to make KMnO<sub>4</sub> acidic.</b> KMnO<sub>4</sub> would turn it into Cl<sub>2</sub> gas. Take dilute <b>H<sub>2</sub>SO<sub>4</sub></b>. In titrations you need no other dye: KMnO<sub>4</sub> is a <b>self-indicator</b>. The purple disappears drop by drop. When a faint pink stays, you are at the end point.</p>
+    </div>
+
+    <div class="box eq"><span class="lbl">More KMnO₄ reactions to know</span>
+      <ul>
+        <li>Acidic: <b>nitrite → nitrate</b> (NO₂⁻ → NO₃⁻), <b>sulphite → sulphate</b> (SO₃²⁻ → SO₄²⁻). Oxalate → CO₂ happens at about 333 K.</li>
+        <li>Neutral (with ZnSO₄ or ZnO): <b>Mn²⁺ → MnO₂</b>. Thiosulphate → sulphate.</li>
+      </ul>
+    </div>
+    <div class="box tip"><span class="lbl">Uses</span>
+      <ul>
+        <li><b>K₂Cr₂O₇:</b> <b>primary standard</b> for titrations, leather, azo compounds. (In organic chemistry the sodium salt is used as the oxidant.)</li>
+        <li><b>KMnO₄:</b> titrations, a favourite oxidant to <b>make organic compounds</b>, <b>bleaching wool, cotton, silk and other fibres</b>, and taking the colour out of oils.</li>
+      </ul>
+    </div>
+
+    <div class="box eq" style="border:2px solid var(--sky)"><span class="lbl">📘 More points to know</span>
+      <ul>
+        <li>The oxidising agent in the melt can be <b>KNO₃</b> or air.</li>
+        <li><b>In the lab:</b> <b>peroxodisulphate</b> oxidises a Mn²⁺ salt: <span class="f">2Mn²⁺ + 5S₂O₈²⁻ + 8H₂O → 2MnO₄⁻ + 10SO₄²⁻ + 16H⁺</span>.</li>
+        <li>The crystals are dark purple, almost black. They have the same crystal shape as KClO₄ (<b>isostructural</b>). Only <b>6.4 g dissolve in 100 g of water at 293 K</b>.</li>
+        <li>It is <b>diamagnetic</b>, but with a <b>weak paramagnetism</b> that depends on the temperature.</li>
+        <li>In MnO₄⁻ and MnO₄²⁻ the π-bonds come from <b>p orbitals of O that overlap with d orbitals of Mn</b>.</li>
+        <li>E° in three cases: MnO₄⁻ + e⁻ → MnO₄²⁻ (<b>+0.56 V</b>); MnO₄⁻ + 4H⁺ + 3e⁻ → MnO₂ + 2H₂O (<b>+1.69 V</b>); MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O (<b>+1.52 V</b>). So the amount of acid matters a lot.</li>
+        <li>At [H⁺] = 1, permanganate <i>should</i> oxidise even water. But this is very slow, unless <b>Mn²⁺ is there</b> or you heat it. E° tells you if a reaction is possible, not how fast it is.</li>
+        <li>Full acidic equations: 10I⁻ + 2MnO₄⁻ + 16H⁺ → 2Mn²⁺ + 8H₂O + 5I₂ · 5Fe²⁺ + MnO₄⁻ + 8H⁺ → Mn²⁺ + 4H₂O + 5Fe³⁺ (green Fe²⁺ → yellow Fe³⁺) · 5C₂O₄²⁻ + 2MnO₄⁻ + 16H⁺ → 2Mn²⁺ + 8H₂O + 10CO₂ (at 333 K) · 5S²⁻ + 2MnO₄⁻ + 16H⁺ → 2Mn²⁺ + 8H₂O + 5S · 5SO₃²⁻ + 2MnO₄⁻ + 6H⁺ → 2Mn²⁺ + 3H₂O + 5SO₄²⁻ · 5NO₂⁻ + 2MnO₄⁻ + 6H⁺ → 2Mn²⁺ + 5NO₃⁻ + 3H₂O.</li>
+        <li>Neutral/faintly alkaline: 2MnO₄⁻ + H₂O + I⁻ → 2MnO₂ + 2OH⁻ + IO₃⁻ · 8MnO₄⁻ + 3S₂O₃²⁻ + H₂O → 8MnO₂ + 6SO₄²⁻ + 2OH⁻ · 2MnO₄⁻ + 3Mn²⁺ + 2H₂O → 5MnO₂ + 4H⁺ (ZnSO₄/ZnO catalyses).</li>
+      </ul>
+    </div>
+    <h3>6C. Preparation equations (step by step)</h3>
+    <div class="box formula"><span class="lbl">K₂Cr₂O₇ from chromite</span>
+      <div class="big">4FeCr₂O₄ + 8Na₂CO₃ + 7O₂ → 8Na₂CrO₄ + 2Fe₂O₃ + 8CO₂</div>
+      <div class="big">2Na₂CrO₄ + 2H⁺ → Na₂Cr₂O₇ + 2Na⁺ + H₂O</div>
+      <div class="big">Na₂Cr₂O₇ + 2KCl → K₂Cr₂O₇ + 2NaCl</div>
+      <p>K₂Cr₂O₇ is less soluble than the sodium salt, so its orange crystals come out.</p>
+    </div>
+    <div class="box formula"><span class="lbl">KMnO₄ from pyrolusite</span>
+      <div class="big">2MnO₂ + 4KOH + O₂ → 2K₂MnO₄ + 2H₂O</div>
+      <div class="big">3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H₂O</div>
+      <p>The second step is <b>disproportionation</b> of the green manganate in neutral or acidic solution. Factories do it with electricity instead: manganate is <b>oxidised by electrolysis</b> in alkaline solution.</p>
+    </div>
+    <div class="box eq"><span class="lbl">Good to know</span>
+      <ul>
+        <li>Heating KMnO₄ at 513 K: <span class="f">2KMnO₄ → K₂MnO₄ + MnO₂ + O₂</span>.</li>
+        <li>KMnO₄ + conc. H₂SO₄ → <b>Mn₂O₇</b>, a green oil that explodes easily.</li>
+        <li>Dark purple KMnO₄ crystals are only slightly soluble in water.</li>
+      </ul>
+    </div>
+    <div class="practice" data-topic="4"></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="note c-sun" id="t5">
+    <header><span class="num">05</span><h2>The lanthanoids (4f series)</h2><button class="pet" data-c="1" aria-label="Orange cat, tap to hear a meow"></button></header>
+    <p>The lanthanoids are the 14 elements from <b>Ce (58) to Lu (71)</b>. Their 4f orbitals are being filled. All of them look like this: <span class="f"><b>[Xe] 4f¹⁻¹⁴ 5d⁰⁻¹ 6s²</b></span>.</p><!--first-time--><div class="card read"><h3><span>Start here: 14 elements that look alike</span></h3><p>The lanthanoids are 14 metals in one row, from cerium to lutetium. Their new electrons go <b>deep inside</b>, into the 4f rooms. From outside you hardly notice. So they are so alike that even chemists find it hard to separate them.</p></div><div class="card read"><h3><span>The one idea you must keep</span></h3><p>Each step adds one proton (more pull) and one 4f electron (a very bad screen). The pull wins a little each time, so the atoms get <mark>smaller and smaller</mark>. This is the <b>lanthanoid contraction</b>.</p></div><!--/first-time-->
+    <h3>Oxidation states</h3>
+    <p>Almost always <mark>+3</mark> (Ln³⁺; Ln stands for any lanthanoid). A few can be +2 or +4, if they reach f⁰, f⁷ or f¹⁴ that way.</p>
+    <div class="box exc"><span class="lbl">⚠️ Exception</span>
+      <ul>
+        <li><b>Ce⁴⁺</b> (4f⁰) exists and is a good <b>oxidising agent</b>: it likes to go back to Ce³⁺.</li>
+        <li><b>Eu²⁺</b> (4f⁷) and <b>Yb²⁺</b> (4f¹⁴) exist and are <b>reducing agents</b>: they like to become +3.</li>
+        <li><b>Tb⁴⁺</b> is 4f⁷, so it's also stable.</li>
+        <li>Full list: <b>+4</b>: <b>Ce, Pr, Nd, Tb</b> (also Dy). <b>+2</b>: <b>Sm, Eu, Tm, Yb</b>. Some of these do not reach f⁰, f⁷ or f¹⁴. So the rule helps, but it is not perfect.</li>
+      </ul>
+    </div>
+    <h3>Lanthanoid contraction 🌟🌟 (MOST important)</h3>
+    <p><b>What it is:</b> from La to Lu, atoms and ions <mark>get smaller step by step</mark>.</p>
+    <svg class="dia" viewBox="0 0 600 240" role="img" aria-label="Ionic radius of Ln3+ falls steadily from 106 pm at La to 86 pm at Yb">
+      <path d="M60 20 V200 H580" stroke="var(--muted)" stroke-width="2" fill="none"/>
+      <g id="lnline"></g>
+      <text x="14" y="110" transform="rotate(-90 22 110)">Ln³⁺ radius</text>
+      <text x="300" y="234" text-anchor="middle">atomic number →</text>
+    </svg>
+    <p class="cap">The Ln³⁺ ions go from 106 pm (La³⁺) down to 86 pm (Yb³⁺), very evenly. The <b>atoms</b> are less even: Eu and Yb are unusually big.</p>
+    <p><b>Why:</b> each step adds one proton and one 4f electron. The proton pulls the outer electrons in. The 4f electron should hide this pull, but <mark class="p">4f electrons are a very bad screen</mark>, because their clouds are so spread out. So the pull on the outer electrons grows, and the atom shrinks.</p>
+    <div class="box eq"><span class="lbl">Consequences (asked a lot)</span>
+      <ol>
+        <li><b>4d and 5d elements of one group have almost the same size</b>: Zr/Hf, Nb/Ta, Mo/W. So they are very alike and <b>hard to separate</b>.</li>
+        <li><b>Lanthanoids are hard to separate</b> from each other too, because their sizes are so close.</li>
+        <li><b>The hydroxides become less basic</b> from La(OH)<sub>3</sub> to Lu(OH)<sub>3</sub>. La(OH)<sub>3</sub> is the most basic.</li>
+      </ol>
+    </div>
+    <p><b>Very heavy metals:</b> 5d atoms are as small as 4d atoms but much heavier. So <mark>5d metals are very dense</mark>. Os and Ir are the densest elements of all.</p>
+    <div class="box formula"><span class="lbl">Writing configurations of f-block ions</span>
+      <p>Remove electrons in this order: <b>6s first, then 5d, then 4f</b> (for actinoids: 7s, 6d, 5f).</p>
+      <ul>
+        <li>Ce = [Xe] 4f¹ 5d¹ 6s² → <b>Ce³⁺ = [Xe] 4f¹</b> (1 unpaired, μ ≈ 1.73 BM). <b>Ce⁴⁺ = [Xe] 4f⁰</b>.</li>
+        <li>Pm³⁺ = [Xe] 4f⁴. Lu³⁺ = [Xe] 4f¹⁴. Gd³⁺ = [Xe] 4f⁷.</li>
+        <li>Th⁴⁺ = [Rn] 5f⁰.</li>
+      </ul>
+      <p class="hint">For lanthanoids the spin-only formula is only roughly right, because here the movement round the nucleus (orbital) counts too.</p>
+    </div>
+    <h3>Other properties</h3>
+    <ul>
+      <li>Silvery-white, soft metals. They lose their shine in air.</li>
+      <li>Many Ln³⁺ ions are <b>coloured</b>: an f electron jumps to another f orbital (f–f transition). <b>La³⁺ (f⁰) and Lu³⁺ (f¹⁴) are colourless.</b></li>
+      <li>Ln³⁺ ions are <b>paramagnetic</b>. Not the f⁰ ones (La³⁺, Ce⁴⁺) and the f¹⁴ ones (Yb²⁺, Lu³⁺): they have no unpaired electron and are diamagnetic.</li>
+      <li>They get <b>harder</b> along the row. <b>Samarium is as hard as steel.</b> They melt at 1000–1200 K, but Sm at 1623 K.</li>
+      <li><b>Ionisation enthalpies:</b> the first is about 600 and the second about 1200 kJ/mol, like calcium. The <b>third</b> is unusually <b>low for La, Gd and Lu</b>: afterwards their 4f set is empty (f⁰), half full (f⁷) or full (f¹⁴).</li>
+      <li>E°(Ce⁴⁺/Ce³⁺) = +1.74 V, so Ce⁴⁺ takes electrons eagerly. It is used in titrations.</li>
+      <li>They react with water to give H<sub>2</sub>, and burn in O<sub>2</sub> to form Ln<sub>2</sub>O<sub>3</sub>.</li>
+    </ul>
+    <h3>Chemical reactions of lanthanoids</h3>
+    <p>The first lanthanoids behave much like calcium, the later ones more like aluminium.</p>
+    <div class="scroll"><table>
+      <tr><th>Reacts with</th><th>Gives</th></tr>
+      <tr><td>Dilute acids</td><td>H₂ gas</td></tr>
+      <tr><td>Water</td><td>Ln(OH)₃ + H₂</td></tr>
+      <tr><td>Halogens (burn in)</td><td>LnX₃ halides</td></tr>
+      <tr><td>Oxygen (burn in)</td><td>Ln₂O₃</td></tr>
+      <tr><td>Nitrogen (heated)</td><td>LnN</td></tr>
+      <tr><td>Carbon (2773 K)</td><td>Carbides: Ln₃C, Ln₂C₃, LnC₂</td></tr>
+      <tr><td>Sulphur (heated)</td><td>Ln₂S₃</td></tr>
+    </table></div>
+    <p>Their oxides and hydroxides are <b>basic</b>, like alkaline earth metal oxides.</p>
+    <div class="box eq" style="border:2px solid var(--sky)"><span class="lbl">📘 More points to know</span>
+      <ul>
+        <li><b>La is usually counted</b> with them (symbol Ln). Lanthanoids are more alike than ordinary transition elements are.</li>
+        <li>All atoms have <b>6s²</b>, and the number of 4f electrons varies. But <b>all Ln³⁺ ions are 4fⁿ</b> (n = 1 to 14).</li>
+        <li>Important ones: La 5d¹6s² · Ce 4f¹5d¹6s² · Pr 4f³6s² · Eu 4f⁷6s² · <b>Gd 4f⁷5d¹6s²</b> · Yb 4f¹⁴6s² · <b>Lu 4f¹⁴5d¹6s²</b>. Lu²⁺ = 4f¹⁴5d¹.</li>
+        <li>The exam sentence for the shrinking: <b>one 4f electron shields another one imperfectly</b>, even less than one d electron shields another.</li>
+        <li>Zr and Hf are so alike that you <b>find them together in nature</b>, and they are hard to separate.</li>
+        <li><b>+4:</b> Ce⁴⁺ (like a noble gas, E° = +1.74 V) could even oxidise water, but this is very slow. So Ce(IV) is a good <b>reagent for analysis</b>. <b>Pr, Nd, Tb and Dy</b> show +4 <b>only in their oxides MO₂</b>. Tb(IV) (f⁷) is an oxidant.</li>
+        <li><b>+2:</b> Eu²⁺ (f⁷; it has lost only its two s electrons) is a <b>strong reducing agent</b>. Yb²⁺ (f¹⁴) is a reducing agent too. <b>Sm is much like Eu</b> (+2 and +3).</li>
+        <li>Density and other properties change evenly, <b>but not for Eu and Yb</b> (sometimes Sm and Tm).</li>
+        <li>The colours of Ln³⁺ come from f electrons. They take only <b>narrow</b> slices of colour out of the light.</li>
+        <li>E°(Ln³⁺/Ln) is −2.2 to −2.4 V, only <b>Eu has −2.0 V</b>. When gently heated, they react with <b>hydrogen</b>.</li>
+        <li>Their hydroxides are <b>real compounds</b>, not just oxides with water.</li>
+        <li><b>Main use:</b> <b>alloy steels for plates and pipes</b>. Mischmetal in Mg alloys makes <b>bullets, shells and lighter flints</b>. Mixed oxides are catalysts for <b>cracking petroleum</b>. Some oxides glow in <b>TV screens</b> (phosphors).</li>
+      </ul>
+    </div>
+    <div class="box tip"><span class="lbl">Uses</span>
+      <p><b>Mischmetal</b> ≈ 95% lanthanoid metal + 5% iron + traces of S, C, Ca, Al. Used in <mark class="g">lighter flints</mark> and Mg-based alloys for bullets. Lanthanoid oxides are used in TV screens and phosphors.</p>
+    </div>
+    <div class="practice" data-topic="5"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="note c-rose" id="t6">
+    <header><span class="num">06</span><h2>The actinoids (5f series)</h2><button class="pet" data-c="3" aria-label="Black cat, tap to hear a meow"></button></header>
+    <p>The actinoids are the 14 elements from <b>Th (90) to Lr (103)</b>. Their 5f orbitals are being filled. All of them look like this: <span class="f"><b>[Rn] 5f¹⁻¹⁴ 6d⁰⁻¹ 7s²</b></span>.</p><!--first-time--><div class="card read"><h3><span>Start here: the radioactive row</span></h3><p>The actinoids are the row below, from thorium to lawrencium. Uranium is the famous one. They are like the lanthanoids with two differences:</p><ul><li>They are all <mark>radioactive</mark>: their nuclei break up by themselves.</li><li>They show <mark>many more oxidation states</mark>, because 5f, 6d and 7s electrons have almost the same energy and all can leave.</li></ul></div><!--/first-time-->
+    <p>All actinoids are <mark class="p">radioactive</mark>. The ones after uranium are made by people. They are called <b>transuranic elements</b> ("beyond uranium").</p>
+    <p><b>The last one:</b> lawrencium, Lr (Z = 103), [Rn] 5f¹⁴ 6d¹ 7s². Its expected state is <b>+3</b>.</p>
+    <h3>Oxidation states</h3>
+    <p>Actinoids show <b>many more oxidation states</b> than lanthanoids. <mark>5f, 6d and 7s electrons have almost the same energy</mark>, so electrons of all three kinds can leave.</p>
+    <ul>
+      <li>The common state is still <b>+3</b>.</li>
+      <li>They reach up to <b>+7</b> (Np and Pu).</li>
+      <li>The highest state grows to the middle of the row, then falls.</li>
+    </ul>
+    <h3>Actinoid contraction</h3>
+    <p>Actinoids also shrink along the row. <b>From one to the next they shrink more than lanthanoids do</b>, because <mark class="b">5f electrons are an even worse screen than 4f</mark>.</p>
+    <div class="box eq" style="border:2px solid var(--sky)"><span class="lbl">📘 More points to know</span>
+      <ul>
+        <li><b>Actinium is usually counted</b> with them, like La with the lanthanoids.</li>
+        <li>The first ones live long. The later ones live for a day, and Lr only for <b>3 minutes</b>. The last ones have been made only in <b>nanograms</b>.</li>
+        <li>All have <b>7s²</b>. The 5f filling starts at <b>Pa</b>, not at Th: <b>Th = 6d²7s²</b>. Am = [Rn]5f⁷7s², Cm = [Rn]5f⁷6d¹7s². Again f⁰, f⁷ and f¹⁴ are comfortable.</li>
+        <li>5f orbitals are <b>not buried as deep</b> as 4f, so 5f electrons take part in bonding much more.</li>
+        <li>The highest state: <b>Th +4, Pa +5, U +6, Np +7</b>, then it falls. Np and Pu reach +7.</li>
+        <li>Like lanthanoids they have more +3 compounds than +4. But their <b>+3 and +4 ions react with water</b> (hydrolyse). Their states are so uneven that we do not sort their chemistry by them.</li>
+        <li>All are silvery, but with <b>many different structures</b>, because their atom sizes are much less regular than those of lanthanoids.</li>
+        <li>Most non-metals react with them when warmed. <b>HCl attacks all of them</b>. Nitric acid does so only a little (oxide skin).</li>
+        <li>Their magnetism depends on the unpaired 5f electrons, much like in lanthanoids, but <b>lanthanoids have higher values</b>.</li>
+        <li>Only the <b>second half</b> of the row behaves like the lanthanoids.</li>
+        <li>The lanthanoid contraction matters more to us, because we know much less about the elements after the actinoids.</li>
+        <li><b>Which lanthanoid is famous for +4?</b> <b>Cerium</b>.</li>
+      </ul>
+    </div>
+    <h3>Lanthanoids vs actinoids 🌟</h3>
+    <div class="scroll"><table>
+      <tr><th>Feature</th><th>Lanthanoids</th><th>Actinoids</th></tr>
+      <tr><td>Orbital filling</td><td>4f</td><td>5f</td></tr>
+      <tr><td>Oxidation states</td><td>Mostly +3, a few +2/+4</td><td>Many: +3 up to +7</td></tr>
+      <tr><td>Radioactive?</td><td>Mostly no (except Pm)</td><td><b>All</b> radioactive</td></tr>
+      <tr><td>Contraction</td><td>Smaller</td><td><b>Larger</b></td></tr>
+      <tr><td>Forming complexes</td><td>Less</td><td><b>More</b></td></tr>
+      <tr><td>Chemistry</td><td>Simpler</td><td>More complicated</td></tr>
+    </table></div>
+
+    <h3>General characteristics</h3>
+    <ul>
+      <li>They are <b>silvery</b> metals and very <b>reactive</b>, most of all as a powder.</li>
+      <li>Boiling water turns them into a mixture of oxide and hydride. HCl attacks most of them.</li>
+      <li><mark>Nitric acid makes them passive</mark>: an oxide skin forms and protects them. Alkalis do nothing.</li>
+      <li>Their <b>ionisation enthalpies are lower</b> than those of the first lanthanoids. The <b>5f electrons are shielded better</b> from the nucleus than 4f electrons, so it is easier to take them away.</li>
+      <li>5f orbitals reach further out than 4f, so they can take part in <b>bonding</b>. Their magnetism is more complicated.</li>
+      <li>They are hard to study: they are radioactive, and many live <b>only a very short time</b>. Only small amounts can be made.</li>
+    </ul>
+    <div class="practice" data-topic="6"></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="note c-grape" id="t7">
+    <header><span class="num">07</span><h2>Applications</h2><button class="pet" data-c="2" aria-label="Grey cat, tap to hear a meow"></button></header>
+    <div class="scroll"><table>
+      <tr><th>Material</th><th>Use</th></tr>
+      <tr><td><b>Iron and steel</b></td><td>Most important construction materials. Made by reducing iron oxides, removing impurities, and adding carbon and alloying metals (Cr, Mn, Ni)</td></tr>
+      <tr><td><b>Titanium</b></td><td>Light, strong, corrosion-resistant: aircraft, implants <i>(extra, not in NCERT)</i></td></tr>
+      <tr><td><b>Cu, Ag, Au</b> (Group 11)</td><td>"Coinage metals". UK "copper" coins are copper-coated steel; "silver" UK coins are a Cu/Ni alloy</td></tr>
+      <tr><td><b>AgBr</b></td><td>Photography (light-sensitive)</td></tr>
+      <tr><td><b>Zn, Ni–Cd</b></td><td>Batteries</td></tr>
+      <tr><td><b>TiO₂</b> (printed as "TiO" in NCERT)</td><td>Pigment industry</td></tr>
+      <tr><td><b>MnO₂</b></td><td>Dry battery cells</td></tr>
+      <tr><td><b>PdCl₂</b></td><td>Wacker process. The textbook says "oxidation of <b>ethyne</b> to ethanal"; in reality it is ethene. Write the textbook version if asked</td></tr>
+      <tr><td><b>Ni complexes</b></td><td>Polymerisation of alkynes and other organics such as benzene</td></tr>
+      <tr><td><b>Lanthanoids</b></td><td>Alloy steels for plates and pipes (their best single use)</td></tr>
+      <tr><td><b>Mischmetal</b></td><td>Lighter flints</td></tr>
+      <tr><td><b>Uranium, plutonium</b></td><td>Nuclear reactor fuel</td></tr>
+      <tr><td><b>Fe, V<sub>2</sub>O<sub>5</sub>, Ni, Pt</b></td><td>Catalysts (table in 5I)</td></tr>
+    </table></div>
+    <div class="practice" data-topic="7"></div>
+  </section>
+
+  <section class="note c-rose" id="exc">
+    <header><span class="num">⚠️</span><h2>Master exception box (all in one place)</h2><button class="pet" data-c="1" aria-label="Orange cat, tap to hear a meow"></button></header>
+    <div class="box exc"><span class="lbl">Revise these the night before</span>
+      <ol>
+        <li><b>Zn, Cd, Hg</b> are d-block but <b>not transition elements</b> (d¹⁰ as atoms and ions).</li>
+        <li><b>Cu, Ag, Au</b> are d¹⁰ atoms but <b>are</b> transition elements (Cu²⁺ is d⁹, Au³⁺ is d⁸).</li>
+        <li><b>Cr = 3d⁵4s¹</b> and <b>Cu = 3d¹⁰4s¹</b> (half-filled and full subshells are extra stable).</li>
+        <li>Ions lose <b>4s electrons before 3d</b>.</li>
+        <li><b>Mn and Zn</b> have unusually low melting points; <b>Hg</b> is a liquid.</li>
+        <li><b>Cr and Cu</b> have high second ionisation enthalpies.</li>
+        <li><b>Sc</b> shows only +3; <b>Zn</b> shows only +2.</li>
+        <li><b>Mn</b> shows the highest 3d oxidation state, +7; <b>Ru and Os</b> reach +8.</li>
+        <li><b>Cu</b> has a positive E° (+0.34 V) and can't release H<sub>2</sub> from dilute acids.</li>
+        <li><b>Mn³⁺</b> is a strong oxidising agent; <b>Cr²⁺</b> is a strong reducing agent.</li>
+        <li><b>Sc³⁺, Ti⁴⁺, Cu⁺, Zn²⁺</b> are colourless (d⁰ or d¹⁰).</li>
+        <li><b>KMnO<sub>4</sub> and K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub></b> are coloured although d⁰ (charge transfer).</li>
+        <li><b>HCl is never used</b> to acidify KMnO<sub>4</sub>; dilute H<sub>2</sub>SO<sub>4</sub> is used.</li>
+        <li>Chromate ⇌ dichromate is <b>not redox</b>; Cr stays +6.</li>
+        <li><b>Ce⁴⁺</b> is an oxidising agent; <b>Eu²⁺ and Yb²⁺</b> are reducing agents.</li>
+        <li><b>La³⁺ and Lu³⁺</b> are colourless lanthanoid ions.</li>
+        <li><b>Zr/Hf</b> (also Nb/Ta, Mo/W) have almost the same size because of lanthanoid contraction.</li>
+        <li><b>Pm (promethium)</b> is the only radioactive lanthanoid.</li>
+        <li><b>Actinoid contraction is larger</b> than lanthanoid contraction.</li>
+        <li><b>Cu⁺ disproportionates</b> in water (2Cu⁺ → Cu²⁺ + Cu); Cu²⁺ is more stable in water.</li>
+        <li><b>CuI₂ doesn't exist</b>: I⁻ reduces Cu²⁺ to Cu₂I₂.</li>
+        <li>Mn's highest <b>fluoride</b> is MnF₄, but its highest <b>oxide</b> is Mn₂O₇ (+7).</li>
+        <li><b>Co³⁺</b> is a strong oxidising agent in water.</li>
+        <li>Nitric acid makes actinoids <b>passive</b>.</li>
+
+        <li><b>Ag is a transition element</b> because Ag²⁺ is 4d⁹.</li>
+        <li><b>Mn and Tc</b> have anomalous melting points; Zn has the lowest atomisation enthalpy (126 kJ/mol).</li>
+        <li>Third IE of <b>Fe is lower</b> than that of Mn.</li>
+        <li><b>Sc(II)</b> is virtually unknown; <b>Ti(IV)</b> is more stable than Ti(III)/Ti(II).</li>
+        <li><b>Mn³⁺ and Co³⁺</b> are the strongest oxidisers in water; <b>Ti²⁺, V²⁺, Cr²⁺</b> release H₂ from dilute acid.</li>
+        <li>Mn(+7) has no simple halide, only <b>MnO₃F</b>; only <b>FeX₃ and CoF₃</b> are trihalides beyond Mn.</li>
+        <li><b>Sc</b> is the only 3d metal that forms no MO oxide.</li>
+        <li>Dichromate Cr–O–Cr angle = <b>126°</b>; KMnO₄ is isostructural with <b>KClO₄</b>.</li>
+        <li><b>Th = 6d² 7s²</b> (no 5f electron); <b>Gd and Lu</b> keep a 5d¹ electron.</li>
+        <li>Pr, Nd, Tb, Dy show +4 <b>only in oxides MO₂</b>.</li>        <li><b>Pd = 4d¹⁰ 5s⁰</b> (no s electron).</li>
+        <li>Stability of M³⁺ in acid: <b>Cr³⁺ &gt; Fe³⁺ &gt; Mn³⁺</b>; ease of oxidising the metal: <b>Mn &gt; Cr &gt; Fe</b>.</li>
+        <li><b>Cu(I)</b> is stable in solids/complexes (Cu₂O, CuCl) but not in water; <b>Co(III)</b> is stable in strong-field complexes.</li>
+        <li><b>Os and Ir</b> are the densest elements (lanthanoid contraction).</li>
+        <li><b>Mn, Ni, Zn</b> have more negative E°(M²⁺/M) than the trend predicts.</li>
+        <li><b>Ni(CO)₄, Fe(CO)₅</b>: metal in the <b>0</b> oxidation state.</li>
+        <li>In the d-block, <b>heavier</b> members prefer <b>higher</b> oxidation states (opposite of the p-block).</li>
+        <li><b>Sm</b> is the steel-hard lanthanoid; third IE is low for <b>La, Gd, Lu</b>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <!-- REAL PYQs -->
+  <section class="note c-sun" id="pyq">
+    <header><span class="num">PYQ</span><h2>CUET PYQs</h2><button class="pet" data-c="2" aria-label="Grey cat, tap to hear a meow"></button></header>
+    <div class="practice" data-topic="9"></div>
+  </section>
+
+  <!-- REAL NEET PYQs -->
+  <section class="note c-sun" id="pyqneet">
+    <header><span class="num">PYQ</span><h2>NEET PYQs</h2></header>
+    <p>Real questions from past NEET papers, newest first. The year is beside each one. The wording may be slightly different from the printed paper.</p>
+    <div class="practice" data-topic="10"></div>
+  </section>
+
+  <!-- EXCEPTIONS -->
+  <section class="note c-mint" id="results">
+    <header><span class="num">📊</span><h2>My score</h2><button class="pet" data-c="3" aria-label="Black cat, tap to hear a meow"></button></header>
+    <div class="res">
+      <div class="ring" role="img" id="ringlbl" aria-label="Score">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="ringarc" cx="60" cy="60" r="50" fill="none" stroke="var(--mint)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition:stroke-dashoffset .5s"/></svg>
+        <div class="pct"><b id="pct">0%</b><span>of answered</span></div>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat r"><b id="nr">0</b><span>✅ right</span></div>
+          <div class="stat w"><b id="nw">0</b><span>❌ wrong</span></div>
+          <div class="stat u"><b id="nu">0</b><span>⏳ left</span></div>
+        </div>
+        <p class="msg" id="msg">Start answering and your score fills in here.</p>
+      </div>
+    </div>
+    <h3>Topic by topic</h3>
+    <div class="bars" id="bars"></div>
+    <div class="btns">
+      <button class="btn" id="jumpwrong">Go to my first wrong answer</button>
+      <button class="btn ghost" id="reset">Reset all answers</button>
+    </div>
+  </section>
+
+  <footer>One topic at a time, you've got this.</footer>
+</div>
+
+<a class="pill" href="#results" id="pill" aria-label="Current score, go to score card"><span class="ok" id="pok">✅ 0</span><span class="no" id="pno">❌ 0</span><span id="ppct">0%</span></a>
+<div id="roam" aria-label="Roaming cats"></div>
+
+<script>
+(function(){
+  /* ---------- diagrams drawn by script ---------- */
+  // orbital boxes
+  (function(){
+    const g=document.getElementById('obx');let h='';
+    const rows=[
+      {y:30,label:'Cr expected',d:[1,1,1,1,0],s:2,bad:1},
+      {y:70,label:'Cr actual ✓',d:[1,1,1,1,1],s:1},
+      {y:120,label:'Cu expected',d:[2,2,2,2,1],s:2,bad:1},
+      {y:160,label:'Cu actual ✓',d:[2,2,2,2,2],s:1}];
+    rows.forEach(r=>{
+      h+=`<text x="10" y="${r.y+20}" style="font-weight:700;fill:${r.bad?'var(--muted)':'var(--mint)'}">${r.label}</text>`;
+      h+=`<text x="140" y="${r.y+20}" style="fill:var(--muted)">3d</text>`;
+      r.d.forEach((n,i)=>{const x=165+i*42;
+        h+=`<rect x="${x}" y="${r.y}" width="40" height="30" rx="4" fill="${r.bad?'var(--bg)':'var(--tint-mint)'}" stroke="${r.bad?'var(--line)':'var(--mint)'}" stroke-width="2"/>`;
+        h+=`<text x="${x+20}" y="${r.y+21}" text-anchor="middle" style="font-size:15px;font-weight:700">${n===2?'↑↓':n===1?'↑':''}</text>`;});
+      h+=`<text x="390" y="${r.y+20}" style="fill:var(--muted)">4s</text>`;
+      h+=`<rect x="415" y="${r.y}" width="40" height="30" rx="4" fill="${r.bad?'var(--bg)':'var(--tint-mint)'}" stroke="${r.bad?'var(--line)':'var(--mint)'}" stroke-width="2"/>`;
+      h+=`<text x="435" y="${r.y+21}" text-anchor="middle" style="font-size:15px;font-weight:700">${r.s===2?'↑↓':'↑'}</text>`;
+      h+=`<text x="470" y="${r.y+20}" style="fill:${r.bad?'var(--muted)':'var(--ink)'}">${r.bad?'less stable':(r.label[1]==='r'?'d⁵ half-filled':'d¹⁰ full')}</text>`;
+    });
+    g.innerHTML=h;
+  })();
+  // oxidation state bars
+  (function(){
+    const el=['Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn'],v=[3,4,5,6,7,6,4,4,2,2];
+    let h='<path d="M40 200 H590" stroke="var(--muted)" stroke-width="2"/>';
+    v.forEach((n,i)=>{const x=55+i*53,hh=n*24,y=200-hh,pk=n===7;
+      h+=`<rect x="${x}" y="${y}" width="36" height="${hh}" rx="6" fill="${pk?'var(--grape)':'var(--sky)'}" opacity="${pk?1:.75}"/>`;
+      h+=`<text x="${x+18}" y="${y-6}" text-anchor="middle" style="font-weight:700">+${n}</text>`;
+      h+=`<text x="${x+18}" y="218" text-anchor="middle" style="font-weight:700">${el[i]}</text>`;});
+    document.getElementById('oxbars').innerHTML=h;
+  })();
+  // lanthanoid contraction line
+  (function(){
+    const n=14,r0=106,r1=86;let pts=[],h='';
+    for(let i=0;i<n;i++){const r=r0-(r0-r1)*(i/(n-1))+(i%2?0.4:-0.3)*(i>0&&i<n-1);const x=80+i*34,y=200-(r-80)*7;pts.push([x,y,r]);}
+    h+=`<polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="var(--sun)" stroke-width="3.5" stroke-linejoin="round"/>`;
+    pts.forEach((p,i)=>{h+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--sun)"/>`;});
+    h+=`<text x="${pts[0][0]}" y="${pts[0][1]-1}" dx="12" text-anchor="start" style="font-weight:700">La³⁺ 106 pm</text>`;
+    h+=`<text x="${pts[n-1][0]}" y="${pts[n-1][1]-12}" text-anchor="middle" style="font-weight:700">Yb³⁺ 86 pm</text>`;
+    h+=`<text x="300" y="60" text-anchor="middle" style="fill:var(--rose);font-weight:700">size keeps shrinking ↘</text>`;
+    document.getElementById('lnline').innerHTML=h;
+  })();
+
+  /* ---------- periodic table ---------- */
+  (function(){
+    const SYM='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+    const NAME='Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulphur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Caesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tennessine Oganesson'.split(' ');
+    const CONF3D={21:'3d¹ 4s²',22:'3d² 4s²',23:'3d³ 4s²',24:'3d⁵ 4s¹ ⚠️ exception',25:'3d⁵ 4s²',26:'3d⁶ 4s²',27:'3d⁷ 4s²',28:'3d⁸ 4s²',29:'3d¹⁰ 4s¹ ⚠️ exception',30:'3d¹⁰ 4s²'};
+    function pos(z){ // returns {row,col,period,group,block,series}
+      let p,g;
+      if(z<=2){p=1;g=z===1?1:18;}
+      else if(z<=18){p=z<=10?2:3;const k=z-(p===2?2:10);g=k<=2?k:k+10;}
+      else if(z<=36){p=4;g=z-18;}
+      else if(z<=54){p=5;g=z-36;}
+      else if(z<=86){p=6;if(z<=56)g=z-54;else if(z===57)g=3;else if(z<=71)return{row:9,col:z-58+4,period:6,group:null,block:'f1'};else g=z-68;}
+      else{p=7;if(z<=88)g=z-86;else if(z===89)g=3;else if(z<=103)return{row:10,col:z-90+4,period:7,group:null,block:'f2'};else g=z-100;}
+      let block=(g<=2||z===2)?'s':g>=13?'p':'d';
+      if(block==='d'&&(z===30||z===48||z===80))block='nt';
+      return{row:p,col:g,period:p,group:g,block};
+    }
+    function series(z){if(z>=21&&z<=30)return'3d';if(z>=39&&z<=48)return'4d';if(z===57||(z>=72&&z<=80))return'5d';if(z===89||(z>=104&&z<=112))return'6d';return'';}
+    const grid=document.getElementById('ptgrid');let h='';
+    for(let z=1;z<=118;z++){const P=pos(z),sr=series(z);
+      h+=`<button class="el ${P.block}" data-z="${z}" data-s="${sr}" style="grid-row:${P.row};grid-column:${P.col}" aria-label="${NAME[z-1]}, atomic number ${z}"><small>${z}</small><b>${SYM[z-1]}</b></button>`;}
+    h+=`<div class="ptgap" style="grid-row:8;grid-column:1/19"></div>`;
+    h+=`<div class="ptlab" style="grid-row:9;grid-column:1/4">Lanthanoids 4f</div><div class="ptlab" style="grid-row:10;grid-column:1/4">Actinoids 5f</div>`;
+    grid.innerHTML=h;
+    const info=document.getElementById('elinfo');
+    function show(z){
+      const P=pos(z),sr=series(z),nm=NAME[z-1];
+      grid.querySelectorAll('.el.sel').forEach(e=>e.classList.remove('sel'));
+      grid.querySelector(`[data-z="${z}"]`).classList.add('sel');
+      const blockName={s:'s-block',p:'p-block',d:'d-block (transition element)',nt:'d-block, but NOT a transition element (d¹⁰ in atom and ion)',f1:'f-block · Lanthanoid (4f)',f2:'f-block · Actinoid (5f)'}[P.block];
+      let extra='';
+      if(CONF3D[z])extra+=`<p>Configuration: <b>[Ar] ${CONF3D[z]}</b></p>`;
+      if(z===29||z===47||z===79)extra+=`<p>⚠️ d¹⁰ atom, but still a transition element because its common ion has an incomplete d subshell.</p>`;
+      if(z===25)extra+=`<p>🌟 Shows +7 (KMnO₄), the highest in the 3d series.</p>`;
+      if(z===44||z===76)extra+=`<p>🌟 Reaches +8 (e.g. OsO₄).</p>`;
+      if(z===61)extra+=`<p>☢️ The only radioactive lanthanoid.</p>`;
+      if(z===58)extra+=`<p>Ce⁴⁺ is a good oxidising agent.</p>`;
+      if(z===63||z===70)extra+=`<p>Its +2 ion is a reducing agent.</p>`;
+      if(z===40||z===72)extra+=`<p>Zr and Hf are almost the same size (lanthanoid contraction).</p>`;
+      if(P.block==='f2')extra+=`<p>☢️ All actinoids are radioactive.</p>`;
+      info.innerHTML=`<p class="big">${SYM[z-1]} · ${nm}</p><p>Atomic number <b>${z}</b> · Period <b>${P.period}</b>${P.group?` · Group <b>${P.group}</b>`:''}${sr?` · <b>${sr}</b> series`:''}</p><p>${blockName}</p>${extra}`;
+    }
+    grid.addEventListener('click',e=>{const b=e.target.closest('.el');if(b)show(+b.dataset.z);});
+    document.querySelectorAll('[data-hl]').forEach(c=>c.addEventListener('click',()=>{
+      const k=c.dataset.hl;
+      document.querySelectorAll('[data-hl]').forEach(x=>x.setAttribute('aria-pressed',x===c?'true':'false'));
+      grid.querySelectorAll('.el').forEach(e=>{
+        const b=e.classList,s=e.dataset.s;
+        const on=k==='all'||(k==='d'&&(b.contains('d')||b.contains('nt')))||(k===s)||(k==='f1'&&b.contains('f1'))||(k==='f2'&&b.contains('f2'))||(k==='nt'&&b.contains('nt'));
+        b.toggle('dim',!on);});
+    }));
+  })();
+
+  /* ---------- cats ---------- */
+  const catCols={1:['var(--cat1)','#ffd9b0'],2:['var(--cat2)','#e2e6ee'],3:['var(--cat3)','#6c6488']};
+  function cat(c){const [a,b]=catCols[c]||catCols[1];return `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M18 42 L22 10 L44 28 Z" fill="${a}"/><path d="M82 42 L78 10 L56 28 Z" fill="${a}"/>
+    <path d="M24 34 L25 18 L37 28 Z" fill="#ffb3c7"/><path d="M76 34 L75 18 L63 28 Z" fill="#ffb3c7"/>
+    <ellipse cx="50" cy="56" rx="36" ry="32" fill="${a}"/>
+    <ellipse cx="50" cy="68" rx="20" ry="14" fill="${b}"/>
+    <ellipse cx="37" cy="52" rx="5" ry="7" fill="#2a2546"/><ellipse cx="63" cy="52" rx="5" ry="7" fill="#2a2546"/>
+    <circle cx="39" cy="49" r="2" fill="#fff"/><circle cx="65" cy="49" r="2" fill="#fff"/>
+    <path d="M46 62 L54 62 L50 67 Z" fill="#ff7aa2"/>
+    <path d="M50 67 Q46 73 42 70 M50 67 Q54 73 58 70" stroke="#2a2546" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M30 64 L12 60 M30 68 L12 70 M70 64 L88 60 M70 68 L88 70" stroke="#2a2546" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="28" cy="62" r="4" fill="#ff9ab8" opacity=".6"/><circle cx="72" cy="62" r="4" fill="#ff9ab8" opacity=".6"/></svg>`;}
+  document.querySelectorAll('.pet').forEach(el=>{el.innerHTML=cat(el.dataset.c);});
+
+  let ac=null;
+  function ctx(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){ac=null}return ac;}
+  function meow(p){const a=ctx();if(!a)return;const t=a.currentTime;p=p||1;
+    const o=a.createOscillator();o.type='sawtooth';
+    o.frequency.setValueAtTime(520*p,t);o.frequency.linearRampToValueAtTime(820*p,t+.18);o.frequency.linearRampToValueAtTime(560*p,t+.55);
+    const f=a.createBiquadFilter();f.type='bandpass';f.Q.value=4;
+    f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(2200,t+.2);f.frequency.linearRampToValueAtTime(1000,t+.55);
+    const g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.06);g.gain.setValueAtTime(.35,t+.35);g.gain.exponentialRampToValueAtTime(.001,t+.6);
+    o.connect(f);f.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.62);}
+  const words=['meow!','mrrp?','nya~','purr…'];
+  function bubble(el,txt){const s=document.createElement('span');s.className='bubble';s.textContent=txt;el.appendChild(s);setTimeout(()=>s.remove(),1000);}
+  document.querySelectorAll('.pet').forEach(el=>el.addEventListener('click',()=>{meow(.9+Math.random()*.35);el.classList.remove('bounce');void el.offsetWidth;el.classList.add('bounce');bubble(el,words[Math.floor(Math.random()*words.length)]);}));
+
+  // roaming cats
+  const roamers=[
+    {name:'Mochi',c:'#ffb36b',ear:'#ff9a4d',p:1},
+    {name:'Snowball',c:'#fbfaff',ear:'#ffc2d4',p:1.35,line:1},
+    {name:'Shadow',c:'#3b3550',ear:'#5d5478',p:.7,eye:'#f6d34a'},
+    {name:'Pebble',c:'#9aa3b5',ear:'#7d8699',p:1.15,stripes:1}];
+  function sideCat(r){const st=r.line?' stroke="#cfc8e6" stroke-width="1.5"':'';
+    const stripes=r.stripes?'<path d="M44 38 Q46 46 44 54 M54 37 Q56 46 54 55 M64 38 Q66 46 64 54" stroke="#6f788c" stroke-width="3" fill="none" stroke-linecap="round"/>':'';
+    return `<svg class="body" viewBox="0 0 120 86" aria-hidden="true">
+      <path class="tail" d="M28 50 C 12 46, 6 28, 14 14" stroke="${r.c}" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <rect class="legA" x="30" y="56" width="8" height="21" rx="4" fill="${r.c}"${st}/>
+      <rect class="legB" x="41" y="56" width="8" height="21" rx="4" fill="${r.c}"${st}/>
+      <rect class="legB" x="68" y="56" width="8" height="21" rx="4" fill="${r.c}"${st}/>
+      <rect class="legA" x="79" y="56" width="8" height="21" rx="4" fill="${r.c}"${st}/>
+      <ellipse cx="57" cy="50" rx="33" ry="17" fill="${r.c}"${st}/>${stripes}
+      <path d="M78 30 L80 10 L93 24 Z" fill="${r.ear}"/><path d="M95 22 L105 8 L108 30 Z" fill="${r.ear}"/>
+      <circle cx="93" cy="38" r="17" fill="${r.c}"${st}/>
+      <ellipse cx="89" cy="35" rx="2.8" ry="3.6" fill="${r.eye||'#2a2546'}"/><ellipse cx="101" cy="35" rx="2.8" ry="3.6" fill="${r.eye||'#2a2546'}"/>
+      <path d="M95 42 L100 42 L97.5 45 Z" fill="#ff7aa2"/>
+      <path d="M97.5 45 Q95 48 93 46.5 M97.5 45 Q100 48 102 46.5" stroke="#2a2546" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M103 43 L117 40 M103 46 L117 47" stroke="#2a2546" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="86" cy="43" r="3" fill="#ff9ab8" opacity=".55"/></svg>`;}
+  const roam=document.getElementById('roam'),toggle=document.getElementById('roamtoggle');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CW=78,CH=56,cats=[],count=innerWidth<520?3:4;
+  function bounds(){return{w:Math.max(0,roam.clientWidth-CW),h:Math.max(0,roam.clientHeight-CH-70)};}
+  function newTarget(c){const b=bounds();c.tx=Math.random()*b.w;c.ty=Math.random()*b.h;}
+  roamers.slice(0,count).forEach((r,i)=>{
+    const el=document.createElement('button');el.className='rc';el.setAttribute('aria-label',`${r.name}, a roaming cat. Tap for a meow`);
+    el.innerHTML=sideCat(r);roam.appendChild(el);
+    const b=bounds();const c={el,x:still?(i+.5)*b.w/count:Math.random()*b.w,y:still?b.h:Math.random()*b.h,speed:34+Math.random()*30,pause:Math.random()*2,tx:0,ty:0};
+    newTarget(c);cats.push(c);
+    el.addEventListener('click',()=>{meow(r.p);c.pause=2.2;el.classList.remove('walk','hop');void el.offsetWidth;el.classList.add('hop');bubble(el,words[Math.floor(Math.random()*words.length)]);setTimeout(()=>el.classList.remove('hop'),500);});
+    el.style.transform=`translate(${c.x}px,${c.y}px)`;
+  });
+  let last=performance.now();
+  function step(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(!still&&!roam.hidden)cats.forEach(c=>{
+      if(c.pause>0){c.pause-=dt;c.el.classList.remove('walk');return;}
+      const dx=c.tx-c.x,dy=c.ty-c.y,dist=Math.hypot(dx,dy);
+      if(dist<3){newTarget(c);c.pause=Math.random()<.35?2+Math.random()*4:Math.random()*1.2;return;}
+      const m=Math.min(dist,c.speed*dt);c.x+=dx/dist*m;c.y+=dy/dist*m;
+      c.el.classList.toggle('left',dx<0);c.el.classList.add('walk');
+      c.el.style.transform=`translate(${c.x}px,${c.y}px)`;});
+    requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+  addEventListener('resize',()=>cats.forEach(c=>{const b=bounds();c.x=Math.min(c.x,b.w);c.y=Math.min(c.y,b.h);newTarget(c);}));
+  function setRoam(on){roam.hidden=!on;toggle.setAttribute('aria-pressed',on?'true':'false');toggle.textContent=on?'Hide roaming cats':'Show roaming cats';try{localStorage.setItem('df-roam',on?'1':'0')}catch(e){}}
+  let roamOn=true;try{roamOn=localStorage.getItem('df-roam')!=='0'}catch(e){}
+  setRoam(roamOn);toggle.addEventListener('click',()=>setRoam(roam.hidden));
+
+  /* ---------- questions: [topic, pyq?, question, options, answer index, explanation] ---------- */
+  const Q=[
+  // Topic 1
+  [1,0,'Silver is 4d¹⁰ 5s¹ as an atom. Why is it still a transition element?',['It can show +2, where it is 4d⁹','It is a coinage metal','It is a good conductor','Its 5s orbital is empty'],0,'Ag²⁺ has an incompletely filled 4d subshell.'],
+  [1,0,'Which element is d-block but NOT a transition element?',['Cn','Ag','Sc','Pd'],0,'Zn, Cd, Hg and Cn all have (n−1)d¹⁰ns² in the ground state and common oxidation states.'],
+  [1,0,'Which groups of the periodic table make up the d-block?',['Groups 1–2','Groups 3–12','Groups 13–18','Groups 3–11 only'],1,'d-block elements sit in the middle of the table, in groups 3 to 12.'],
+  [1,1,'Which of these is NOT a transition element?',['Fe','Cu','Zn','Cr'],2,'Zn is 3d¹⁰ as an atom and as Zn²⁺. Its d subshell is never incomplete, so it is not a transition element.'],
+  [1,0,'Why is zinc not counted as a transition element?',['It has no d electrons','Its d subshell is full in the atom and in Zn²⁺','It is a non-metal','It shows only +3'],1,'Zn and Zn²⁺ are both 3d¹⁰, so there is no incomplete d subshell anywhere.'],
+  [1,1,'Copper atom is 3d¹⁰4s¹. It is still a transition element because:',['Cu²⁺ is 3d⁹, which is incomplete','Copper is coloured','Copper conducts electricity','Cu⁺ is 3d¹⁰'],0,'The definition allows the incomplete d subshell to be in a common ion. Cu²⁺ is 3d⁹.'],
+  [1,0,'In the lanthanoids, which orbitals are being filled?',['5f','4d','4f','5d'],2,'Lanthanoids (Ce to Lu) fill the 4f orbitals.'],
+  [1,0,'The f-block elements are also called:',['Representative elements','Inner transition elements','Noble gases','Alkaline earth metals'],1,'The electron enters an f orbital deep inside the atom, so they are inner transition elements.'],
+  [1,0,'The 4d transition series runs from:',['Sc to Zn','Y to Cd','La to Hg','Ac to Cn'],1,'3d: Sc–Zn, 4d: Y–Cd, 5d: La, Hf–Hg, 6d: Ac, Rf–Cn.'],
+  [1,1,'The actinoid series contains the elements:',['Ce to Lu','Th to Lr','La to Lu','Ac to U only'],1,'Actinoids are the 14 elements from thorium (90) to lawrencium (103).'],
+  // Topic 8 (periodic table + tricks)
+  [8,0,'Using the trick Z = 18 + group, what is the atomic number of nickel (group 10)?',['26','28','30','46'],1,'18 + 10 = 28.'],
+  [8,0,'Silver is in group 11 of the 4d series. Its atomic number is:',['29','45','47','79'],2,'4d rule: Z = 36 + group = 36 + 11 = 47.'],
+  [8,1,'Which element has atomic number 25?',['Fe','Cr','Mn','Co'],2,'25 − 18 = 7 → group 7 in the 3d series → manganese.'],
+  [8,0,'Gold is group 11 in the 5d series. Its atomic number is:',['47','79','80','78'],1,'5d rule (Hf onwards): Z = 68 + group = 68 + 11 = 79.'],
+  [8,0,'Mn is 3d⁵4s². Using "group = d + s electrons", its group is:',['5','6','7','2'],2,'5 + 2 = 7.'],
+  [8,1,'The last element of each d-series (Zn, Cd, Hg) has atomic numbers:',['30, 48, 80','29, 47, 79','28, 46, 78','30, 50, 82'],0,'Zn 30, Cd 48, Hg 80. All three are d¹⁰ and not transition elements.'],
+  [8,0,'Lanthanoids start at Z = 58. Actinoids start at:',['89','90','103','72'],1,'The series are 32 apart: 58 + 32 = 90 (thorium).'],
+  [8,0,'Which actinoid is named after a scientist?',['Americium','Californium','Einsteinium','Berkelium'],2,'Einsteinium is named after Albert Einstein. The other three are named after places.'],
+  // Topic 9 (real PYQs)
+  [9,'CUET 2025','What is the colour of Fe³⁺ ions in aqueous solution?',['Yellow','Violet','Colourless','Blue-pink'],0,'Fe³⁺ is 3d⁵ with unpaired electrons, and its aqueous solution is yellow.'],
+  [9,'CUET 2025','Why is HCl not used to make the medium acidic in KMnO₄ oxidation reactions?',['KMnO₄ is a weaker oxidising agent than HCl','KMnO₄ oxidises HCl to Cl₂, which is also an oxidising agent','Both HCl and KMnO₄ act as oxidising agents','KMnO₄ acts as a reducing agent in the presence of HCl'],1,'KMnO₄ turns Cl⁻ into Cl₂ gas, and Cl₂ is itself an oxidising agent, which spoils the reaction. Dilute H₂SO₄ is used instead.'],
+  [9,'CUET 2025','Acidified potassium dichromate oxidises sulphide (S²⁻) to:',['SO₄²⁻','SO₃²⁻','Sulphur (S)','SO₂'],2,'Acidified dichromate oxidises H₂S / S²⁻ to sulphur.'],
+  [9,'CUET 2025','Arrange in increasing order of number of 3d electrons: Cr²⁺, Cu²⁺, Ti³⁺, Mn²⁺',['Cu²⁺ < Cr²⁺ < Ti³⁺ < Mn²⁺','Ti³⁺ < Cr²⁺ < Mn²⁺ < Cu²⁺','Ti³⁺ < Mn²⁺ < Cr²⁺ < Cu²⁺','Mn²⁺ < Cu²⁺ < Ti³⁺ < Cr²⁺'],1,'Ti³⁺ = 3d¹, Cr²⁺ = 3d⁴, Mn²⁺ = 3d⁵, Cu²⁺ = 3d⁹.'],
+  [9,'CUET 2025','Lanthanum has atomic number 57. Its electronic configuration is:',['[Xe] 5d¹ 6s²','[Xe] 4f¹ 5d¹','[Xe] 4f³','[Xe] 4f¹ 5d¹ 6s²'],0,'La is [Xe] 5d¹ 6s². Its 4f is empty. [Xe] 4f¹ 5d¹ 6s² is cerium (58).'],
+  [9,'CUET 2025','Match the uses — A: Mg-based alloy, B: Lanthanoid oxide, C: Mixed oxides of lanthanoids, D: Mischmetal — with I: Bullets, II: Petroleum cracking, III: TV screens, IV: Lanthanoid metal + iron.',['A-II, B-III, C-I, D-IV','A-I, B-III, C-II, D-IV','A-II, B-IV, C-III, D-I','A-I, B-IV, C-III, D-II'],1,'Mg alloys with mischmetal → bullets. Lanthanoid oxides → TV screen phosphors. Mixed oxides → catalysts in petroleum cracking. Mischmetal = lanthanoid metal + ~5% iron.'],
+  [9,'CUET 2025','TiCl₄ + Al(CH₃)₃ is used as a catalyst in:',['Ziegler–Natta polymerisation','Haber process','Contact process','Sandmeyer reaction'],0,'The Ziegler–Natta catalyst makes polythene from ethene.'],
+  [9,'CUET 2025','Which catalyst is used to oxidise SO₂ in the manufacture of sulphuric acid?',['Vanadium(V) oxide','Finely divided iron','Nickel','Vanadium(II) oxide'],0,'V₂O₅ in the contact process. Iron is for Haber, nickel for hydrogenation.'],
+  [9,'CUET 2025','In the Wacker process (oxidation to ethanal), the catalyst is:',['TiCl₄','PdCl₂','MnO₂','KMnO₄'],1,'PdCl₂ is the catalyst. The textbook writes it as oxidation of ethyne to ethanal (chemically it is ethene).'],
+  [9,'CUET 2026 · May 20 S2','For most actinoids, the most stable oxidation state is:',['+2','+3','+4','+6'],1,'Like lanthanoids, actinoids most commonly show +3, even though they can go up to +7.'],
+  [9,'CUET 2026 · May 18 S2','A little KMnO₄ added to concentrated H₂SO₄ gives a green, oily, explosive compound. It is:',['Mn₂O₇','MnO₂','MnSO₄','Mn₂O₃'],0,'KMnO₄ forms HMnO₄ in conc. H₂SO₄, which loses water to give Mn₂O₇ (Mn is still +7), a green oily explosive liquid.'],
+  [9,'CUET 2026 · May 18 S2','Which oxidation state is common to all lanthanoids?',['+2','+3','+4','+5'],1,'All lanthanoids show +3. Only some show +2 or +4.'],
+  [9,'CUET 2026 · May 18 S2','Which configuration gives the highest magnetic moment?',['3d⁷','3d⁵','3d⁸','3d²'],1,'3d⁵ has 5 unpaired electrons (μ ≈ 5.92 BM). 3d⁷ has 3, and 3d⁸ and 3d² have 2 each.'],
+  [9,'CUET 2023',"How many Cr–O bonds in the dichromate ion are of the same bond length and in resonance?",["3", "8", "4", "6"],3,"Cr₂O₇²⁻ has 6 equal terminal Cr–O bonds, and 2 longer bonds in the Cr–O–Cr bridge."],
+  [9,'CUET 2023',"Which of these properties are shown by d-block elements? (A) Complex formation (B) Chelating agents (C) Bleaching agents (D) Catalytic properties (E) Alloy formation",["(C), (D), (E) only", "(A), (D), (E) only", "(A), (B), (C) only", "(B), (C), (D) only"],1,"Chelating agents are ligands such as EDTA, not metals."],
+  [9,'CUET 2023',"Match the lists. (A) E°(M²⁺/M) for Zn is negative (B) Cr²⁺ is a reducing agent (C) V₂O₅ has a low melting point (D) Zr and Hf occur together in nature — (I) due to almost identical radii (II) ionic character decreases as the oxidation number of the metal increases (III) Zn²⁺ is more stable than Zn (IV) it attains the stable half-filled t₂g level",["A-IV, B-III, C-I, D-II", "A-III, B-I, C-IV, D-II", "A-III, B-II, C-IV, D-I", "A-III, B-IV, C-II, D-I"],3,"Cr²⁺ (d⁴) loses one electron to become Cr³⁺ (d³), which has a half-filled t₂g level."],
+  [9,'CUET 2023',"Neutral or weakly alkaline KMnO₄ solution will oxidise iodide ion into:",["Iodate ion", "Iodite ion", "Periodate ion", "Hypoiodite ion"],0,"In acidic solution, the product is iodine instead."],
+  [9,'CUET 2023',"Which of the following pairs of transition metal ions is the strongest oxidising agent?",["Ni²⁺ and Cr³⁺", "Fe²⁺ and Mn²⁺", "Mn³⁺ and Fe³⁺", "Cu²⁺ and Ti²⁺"],2,"Both gain one electron easily, because Mn²⁺ and Fe²⁺ are more stable states for them."],
+  [9,'CUET 2023',"Transition metal ions having zero unpaired electrons are: (A) Sc³⁺ (B) Ti³⁺ (C) Cu²⁺ (D) Zn²⁺ (E) Mn²⁺",["(A) and (B) only", "(D) and (E) only", "(A) and (D) only", "(C) and (D) only"],2,"Sc³⁺ is 3d⁰ and Zn²⁺ is 3d¹⁰."],
+  [9,'CUET 2023',"When dilute hydrochloric acid is added to sodium chromate solution, the colour changes to:",["Yellow", "Colourless", "Orange", "Green"],2,"In acid, the yellow chromate turns into the orange dichromate."],
+  [9,'CUET 2023',"In the 3d series of transition elements, the element more likely to exhibit the +1 oxidation state is:",["Fe", "Ag", "Cu", "Mn"],2,"Cu⁺ has the filled 3d¹⁰ configuration. Ag is in the 4d series."],
+  [9,'CUET 2023',"The magnetic moment of the Cu²⁺ ion (Z = 29) is:",["√3 BM", "√2 BM", "√8 BM", "√4 BM"],0,"3d⁹ has 1 unpaired electron: √(1 × 3) = √3."],
+  [9,'CUET 2023',"The correct statements about Cr²⁺ and Mn³⁺ are: (A) Cr²⁺ is a reducing agent (B) Mn³⁺ is an oxidising agent (C) Both Cr²⁺ and Mn³⁺ exhibit d⁴ electronic configuration (D) When Cr²⁺ is used as a reducing agent, chromium attains d⁵ configuration",["(C), (D), (A) only", "(B), (D) and (A) only", "(D), (A) only", "(A), (B), (C) only"],3,"Cr²⁺ loses an electron and becomes d³, not d⁵."],
+  [9,'CUET 2023',"In which of the following actinoid elements is the 6d subshell vacant?",["Pu, plutonium", "Pa, protactinium", "Np, neptunium", "Lr, lawrencium"],0,"Pu is [Rn] 5f⁶ 7s². The other three have one 6d electron."],
+  [9,'CUET 2022',"The highest oxidation state of manganese in fluorides is +4 (MnF₄), but the highest oxidation state in oxides is +7 (Mn₂O₇) because:",["In covalent compounds fluorine can form a single bond only, while oxygen forms a double bond", "Fluorine does not possess d-orbitals", "Fluorine stabilises the lower oxidation state", "Fluorine is more electronegative than oxygen"],0,"Oxygen can make multiple bonds with the metal."],
+  [9,'CUET 2022',"The element of the 3d series with the highest melting point is:",["Cr", "Fe", "Mn", "Co"],0,"It has the most unpaired electrons for metallic bonding. Mn is unusually low."],
+  [9,'CUET 2022',"Which of the following statements about d-block elements is NOT correct?",["They exhibit catalytic property", "They exhibit paramagnetic and diamagnetic properties", "All of their ions are coloured", "They show variable oxidation states"],2,"Sc³⁺, Ti⁴⁺ and Zn²⁺ are colourless."],
+  [9,'CUET 2022',"The spin only magnetic moment of the Cr³⁺ ion in BM is:",["3.57", "4.89", "3.87", "1.73"],2,"3d³ has 3 unpaired electrons: √(3 × 5) = √15 = 3.87."],
+  [9,'CUET 2022',"Select the correct statements: (A) The maximum oxidation state shown by manganese is +6. (B) Sc³⁺ is colourless. (C) Brass is an alloy of copper and zinc. (D) The lanthanoid series includes a total of 15 elements. (E) V₂O₅ is used in the manufacture of sulphuric acid by the contact process.",["(A), (B) and (E) only", "(B), (C) and (D) only", "(B), (C) and (E) only", "(A) and (B) only"],2,"Manganese goes up to +7, and 14 elements follow lanthanum."],
+  [9,'CUET 2022',"Match the property with the reason. (A) Transition metals can act as catalysts (B) Zr and Hf have similar atomic radii (C) Transition metals form complex compounds (D) Transition metal ions are coloured — (I) high ionic charges, small size and availability of d-orbitals (II) unpaired electrons in d-orbitals of metal ions (III) ability to adopt multiple oxidation states and to form complexes (IV) consequence of lanthanoid contraction",["A-III, B-IV, C-I, D-II", "A-II, B-III, C-IV, D-I", "A-IV, B-I, C-III, D-II", "A-I, B-IV, C-II, D-III"],0,"Each pair follows from the electronic configuration and size of the metal."],
+  // Topic 2
+  [2,0,'General outer electronic configuration of d-block elements is:',['(n−1)d¹⁻¹⁰ ns¹⁻²','nd¹⁻¹⁰ ns²','(n−2)f¹⁻¹⁴ ns²','(n−1)d¹⁰ np⁶'],0,'The d orbital filling is one shell inside the outermost (n) shell.'],
+  [2,1,'Electronic configuration of chromium (Z = 24) is:',['[Ar] 3d⁴ 4s²','[Ar] 3d⁵ 4s¹','[Ar] 3d⁶','[Ar] 3d³ 4s² 4p¹'],1,'One 4s electron moves into 3d to make a stable half-filled d⁵.'],
+  [2,1,'Electronic configuration of copper (Z = 29) is:',['[Ar] 3d⁹ 4s²','[Ar] 3d¹⁰ 4s¹','[Ar] 3d¹⁰ 4s²','[Ar] 3d⁸ 4s² 4p¹'],1,'A fully-filled 3d¹⁰ is extra stable, so Cu is 3d¹⁰4s¹.'],
+  [2,0,'Configuration of Mn²⁺ is:',['[Ar] 3d⁵ 4s²','[Ar] 3d³ 4s²','[Ar] 3d⁵','[Ar] 3d⁴ 4s¹'],2,'Mn is 3d⁵4s². Remove the two 4s electrons first → 3d⁵.'],
+  [2,0,'Fe³⁺ is more stable than Fe²⁺ because:',['Fe³⁺ is 3d⁵, half-filled','Fe³⁺ is larger','Fe³⁺ has a full 4s','Fe²⁺ is d¹⁰'],0,'Fe³⁺ = 3d⁵, a stable half-filled subshell. Fe²⁺ = 3d⁶.'],
+  [2,0,'When a transition metal forms an ion, it loses electrons first from:',['3d','4s','4p','either, randomly'],1,'The outer 4s electrons are removed before 3d electrons.'],
+  [2,1,'How many unpaired electrons does Fe²⁺ have?',['2','4','5','6'],1,'Fe²⁺ = 3d⁶. Five boxes get one each, the sixth pairs up → 4 unpaired.'],
+  [2,0,'Which ion has a d⁰ configuration?',['Ti⁴⁺','Ti³⁺','V³⁺','Cr³⁺'],0,'Ti is 3d²4s². Losing 4 electrons leaves 3d⁰.'],
+  [2,0,'The general configuration of f-block elements is:',['(n−2)f¹⁻¹⁴ (n−1)d⁰⁻¹ ns²','(n−1)f¹⁻¹⁴ ns²','nf¹⁻¹⁴ ns²','(n−2)d (n−1)f ns²'],0,'f orbitals filling are two shells inside the outermost shell.'],
+  // Topic 3
+  [2,1,'Which element has no electron in its outermost s orbital?',['Pd','Pt','Ag','Ni'],0,'Pd is [Kr] 4d¹⁰ 5s⁰.'],
+  [3,1,'Spin-only magnetic moment of Mn²⁺ (Z = 25) is:',['3.87 BM','4.90 BM','5.92 BM','1.73 BM'],2,'Mn²⁺ = 3d⁵ → n = 5 → μ = √(5 × 7) = √35 ≈ 5.92 BM.'],
+  [3,1,'Which ion is colourless?',['Ti³⁺','V³⁺','Cu⁺','Ni²⁺'],2,'Cu⁺ is 3d¹⁰. No unpaired d electron → no d–d transition → colourless.'],
+  [3,0,'Transition metals show variable oxidation states because:',['(n−1)d and ns electrons have similar energies','they are all metals','they have high density','they are small'],0,'Both d and s electrons can be lost in different numbers, since their energies are close.'],
+  [3,1,'Which 3d element shows the highest oxidation state, and what is it?',['Cr, +6','Mn, +7','Fe, +8','V, +5'],1,'Mn reaches +7 (in KMnO₄), using all of its 3d⁵ and 4s² electrons.'],
+  [3,1,'Catalyst used in the contact process for H₂SO₄ is:',['Fe','Ni','V₂O₅','Pt'],2,'V₂O₅ catalyses 2SO₂ + O₂ → 2SO₃.'],
+  [3,0,'Zinc has a low melting point because:',['It has no unpaired d electrons, so metallic bonding is weak','It is very large','It is a liquid','It has high ionisation enthalpy'],0,'Unpaired d electrons strengthen metallic bonding; Zn (d¹⁰) has none.'],
+  [3,0,'Copper cannot release H₂ from dilute acids because:',['Its E°(Cu²⁺/Cu) is positive (+0.34 V)','It is d¹⁰','It is too reactive','It forms a complex'],0,'A positive E° means Cu is less easily oxidised than H₂, so it can\'t displace hydrogen.'],
+  [3,1,'Which ion has a magnetic moment of about 2.83 BM?',['Ni²⁺','Cu²⁺','Zn²⁺','Mn²⁺'],0,'2.83 BM means n = 2. Ni²⁺ = 3d⁸ has 2 unpaired electrons.'],
+  [3,0,'Which is an interstitial compound?',['TiC','NaCl','KMnO₄','CuSO₄'],0,'In TiC, small C atoms sit in the gaps of the Ti lattice.'],
+  [3,1,'KMnO₄ is deep purple although Mn⁷⁺ is d⁰. Its colour is due to:',['d–d transition','Charge transfer from O to Mn','Unpaired electrons','f–f transition'],1,'With d⁰ no d–d transition is possible; the colour comes from charge transfer.'],
+  [3,0,'Mn³⁺ is a strong:',['Reducing agent','Oxidising agent','Base','Catalyst'],1,'Mn³⁺ (d⁴) readily gains an electron to become stable Mn²⁺ (d⁵).'],
+  [3,0,'Cr²⁺ is a strong:',['Reducing agent','Oxidising agent','Indicator','Dehydrating agent'],0,'Cr²⁺ readily loses an electron to become the more stable Cr³⁺ (t₂g³).'],
+  [3,1,'Which ion has the highest spin-only magnetic moment?',['Fe²⁺','Mn²⁺','Cr³⁺','Cu²⁺'],1,'Mn²⁺ is d⁵ with 5 unpaired electrons, the maximum. Fe²⁺ 4, Cr³⁺ 3, Cu²⁺ 1.'],
+  [3,0,'Which metal is a liquid at room temperature?',['Zn','Cd','Hg','Cu'],2,'Mercury has very weak metallic bonding and is liquid at room temperature.'],
+  [3,0,'Which elements reach the +8 oxidation state?',['Mn and Fe','Ru and Os','Cr and Mo','Cu and Ag'],1,'Ru and Os show +8, e.g. OsO₄.'],
+  [3,0,'Transition metals form many complexes mainly because they have:',['Small, highly charged ions with vacant d orbitals','Large ions','Low charge','Full d orbitals'],0,'Vacant d orbitals accept lone pairs from ligands; small size and high charge pull ligands in.'],
+  [3,1,'The Ziegler–Natta catalyst used to make polythene is:',['Ni','TiCl₄ + Al(CH₃)₃','V₂O₅','Fe with Mo'],1,'TiCl₄ with triethyl/trimethyl aluminium is the Ziegler–Natta catalyst.'],
+  [3,0,'Across the 3d series, atomic radius:',['Increases sharply','Decreases slightly, then stays nearly constant','Doubles','Changes randomly'],1,'Poorly-shielding inner d electrons balance the rising nuclear charge, so size levels off.'],
+  [3,1,'Why is Cu²⁺ more stable than Cu⁺ in aqueous solution?',['Cu²⁺ has a much more negative hydration enthalpy','Cu⁺ is d¹⁰','Cu²⁺ has lower ionisation enthalpy','Cu⁺ is too small'],0,'The large hydration energy of Cu²⁺ more than makes up for the second ionisation energy, so 2Cu⁺ → Cu²⁺ + Cu.'],
+  [3,0,'Which oxide is the most acidic?',['MnO','Mn₂O₃','MnO₂','Mn₂O₇'],3,'Higher oxidation state → more covalent → more acidic. Mn₂O₇ (+7) is acidic.'],
+  [3,0,'Cr₂O₃ is:',['Basic','Acidic','Amphoteric','Neutral'],2,'CrO is basic, Cr₂O₃ amphoteric, CrO₃ acidic.'],
+  [3,0,'The highest fluoride of Mn is MnF₄, but its highest oxide is Mn₂O₇ because:',['Oxygen can form multiple bonds with the metal','Fluorine is larger','Oxygen is more electronegative than fluorine','Mn does not react with F₂'],0,'Oxygen\'s ability to form multiple bonds stabilises higher oxidation states than fluorine can.'],
+  [3,0,'Why does CuI₂ not exist?',['I⁻ reduces Cu²⁺ to Cu(I)','Cu²⁺ is too large','Iodine is a strong oxidiser','Cu²⁺ is colourless'],0,'2Cu²⁺ + 4I⁻ → Cu₂I₂ + I₂.'],
+  [3,0,'4d and 5d metals generally have higher enthalpies of atomisation than 3d metals because:',['They form more metal–metal bonds','They are lighter','They have fewer electrons','They are non-metals'],0,'Heavier transition metals have more frequent metal–metal bonding, so they need more energy to atomise.'],
+  // Topic 4
+  [3,1,'Spin-only magnetic moment of M²⁺(aq) with Z = 27 is about:',['1.73 BM','2.83 BM','3.87 BM','4.90 BM'],2,'Co²⁺ is 3d⁷ → 3 unpaired → √15 ≈ 3.87 BM.'],
+  [3,0,'In the 3d series, which metal has the lowest enthalpy of atomisation?',['Sc','Mn','Cu','Zn'],3,'Zn (126 kJ/mol): no 3d electrons take part in its metallic bonding.'],
+  [3,0,'The third ionisation enthalpy of Fe is lower than that of Mn because:',['Fe²⁺ (d⁶) → Fe³⁺ (d⁵) reaches a stable half-filled set','Fe is larger than Mn','Fe has fewer protons','Mn has no d electrons'],0,'Removing an electron from Mn²⁺ (d⁵) breaks a stable set; from Fe²⁺ (d⁶) it creates one.'],
+  [3,0,'Which 3d metal does NOT form an MO-type oxide?',['Sc','Ti','Fe','Zn'],0,'All metals except scandium form ionic MO oxides.'],
+  [3,0,'Correct order of oxidising power:',['MnO₄⁻ < Cr₂O₇²⁻ < VO₂⁺','VO₂⁺ < Cr₂O₇²⁻ < MnO₄⁻','Cr₂O₇²⁻ < VO₂⁺ < MnO₄⁻','All equal'],1,'The lower species they form become increasingly stable.'],
+  [3,0,'Which ions are the strongest oxidising agents in aqueous solution?',['Mn³⁺ and Co³⁺','Ti²⁺ and V²⁺','Sc³⁺ and Zn²⁺','Fe³⁺ and Cu²⁺'],0,'Ti²⁺, V²⁺ and Cr²⁺ are the strong reducing agents.'],
+  [3,0,'Which of these is a property of interstitial compounds?',['They retain metallic conductivity','They are strongly ionic','They are low-melting','They are very reactive'],0,'High melting, very hard, retain metallic conductivity, chemically inert.'],
+  [3,0,'Correct order of stability of M³⁺ ions in acidic solution:',['Mn³⁺ > Fe³⁺ > Cr³⁺','Cr³⁺ > Fe³⁺ > Mn³⁺','Fe³⁺ > Cr³⁺ > Mn³⁺','All equal'],1,'E°(M³⁺/M²⁺): Cr −0.41 V, Fe +0.77 V, Mn +1.57 V. Most negative = most stable M³⁺.'],
+  [3,0,'Which 3d metal most commonly shows the +1 oxidation state?',['Cu','Fe','Mn','Zn'],0,'Cu⁺ is 3d¹⁰, stable in solids like Cu₂O and CuCl.'],
+  [3,0,'Which is an interstitial compound of iron?',['FeSO₄','Fe₃C','Fe₂O₃','FeCl₃'],1,'Fe₃C (cementite) has C atoms in the iron lattice.'],
+  [3,0,'In which oxoanion does the metal show its group-number oxidation state of +5?',['VO₄³⁻','CrO₄²⁻','MnO₄⁻','FeO₄²⁻'],0,'V is in group 5 and is +5 in VO₄³⁻.'],
+  [3,0,'Oxidation state of Ni in Ni(CO)₄ is:',['+2','+4','0','−2'],2,'CO is a neutral π-acceptor ligand, so Ni is 0.'],
+  [3,1,'Which transition metal has an unusually negative E°(M²⁺/M) because its M²⁺ ion has a very high hydration enthalpy?',['Ni','Cu','Fe','Co'],0,'Ni²⁺ has the most negative hydration enthalpy. (Mn and Zn are also more negative than expected, but because of d⁵ and d¹⁰ stability.)'],
+  [3,0,'Which is more stable: Cr(VI) or W(VI)?',['Cr(VI)','W(VI)','Both equally','Neither exists'],1,'In the d-block, heavier members favour higher oxidation states.'],
+  [3,0,'In the iodide–persulphate reaction, the catalyst iron works by:',['Switching between Fe³⁺ and Fe²⁺','Providing a large surface','Forming an alloy','Changing ΔG'],0,'Fe³⁺ oxidises I⁻ (becoming Fe²⁺), then S₂O₈²⁻ oxidises Fe²⁺ back to Fe³⁺.'],
+  [3,0,'Colour of Ti³⁺ in aqueous solution:',['Colourless','Purple','Yellow','Pink'],1,'Ti³⁺ (3d¹) is purple.'],
+  [4,1,'How many electrons does MnO₄⁻ gain in acidic medium?',['1','3','5','7'],2,'MnO₄⁻ (+7) → Mn²⁺ (+2): a change of 5.'],
+  [4,0,'When acid is added to a chromate solution, the colour changes:',['Orange to yellow','Yellow to orange','Purple to green','It does not change'],1,'Acid converts yellow CrO₄²⁻ into orange Cr₂O₇²⁻.'],
+  [4,1,'Oxidation state of Cr in K₂Cr₂O₇ is:',['+3','+6','+7','+12'],1,'2(+1) + 2x + 7(−2) = 0 → 2x = 12 → x = +6.'],
+  [4,0,'HCl is not used to acidify KMnO₄ because:',['HCl is a weak acid','KMnO₄ oxidises Cl⁻ to Cl₂','HCl reduces H₂SO₄','HCl precipitates Mn'],1,'Some KMnO₄ would be used up oxidising HCl, giving a wrong titre. H₂SO₄ is used.'],
+  [4,0,'In neutral medium, KMnO₄ oxidises I⁻ to:',['I₂','IO₃⁻','I⁻','IO₄⁻'],1,'In neutral or faintly basic medium, iodide becomes iodate (IO₃⁻).'],
+  [4,0,'Shape of the MnO₄⁻ ion is:',['Square planar','Octahedral','Tetrahedral','Linear'],2,'Four O atoms around Mn in a tetrahedron.'],
+  [4,0,'After acidified K₂Cr₂O₇ oxidises something, its colour becomes:',['Yellow','Green','Purple','Colourless'],1,'Cr₂O₇²⁻ (orange) is reduced to Cr³⁺ (green).'],
+  [4,1,'In neutral or weakly basic medium, MnO₄⁻ is reduced to:',['Mn²⁺','MnO₂','MnO₄²⁻','Mn₂O₇'],1,'+7 → +4, gaining 3 electrons, giving brown MnO₂.'],
+  [4,1,'The chromate ⇌ dichromate change with pH is:',['A redox reaction','Not redox, Cr stays +6','Disproportionation','Decomposition'],1,'Cr is +6 in both CrO₄²⁻ and Cr₂O₇²⁻, so no electrons are transferred.'],
+  [4,0,'K₂Cr₂O₇ is prepared from which ore?',['Pyrolusite','Chromite (FeCr₂O₄)','Haematite','Bauxite'],1,'Chromite is fused with Na₂CO₃ in air, then acidified and treated with KCl.'],
+  [4,0,'In KMnO₄ titrations, the indicator used is:',['Phenolphthalein','KMnO₄ itself (self-indicator)','Methyl orange','Starch'],1,'Purple KMnO₄ is decolourised until the end point, when a faint pink stays.'],
+  [4,0,'KMnO₄ is prepared starting from:',['Pyrolusite (MnO₂)','Chromite','Magnetite','Cinnabar'],0,'MnO₂ is fused with KOH and an oxidising agent to give K₂MnO₄, then converted to KMnO₄.'],
+  [4,0,'In acidic solution, green manganate (MnO₄²⁻) converts to:',['MnO₄⁻ and MnO₂ (disproportionation)','Mn²⁺ only','Mn₂O₇','MnO only'],0,'3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H₂O. Mn goes from +6 to both +7 and +4.'],
+  [4,0,'On heating KMnO₄ at 513 K, the products are:',['K₂MnO₄ + MnO₂ + O₂','MnO + K₂O','Mn₂O₇ + KOH','KMnO₃ + O₂'],0,'2KMnO₄ → K₂MnO₄ + MnO₂ + O₂.'],
+  // Topic 5
+  [4,0,'In the dichromate ion, the Cr–O–Cr bond angle is:',['90°','109.5°','126°','180°'],2,'Two CrO₄ tetrahedra share one corner, with a Cr–O–Cr angle of 126°.'],
+  [4,0,'KMnO₄ crystals are isostructural with:',['KClO₄','K₂CrO₄','KNO₃','K₂SO₄'],0,'Isostructural means: the same crystal shape. KMnO₄ and KClO₄ both have a tetrahedral ion, MnO₄⁻ and ClO₄⁻.'],
+  [4,0,'In the laboratory, a Mn²⁺ salt is oxidised to permanganate by:',['Peroxodisulphate (S₂O₈²⁻)','H₂O₂','HCl','NaOH'],0,'2Mn²⁺ + 5S₂O₈²⁻ + 8H₂O → 2MnO₄⁻ + 10SO₄²⁻ + 16H⁺.'],
+  [4,0,'What happens when the pH of a potassium dichromate solution is increased?',['Orange dichromate changes to yellow chromate','It turns green','It turns purple','Nothing happens'],0,'Cr₂O₇²⁻ + 2OH⁻ → 2CrO₄²⁻ + H₂O.'],
+  [4,0,'Which is used as a primary standard in volumetric analysis?',['KMnO₄','K₂Cr₂O₇','NaOH','HCl'],1,'K₂Cr₂O₇ is pure and stable, so it is a primary standard.'],
+  [4,0,'In acidic medium, KMnO₄ oxidises nitrite to:',['N₂','NO','Nitrate (NO₃⁻)','NH₃'],2,'NO₂⁻ → NO₃⁻.'],
+  [5,1,'The main cause of lanthanoid contraction is:',['Poor shielding by 4f electrons','Good shielding by 4f electrons','Increase in atomic mass','Decrease in nuclear charge'],0,'4f electrons shield badly, so outer electrons feel more nuclear pull at each step.'],
+  [5,1,'Zr and Hf have almost the same atomic radius because of:',['Lanthanoid contraction','Actinoid contraction','Inert pair effect','Being in the same period'],0,'The 14 lanthanoids between them shrink Hf to the size of Zr.'],
+  [5,0,'The most common oxidation state of lanthanoids is:',['+2','+3','+4','+5'],1,'Ln³⁺ is the usual state for all lanthanoids.'],
+  [5,0,'Ce⁴⁺ is a good oxidising agent because:',['It readily changes to the common, more stable +3 state','It is d¹⁰','It is f⁷','It is radioactive'],0,'Ce⁴⁺ accepts an electron to become Ce³⁺, oxidising something else.'],
+  [5,0,'Basic strength of hydroxides:',['La(OH)₃ > Lu(OH)₃','Lu(OH)₃ > La(OH)₃','They are equal','Neither is basic'],0,'Smaller Lu³⁺ holds OH⁻ more tightly (more covalent), so basicity falls from La to Lu.'],
+  [5,0,'Mischmetal is used in:',['Lighter flints','Coins','Electric wires','Fertilisers'],0,'Mischmetal (~95% lanthanoids + 5% Fe) sparks easily, so it\'s used in flints.'],
+  [5,0,'Which lanthanoid ion is colourless?',['Nd³⁺','La³⁺','Sm³⁺','Pr³⁺'],1,'La³⁺ is 4f⁰, so no f–f transition is possible.'],
+  [5,1,'Eu²⁺ acts as a:',['Oxidising agent','Reducing agent','Catalyst','Indicator'],1,'Eu²⁺ (4f⁷) tends to lose an electron and go to the common +3 state.'],
+  [5,0,'The general configuration of lanthanoids is:',['[Xe] 4f¹⁻¹⁴ 5d⁰⁻¹ 6s²','[Rn] 5f¹⁻¹⁴ 6d⁰⁻¹ 7s²','[Xe] 5d¹⁻¹⁰ 6s²','[Kr] 4d¹⁰ 4f¹⁻¹⁴'],0,'Lanthanoids fill 4f after xenon.'],
+  // Topic 6
+  [5,0,'According to NCERT, the best single use of lanthanoids is:',['Alloy steels for plates and pipes','Nuclear fuel','Photography','Batteries'],0,'NCERT calls this their best single use. Mischmetal, for lighter flints, is another one.'],
+  [5,0,'Pr, Nd, Tb and Dy show the +4 oxidation state:',['Only in oxides, MO₂','Only in water','Only as halides','Never'],0,'They show +4 only in solid oxides like PrO₂. In water, Ln³⁺ is the stable ion. Only Ce⁴⁺ lasts in solution.'],
+  [5,1,'Electronic configuration of Ce³⁺ (Z = 58) is:',['[Xe] 4f¹','[Xe] 4f²','[Xe] 5d¹','[Xe] 4f⁰'],0,'Ce = [Xe] 4f¹ 5d¹ 6s². Remove 6s² then 5d¹ → [Xe] 4f¹.'],
+  [5,0,'Which lanthanoid shows the +2 state?',['Ce','Sm','Pr','Lu'],1,'+2 is shown by Sm, Eu, Tm and Yb. Ce and Pr show +4.'],
+  [5,0,'The densest elements, Os and Ir, are so dense because of:',['Lanthanoid contraction','Actinoid contraction','Weak metallic bonding','Large atomic size'],0,'5d atoms stay as small as 4d atoms but are much heavier.'],
+  [5,1,'Which lanthanoid is steel-hard?',['La','Ce','Sm','Lu'],2,'Hardness increases along the series, and samarium is steel-hard.'],
+  [5,0,'The third ionisation enthalpy is unusually low for:',['La, Gd, Lu','Ce, Eu, Yb','Pm, Sm, Tb','All lanthanoids'],0,'Removing the third electron leaves f⁰ (La), f⁷ (Gd) or f¹⁴ (Lu), all stable.'],
+  [6,1,'Actinoids show more oxidation states than lanthanoids because:',['5f, 6d and 7s energies are very close','Actinoids are larger','Actinoids are radioactive','Actinoids have fewer electrons'],0,'Electrons from all three subshells can be lost.'],
+  [6,0,'The highest oxidation state shown by an actinoid is:',['+5','+6','+7','+8'],2,'Np and Pu reach +7.'],
+  [6,0,'Actinoid contraction is greater than lanthanoid contraction because:',['5f electrons shield even worse than 4f','5f electrons shield better','Actinoids have fewer protons','Actinoids are smaller'],0,'Poorer shielding means a bigger pull and bigger shrinkage each step.'],
+  [6,0,'Transuranic elements are:',['Man-made elements after uranium','Elements before uranium','All lanthanoids','The noble gases'],0,'Elements after U (Z = 92) are made artificially.'],
+  [6,1,'Which lanthanoid is radioactive?',['Ce','Pm','Lu','Gd'],1,'Promethium (Pm) is the only radioactive lanthanoid.'],
+  [6,0,'Which statement is correct?',['All actinoids are radioactive','Lanthanoids show up to +7','Actinoids show only +3','Lanthanoid contraction is larger than actinoid'],0,'Every actinoid is radioactive. The other three statements are reversed or wrong.'],
+  [6,1,'Compared to lanthanoids, actinoids form complexes:',['Less readily','More readily','Never','Exactly as readily'],1,'Actinoids form complexes more readily.'],
+  [6,0,'Which acid makes actinoid metals passive?',['HCl','HNO₃','H₂SO₄ (dilute)','CH₃COOH'],1,'Nitric acid forms a protective oxide layer on actinoids.'],
+  [5,0,'Lanthanoids heated with carbon at about 2773 K form:',['Carbides like LnC₂','Carbonates','Hydrides','Oxides only'],0,'They form carbides such as Ln₃C, Ln₂C₃ and LnC₂.'],
+  // Topic 7
+  [6,0,'Electronic configuration of thorium (Z = 90) is:',['[Rn] 5f¹ 6d¹ 7s²','[Rn] 6d² 7s²','[Rn] 5f² 7s²','[Rn] 5f⁰ 7s²'],1,'Th = 6d² 7s². 5f filling really starts from Pa.'],
+  [6,0,'The half-life of lawrencium (Z = 103) is about:',['3 minutes','1 day','1000 years','1 second'],0,'Later actinoids range from a day to 3 minutes for Lr.'],
+  [6,0,'The last actinoid, lawrencium (Z = 103), is expected to show the oxidation state:',['+2','+3','+4','+7'],1,'Lr = [Rn] 5f¹⁴ 6d¹ 7s². Losing 6d¹ 7s² gives a full 5f¹⁴, so +3.'],
+  [7,0,'Brass is an alloy of:',['Cu + Sn','Cu + Zn','Fe + Cr','Cu + Ni'],1,'Brass = copper + zinc. Bronze = copper + tin.'],
+  [7,0,'Bronze is an alloy of:',['Cu + Zn','Cu + Sn','Cu + Ni','Fe + C'],1,'Bronze = copper + tin.'],
+  [7,1,'Catalyst used in hydrogenation of vegetable oils:',['Pt','Ni','Fe','V₂O₅'],1,'Finely divided nickel catalyses hydrogenation.'],
+  [7,1,'Catalyst used in the Haber process for NH₃:',['Fe','Ni','V₂O₅','Pt'],0,'Iron (with molybdenum as promoter).'],
+  [7,0,'Which silver compound is used in photography?',['AgCl','AgBr','AgNO₃','Ag₂O'],1,'AgBr is light-sensitive.'],
+  [7,0,'Which actinoid is used as nuclear fuel?',['Uranium','Lutetium','Cerium','Lanthanum'],0,'Uranium (and plutonium) fuel nuclear reactors. The others are lanthanoids.'],
+  [7,0,'Titanium is used in aircraft because it is:',['Light, strong and corrosion-resistant','Very heavy','Cheap and soft','Radioactive'],0,'Its strength-to-weight ratio and corrosion resistance make it ideal.'],
+  [7,0,'MnO₂ is used in:',['Dry battery cells','Photography','Lighter flints','Coins'],0,'MnO₂ is used in dry cells.'],
+  [7,0,'Which titanium compound is used as a white pigment?',['TiC','TiO₂','TiCl₄','TiN'],1,'TiO₂ is the white pigment used in paints.'],
+  [7,0,'Stainless steel is iron alloyed with:',['Cr and Ni','Cu','Zn','Sn'],0,'Chromium and nickel make steel rust-resistant.'],
+  // Topic 10 (real NEET PYQs). New questions go at the end, so that saved answers keep their place.
+  [10, "NEET 2026 (cancelled)", "Match the lists.\nA. V₂O₅   B. Fe   C. PdCl₂   D. Ni complex\nI. Preparation of ammonia from N₂   II. Polymerisation of alkynes   III. Preparation of H₂SO₄   IV. Oxidation of ethyne to ethanal", ["A-IV, B-I, C-III, D-II", "A-III, B-IV, C-I, D-II", "A-III, B-I, C-IV, D-II", "A-II, B-I, C-IV, D-III"], 2, "V₂O₅ is for the Contact process and Fe is for the Haber process."],
+  [10, "NEET 2026 (cancelled)", "Although +3 oxidation state is most common in lanthanoids, cerium still shows +4 oxidation state because", ["Its atomic number is 61.", "After losing one more electron, it acquires 4f⁰ electronic configuration.", "After losing one more electron, it acquires 4f¹⁴ electronic configuration.", "Its nearest inert gas is Radon."], 1, "Ce is 4f¹5d¹6s², so Ce⁴⁺ is 4f⁰, an empty and stable set."],
+  [10, "NEET 2025", "Statement I: Ferromagnetism is considered as an extreme form of paramagnetism.\nStatement II: The number of unpaired electrons in a Cr²⁺ ion (Z=24) is the same as that of a Nd³⁺ ion (Z=60).", ["Statement I is true but Statement II is false", "Statement I is false but Statement II is true", "Both Statement I and Statement II are true", "Both Statement I and Statement II are false"], 0, "Cr²⁺ (3d⁴) has 4 unpaired electrons, but Nd³⁺ (4f³) has 3."],
+  [10, "NEET 2024 re-exam", "Which of the following pairs of ions will have same spin only magnetic moment values within the pair?\nA. Zn²⁺, Ti²⁺\nB. Cr²⁺, Fe²⁺\nC. Ti³⁺, Cu²⁺\nD. V²⁺, Cu⁺", ["C and D only", "B and C only", "A and D only", "A and B only"], 1, "Cr²⁺ and Fe²⁺ have 4 unpaired electrons each. Ti³⁺ and Cu²⁺ have 1 each."],
+  [10, "NEET 2024 re-exam", "The UV-visible absorption bands in the spectra of lanthanoid ions are 'X', probably because of the excitation of electrons involving 'Y'. The 'X' and 'Y', respectively, are", ["Narrow and d and f orbitals", "Narrow and f orbitals", "Broad and f orbitals", "Broad and d and f orbitals"], 1, "The excitation is within the f level."],
+  [10, "NEET 2024", "'Spin only' magnetic moment is same for which of the following ions?\nA. Ti³⁺\nB. Cr²⁺\nC. Mn²⁺\nD. Fe²⁺\nE. Sc³⁺", ["A and E only", "A and D only", "B and C only", "B and D only"], 3, "Cr²⁺ is d⁴ and Fe²⁺ is d⁶. Both have 4 unpaired electrons."],
+  [10, "NEET 2024", "The E° value for the Mn³⁺/Mn²⁺ couple is more positive than that of Cr³⁺/Cr²⁺ or Fe³⁺/Fe²⁺ due to change of", ["d⁵ to d² configuration", "d⁴ to d⁵ configuration", "d⁵ to d⁴ configuration", "d³ to d⁵ configuration"], 1, "Mn²⁺ is 3d⁵, half-filled and extra stable."],
+  [10, "NEET 2024", "The pair of lanthanoid ions which are diamagnetic is", ["Gd³⁺ and Eu³⁺", "Ce⁴⁺ and Yb²⁺", "Pm³⁺ and Sm³⁺", "Ce³⁺ and Eu²⁺"], 1, "Ce⁴⁺ is 4f⁰ and Yb²⁺ is 4f¹⁴, so there are no unpaired electrons."],
+  [10, "NEET 2023", "The stability of Cu²⁺ is more than Cu⁺ salts in aqueous solution due to -", ["second ionisation enthalpy.", "hydration energy.", "first ionisation enthalpy.", "enthalpy of atomization."], 1, "Cu²⁺ is small with more charge, so it gives out much more hydration energy."],
+  [10, "NEET 2023", "Which of the following statements are INCORRECT?\nA. All the transition metals except scandium form MO oxides which are ionic.\nB. The highest oxidation number corresponding to the group number in transition metal oxides is attained in Sc₂O₃ to Mn₂O₇.\nC. Basic character increases from V₂O₃ to V₂O₄ to V₂O₅.\nD. V₂O₄ dissolves in acids to give VO₄³⁻ salts.\nE. CrO is basic but Cr₂O₃ is amphoteric.", ["C and D only", "A and E only", "B and D only", "B and C only"], 0, "Basic character decreases from V₂O₃ to V₂O₅, and V₂O₄ gives VO²⁺ salts."],
+  [10, "NEET 2022 phase 2", "Statement I: Cr²⁺ is oxidising and Mn³⁺ is reducing in nature.\nStatement II: Sc³⁺ compounds are repelled by the applied magnetic field.", ["Statement I is incorrect but Statement II is correct", "Both Statement I and Statement II are correct", "Both Statement I and Statement II are incorrect", "Statement I is correct but Statement II is incorrect"], 0, "Cr²⁺ is reducing and Mn³⁺ is oxidising. Sc³⁺ is d⁰, so it is diamagnetic."],
+  [10, "NEET 2021", "The incorrect statement among the following is", ["Actinoids are highly reactive metals, especially when finely divided.", "Most of the trivalent Lanthanoid ions are colorless in the solid state.", "Lanthanoids are good conductors of heat and electricity.", "Actinoid contraction is greater for element to element than lanthanoid contraction."], 1, "Many trivalent lanthanoid ions are coloured, in the solid state and in solution."],
+  [10, "NEET 2021", "Zr (Z = 40) and Hf (Z = 72) have similar atomic and ionic radii because of", ["Having similar chemical properties", "Diagonal relationship", "Belonging to same group", "Lanthanoid contraction"], 3, "It cancels the expected increase in size from 4d to 5d."],
+  [10, "NEET 2020", "Identify the incorrect statement.", ["Interstitial compounds are those that are formed when small atoms like H, C or N are trapped inside the crystal lattices of metals.", "The transition metals and their compounds are known for their catalytic activity due to their ability to adopt multiple oxidation states and to form complexes.", "The oxidation states of chromium in CrO₄²⁻ and Cr₂O₇²⁻ are not the same.", "Cr²⁺ (d4) is a stronger reducing agent than Fe²⁺ (d6) in water."], 2, "It is +6 in both."],
+  [10, "NEET 2018", "Which one of the following ions exhibits d-d transition and paramagnetism as well?", ["Cr₂O₇²⁻", "MnO₄⁻", "MnO₄²⁻", "CrO₄²⁻"], 2, "Mn is +6 here, so it has one d electron."],
+  [10, "NEET 2017", "Name the gas that can readily decolourise acidified KMnO₄ solution.", ["P₂O₅", "CO₂", "SO₂", "NO₂"], 2, "SO₂ is a reducing agent. It becomes SO₄²⁻."],
+  [10, "NEET 2017", "HgCl₂ and I₂ both when dissolved in water containing I⁻ ions, the pair of species formed is", ["Hg₂I₂, I⁻", "HgI₂, I⁻", "HgI₄²⁻, I₃⁻", "HgI₂, I₃⁻"], 2, "HgCl₂ becomes HgI₄²⁻ and I₂ becomes I₃⁻."],
+  [10, "NEET 2017", "The reason for greater range of oxidation states in actinoids is attributed to", ["actinoid contraction", "4f and 5d levels being close in energies", "the radioactive nature of actinoids.", "5f, 6d and 7s levels having comparable energies"], 3, "So electrons from all three levels can take part."],
+  [10, "NEET 2016 phase 2", "Which one of the following statements related to lanthanoids is incorrect?", ["All the lanthanons are much more reactive than aluminium.", "Ce(+4) solutions are widely used as oxidizing agent in volumetric analysis.", "The basicity decreases as the ionic radius decreases from Pr to Lu.", "Europium shows + 2 oxidation state."], 0, "They behave like calcium at first, and later more like aluminium."],
+  [10, "NEET 2016", "Which one of the following statements is correct when SO₂ is passed through acidified K₂Cr₂O₇ solution?", ["SO₂ is reduced.", "The solution turns blue.", "Green Cr₂(SO₄)₃ is formed.", "The solution is decolourised."], 2, "Orange Cr₂O₇²⁻ is reduced to green Cr³⁺."],
+  [10, "NEET 2016", "The electronic configuration of Eu (Atomic No. 63), Gd (Atomic No. 64) and Tb (Atomic No.65) are", ["[Xe] 4f⁷ 6s², [Xe] 4f⁸ 6s² and [Xe] 4f⁸ 5d¹ 6s²", "[Xe] 4f⁷ 6s², [Xe] 4f⁷ 5d¹ 6s² and [Xe] 4f⁹ 6s²", "[Xe] 4f⁶ 5d¹ 6s², [Xe] 4f⁷ 5d¹ 6s² and [Xe] 4f⁸ 5d¹ 6s²", "[Xe] 4f⁶ 5d¹ 6s², [Xe] 4f⁷ 5d¹ 6s² and [Xe] 4f⁹ 6s²"], 1, "Gd keeps the half-filled 4f⁷, so one electron goes to 5d."]
+  ];
+  const TOPIC=['','Basics','Configuration','Properties','K₂Cr₂O₇ & KMnO₄','Lanthanoids','Actinoids','Applications','Periodic table','CUET PYQs','NEET PYQs'];
+  const ORDER=[1,8,2,3,4,5,6,7,9,10];
+
+  /* ---------- read aloud ---------- */
+  const synth=window.speechSynthesis,canSpeak=!!(synth&&window.SpeechSynthesisUtterance);
+  const SUB='₀₁₂₃₄₅₆₇₈₉',SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':' minus ','⁺':' plus '};
+  function spoken(t){
+    t=t.replace(/[₀-₉]+/g,m=>' '+m.split('').map(c=>SUB.indexOf(c)).join('')+' ');
+    t=t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,m=>{const v=m.split('').map(c=>SUP[c]).join('');return /[⁻⁺]$/.test(m)?' '+v+' charge ':' '+v+' ';});
+    const w={'⇌':' in equilibrium with ','→':' gives ','×':' times ','−':' minus ','≈':' about ','√':' square root of ','<':' less than ','>':' greater than ','=':' equals ','/':' over ','–':' to '};
+    t=t.replace(/[⇌→×−≈√<>=\/–]/g,c=>w[c]).replace(/BM/g,' Bohr magneton');
+    return t.replace(/\s+/g,' ').trim();}
+  let speakingBtn=null;
+  function stopSpeak(){if(!canSpeak)return;synth.cancel();if(speakingBtn){speakingBtn.classList.remove('on');speakingBtn.querySelector('span').textContent='Listen';}speakingBtn=null;}
+  function readQ(i,btn){
+    const wasMe=speakingBtn===btn;stopSpeak();if(wasMe)return;
+    const q=Q[i],parts=[spoken(q[2])];
+    q[3].forEach((o,j)=>parts.push(`Option ${String.fromCharCode(65+j)}: ${spoken(o)}.`));
+    if(state[i]!==undefined)parts.push(`The answer is option ${String.fromCharCode(65+q[4])}. ${spoken(q[5])}`);
+    const u=new SpeechSynthesisUtterance(parts.join(' '));u.rate=.95;
+    const vs=synth.getVoices(),v=vs.find(v=>/en[-_]IN/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v){u.voice=v;u.lang=v.lang}else u.lang='en-IN';
+    u.onend=u.onerror=()=>{if(speakingBtn===btn)stopSpeak();};
+    speakingBtn=btn;btn.classList.add('on');btn.querySelector('span').textContent='Stop';synth.speak(u);}
+
+  /* ---------- quiz ---------- */
+  let state={};
+  try{state=JSON.parse(localStorage.getItem('df-answers-v7')||'{}')||{}}catch(e){state={}}
+  function save(){try{localStorage.setItem('df-answers-v7',JSON.stringify(state))}catch(e){}}
+  const cards={};
+  function build(){
+    document.querySelectorAll('.practice').forEach(box=>{
+      const t=+box.dataset.topic,items=Q.map((q,i)=>[q,i]).filter(([q])=>q[0]===t);
+      box.innerHTML=`<div class="phead"><h3>✏️ Practice — ${t===8?'Periodic table tricks':t===9?'CUET PYQs':t===10?'NEET PYQs':'Topic '+t}</h3><span class="tscore" id="ts${t}"></span></div><ol class="qlist"></ol>`;
+      const list=box.querySelector('.qlist');
+      items.forEach(([q,i],k)=>{
+        const li=document.createElement('li');li.className='q';li.id='q'+i;
+        li.innerHTML=`<div class="top"><span class="qn">Q${k+1}</span>${typeof q[1]==='string'?`<span class="tag real">📜 ${q[1]}</span>`:q[1]?'<span class="tag">PYQ-style</span>':''}${canSpeak?`<button class="speak" aria-label="Read this question aloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Listen</span></button>`:''}</div><p class="stem"></p><div class="opts"></div><div class="sol" hidden></div>`;
+        li.querySelector('.stem').textContent=q[2];li.querySelector('.stem').style.whiteSpace='pre-line';
+        if(canSpeak)li.querySelector('.speak').addEventListener('click',e=>readQ(i,e.currentTarget));
+        const opts=li.querySelector('.opts');
+        q[3].forEach((o,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=String.fromCharCode(65+j)+'. '+o;b.addEventListener('click',()=>answer(i,j,true));opts.appendChild(b);});
+        list.appendChild(li);cards[i]=li;
+        if(state[i]!==undefined)answer(i,state[i],false);
+      });
+    });
+    update();
+  }
+  function answer(i,j,live){
+    const li=cards[i],q=Q[i];
+    if(li.dataset.done&&live)return;
+    li.dataset.done='1';state[i]=j;
+    li.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k===q[4])b.classList.add('right');else if(k===j)b.classList.add('wrong');});
+    const s=li.querySelector('.sol');s.hidden=false;
+    s.innerHTML=`<b>${j===q[4]?'✅ Correct! ':'❌ Answer: '+String.fromCharCode(65+q[4])+'. '}</b>`;
+    s.appendChild(document.createTextNode(q[5]));
+    if(live){save();update();}
+  }
+  function update(){
+    let r=0,w=0;const per={};ORDER.forEach(t=>per[t]={r:0,w:0,n:0});
+    Q.forEach((q,i)=>{per[q[0]].n++;if(state[i]===undefined)return;if(state[i]===q[4]){r++;per[q[0]].r++}else{w++;per[q[0]].w++}});
+    const a=r+w,pct=a?Math.round(r/a*100):0,total=Q.length;
+    document.getElementById('pok').textContent='✅ '+r;document.getElementById('pno').textContent='❌ '+w;document.getElementById('ppct').textContent=pct+'%';
+    document.getElementById('nr').textContent=r;document.getElementById('nw').textContent=w;document.getElementById('nu').textContent=total-a;
+    document.getElementById('pct').textContent=pct+'%';
+    document.getElementById('ringarc').style.strokeDashoffset=314.16*(1-pct/100);
+    document.getElementById('ringarc').style.stroke=pct>=80?'var(--mint)':pct>=50?'var(--sun)':'var(--rose)';
+    document.getElementById('ringlbl').setAttribute('aria-label',`Score ${pct} percent: ${r} right, ${w} wrong, ${total-a} not answered`);
+    document.getElementById('msg').textContent=!a?`Start answering and your score fills in here. There are ${total} questions.`:
+      a===total?(pct>=80?`All ${total} done with ${pct}%! Great work!`:pct>=50?`All ${total} done. ${pct}% is a good base. Re-read the topics with the lowest bars below.`:`All ${total} done. Go back over the exception boxes and try the wrong ones again tomorrow.`):
+      `${a} of ${total} answered so far. ${pct>=80?'Great going!':pct>=50?'Keep it up!':'Slow down and re-read the notes above each set.'}`;
+    let h='';
+    for(const t of ORDER){const p=per[t],d=p.r+p.w,tp=d?Math.round(p.r/d*100):0;
+      h+=`<div class="barrow"><span>${t>=9?'📜':[0,1,3,5,6,7,8,9,2][t]+'.'} ${TOPIC[t]}</span><span class="track"><i style="width:${tp}%;background:${tp>=80?'var(--mint)':tp>=50?'var(--sun)':'var(--rose)'}"></i></span><span class="v">${p.r}/${d} · ${d?tp+'%':'–'}</span></div>`;
+      const ts=document.getElementById('ts'+t);if(ts)ts.textContent=`${p.r}/${p.n} right`+(d?` · ${tp}%`:'');}
+    document.getElementById('bars').innerHTML=h;
+  }
+  document.getElementById('reset').addEventListener('click',()=>window.forgetAnswers(Object.keys(cards)));
+  // Reset of one practice box (the button comes from keep.js)
+  window.forgetAnswers=ids=>{stopSpeak();ids.forEach(i=>{const li=cards[i];if(!li)return;delete state[i];delete li.dataset.done;li.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('right','wrong')});const s=li.querySelector('.sol');s.hidden=true;s.innerHTML=''});save();update()};
+  document.getElementById('jumpwrong').addEventListener('click',()=>{
+    const i=Q.findIndex((q,i)=>state[i]!==undefined&&state[i]!==q[4]);
+    if(i<0){const b=document.getElementById('jumpwrong');b.textContent='No wrong answers yet 🎉';setTimeout(()=>b.textContent='Go to my first wrong answer',1800);return;}
+    cards[i].scrollIntoView({behavior:'smooth',block:'center'});});
+  build();
+})();
+</script>
+<link rel="stylesheet" href="same-format.css?v=11">
+<script src="same-format.js?v=26"></script>
+<!--figjs--><script src="art.js?v=5"></script><script src="figures.js?v=3"></script><script src="d-and-f-block.figures.js?v=4"></script><!--/figjs--><script src="keep.js?v=8"></script>
+</body></html>

@@ -1,0 +1,9 @@
+// Drawings for Excretory Products and their Elimination
+{
+const { T, tag, S, D, G, flow } = F;
+const inn = "M20 60C70 58 104 62 128 100", knot = "M128 100C160 60 200 96 176 128C150 160 206 170 210 134C214 96 170 84 156 118C142 154 170 200 200 184C232 166 236 118 208 100C186 88 150 160 168 180C186 200 128 190 130 150C130 130 140 120 134 136", out = "M134 136C126 170 90 206 20 208";
+Fig("nfMalpighi", G("Bowman's capsule", `<path d="M112 84C130 26 236 20 262 100C268 124 268 132 300 132L330 130V166L300 166C268 166 268 178 256 200C220 266 124 250 106 176" fill="#fff0c9" stroke="#a8761e" stroke-width="7" stroke-linejoin="round"/>` + D("M124 92C140 46 224 44 246 104C254 138 250 180 236 196C206 236 136 222 120 170", "#e0b04a", 5)) + G("Proximal convoluted tubule", D("M326 148C356 148 350 100 384 100C420 100 404 160 384 176C360 198 398 224 440 214", "#a8761e", 38) + D("M326 148C356 148 350 100 384 100C420 100 404 160 384 176C360 198 398 224 440 214", "#ffe8b0", 30))
+  + D("M296 149H336", "#ffe8b0", 27, 'stroke-linecap="butt"') + G("Afferent arteriole", D(inn, "#7a0f1c", 24) + D(inn, "#f0505e", 18)) + G("Efferent arteriole", D(out, "#7a0f1c", 14) + D(out, "#f0707a", 9)) + G("Glomerulus", D(knot, "#7a0f1c", 14) + D(knot, "#f0505e", 9.5))
+  + `<g pointer-events="none">${flow(inn + knot.replace(/^M[\d.]+ [\d.]+/, "") + out.replace(/^M[\d.]+ [\d.]+/, ""), 14, 14, `<ellipse rx="5" ry="3.6" fill="#ffc9cc" stroke="#7a0f1c"/>`)}${flow("M226 130C260 148 290 148 326 148C356 148 350 100 384 100C420 100 404 160 384 176C360 198 398 224 440 214", 8, 9, `<circle r="4" fill="#8fd0ff" stroke="#23607a"/>`)}</g>`
+  + T(66, 34, "Afferent arteriole", 13.5) + T(74, 236, "Efferent arteriole", 13.5) + T(190, 14, "Bowman's capsule", 13.5) + tag(140, 280, "Glomerulus", 190, 184, 13.5) + T(384, 262, "Proximal convoluted", 13.5) + T(384, 278, "tubule (PCT)", 13.5) + tag(310, 44, "filtrate", 296, 148, 12.5));
+}

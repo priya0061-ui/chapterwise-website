@@ -1,0 +1,13 @@
+// Drawings for Thermal Properties of Matter
+{
+const { T, tag, S, D, G, arrow } = F;
+const L = (n, y, c) => G(n, D(`M250 ${220 - (y * 190) / 340}L400 ${220 - y}`, c, 3.5) + D(`M60 220L250 ${220 - (y * 190) / 340}`, c, 2.5, 'stroke-dasharray="7 6"'));
+Fig("thZero", D("M30 220H440M250 220V20", "#8f97b5", 2.5) + `<path d="M440 220l-10 -5v10zM250 16l-5 10h10z" fill="#8f97b5"/>` + L("Gas A", 190, "#ff6b9d") + L("Gas B", 130, "#7da7ff") + L("Gas C", 72, "#5fe08f")
+ + G("Absolute zero", `<circle cx="60" cy="220" r="8" fill="#ffc94d" stroke="#9a6a10" stroke-width="2"/>`) + T(72, 246, "−273.15 °C", 14) + T(72, 264, "= 0 K", 14) + T(250, 246, "0 °C", 14) + T(414, 246, "t in °C", 13) + T(222, 28, "P", 16) + T(418, 34, "gas A", 13.5) + T(424, 94, "gas B", 13.5) + T(424, 152, "gas C", 13.5));
+const X = (t, o) => o + t * 16.5, vol = (t) => 150 - 82 * (((t - 4) / 8) ** 2) * 1.0, den = (t) => 72 + 82 * ((t - 4) / 8) ** 2;
+const curve = (f, o) => Array.from({ length: 37 }, (_, i) => `${i ? "L" : "M"}${X(i / 3.6, o).toFixed(1)} ${f(i / 3.6).toFixed(1)}`).join("");
+const ax = (o) => D(`M${o} 30V190H${o + 180}`, "#8f97b5", 2.5) + [0, 4, 10].map((t) => T(X(t, o), 208, t, 13)).join("") + T(o + 92, 228, "temperature in °C", 13);
+Fig("thWater", ax(36) + ax(262) + G("Volume", D(curve(vol, 36), "#7da7ff", 4)) + G("Density", D(curve(den, 262), "#ff6b9d", 4)) + G("At 4 °C", D(`M${X(4, 36)} 150V190M${X(4, 262)} 72V190`, "#ffc94d", 2, 'stroke-dasharray="5 4"') + `<circle cx="${X(4, 36)}" cy="150" r="7" fill="#ffc94d"/><circle cx="${X(4, 262)}" cy="72" r="7" fill="#ffc94d"/>`) + T(120, 22, "volume of 1 kg", 14) + T(346, 22, "density", 14) + T(112, 174, "smallest", 13, "text-anchor:start;") + T(330, 60, "biggest", 13));
+Fig("thLake", `<rect x="20" y="20" width="420" height="40" fill="#cfe0f5"/>` + T(230, 46, "air: −5 °C", 14, "fill:#1c2c4a;") + G("Ice", `<path d="M20 60H440V88H20Z" fill="#eef8ff" stroke="#9cc6e6" stroke-width="2"/>`) + G("Cold water", `<path d="M20 88H440V140H20Z" fill="#7cc4ff"/>`) + G("Water at 4 °C", `<path d="M20 140H440V214Q230 246 20 214Z" fill="#2f7fd6"/>`) + `<path d="M20 214Q230 246 440 214V250H20Z" fill="#8a6a48"/>`
+ + G("Fish", `<g><g><path d="M0 0C12 -14 36 -14 48 0C36 14 12 14 0 0ZM0 0L-16 -11V11Z" fill="#ffa24d" stroke="#a8541a" stroke-width="2"/><circle cx="37" cy="-3" r="2.6" fill="#22182e"/></g><animateTransform attributeName="transform" type="translate" values="60 186;330 194;60 186" dur="12s" repeatCount="indefinite"/></g>`) + T(230, 79, "ice, 0 °C", 14, "fill:#1c2c4a;") + T(230, 118, "0 to 4 °C, lighter", 14, "fill:#0d2342;") + T(230, 160, "4 °C, heaviest", 14, "fill:#fff;"));
+}

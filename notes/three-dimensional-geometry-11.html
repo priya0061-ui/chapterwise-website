@@ -1,0 +1,203 @@
+<!doctype html><html lang="en"><head>
+<script>window.PYQS_TRIMMED=true</script><script src="modes.js?v=37"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Introduction to Three Dimensional Geometry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..600&family=Nunito:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1327);--ink:light-dark(#14213d,#e9edff);--soft:light-dark(#56628a,#a8b2d8);--line:light-dark(#e2e6f3,#2a3358);--card:light-dark(#f5f7ff,#161d39);--blue:light-dark(#2457e6,#7ea4ff);--amber:light-dark(#c26a05,#fbbf24);--green:light-dark(#0b8a5f,#4ade80);--violet:light-dark(#7c3aed,#b79aff);--pink:light-dark(#d02670,#f478b4);--teal:light-dark(#0e7490,#5eead4);--mark:light-dark(#fff1a1,#5b4a00);--ok:light-dark(#0b8a5f,#4ade80);--bad:light-dark(#d4213d,#ff7a8c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);color:var(--c,var(--ink));margin-bottom:10px}
+h3{font-size:20px;margin:18px 0 6px}
+p{margin:0 0 12px}
+mark{background:var(--mark);color:inherit;padding:0 3px;border-radius:3px}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:#17205c;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem);padding-bottom:0}
+.hero h1{font-size:clamp(34px,5vw,54px);max-width:16ch}
+.hero p{color:#c9d3ff;max-width:60ch;margin-top:10px}
+.hero p.key{font-size:14px;margin:0 0 12px}
+.prac{margin-top:26px;border-top:2px dashed color-mix(in srgb,var(--c,var(--blue)) 40%,var(--line));padding-top:18px}
+.prac h3{margin:0 0 4px;color:var(--c,var(--ink))}
+.prac .sub{font-size:14px;color:var(--soft);margin:0 0 12px}
+.q .tag.py{background:var(--ink)}
+.qfig{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;margin:0 0 10px}
+.qfig svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.scene{display:block;width:100%;height:250px;margin-top:14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{font-weight:800;font-size:14px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+.toc a:hover{border-color:var(--blue)}
+section{border-top:1px solid var(--line)}
+.two{display:grid;gap:clamp(18px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){.two{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}.side{position:sticky;top:16px}}
+.f{font-size:clamp(19px,2.2vw,23px);font-weight:800;background:color-mix(in srgb,var(--c,var(--blue)) 11%,var(--bg));padding:12px 16px;border-radius:12px;margin:10px 0 14px;overflow-x:auto}
+.f small{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+.pill{display:inline-block;font-size:12.5px;font-weight:800;color:var(--bg);background:var(--c,var(--blue));padding:1px 9px;border-radius:99px;vertical-align:2px;margin-left:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.box b.t{display:block;font-family:Fredoka;font-size:18px;color:var(--c,var(--blue))}
+.der{border-left:4px solid var(--c,var(--blue));background:color-mix(in srgb,var(--c,var(--blue)) 5%,var(--bg));border-radius:0 12px 12px 0;padding:10px 16px 2px;margin:12px 0}
+.der>b{font-family:Fredoka;font-size:17px;color:var(--c,var(--blue))}
+.der ol{padding-left:22px;margin:4px 0 10px}
+.exm{border:1.5px dashed color-mix(in srgb,var(--c,var(--blue)) 55%,var(--line));border-radius:14px;padding:12px 16px;margin:12px 0}
+.exm>b{font-family:Fredoka;font-size:17px;color:var(--c,var(--blue))}
+.exm .sol{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+ul,ol{padding-left:22px;margin:6px 0 12px}
+li{margin:4px 0}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{font-size:14px;color:var(--soft);margin:8px 2px}
+.say{font:800 14px Nunito;border:0;border-radius:99px;padding:8px 14px;background:var(--c,var(--blue));color:var(--bg);cursor:pointer;min-height:40px}
+.say.on{background:var(--ink)}
+.hero .say{background:#ffd84d;color:#17205c}
+.gal{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:20px}
+.gal .fig{margin:0;display:flex;flex-direction:column}
+.gal .fig h3{margin:2px 2px 8px;font-size:18px}
+.gal .fig .cap{flex:1}
+.gal .say{align-self:flex-start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fredoka;font-size:16px}
+svg text{font-family:Nunito,sans-serif;font-weight:800}
+.lab{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ctl label{display:flex;justify-content:space-between;font-weight:800;margin-top:12px}
+.ctl input[type=range]{width:100%;accent-color:var(--green);height:32px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin-top:14px}
+.readout div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.readout b{display:block;font-size:13px;color:var(--soft)}
+.readout span{font-weight:800;font-size:17px;white-space:nowrap}
+.btn{font:800 15px Nunito;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;min-height:42px}
+.btn.act{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.5;cursor:default}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.qs{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.qs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.q .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--soft);margin-bottom:6px}
+.q .tag{color:var(--bg);background:var(--c);padding:1px 9px;border-radius:99px}
+.q p{font-weight:700}
+.opts{display:grid;gap:7px}
+.opts button{font:600 15.5px Nunito;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer;min-height:44px}
+.opts button:hover{border-color:var(--c)}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.ex{margin-top:10px;font-size:15px;border-top:1px dashed var(--line);padding-top:8px}
+.ex b{color:var(--ok)}
+.ex b.n{color:var(--bad)}
+footer{padding-bottom:100px;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.pen svg{animation:none}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 5px}}
+@media(max-width:600px){#scorebox{grid-template-columns:minmax(0,1fr)!important}}
+.steps{margin:10px 0 14px;display:grid;gap:8px}
+.st{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:color-mix(in srgb,var(--c,var(--blue)) 5%,var(--bg));border-radius:12px;padding:10px 12px}
+.st .sn{width:26px;height:26px;border-radius:50%;background:var(--c,var(--blue));color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.st p{margin:2px 0 4px}
+.eqn{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;font-size:.9em;margin:2px .14em}.fr>span{padding:1px .25em;white-space:nowrap}.fr>span:first-child{border-bottom:1.5px solid currentColor}.sl{font-size:0}
+.rt{white-space:nowrap;border-top:1.5px solid currentColor;padding:1px 2px 0;margin-left:-1px}.rt:has(.fr){display:inline-flex;vertical-align:middle;border-left:1.5px solid currentColor;padding:2px 3px 0;margin-left:0}.ig{font-size:1.45em;line-height:1;vertical-align:-.16em;margin-right:.06em;font-family:Georgia,serif}.lm{display:inline-flex;flex-direction:column;justify-content:space-between;vertical-align:middle;font-size:.68em;line-height:1.15;height:2.9em;margin:0 .35em 0 .05em}
+.vc{position:relative;display:inline-block;padding:0 1px;line-height:1.2}.vc::before,.vc::after{content:"";position:absolute;top:-.02em;right:0}.vc::before{left:0;border-top:1.4px solid currentColor}.vc::after{width:.24em;height:.24em;border:solid currentColor;border-width:1.4px 1.4px 0 0;transform:translateY(calc(-50% + .7px)) rotate(45deg)}.vc.s::before,.vc.s::after{top:.17em}
+.nb{white-space:nowrap}.ht{position:relative;display:inline-block;line-height:1.2}.ht::before{content:"";position:absolute;left:50%;top:.17em;width:.27em;height:.27em;border:solid currentColor;border-width:1.4px 0 0 1.4px;transform:translateX(-50%) rotate(45deg)}
+sup .ig{font-size:1.15em;vertical-align:baseline}.mw{overflow-x:auto;overflow-y:hidden;max-width:100%}html.cc.cc .cc-stack .f{overflow-x:auto;overflow-y:hidden}html.cc.cc .cc-stack :is(li,p,td,.sol){line-height:1.75}.fr .fr{font-size:.86em}sup .fr{font-size:.8em}.ab{display:inline-flex;vertical-align:middle;border:solid currentColor;border-width:0 1.5px;margin:0 .16em;padding:0 .04em}html.cc.cc .cc-stack th{text-transform:none;letter-spacing:0;font-size:14px}
+.mx{display:inline-grid;vertical-align:middle;position:relative;padding:3px 9px;margin:3px .16em;gap:3px 13px;text-align:center;line-height:1.35;white-space:nowrap}.mx::before,.mx::after{content:"";position:absolute;top:0;bottom:0;width:5px;border:1.6px solid currentColor;pointer-events:none}.mx::before{left:0;border-right:0}.mx::after{right:0;border-left:0}.mx.dt::before,.mx.dt::after{width:0;border:0;border-left:1.6px solid currentColor}
+.mx+sup{position:relative;top:-1em}[id^=cuet-]{scroll-margin-top:64px}.cs{display:inline-flex;flex-direction:column;gap:5px;vertical-align:middle;border-left:2px solid currentColor;border-radius:9px;padding:3px 0 3px 10px;margin:4px 0 4px 2px}.cql{display:flex;flex-wrap:wrap;gap:8px}html.cc.cc .cc-stack .cql a{border:1.5px solid var(--c);border-radius:99px;padding:3px 12px;font-size:14.5px;color:inherit;text-decoration:none}
+
+/* formulas stand out, and drawings do not fill a whole laptop screen */
+html.cc.cc .cc-stack .f{font-size:21px;line-height:1.5}html.cc.cc .cc-stack .f small{font-size:15px}html.cc .cc-stack .fig svg{max-height:300px}html.cc .cc-art .scene{display:block;width:100%;height:auto;max-height:260px}
+/* steps are one quiet numbered list, not a box for each step */
+html.cc.cc .cc-stack .steps{gap:2px;margin:6px 0 12px}html.cc.cc .cc-stack .st{background:none;border:0;padding:5px 0}html.cc.cc .cc-stack .st .sn{background:none;color:var(--c);font-size:17px;width:auto;height:auto;justify-content:flex-end}html.cc.cc .cc-stack .st p{margin:0}html.cc.cc .cc-stack .st .eqn{margin-top:2px}
+html.cc.cc:not(.lt) .cc-stack h3 .pill{background:#ffe3a0;color:#1b1a38;padding:2px 10px}
+/* γ must not become Γ in a table heading */
+html.cc.cc .cc-stack th{text-transform:none}
+/* tables fit a phone without sliding sideways */
+@media(max-width:480px){html.cc.cc.cc .cc-stack .scroll :is(td,th){padding-left:6px;padding-right:4px;font-size:13.5px;letter-spacing:0;min-width:0}}
+</style></head><body>
+<!-- Made by notes-tools/physics/physics_page.py from space11.py -->
+<header class="band hero"><div class="wrap"><h1>Introduction to Three Dimensional Geometry</h1><p>Introduction to Three Dimensional Geometry</p><button class="say" data-n="n1">Listen to this picture</button></div>
+<svg class="scene" viewBox="0 0 340 192" preserveAspectRatio="xMidYMid meet" aria-label="A butterfly flies in a room. To say where it is you need three numbers: forward, to the side and up"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12122a"/><stop offset="1" stop-color="#2b2a55"/></linearGradient></defs><rect x="8" y="8" width="324" height="176" rx="8" fill="url(#sky)"/><path d="M120.0,128.0L290.0,128.0L290.0,19.2L120.0,19.2Z" fill="#8fb8ff" fill-opacity="0.22" stroke="#8fb8ff" stroke-width="1.2" stroke-linejoin="round"></path><path d="M120.0,128.0L67.0,170.8L67.0,62.0L120.0,19.2Z" fill="#b79bff" fill-opacity="0.28" stroke="#b79bff" stroke-width="1.2" stroke-linejoin="round"></path><path d="M120.0,128.0L67.0,170.8L237.0,170.8L290.0,128.0Z" fill="#9af0c6" fill-opacity="0.22" stroke="#9af0c6" stroke-width="1.2" stroke-linejoin="round"></path><ellipse rx="13" ry="5" fill="#12122a" fill-opacity=".5" cx="233" cy="149"><animate attributeName="cx" dur="8s" repeatCount="indefinite" values="232.9;223.2;212.3;202.0;193.6;187.1;181.9;176.6;170.2;161.7;151.5;140.6;130.9;124.7;123.9;129.9;142.6;160.7;181.9;203.0;221.2;233.9;239.8;239.1;232.9" /><animate attributeName="cy" dur="8s" repeatCount="indefinite" values="149.4;155.8;160.6;162.3;160.6;155.8;149.4;143.0;138.3;136.6;138.3;143.0;149.4;155.8;160.6;162.3;160.6;155.8;149.4;143.0;138.3;136.6;138.3;143.0;149.4" /></ellipse><g><animateTransform attributeName="transform" type="translate" dur="8s" repeatCount="indefinite" values="233 92;223 92;212 91;202 88;194 82;187 75;182 68;177 62;170 60;162 62;151 69;141 79;131 92;125 104;124 115;130 121;143 123;161 121;182 115;203 108;221 101;234 96;240 92;239 91;233 92"/><g><animateTransform attributeName="transform" type="scale" dur=".35s" repeatCount="indefinite" values="1 1;.55 1;1 1"/><path d="M0,0C-8,-18 -24,-16 -20,-2C-18,8 -6,6 0,0C8,-18 24,-16 20,-2C18,8 6,6 0,0Z" fill="#ff8fab" stroke="#fff" stroke-width="1.4"/></g><path d="M0,-7V8" stroke="#2a2150" stroke-width="3" stroke-linecap="round"/></g><text x="296" y="28" text-anchor="middle" style="fill:#fff;font-size:15px">3 numbers</text><text x="80" y="60" text-anchor="middle" style="fill:#fff;font-size:13px">wall</text><text x="200" y="156" text-anchor="middle" style="fill:#fff;font-size:13px">floor</text></svg><p class="key">For a point on paper you need two numbers. For a butterfly in a room you need <b>three</b>.</p></header>
+<nav class="band"><div class="wrap toc"><a href="#axes">Axes and planes</a><a href="#point">Coordinates</a><a href="#dist">Distance</a><a href="#sheet">All formulas</a></div></nav>
+<section id="axes" class="band" style="--c:var(--violet)"><div class="wrap two"><div><h2>1. Three axes, three planes</h2><p>Stand in a corner of your room. Three edges start there: one along each wall on the floor, and one going up. These are the <b>three axes</b>: x, y and z. They meet at right angles in the corner, the <b>origin O</b>.</p><div class="fig"><svg viewBox="0 0 400 226" role="img" aria-label="Three axes meet in the origin at right angles. Two axes at a time span a plane: the xy plane, the yz plane and the zx plane"><g><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="1.0;0.3;0.3;1.0" /><path d="M176.0,136.0L135.4,168.8L239.4,168.8L280.0,136.0Z" fill="var(--green)" fill-opacity="0.4" stroke="var(--green)" stroke-width="1.8" stroke-linejoin="round"></path></g><g><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0.3;1.0;0.3;0.3" /><path d="M176.0,136.0L280.0,136.0L280.0,47.6L176.0,47.6Z" fill="var(--blue)" fill-opacity="0.4" stroke="var(--blue)" stroke-width="1.8" stroke-linejoin="round"></path></g><g><animate attributeName="opacity" dur="9s" repeatCount="indefinite" values="0.3;0.3;1.0;0.3" /><path d="M176.0,136.0L135.4,168.8L135.4,80.4L176.0,47.6Z" fill="var(--pink)" fill-opacity="0.4" stroke="var(--pink)" stroke-width="1.8" stroke-linejoin="round"></path></g><path d="M176.0,136.0L127.328,175.312M137.1,173.0L127.328,175.312L131.6,166.3" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M176.0,136.0L306.0,136.0M297.0,131.7L306.0,136.0L297.0,140.3" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M176.0,136.0L176.0,26.799999999999997M171.7,35.8L176.0,26.799999999999997L180.3,35.8" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="115" y="189" text-anchor="middle" fill="var(--ink)" font-size="19">x</text><text x="319" y="142" text-anchor="middle" fill="var(--ink)" font-size="19">y</text><text x="190" y="37" text-anchor="middle" fill="var(--ink)" font-size="19">z</text><text x="190" y="128" text-anchor="middle" fill="var(--ink)" font-size="15">O</text><text x="214" y="186" text-anchor="start" fill="var(--green)" font-size="14">xy-plane, z = 0</text><text x="292" y="62" text-anchor="start" fill="var(--blue)" font-size="14">yz-plane, x = 0</text><text x="120" y="60" text-anchor="end" fill="var(--pink)" font-size="14">zx-plane, y = 0</text></svg><p class="cap">Two axes together make a plane: the floor and the two walls.</p><button class="say" data-n="n2">Listen</button></div><div class="scroll"><table><tr><th>Coordinate plane</th><th>In your room</th><th>There always is</th></tr><tr><td>xy-plane</td><td>the floor</td><td>z = 0</td></tr><tr><td>yz-plane</td><td>one wall</td><td>x = 0</td></tr><tr><td>zx-plane</td><td>the other wall</td><td>y = 0</td></tr></table></div><h3>Octants</h3>
+<p>If the walls and the floor go on to the other side as well, the three planes cut space into <b>8 parts</b>. They are the octants. You see the octant from the three signs.</p><div class="scroll"><table><tr><th>Octant</th><th>I</th><th>II</th><th>III</th><th>IV</th><th>V</th><th>VI</th><th>VII</th><th>VIII</th></tr><tr><td>x</td><td>+</td><td>−</td><td>−</td><td>+</td><td>+</td><td>−</td><td>−</td><td>+</td></tr><tr><td>y</td><td>+</td><td>+</td><td>−</td><td>−</td><td>+</td><td>+</td><td>−</td><td>−</td></tr><tr><td>z</td><td>+</td><td>+</td><td>+</td><td>+</td><td>−</td><td>−</td><td>−</td><td>−</td></tr></table></div><p><b>To remember:</b> look at x and y first, they give the quadrant I to IV as on paper. If z is negative, add 4.</p><div class="exm"><b>Example</b><p>In which octants lie (−3, 1, 2) and (−3, 1, −2)?</p><div class="sol">Look at the signs of x and y first: (−, +) is quadrant II.<br>First point: z = 2 is plus. Above the floor it stays octant II.<br>Second point: z = −2 is minus. Below the floor add 4: octant VI.<br><b>Answer: II and VI</b></div></div></div><div class="side"></div></div></section>
+<section id="point" class="band" style="--c:var(--blue)"><div class="wrap two"><div><h2>2. Coordinates of a point</h2><p>How do you reach a point P? Go x steps along the first axis, y steps parallel to the second, and z steps up. The three numbers (x, y, z) belong to this one point and to no other.</p><div class="fig"><svg viewBox="0 0 400 222" role="img" aria-label="To reach the point P go two forward along x, then along y to the side, then up along z"><path d="M150.0,120.0L100.08,160.32M109.8,158.0L100.08,160.32L104.4,151.3" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M150.0,120.0L322.8,120.0M313.8,115.7L322.8,120.0L313.8,124.3" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M150.0,120.0L150.0,1.5999999999999943M145.7,10.6L150.0,1.5999999999999943L154.3,10.6" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M265.2,120.0L231.9,146.9" stroke="var(--soft)" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/><path d="M150.0,24.0L265.2,24.0" stroke="var(--soft)" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/><path d="M150.0,24.0L116.7,50.9" stroke="var(--soft)" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/><path d="M116.7,50.9L231.9,50.9" stroke="var(--soft)" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/><path d="M265.2,24.0L231.9,50.9" stroke="var(--soft)" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/><path d="M116.7,146.9L116.7,50.9" stroke="var(--soft)" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/><path d="M265.2,120.0L265.2,24.0" stroke="var(--soft)" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-dasharray="5 5"/><path d="M150.0,120.0L116.7,146.9" stroke="var(--pink)" stroke-width="6" fill="none" stroke-linejoin="round" /><path d="M116.7,146.9L231.9,146.9" stroke="var(--blue)" stroke-width="6" fill="none" stroke-linejoin="round" /><path d="M231.9,146.9L231.9,50.9" stroke="var(--green)" stroke-width="6" fill="none" stroke-linejoin="round" /><circle cx="232" cy="51" r="8" fill="var(--amber)"/><circle r="6" fill="#fff" stroke="#fff" stroke-width="1.5" cx="150.0" cy="120.0"><animate attributeName="cx" dur="6s" repeatCount="indefinite" values="150.0;116.7;231.9;231.9;231.9" /><animate attributeName="cy" dur="6s" repeatCount="indefinite" values="120.0;146.9;146.9;50.9;50.9" /></circle><text x="266" y="55" text-anchor="start" fill="var(--amber)" font-size="17">P(x, y, z)</text><text x="117" y="131" text-anchor="middle" fill="var(--pink)" font-size="19">x</text><text x="174" y="169" text-anchor="middle" fill="var(--blue)" font-size="19">y</text><text x="246" y="99" text-anchor="middle" fill="var(--green)" font-size="19">z</text></svg><p class="cap">Forward, to the side, up.</p><button class="say" data-n="n3">Listen</button></div><p>x is also the distance of P from the yz-plane, with a sign. In the same way y belongs to the zx-plane and z to the xy-plane.</p><div class="scroll"><table><tr><th>Point lies</th><th>It looks like</th></tr><tr><td>on the x-axis</td><td>(x, 0, 0)</td></tr><tr><td>on the y-axis</td><td>(0, y, 0)</td></tr><tr><td>on the z-axis</td><td>(0, 0, z)</td></tr><tr><td>in the xy-plane</td><td>(x, y, 0)</td></tr><tr><td>in the yz-plane</td><td>(0, y, z)</td></tr><tr><td>in the zx-plane</td><td>(x, 0, z)</td></tr></table></div><h3>Shadow and mirror</h3>
+<p>The <b>foot</b> of the perpendicular from P on a plane is the shadow of P: one number becomes 0. For the <b>mirror picture</b> in the plane the same number changes its sign.</p><div class="exm"><b>Example</b><p>P = (2, 4, 5). Find its shadow on the xy-plane, its shadow on the x-axis and its mirror picture in the yz-plane.</p><div class="sol">On the xy-plane the height z is 0: (2, 4, 0).<br>On the x-axis y and z are both 0: (2, 0, 0).<br>The yz-plane is a mirror for x, so only x changes its sign: (−2, 4, 5).</div></div><div class="exm"><b>Example</b><p>A box has one corner in O and the opposite corner in (2, 4, 5), with edges along the axes. Name the corners on the axes.</p><div class="sol">On the x-axis only x is left: (2, 0, 0).<br>On the y-axis only y is left: (0, 4, 0).<br>On the z-axis only z is left: (0, 0, 5).</div></div></div><div class="side"></div></div></section>
+<section id="dist" class="band" style="--c:var(--green)"><div class="wrap two"><div><h2>3. Distance of two points</h2><p>How long a stick fits into a box? It must go from one corner to the opposite one, right through the inside. You use Pythagoras <b>twice</b>.</p><div class="fig"><svg viewBox="0 0 400 206" role="img" aria-label="A box with its diagonal from A to B. First the diagonal of the floor, then up"><path d="M130.0,140.0L130.0,44.8" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" /><path d="M130.0,140.0L279.6,140.0" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" /><path d="M130.0,140.0L94.6,168.6" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" /><path d="M130.0,44.8L279.6,44.8" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" /><path d="M130.0,44.8L94.6,73.4" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" /><path d="M279.6,140.0L279.6,44.8" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" /><path d="M279.6,140.0L244.2,168.6" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" /><path d="M279.6,44.8L244.2,73.4" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" /><path d="M94.6,168.6L94.6,73.4" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" /><path d="M94.6,168.6L244.2,168.6" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" /><path d="M94.6,73.4L244.2,73.4" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" /><path d="M244.2,168.6L244.2,73.4" stroke="var(--soft)" stroke-width="1.8" fill="none" stroke-linejoin="round" /><path d="M130.0,140.0L244.2,168.6L244.2,73.4Z" fill="var(--amber)" fill-opacity="0.22" stroke="var(--amber)" stroke-width="0.1" stroke-linejoin="round"><animate attributeName="fill-opacity" dur="4s" repeatCount="indefinite" values="0.12;0.40;0.12" /></path><path d="M130.0,140.0L244.2,168.6" stroke="var(--blue)" stroke-width="4.5" fill="none" stroke-linejoin="round" /><path d="M244.2,168.6L244.2,73.4" stroke="var(--green)" stroke-width="4.5" fill="none" stroke-linejoin="round" /><path d="M130.0,140.0L244.2,73.4" stroke="var(--pink)" stroke-width="5.5" fill="none" stroke-linejoin="round" /><circle cx="130" cy="140" r="7" fill="var(--amber)"/><circle cx="244" cy="73" r="7" fill="var(--amber)"/><text x="114" y="136" text-anchor="middle" fill="var(--amber)" font-size="18">A</text><text x="250" y="59" text-anchor="middle" fill="var(--amber)" font-size="18">B</text><text x="226" y="129" text-anchor="middle" fill="var(--green)" font-size="15">up</text><text x="140" y="196" text-anchor="middle" fill="var(--blue)" font-size="14">diagonal of the floor</text><text x="346" y="34" text-anchor="middle" fill="var(--pink)" font-size="18">AB</text><text x="346" y="54" text-anchor="middle" fill="var(--ink)" font-size="13">shortest</text></svg><p class="cap">First the floor, then up. The pink line is the longest side of an upright triangle.</p><button class="say" data-n="n4">Listen</button></div><div class="der"><b>Pythagoras twice</b><ol><li>The floor diagonal: d² = (x₂ − x₁)² + (y₂ − y₁)².</li><li>It makes a right angle with the way up, z₂ − z₁.</li><li>So AB² = d² + (z₂ − z₁)². Put d² in, and take the root.</li></ol></div><div class="f">AB = √<span class="rt">(x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²</span><small>like on paper, with one more square</small></div><div class="f">distance from the origin = √<span class="rt">x² + y² + z²</span></div><div class="exm"><b>Example</b><p>Distance of P(1, −3, 4) and Q(−4, 1, 2)?</p><div class="sol">Take the differences: −4 − 1 = −5, 1 − (−3) = 4, 2 − 4 = −2.<br>Square and add: 25 + 16 + 4 = 45.<br>√<span class="rt">45</span> = √<span class="rt">9 · 5</span> = 3√<span class="rt">5</span>.<br><b>Answer: 3√<span class="rt">5</span></b></div></div><p><b>How far from an axis?</b> The way to the x-axis goes to its shadow (x, 0, 0). So the distance is √<span class="rt">y² + z²</span>: leave out the letter of the axis.</p>
+<h3>What you can prove with distances</h3><div class="scroll"><table><tr><th>Show that</th><th>Calculate</th></tr><tr><td>three points are on one line</td><td>two short distances add up to the long one</td></tr><tr><td>a triangle is right-angled</td><td>the two small squares add up to the big one</td></tr><tr><td>isosceles / equilateral</td><td>two / three equal distances</td></tr><tr><td>parallelogram</td><td>opposite sides are equal</td></tr><tr><td>rectangle</td><td>and the diagonals are equal too</td></tr></table></div><div class="exm"><b>Example</b><p>Do P(−2, 3, 5), Q(1, 2, 3), R(7, 0, −1) lie on one line?</p><div class="sol">Find the three distances.<br>PQ: (3, −1, −2), so √<span class="rt">9 + 1 + 4</span> = √<span class="rt">14</span>.<br>QR: (6, −2, −4), so √<span class="rt">36 + 4 + 16</span> = √<span class="rt">56</span> = 2√<span class="rt">14</span>.<br>PR: (9, −3, −6), so √<span class="rt">81 + 9 + 36</span> = √<span class="rt">126</span> = 3√<span class="rt">14</span>.<br>√<span class="rt">14</span> + 2√<span class="rt">14</span> = 3√<span class="rt">14</span>. The two short ways make the long one.<br><b>Answer: yes</b></div></div><div class="exm"><b>Example</b><p>Is the triangle A(3, 6, 9), B(10, 20, 30), C(25, −41, 5) right-angled?</p><div class="sol">Find the squares of the three sides.<br>AB² = 7² + 14² + 21² = 49 + 196 + 441 = 686.<br>BC² = 15² + 61² + 25² = 225 + 3721 + 625 = 4571.<br>CA² = 22² + 47² + 4² = 484 + 2209 + 16 = 2709.<br>In a right-angled triangle the two smaller ones add up to the biggest: 686 + 2709 = 3395, not 4571.<br><b>Answer: no</b></div></div><h3>All points with the same distance</h3>
+<p>Call the point (x, y, z), write both squared distances, put them equal, and the squares cancel.</p><div class="exm"><b>Example</b><p>Find the equation of all points equally far from (3, 4, −5) and (−2, 1, 4).</p><div class="sol">Call the point (x, y, z). Both distances are equal, so their squares are equal too.<br>(x − 3)² + (y − 4)² + (z + 5)² = (x + 2)² + (y − 1)² + (z − 4)².<br>Open the brackets. x², y² and z² cancel: −6x − 8y + 10z + 50 = 4x − 2y − 8z + 21.<br>Bring all to the right side: 0 = 10x + 6y − 18z − 29.<br><b>Answer: 10x + 6y − 18z − 29 = 0</b></div></div></div><div class="side"></div></div></section>
+<section id="sheet" class="band" style="--c:var(--blue)"><div class="wrap"><h2>4. All formulas on one page</h2><p>Read this page the evening before the exam.</p><h3>Planes and axes</h3><div class="scroll"><table><tr><th>Where</th><th>Means</th></tr><tr><td>xy-plane</td><td>z = 0</td></tr><tr><td>yz-plane</td><td>x = 0</td></tr><tr><td>zx-plane</td><td>y = 0</td></tr><tr><td>x-axis</td><td>y = 0 and z = 0</td></tr><tr><td>octants V to VIII</td><td>z negative</td></tr></table></div><h3>Distances</h3><div class="scroll"><table><tr><th>Name</th><th>Formula</th></tr><tr><td>two points</td><td>√<span class="rt">(x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²</span></td></tr><tr><td>from the origin</td><td>√<span class="rt">x² + y² + z²</span></td></tr><tr><td>from the xy-plane</td><td>|z|</td></tr><tr><td>from the x-axis</td><td>√<span class="rt">y² + z²</span></td></tr></table></div></div></section>
+<footer class="band"><div class="wrap">From NCERT Class 11 Mathematics, Chapter 11.</div></footer>
+<script>
+{
+const N={
+"n1": "A butterfly flies through a room. Its shadow moves on the floor. To say where the butterfly is, you need three numbers: how far forward, how far to the side and how high.",
+"n2": "Three axes start in the corner O. The x axis comes towards you, the y axis goes to the right and the z axis goes up. Two of them at a time make a plane. The green one is the floor, the blue and the pink ones are the walls.",
+"n3": "Start in O. Go along the pink line, that is x. Then go to the right along the blue line, that is y. Then go up along the green line, that is z. Now you are at P.",
+"n4": "You want to go from A to B through the box. The blue line is the diagonal of the floor. The green line goes up. Together with the pink line they make a triangle with a right angle. So Pythagoras gives the length of the pink line."
+};
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("svg").forEach(s=>s.pauseAnimations&&s.pauseAnimations());
+const $=i=>document.getElementById(i),still=matchMedia("(prefers-reduced-motion: reduce)").matches,low=s=>s.replace(/([A-Za-zα-ω])_([A-Za-z0-9])/g,"$1<sub>$2</sub>");
+const Q=[
+["axes", "", "In the yz-plane every point has:", ["y = 0", "x = 0", "z = 0", "y = z"], 1, "You do not go away from this wall."],
+["axes", "", "The coordinate planes cut space into how many parts?", ["4", "6", "8", "3"], 2, "The octants."],
+["axes", "", "(4, −2, 3) lies in the octant:", ["I", "III", "VIII", "IV"], 3, "(+, −) is quadrant IV, z is plus."],
+["axes", "", "(−4, −2, −5) lies in the octant:", ["III", "VII", "VI", "VIII"], 1, "Quadrant III, z minus: 3 + 4."],
+["axes", "", "(4, 2, −5) lies in the octant:", ["V", "I", "VIII", "VI"], 0, "Quadrant I, z minus."],
+["axes", "", "In octant VI the signs of (x, y, z) are:", ["(+, −, −)", "(−, −, −)", "(−, +, −)", "(−, +, +)"], 2, "Like quadrant II, but z negative."],
+["axes", "", "The x-axis and the y-axis together make the:", ["yz-plane", "z-axis", "xy-plane", "first octant"], 2, "Two axes make a plane."],
+["axes", "", "The planes xy and yz meet in:", ["the x-axis", "the y-axis", "the z-axis", "the origin only"], 1, "z = 0 and x = 0, only y is free."],
+["point", "", "A point lies on the x-axis. Its y and z are:", ["0 and 1", "0 and 0", "both x", "any numbers"], 1, "(x, 0, 0)."],
+["point", "", "Which point lies in the zx-plane?", ["(0, 3, −2)", "(3, −2, 0)", "(3, 0, −2)", "(1, 1, 1)"], 2, "y must be 0."],
+["point", "", "The foot of the perpendicular from (3, 4, 5) on the yz-plane is:", ["(3, 0, 0)", "(0, 4, 5)", "(3, 4, 0)", "(−3, 4, 5)"], 1, "x becomes 0."],
+["point", "", "The foot of the perpendicular from (3, 4, 5) on the y-axis is:", ["(3, 0, 5)", "(0, 0, 5)", "(0, 4, 0)", "(3, 4, 0)"], 2, "Only y is left."],
+["point", "", "The mirror picture of (−2, 3, 4) in the xy-plane is:", ["(−2, 3, −4)", "(2, 3, 4)", "(−2, −3, 4)", "(2, −3, −4)"], 0, "z changes its sign."],
+["point", "", "The distance of (5, −7, 2) from the zx-plane is:", ["7", "5", "2", "−7"], 0, "|y|. A distance is never negative."],
+["point", "", "A box with edges along the axes has opposite corners in O and (3, 5, 2). Its volume is:", ["10", "30", "31", "60"], 1, "3 · 5 · 2."],
+["point", "", "A box has the corners (1, 2, 3) and (4, 6, 8) opposite to each other, edges parallel to the axes. The edges are:", ["5, 8, 11", "1, 2, 3", "3, 4, 5", "4, 6, 8"], 2, "The differences."],
+["point", "", "How many corners of a box in octant I, with one corner in O and edges along the axes, lie on the axes (without O)?", ["1", "3", "4", "6"], 1, "(a, 0, 0), (0, b, 0), (0, 0, c)."],
+["dist", "", "The distance of (2, 3, 5) and (4, 3, 1) is:", ["20", "6", "√<span class=\"rt\">12</span>", "2√5"], 3, "√<span class=\"rt\">4 + 0 + 16</span>."],
+["dist", "", "The distance of (−1, 3, −4) and (1, −3, 4) is:", ["√<span class=\"rt\">26</span>", "104", "2√<span class=\"rt\">26</span>", "2√<span class=\"rt\">13</span>"], 2, "√<span class=\"rt\">4 + 36 + 64</span>."],
+["dist", "", "The distance of (2, −3, 6) from the origin is:", ["11", "5", "49", "7"], 3, "√<span class=\"rt\">49</span>."],
+["dist", "", "The distance of (3, 4, 5) from the y-axis is:", ["4", "5", "√<span class=\"rt\">34</span>", "5√2"], 2, "√<span class=\"rt\">9 + 25</span>: leave y out."],
+["dist", "", "The distance of (3, 4, 5) from the z-axis is:", ["√<span class=\"rt\">34</span>", "5", "√<span class=\"rt\">41</span>", "4"], 1, "√<span class=\"rt\">9 + 16</span>."],
+["dist", "", "The longest stick in a box of 3 cm, 4 cm and 12 cm is:", ["19 cm", "12 cm", "13 cm", "5 cm"], 2, "√<span class=\"rt\">9 + 16 + 144</span>."],
+["dist", "", "A(0, 7, −10), B(1, 6, −6), C(4, 9, −6) form a triangle that is:", ["isosceles", "equilateral", "without equal sides", "no triangle, one line"], 0, "AB² = 18, BC² = 18, CA² = 36. (It is even right-angled.)"],
+["dist", "", "A(0, 7, 10), B(−1, 6, 6), C(−4, 9, 6) form a triangle with the right angle at:", ["A", "B", "C", "no corner"], 1, "AB² + BC² = 18 + 18 = 36 = CA²."],
+["dist", "", "(−1, 2, 1), (1, −2, 5), (4, −7, 8), (2, −3, 4) are the corners of:", ["a rectangle", "a square", "a line", "a parallelogram, no rectangle"], 3, "Opposite sides √<span class=\"rt\">36</span> and √<span class=\"rt\">43</span>, but the diagonals are different."],
+["dist", "", "All points equally far from (1, 2, 3) and (3, 2, −1) satisfy:", ["x + 2z = 0", "2x − z = 0", "x − 2z = 0", "x + y + z = 6"], 2, "−2x − 6z + 14 = −6x + 2z + 14, so 4x = 8z."],
+["dist", "", "Which point on the y-axis has the distance 5√2 from (3, −2, 5)?", ["(0, 2, 0)", "(0, 3, 0)", "(0, −2, 0)", "(0, 6, 0)"], 0, "9 + (y + 2)² + 25 = 50, so y + 2 = ±4: y = 2 or −6."],
+["dist", "", "Which point on the z-axis is equally far from (1, 5, 7) and (5, 1, −4)?", ["(0, 0, 3)", "(0, 0, −<span class=\"fr\"><span>3</span><i class=\"sl\">/</i><span>2</span></span>)", "(0, 0, <span class=\"fr\"><span>11</span><i class=\"sl\">/</i><span>2</span></span>)", "(0, 0, <span class=\"fr\"><span>3</span><i class=\"sl\">/</i><span>2</span></span>)"], 3, "26 + (z − 7)² = 26 + (z + 4)²."],
+["dist", "", "The points (x, y, z) with the sum of the squared distances to A(3, 4, 5) and B(−1, 3, −7) equal to 2k² satisfy: x² + y² + z² − 2x − 7y + 2z =", ["<span class=\"fr\"><span>2k² + 109</span><i class=\"sl\">/</i><span>2</span></span>", "<span class=\"fr\"><span>2k² − 109</span><i class=\"sl\">/</i><span>2</span></span>", "2k² − 109", "k²"], 1, "50 + 59 = 109. Divide everything by 2."],
+["dist", "", "A(a, 0, 0) and B(0, a, 0) have the distance 6. a =", ["±6", "±3", "±√6", "±3√2"], 3, "2a² = 36."],
+["dist", "", "A cube has edges of length 1. Its diagonal through the inside is:", ["√3", "√2", "3", "1"], 0, "√<span class=\"rt\">1 + 1 + 1</span>."]
+];
+let cur=null;
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}if(cur){cur.classList.remove("on");cur.textContent=cur.dataset.t;cur=null}}
+document.querySelectorAll(".say").forEach(b=>{b.dataset.t=b.textContent;b.addEventListener("click",()=>{
+  if(cur===b){stopSay();return}stopSay();
+  if(!("speechSynthesis" in window)){b.textContent="Audio not available here";return}
+  const u=new SpeechSynthesisUtterance(N[b.dataset.n]);u.rate=.82;u.lang="en-IN";
+  u.onend=()=>{if(cur===b)stopSay()};cur=b;b.classList.add("on");b.textContent="Stop";
+  try{speechSynthesis.speak(u)}catch(e){stopSay()}
+})});
+const esc=s=>s;
+const ans={};
+function card(x,i,n){const a=ans[i],done=a!==undefined;
+const opts=x[3].map((o,j)=>{let c="";if(done){if(j===x[4])c="ok";else if(j===a)c="no"}return`<button data-i="${i}" data-o="${j}" class="${c}">${"ABCD"[j]}. ${esc(o)}</button>`}).join("");
+const ex=done?`<div class="ex">${a===x[4]?'<b>Correct.</b>':'<b class="n">Not quite.</b> The answer is '+"ABCD"[x[4]]+"."} ${esc(x[5])}</div>`:"";
+const tag=x[1]?`<span class="tag py">${esc(x[1])} PYQ</span>`:"";
+return`<div class="q" data-n="${n}"><div class="h"><span>Q${n}</span>${tag}</div><p>${esc(x[2])}</p>${x[6]?`<div class="qfig">${x[6]}</div>`:""}<div class="opts">${opts}</div>${ex}</div>`}
+[...new Set(Q.map(x=>x[0]))].forEach(k=>{const box=document.createElement("div");box.className="qs";
+box.innerHTML=Q.map((x,i)=>[x,i]).filter(([x])=>x[0]===k).map(([x,i],j)=>card(x,i,j+1)).join("");document.getElementById(k).append(box)});
+document.addEventListener("click",e=>{const b=e.target.closest(".opts [data-o]");if(!b)return;const i=+b.dataset.i;if(ans[i]!==undefined)return;ans[i]=+b.dataset.o;
+const q=b.closest(".q");q.outerHTML=card(Q[i],i,+q.dataset.n)});
+}
+</script>
+<script src="my-score.js?v=2"></script>
+<link rel="stylesheet" href="same-format.css?v=11">
+<script src="same-format.js?v=26"></script>
+<script src="keep.js?v=8"></script>
+</body></html>
