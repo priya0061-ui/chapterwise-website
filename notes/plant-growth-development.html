@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="modes.js?v=37"></script>
+<script src="modes.js?v=39"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plant Growth and Development Notes</title>
@@ -18,7 +18,7 @@
     <p class="lead">The full NCERT chapter in simple words, with <span id="qcount"></span> practice questions, from basic to NEET level. Tap an option to check it.</p>
     <div class="legend"><span><mark>Highlighted</mark> = must remember</span><span class="star" style="margin:0">★ High-yield</span><span>= learn this first</span></div>
   </div>
-  <div class="hero-art pu fig"><svg viewBox="0 0 320 200" style="max-width:310px" role="img" aria-label="A bean seed growing into a seedling in four stages"><path d="M10 130H310" stroke="#454d6b" stroke-width="3"/><ellipse cx="46" cy="152" rx="19" ry="13" fill="#b08050"/><ellipse cx="120" cy="148" rx="19" ry="13" fill="#b08050"/><path d="M128 158C134 170 130 180 134 190" stroke="#f2c14e" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="none" stroke="#62d08d" stroke-width="6" stroke-linecap="round"><path d="M196 162V120C196 96 222 96 222 114M278 162V46"/></g><g stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"><path d="M196 162V192M196 172L182 184M196 172L210 186M278 162V194M278 168L260 184M278 168L298 186M278 178L268 194"/></g><ellipse cx="224" cy="122" rx="10" ry="15" fill="#b08050"/><g fill="#62d08d"><path d="M278 92C262 98 248 92 242 80C258 76 270 80 278 92ZM278 92C294 98 308 92 314 80C298 76 286 80 278 92Z"/><path d="M278 50C256 52 244 38 244 22C264 24 276 34 278 50ZM278 50C300 52 312 38 312 22C292 24 280 34 278 50Z"/></g><g stroke="#a2a8c1" stroke-width="2"><path d="M74 150H92M148 150H170M232 150H254"/></g></svg><div class="cap"><b>Development</b> = growth + differentiation</div></div>
+  <div class="hero-art pu fig"><svg viewBox="0 0 320 200" style="max-width:310px" role="img" aria-label="A bean seed growing into a seedling in four stages"><path d="M6 130H314V200H6Z" fill="#8f6840"/><path d="M6 130H314" stroke="#5fae4e" stroke-width="5"/><g fill="#6e4d2c"><circle cx="80" cy="180" r="4"/><circle cx="160" cy="176" r="5"/><circle cx="240" cy="188" r="4"/><circle cx="24" cy="188" r="3"/></g><ellipse cx="46" cy="152" rx="19" ry="13" fill="#b08050"/><ellipse cx="120" cy="148" rx="19" ry="13" fill="#b08050"/><path d="M128 158C134 170 130 180 134 190" stroke="#f2c14e" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="none" stroke="#62d08d" stroke-width="6" stroke-linecap="round"><path d="M196 162V120C196 96 222 96 222 114M278 162V46"/></g><g stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"><path d="M196 162V192M196 172L182 184M196 172L210 186M278 162V194M278 168L260 184M278 168L298 186M278 178L268 194"/></g><ellipse cx="224" cy="122" rx="10" ry="15" fill="#b08050"/><g fill="#62d08d"><path d="M278 92C262 98 248 92 242 80C258 76 270 80 278 92ZM278 92C294 98 308 92 314 80C298 76 286 80 278 92Z"/><path d="M278 50C256 52 244 38 244 22C264 24 276 34 278 50ZM278 50C300 52 312 38 312 22C292 24 280 34 278 50Z"/></g><g stroke="#a2a8c1" stroke-width="2"><path d="M74 150H92M148 150H170M232 150H254"/></g></svg><div class="cap"><b>Development</b> = growth + differentiation</div></div>
 </header>
 <nav class="toc" aria-label="Sections"><div class="wrap" id="toc"><a href="#pyqneet" class="lu pyqs">★ NEET PYQs</a><span class="prog" id="prog"></span><a href="#growth" class="lu">1 · Growth</a><a href="#phases" class="pu">2 · Phases</a><a href="#rates" class="pr">3 · Growth rates</a><a href="#conditions" class="vi">4 · Conditions</a><a href="#differentiation" class="pb">5 · Differentiation</a><a href="#discovery" class="lu">6 · Regulators</a><a href="#effects" class="pu">7 · Effects</a><a href="#exercises" class="pr">8 · NCERT exercises</a><a href="#score" class="pu">★ My score</a></div></nav>
 <main class="wrap">
@@ -153,7 +153,7 @@ const tapper = (id, picture, parts, named) => {
   box.querySelectorAll(".chip").forEach((chip) => chip.addEventListener("click", () => pick(chip.dataset.n)));
 };
 
-const cell = (x, y, c, r = 11) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#0e1120" stroke-width="2"/>`;
+const cell = (x, y, c, r = 11) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#1c3f2c" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r * .38}" fill="#1c3f2c" opacity=".75"/>`;
 const round = (n) => { const a = n + 1, g = 2 ** n;
   return T(120, 26, "Arithmetic") + T(340, 26, "Geometric") + `<path d="M230 14V306" stroke="#454d6b" stroke-width="2"/>` + Array.from({ length: a }, (_, i) => cell(120, 70 + i * 34, i === n ? "#62d08d" : "#767d9b", 14)).join("") + Array.from({ length: g }, (_, i) => cell(340 + ((i % 4) - (Math.min(g, 4) - 1) / 2) * 36, 70 + Math.floor(i / 4) * 34, "#62d08d", 14)).join("") + T(120, 288, a + (a === 1 ? " cell" : " cells"), 20) + T(340, 288, g + (g === 1 ? " cell" : " cells"), 20); };
 stepper("div", [0, 1, 2, 3, 4].map((n) => [round(n), n ? `<b>After ${n} ${n === 1 ? "round" : "rounds"}:</b> arithmetic has ${n + 1}, geometric has ${2 ** n}.${n === 4 ? " Geometric growth races ahead." : ""}` : "Start with one cell each. Green cells can still divide. Grey cells have matured."]));
@@ -166,7 +166,7 @@ stepper("curve", [
   [sc(1), "<b>Log or exponential phase:</b> growth is very fast. Both daughter cells keep dividing."],
   [sc(2), "<b>Stationary phase:</b> nutrients are limited, so growth slows down."]]);
 
-const box = (x, c, w, on) => `<g opacity="${on ? 1 : 0.25}"><rect x="${x}" y="100" width="110" height="90" rx="20" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="5"/><circle cx="${x + 55}" cy="145" r="15" fill="${c}"/>` + T(x + 55, 218, w, 16) + `</g>`;
+const box = (x, c, w, on) => `<g opacity="${on ? 1 : 0.4}"><rect x="${x}" y="100" width="110" height="90" rx="20" fill="${c}" fill-opacity=".8" stroke="${c}" stroke-width="5"/><circle cx="${x + 55}" cy="145" r="17" fill="#dccaff" stroke="#5c3fa0" stroke-width="2"/><circle cx="${x + 59}" cy="141" r="5" fill="#5c3fa0"/>` + T(x + 55, 218, w, 16) + `</g>`;
 const story = (n) => box(12, "#62d08d", "Meristem cell", n === 0) + box(122 + 2, "#767d9b", "Mature cell", n === 0 || n === 1) + box(236, "#62d08d", "Divides again", n === 1 || n === 2) + box(348, "#f2c14e", "Matures again", n === 2) + ["", "", ""].map((_, i) => `<path d="M${[68, 180, 292][i]} 92Q${[124, 236, 348][i]} 40 ${[178, 290, 402][i]} 88" fill="none" stroke="${n === i ? "#ff8a7a" : "#454d6b"}" stroke-width="4"/>`).join("") + T([124, 236, 348][n], 34, ["Differentiation", "Dedifferentiation", "Redifferentiation"][n], 18);
 stepper("diff", [
   [story(0), "<b>Differentiation:</b> a cell from a meristem matures to do a job. It loses the power to divide."],

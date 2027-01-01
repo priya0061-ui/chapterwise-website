@@ -43,7 +43,7 @@ const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
   function paint() {
-    const wide = canvas.clientWidth, high = canvas.clientHeight, sharp = Math.min(2, devicePixelRatio || 1);
+    const wide = canvas.clientWidth, high = canvas.clientHeight, sharp = Math.min(matchMedia("(pointer: coarse)").matches ? 1.5 : 2, devicePixelRatio || 1);
     if (canvas.width !== Math.round(wide * sharp) || canvas.height !== Math.round(high * sharp)) {
       canvas.width = Math.round(wide * sharp);
       canvas.height = Math.round(high * sharp);
@@ -145,7 +145,13 @@ const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     }
   }
 
+  // On a phone it is drawn 30 times a second, and it waits while the page is being scrolled, so scrolling stays smooth
+  const phone = matchMedia("(pointer: coarse)").matches;
+  let scrolled = -1e3;
+  addEventListener("scroll", () => { scrolled = performance.now(); }, { passive: true });
+
   function step(time) {
+    if (phone && !held && visible && !lessMotion && (time - before < 30 || performance.now() - scrolled < 160)) { requestAnimationFrame(step); return; }
     const seconds = Math.min(0.05, (time - before) / 1000);
     before = time;
     const ease = lessMotion ? 1 : 1 - Math.exp(-seconds * 7);

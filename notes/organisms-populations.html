@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="modes.js?v=37"></script>
+<script src="modes.js?v=39"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Organisms and Populations Notes</title>
@@ -237,10 +237,10 @@ const chipBtn = (data, label, on) => `<button type="button" class="chip${on ? " 
 })();
 
 const barnacle = (x, y, big) => { const s = big ? 1 : .6; return `<path d="M${x - 22 * s} ${y}L${x - 10 * s} ${y - 28 * s}H${x + 10 * s}L${x + 22 * s} ${y}Z" fill="${big ? "#7ea8ff" : "#f2c14e"}" stroke="#0e1120" stroke-width="2"/><path d="M${x - 6 * s} ${y - 24 * s}h${12 * s}" stroke="#0e1120" stroke-width="3"/>`; };
-const coast = (list) => `<path d="M0 200H236V310H0Z" fill="#1b4a7a"/><path d="M0 250Q200 220 460 60V320H0Z" fill="#4a4f63"/>` + list.map(([x, big]) => barnacle(x, 246 - Math.pow(x / 460, 1.9) * 176, big)).join("");
+const coast = (list) => `<path d="M0 200H236V310H0Z" fill="#62b2de"/><path d="M0 250Q200 220 460 60V320H0Z" fill="#a89c8c" stroke="#6e6354" stroke-width="3"/><path d="M60 290q30 -12 60 -4M210 270q30 -16 64 -10M340 220q26 -20 54 -20M330 290q40 -8 70 -30" fill="none" stroke="#7d7162" stroke-width="2.500" stroke-linecap="round"/>` + list.map(([x, big]) => barnacle(x, 246 - Math.pow(x / 460, 1.9) * 176, big)).join("");
 stepper("barn", [
-  [coast([[120, 1], [165, 1], [210, 1], [255, 1], [330, 0], [360, 0], [390, 0], [418, 0]]) + T(120, 40, "Blue: Balanus (large)", 16) + T(142, 66, "Yellow: Chthamalus (small)", 16) + T(230, 298, "Rocky coast of Scotland", 17), "The larger <b><i>Balanus</i></b> dominates the intertidal area. It keeps the smaller <b><i>Chthamalus</i></b> out."],
-  [coast([[120, 0], [150, 0], [180, 0], [210, 0], [240, 0], [270, 0], [300, 0], [330, 0], [360, 0], [390, 0], [418, 0]]) + T(130, 50, "Balanus removed", 17) + T(230, 298, "Competitive release", 18), "If <i>Balanus</i> is removed, <i>Chthamalus</i> spreads into the whole area. This is <b>competitive release</b>."]]);
+  [coast([[120, 1], [165, 1], [210, 1], [255, 1], [330, 0], [360, 0], [390, 0], [418, 0]]) + T(120, 40, "Blue: Balanus (large)", 16) + T(142, 66, "Yellow: Chthamalus (small)", 16) + T(230, 300, "Rocky coast of Scotland", 17, "fill:#2b2145"), "The larger <b><i>Balanus</i></b> dominates the intertidal area. It keeps the smaller <b><i>Chthamalus</i></b> out."],
+  [coast([[120, 0], [150, 0], [180, 0], [210, 0], [240, 0], [270, 0], [300, 0], [330, 0], [360, 0], [390, 0], [418, 0]]) + T(130, 50, "Balanus removed", 17) + T(230, 300, "Competitive release", 18, "fill:#2b2145"), "If <i>Balanus</i> is removed, <i>Chthamalus</i> spreads into the whole area. This is <b>competitive release</b>."]]);
 
 const figf = (inside, name) => `<path d="M230 30Q250 30 250 54Q350 90 340 180Q320 262 230 262Q140 262 120 180Q110 90 210 54Q210 30 230 30Z" fill="#7a4a8a" stroke="#b98ad0" stroke-width="5"/><path d="M230 78Q312 100 306 178Q292 234 230 234Q168 234 154 178Q148 100 230 78Z" fill="#f3c9c0"/>${inside}` + T(230, 296, name, 18);
 const wasp = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="16" ry="8" fill="#e8892c" stroke="#0e1120" stroke-width="2"/><path d="M${x - 6} ${y - 6}Q${x - 20} ${y - 28} ${x - 2} ${y - 26}ZM${x + 2} ${y - 6}Q${x + 16} ${y - 30} ${x + 18} ${y - 14}Z" fill="#7ea8ff" stroke="#0e1120"/><circle cx="${x - 19}" cy="${y}" r="7" fill="#e8892c" stroke="#0e1120" stroke-width="2"/>`;

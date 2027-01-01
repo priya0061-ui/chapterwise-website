@@ -1,33 +1,23 @@
-// The picture next to each subject's name. They have their own colours, so they suit Dark and Light.
-const ART = {
-  // DNA, drawn with a pen in the colours of the main page
-  Biology: `
-    <g transform="rotate(16 80 70)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M105.8 11.9L54.2 11.9M97.1 19.6L62.9 19.6M67.3 35.1L92.7 35.1M56.2 42.9L103.8 42.9M53.1 50.6L106.9 50.6M59.1 58.4L100.9 58.4M100.9 81.6L59.1 81.6M106.9 89.4L53.1 89.4M103.8 97.1L56.2 97.1M92.7 104.9L67.3 104.9M62.9 120.4L97.1 120.4M54.2 128.1L105.8 128.1" stroke="var(--pen)" stroke-width="2.600"/>
-    <path d="M53.0 8.0L53.7 11.0L55.7 13.9L58.9 16.9L63.2 19.8L68.3 22.8L74.0 25.7L80.0 28.7L86.0 31.6L91.7 34.6L96.8 37.5L101.1 40.5L104.3 43.4L106.3 46.4L107.0 49.3" stroke="var(--pen)" stroke-width="10.500"/><path d="M53.0 8.0L53.7 11.0L55.7 13.9L58.9 16.9L63.2 19.8L68.3 22.8L74.0 25.7L80.0 28.7L86.0 31.6L91.7 34.6L96.8 37.5L101.1 40.5L104.3 43.4L106.3 46.4L107.0 49.3" stroke="var(--far)" stroke-width="5.500"/><path d="M53.0 49.3L53.7 52.3L55.7 55.2L58.9 58.2L63.2 61.1L68.3 64.1L74.0 67.0L80.0 70.0L86.0 73.0L91.7 75.9L96.8 78.9L101.1 81.8L104.3 84.8L106.3 87.7L107.0 90.7" stroke="var(--pen)" stroke-width="10.500"/><path d="M53.0 49.3L53.7 52.3L55.7 55.2L58.9 58.2L63.2 61.1L68.3 64.1L74.0 67.0L80.0 70.0L86.0 73.0L91.7 75.9L96.8 78.9L101.1 81.8L104.3 84.8L106.3 87.7L107.0 90.7" stroke="var(--line-strong)" stroke-width="5.500"/><path d="M53.0 90.7L53.7 93.6L55.7 96.6L58.9 99.5L63.2 102.5L68.3 105.4L74.0 108.4L80.0 111.3L86.0 114.3L91.7 117.2L96.8 120.2L101.1 123.1L104.3 126.1L106.3 129.0L107.0 132.0" stroke="var(--pen)" stroke-width="10.500"/><path d="M53.0 90.7L53.7 93.6L55.7 96.6L58.9 99.5L63.2 102.5L68.3 105.4L74.0 108.4L80.0 111.3L86.0 114.3L91.7 117.2L96.8 120.2L101.1 123.1L104.3 126.1L106.3 129.0L107.0 132.0" stroke="var(--far)" stroke-width="5.500"/>
-    <path d="M107.0 8.0L106.3 11.0L104.3 13.9L101.1 16.9L96.8 19.8L91.7 22.8L86.0 25.7L80.0 28.7L74.0 31.6L68.3 34.6L63.2 37.5L58.9 40.5L55.7 43.4L53.7 46.4L53.0 49.3" stroke="var(--pen)" stroke-width="10.500"/><path d="M107.0 8.0L106.3 11.0L104.3 13.9L101.1 16.9L96.8 19.8L91.7 22.8L86.0 25.7L80.0 28.7L74.0 31.6L68.3 34.6L63.2 37.5L58.9 40.5L55.7 43.4L53.7 46.4L53.0 49.3" stroke="var(--line-strong)" stroke-width="5.500"/><path d="M107.0 49.3L106.3 52.3L104.3 55.2L101.1 58.2L96.8 61.1L91.7 64.1L86.0 67.0L80.0 70.0L74.0 73.0L68.3 75.9L63.2 78.9L58.9 81.8L55.7 84.8L53.7 87.7L53.0 90.7" stroke="var(--pen)" stroke-width="10.500"/><path d="M107.0 49.3L106.3 52.3L104.3 55.2L101.1 58.2L96.8 61.1L91.7 64.1L86.0 67.0L80.0 70.0L74.0 73.0L68.3 75.9L63.2 78.9L58.9 81.8L55.7 84.8L53.7 87.7L53.0 90.7" stroke="var(--far)" stroke-width="5.500"/><path d="M107.0 90.7L106.3 93.6L104.3 96.6L101.1 99.5L96.8 102.5L91.7 105.4L86.0 108.4L80.0 111.3L74.0 114.3L68.3 117.2L63.2 120.2L58.9 123.1L55.7 126.1L53.7 129.0L53.0 132.0" stroke="var(--pen)" stroke-width="10.500"/><path d="M107.0 90.7L106.3 93.6L104.3 96.6L101.1 99.5L96.8 102.5L91.7 105.4L86.0 108.4L80.0 111.3L74.0 114.3L68.3 117.2L63.2 120.2L58.9 123.1L55.7 126.1L53.7 129.0L53.0 132.0" stroke="var(--line-strong)" stroke-width="5.500"/></g>`,
-  // a flask and a test tube, with bubbles
-  Chemistry: `
-    <ellipse cx="74" cy="133" rx="60" ry="5" fill="#000" opacity=".14"/>
-    <path d="M50 22H82V56L114 118Q120 133 104 133H28Q12 133 18 118L50 56Z" fill="#cfe3f2" opacity=".55"/>
-    <path d="M35 86H97L114 118Q120 133 104 133H28Q12 133 18 118Z" fill="#e57bd6"/><path d="M78 86H97L114 118Q120 133 104 133H82Q96 112 78 86Z" fill="#c95bbb"/><ellipse cx="66" cy="86" rx="31" ry="5" fill="#f6b3ec"/>
-    <path d="M50 22V56L18 118Q12 133 28 133H104Q120 133 114 118L82 56V22" fill="none" stroke="#8fa9c4" stroke-width="4" stroke-linejoin="round"/><rect x="44" y="14" width="44" height="10" rx="5" fill="#8fa9c4"/>
-    <g fill="#fbd9f5"><circle cx="48" cy="106" r="6"/><circle cx="70" cy="117" r="4.500"/><circle cx="84" cy="102" r="5"/><circle cx="62" cy="97" r="3"/></g><circle cx="66" cy="68" r="5" fill="#f0a3e4"/><circle cx="72" cy="52" r="3.600" fill="#f0a3e4"/><circle cx="64" cy="38" r="2.600" fill="#f0a3e4"/>
-    <path d="M30 112L44 84" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
-    <g transform="translate(128 32)"><path d="M0 0L-15 17M0 0L18 13M0 0L4 -18" stroke="#8fa9c4" stroke-width="4"/><circle r="10" fill="#7ea8ff"/><circle cx="-15" cy="18" r="6.500" fill="#f2c14e"/><circle cx="18" cy="13" r="6.500" fill="#f2c14e"/><circle cx="4" cy="-19" r="6.500" fill="#f2c14e"/></g>`,
-  // a graph on squared paper, with a pencil
-  Maths: `
-    <g transform="rotate(-4 70 76)"><rect x="18" y="20" width="104" height="112" rx="7" fill="#000" opacity=".13" transform="translate(4 5)"/><rect x="18" y="20" width="104" height="112" rx="7" fill="#fffaf0"/>
-    <path d="M31 20V132M44 20V132M57 20V132M83 20V132M96 20V132M109 20V132M18 33H122M18 46H122M18 59H122M18 72H122M18 85H122M18 111H122M18 124H122" stroke="#cfdcf0" stroke-width="1.300"/>
-    <path d="M18 98H122M70 20V132" stroke="#4a5578" stroke-width="2.600"/><path d="M33 32C42 122 98 122 107 32V98H33Z" fill="#f2c14e" opacity=".28"/><path d="M33 32C42 122 98 122 107 32" fill="none" stroke="#e0992a" stroke-width="5" stroke-linecap="round"/>
-    <path d="M44 116L98 116" stroke="#e0607a" stroke-width="3.200" stroke-dasharray="6 5"/><circle cx="70" cy="99.500" r="5.500" fill="#e0607a"/></g>
-    <g transform="translate(121 102) rotate(36)"><rect x="-8" y="-74" width="16" height="66" fill="#5b8def"/><rect x="1" y="-74" width="7" height="66" fill="#3f6fd0"/><path d="M-8 -8H8L0 11Z" fill="#f5d6ae"/><path d="M-3.400 3H3.400L0 11Z" fill="#39406b"/><rect x="-8" y="-82" width="16" height="9" fill="#c9d0dc"/><path d="M-8 -82V-87Q-8 -94 0 -94Q8 -94 8 -87V-82Z" fill="#f48fb1"/></g>`,
-  // five balls that knock each other
-  Physics: `
-    <ellipse cx="80" cy="133" rx="66" ry="5" fill="#000" opacity=".14"/>
-    <path d="M28 124V24Q28 16 36 16H124Q132 16 132 24V124" fill="none" stroke="#8fa0bd" stroke-width="6" stroke-linecap="round"/><rect x="14" y="120" width="132" height="13" rx="6" fill="#5d6c92"/><rect x="14" y="120" width="132" height="6" rx="3" fill="#7686ad"/>
-    <path d="M48 18L14 78M66 18V88M83 18V88M100 18V88M117 18V88" stroke="#a9b6cf" stroke-width="2.200"/>
-    <path d="M27 99Q36 104 46 102" fill="none" stroke="#f2c14e" stroke-width="3.600" stroke-linecap="round" stroke-dasharray="1 7"/>
-    <g fill="#7ea8ff"><circle cx="66" cy="96" r="8.500"/><circle cx="83" cy="96" r="8.500"/><circle cx="100" cy="96" r="8.500"/><circle cx="117" cy="96" r="8.500"/></g><circle cx="11.500" cy="84" r="8.500" fill="#f2c14e"/>
-    <g fill="#fff" opacity=".65"><circle cx="63" cy="93" r="2.400"/><circle cx="80" cy="93" r="2.400"/><circle cx="97" cy="93" r="2.400"/><circle cx="114" cy="93" r="2.400"/><circle cx="8.500" cy="81" r="2.400"/></g>
-    <path d="M140 46L128 66H137L131 84L149 60H140L146 46Z" fill="#ff8a7a" transform="translate(8 -26)"/>`,
+// Faint pen drawings that float slowly behind the list of chapters. Every subject has its own. They take the colour of the text.
+const FLOATS = {
+  Biology: [
+    '<svg viewBox="0 0 80 160"><path d="M40.0 5.0L45.5 8.4L50.8 11.8L55.6 15.2L59.6 18.6L62.8 22.0L64.9 25.5L65.9 28.9L65.7 32.3L64.4 35.7L61.9 39.1L58.4 42.5L54.1 45.9L49.1 49.3L43.7 52.7L38.1 56.1L32.7 59.5L27.5 63.0L23.0 66.4L19.2 69.8L16.3 73.2L14.6 76.6L14.0 80.0L14.6 83.4L16.3 86.8L19.2 90.2L23.0 93.6L27.5 97.0L32.7 100.5L38.1 103.9L43.7 107.3L49.1 110.7L54.1 114.1L58.4 117.5L61.9 120.9L64.4 124.3L65.7 127.7L65.9 131.1L64.9 134.5L62.8 138.0L59.6 141.4L55.6 144.8L50.8 148.2L45.5 151.6L40.0 155.0M40.0 5.0L34.5 8.4L29.2 11.8L24.4 15.2L20.4 18.6L17.2 22.0L15.1 25.5L14.1 28.9L14.3 32.3L15.6 35.7L18.1 39.1L21.6 42.5L25.9 45.9L30.9 49.3L36.3 52.7L41.9 56.1L47.3 59.5L52.5 63.0L57.0 66.4L60.8 69.8L63.7 73.2L65.4 76.6L66.0 80.0L65.4 83.4L63.7 86.8L60.8 90.2L57.0 93.6L52.5 97.0L47.3 100.5L41.9 103.9L36.3 107.3L30.9 110.7L25.9 114.1L21.6 117.5L18.1 120.9L15.6 124.3L14.3 127.7L14.1 131.1L15.1 134.5L17.2 138.0L20.4 141.4L24.4 144.8L29.2 148.2L34.5 151.6L40.0 155.0"/><path d="M50.8 11.8H29.2M62.8 22.0H17.2M65.7 32.3H14.3M58.4 42.5H21.6M27.5 63.0H52.5M16.3 73.2H63.7M14.6 83.4H65.4M23.0 93.6H57.0M54.1 114.1H25.9M64.4 124.3H15.6M64.9 134.5H15.1M55.6 144.8H24.4" stroke-width="2"/></svg>',
+    '<svg viewBox="0 0 100 100"><path d="M50 8C84 6 96 34 92 56C88 84 64 96 42 91C16 86 4 62 9 40C14 18 30 9 50 8Z"/><circle cx="46" cy="48" r="16"/><circle cx="50" cy="45" r="4"/><path d="M68 30q8 2 10 12M24 70q8 8 18 8" stroke-width="3"/></svg>',
+  ],
+  Chemistry: [
+    '<svg viewBox="0 0 100 110"><path d="M38 6H62M43 6V40L14 92Q10 104 22 104H78Q90 104 86 92L57 40V6M26 72H74"/><circle cx="44" cy="88" r="4"/><circle cx="60" cy="82" r="3"/></svg>',
+    '<svg viewBox="0 0 100 100"><path d="M50 8L86 29V71L50 92L14 71V29Z"/><circle cx="50" cy="50" r="22"/></svg>',
+    '<svg viewBox="0 0 120 90"><path d="M46 42L24 66M74 42L96 66"/><circle cx="60" cy="32" r="20"/><circle cx="18" cy="72" r="11"/><circle cx="102" cy="72" r="11"/></svg>',
+  ],
+  Maths: [
+    '<svg viewBox="0 0 100 90"><path d="M8 26Q14 14 28 14H94M36 14Q36 56 20 80M66 14V64Q66 80 82 76"/></svg>',
+    '<svg viewBox="0 0 70 130"><path d="M60 16Q54 4 44 12Q36 20 35 60T24 112Q14 122 8 110"/></svg>',
+    '<svg viewBox="0 0 100 90"><path d="M10 80H90L10 14ZM10 66H24V80"/><path d="M70 80A22 22 0 0 0 72 66" stroke-width="3"/></svg>',
+    '<svg viewBox="0 0 110 100"><path d="M10 92V8M4 86H104"/><path d="M14 20Q52 140 98 14"/></svg>',
+  ],
+  Physics: [
+    '<svg viewBox="0 0 120 120"><g><ellipse cx="60" cy="60" rx="54" ry="20"/><ellipse cx="60" cy="60" rx="54" ry="20" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="54" ry="20" transform="rotate(120 60 60)"/></g><circle cx="60" cy="60" r="6" fill="currentColor"/></svg>',
+    '<svg viewBox="0 0 100 110"><path d="M12 8H36V58A14 14 0 0 0 64 58V8H88V58A38 38 0 0 1 12 58ZM12 30H36M64 30H88"/></svg>',
+    '<svg viewBox="0 0 150 70"><path d="M6 35Q24 -24 42 35T78 35T114 35T146 20"/></svg>',
+  ],
 };

@@ -139,18 +139,14 @@ function draw() {
   else drawSubject(here);
 }
 
-// The picture for each subject is in subject-art.js
-function doodle(subject) {
-  const box = make("span", { className: "doodle" });
-  box.innerHTML = `<svg viewBox="0 0 160 140" aria-hidden="true">${ART[subject] || ""}</svg>`;
+// The drawings that float behind the chapters of a subject are in subject-art.js: where each one is, its size and its turn
+const PLACES = [[3, 14, 92, -14], [82, 9, 74, 16], [90, 46, 104, -10], [46, 32, 66, 20], [2, 58, 80, 12], [64, 72, 96, -18], [24, 84, 72, 8]];
+function floats(subject) {
+  const box = make("div", { className: "floats", ariaHidden: "true" });
+  box.innerHTML = PLACES.map(([x, y, size, turn], i) => `<span style="left:${x}%;top:${y}%;width:${size}px;rotate:${turn}deg;animation-duration:${17 + i * 2}s;animation-delay:${-i * 5}s">${FLOATS[subject][i % FLOATS[subject].length]}</span>`).join("");
   return box;
 }
 
-// The exams each subject's notes are for. CUET and boards only ask Class 12, and NEET has no Maths.
-const SCIENCE = "NCERT based notes for NEET, CUET and boards";
-const EXAMS = { Biology: SCIENCE, Chemistry: SCIENCE, Physics: SCIENCE, Maths: "NCERT based notes for CUET and boards" };
-
-// How many chapters of a subject have notes, out of how many
 function readyCount(subject) {
   const all = Object.entries(SUBJECTS[subject] || {}).flatMap(([group, names]) => names.map((c) => [group, c]));
   return [all.filter(([group, c]) => readyIn(subject, group, c, "notes").length).length, all.length];
@@ -205,7 +201,7 @@ function readyCard(r) {
 function drawReader({ subject, group, chapter, reading }) {
   classShown = group; // so going back shows the same class
   if (reading.kind === "notes") localStorage.setItem("last-read", reading.id);
-  const file = `notes/${reading.id}.html?v=122`; // raise the number after changing the notes, so browsers load the new ones
+  const file = `notes/${reading.id}.html?v=124`; // raise the number after changing the notes, so browsers load the new ones
   // The bar on top shows only the way back and the chapter's name
   const hasTests = readyIn(subject, group, chapter, "test").length > 0;
   $("open-chapter").replaceChildren(
@@ -250,7 +246,6 @@ let classShown = "Class 11";
 
 function drawSubject({ subject }) {
   const groups = Object.entries(chapterGroups(subject));
-  const [readyTotal, all] = readyCount(subject);
 
   const lists = groups.map(([group, names]) => make("section", { className: "sheet" },
     make("h2", {}, group),
@@ -278,11 +273,8 @@ function drawSubject({ subject }) {
   showClass(names.includes(classShown) ? classShown : names[0]);
 
   $("page").replaceChildren(
-    make("div", { className: "page-head" }, doodle(subject),
-      make("div", {}, make("h1", {}, subject),
-        ...(EXAMS[subject] ? [make("p", { className: "exams" }, EXAMS[subject])] : []),
-        make("p", { className: "muted" }, `${readyTotal} of ${all} chapters ready`)),
-      ),
+    floats(subject),
+    make("h1", { className: "for-ears" }, subject), // the button above already shows the name; a screen reader still needs a heading
     make("div", { className: "classes", role: "group", ariaLabel: "Choose a class" }, ...buttons),
     make("div", { className: "sheets" }, ...lists));
 }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="modes.js?v=37"></script>
+<script src="modes.js?v=39"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biotechnology: Principles and Processes Notes</title>
@@ -205,14 +205,14 @@ tapper("pbr", (() => {
 (() => {
   const box = document.getElementById("blue"), spots = [[110, 70, 1], [170, 110, 0], [240, 60, 1], [300, 120, 1], [350, 74, 0], [220, 140, 1], [120, 136, 1]];
   const draw = (words = "The plate has a chromogenic substrate. Tap a colony that has the <b>foreign gene</b>.") => {
-    box.innerHTML = `<svg viewBox="0 0 460 200" style="width:100%;max-width:460px;display:block;margin:auto" role="img" aria-label="Blue and white colonies on a plate"><ellipse cx="230" cy="100" rx="196" ry="88" fill="#3a3528" stroke="#a2a8c1" stroke-width="5"/>${spots.map(([x, y, b]) => `<circle data-v="${b}" cx="${x}" cy="${y}" r="17" fill="${b ? "#3f7bff" : "#f4f4f8"}" style="cursor:pointer"/>`).join("")}</svg><div class="vmeta" style="justify-content:center">${chipBtn(1, "Blue colony")}${chipBtn(0, "White colony")}</div><p class="steptext" aria-live="polite">${words}</p>`;
+    box.innerHTML = `<svg viewBox="0 0 460 200" style="width:100%;max-width:460px;display:block;margin:auto" role="img" aria-label="Blue and white colonies on a plate"><ellipse cx="230" cy="100" rx="196" ry="88" fill="#f3e3bd" stroke="#a2a8c1" stroke-width="6"/>${spots.map(([x, y, b]) => `<circle data-v="${b}" cx="${x}" cy="${y}" r="17" fill="${b ? "#3f7bff" : "#ffffff"}" stroke="${b ? "#1f46a8" : "#a39a82"}" stroke-width="1.800" style="cursor:pointer"/>`).join("")}</svg><div class="vmeta" style="justify-content:center">${chipBtn(1, "Blue colony")}${chipBtn(0, "White colony")}</div><p class="steptext" aria-live="polite">${words}</p>`;
   };
   box.addEventListener("click", (e) => { const c = e.target.closest("[data-v]"); if (!c) return; draw(c.dataset.v === "0" ? "<b>Right, white is recombinant.</b> The insert has broken the β-galactosidase gene, so no colour is made." : "<b>Blue is non-recombinant.</b> Its β-galactosidase gene works and makes the blue colour. There is no insert."); });
   draw();
 })();
 
-const bact = (open, inside = false) => `<rect x="100" y="90" width="260" height="130" rx="64" fill="#1d3a36" stroke="#62d08d" stroke-width="8"/>${open ? `<path d="M196 90H220M196 220H220" stroke="#0e1120" stroke-width="12"/>` : ""}<path d="M240 140q20 -20 40 0t40 0q-6 30 -40 24t-40 -24Z" fill="none" stroke="#7ea8ff" stroke-width="5"/>${inside ? `<circle cx="180" cy="160" r="20" fill="none" stroke="#f2c14e" stroke-width="8"/>` : ""}`;
-const plas = (x, y) => `<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#f2c14e" stroke-width="8"/>`;
+const bact = (open, inside = false) => `<rect x="100" y="90" width="260" height="130" rx="64" fill="#d3f0c8" stroke="#2f7d52" stroke-width="7"/>${open ? `<path d="M196 90H220M196 220H220" stroke="#d3f0c8" stroke-width="12"/>` : ""}<path d="M240 140q20 -20 40 0t40 0q-6 30 -40 24t-40 -24Z" fill="none" stroke="#3f6fd8" stroke-width="5"/>${inside ? `<circle cx="180" cy="160" r="20" fill="none" stroke="#e8961e" stroke-width="8"/>` : ""}`;
+const plas = (x, y) => `<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#e8961e" stroke-width="8"/>`;
 const ions = [[110, 60], [160, 250], [290, 62], [350, 250], [386, 150], [70, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="14" fill="#e57bd6"/>` + T(x, y, "Ca", 13, "fill:#0e1120")).join("");
 stepper("heat", [
   [bact(false) + ions + T(230, 296, "Calcium ions", 18), "Bacteria are treated with a divalent cation such as <b>Ca²⁺</b>. DNA can now enter better through pores in the cell wall."],
@@ -236,7 +236,7 @@ stepper("pcr", [
   box.querySelector("input").addEventListener("input", (e) => draw(+e.target.value)); draw(1);
 })();
 
-tapper("reactor", `<path d="M130 60V230Q130 296 230 296Q330 296 330 230V60Z" fill="#1d3a36" stroke="#a2a8c1" stroke-width="7"/><path d="M134 120H326V230Q326 292 230 292Q134 292 134 230Z" fill="#6b8a3a" fill-opacity=".7"/><g data-p="Motor and stirrer"><rect x="204" y="10" width="52" height="34" rx="6" fill="#ab9dff"/><path d="M230 44V246" stroke="#ab9dff" stroke-width="8"/><path d="M184 246H276M190 190H270" stroke="#ab9dff" stroke-width="15" stroke-linecap="round"/></g><g data-p="Foam control"><path d="M160 22V92" stroke="#ff8a7a" stroke-width="8"/><g fill="#ff8a7a"><circle cx="150" cy="112" r="9"/><circle cx="170" cy="114" r="9"/><circle cx="188" cy="110" r="8"/></g></g><g data-p="Sterile air"><path d="M30 200H100V274H180" stroke="#7ea8ff" stroke-width="8" fill="none"/><g fill="none" stroke="#7ea8ff" stroke-width="4"><circle cx="180" cy="220" r="7"/><circle cx="160" cy="180" r="6"/><circle cx="292" cy="216" r="7"/><circle cx="300" cy="166" r="6"/><circle cx="210" cy="216" r="5"/><circle cx="254" cy="216" r="5"/></g></g><g data-p="Temperature and pH control"><path d="M300 22V156" stroke="#f2c14e" stroke-width="8"/><rect x="284" y="6" width="54" height="26" rx="6" fill="#f2c14e"/></g><g data-p="Sampling port"><path d="M330 220H400M384 206V234" stroke="#62d08d" stroke-width="10"/></g>`, {
+tapper("reactor", `<path d="M130 60V230Q130 296 230 296Q330 296 330 230V60Z" fill="#dfeefc" stroke="#a2a8c1" stroke-width="7"/><path d="M134 120H326V230Q326 292 230 292Q134 292 134 230Z" fill="#ffd98a"/><g data-p="Motor and stirrer"><rect x="204" y="10" width="52" height="34" rx="6" fill="#ab9dff"/><path d="M230 44V246" stroke="#ab9dff" stroke-width="8"/><path d="M184 246H276M190 190H270" stroke="#ab9dff" stroke-width="15" stroke-linecap="round"/></g><g data-p="Foam control"><path d="M160 22V92" stroke="#ff8a7a" stroke-width="8"/><g fill="#ff8a7a"><circle cx="150" cy="112" r="9"/><circle cx="170" cy="114" r="9"/><circle cx="188" cy="110" r="8"/></g></g><g data-p="Sterile air"><path d="M30 200H100V274H180" stroke="#7ea8ff" stroke-width="8" fill="none"/><g fill="none" stroke="#7ea8ff" stroke-width="4"><circle cx="180" cy="220" r="7"/><circle cx="160" cy="180" r="6"/><circle cx="292" cy="216" r="7"/><circle cx="300" cy="166" r="6"/><circle cx="210" cy="216" r="5"/><circle cx="254" cy="216" r="5"/></g></g><g data-p="Temperature and pH control"><path d="M300 22V156" stroke="#e8961e" stroke-width="8"/><rect x="284" y="6" width="54" height="26" rx="6" fill="#f2c14e"/></g><g data-p="Sampling port"><path d="M330 220H400M384 206V234" stroke="#62d08d" stroke-width="10"/></g>`, {
   "Motor and stirrer": "the agitator system. It mixes the culture evenly and spreads oxygen everywhere.",
   "Sterile air": "the oxygen delivery system. Bubbles give a larger surface for oxygen.",
   "Foam control": "a foam breaker stops too much foam.",

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="modes.js?v=37"></script>
+<script src="modes.js?v=39"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neural Control and Coordination Notes</title>
@@ -149,20 +149,20 @@ tapper("nerve", `<g data-p="Dendrites" data-at="36,112" stroke="#9a83e6" stroke-
   "Synaptic knobs": "bulb-like ends with synaptic vesicles full of neurotransmitters." });
 
 // Axon with charges. from..to is the excited part
-const axon = (from, to, extra = "") => { let out = `<rect x="20" y="100" width="420" height="110" rx="16" fill="#2c2552" stroke="${V}" stroke-width="5"/>`;
-  for (let i = 0; i < 10; i++) { const x = 44 + i * 41, hot = i >= from && i < to, c = hot ? "#ff8a7a" : "#9fe3ee"; const sign = (y, s) => `<path d="M${x - 7} ${y}H${x + 7}${s ? `M${x} ${y - 7}V${y + 7}` : ""}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`; out += sign(82, !hot) + sign(122, hot) + sign(188, hot) + sign(228, !hot); }
-  return out + T(230, 155, "Axoplasm") + extra; };
+const axon = (from, to, extra = "") => { let out = `<rect x="20" y="100" width="420" height="110" rx="16" fill="#cdbcff" stroke="#7257c9" stroke-width="4"/>`;
+  for (let i = 0; i < 10; i++) { const x = 44 + i * 41, hot = i >= from && i < to, inner = hot ? "#b3202c" : "#1f4f9e"; const sign = (y, s, c = hot ? "#ff8a7a" : "#3fa9c9") => `<path d="M${x - 7} ${y}H${x + 7}${s ? `M${x} ${y - 7}V${y + 7}` : ""}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`; out += sign(82, !hot) + sign(122, hot, inner) + sign(188, hot, inner) + sign(228, !hot); }
+  return out + T(230, 155, "Axoplasm", 17, "fill:#2b2145") + extra; };
 stepper("imp", [
   [axon(0, 0, T(230, 36, "Outside: more Na⁺") + T(230, 276, "Resting: polarised")), "<b>Resting:</b> outside is positive, inside is negative. The pump sends 3 Na⁺ out for 2 K⁺ in."],
   [axon(0, 3, T(86, 24, "Na⁺ in") + `<path d="M86 38V66M76 56L86 68L96 56" stroke="#ff8a7a" stroke-width="5" fill="none"/>` + T(86, 276, "Site A")), "<b>Stimulus at A:</b> the membrane becomes freely permeable to Na⁺. Na⁺ rushes in and the charges <b>reverse</b>. This is depolarisation."],
   [axon(3, 6, T(210, 24, "Na⁺ in") + `<path d="M210 38V66M200 56L210 68L220 56" stroke="#ff8a7a" stroke-width="5" fill="none"/>` + T(86, 24, "K⁺ out") + `<path d="M86 68V40M76 50L86 38L96 50" stroke="#62d08d" stroke-width="5" fill="none"/>` + T(210, 276, "Site B") + T(86, 276, "Site A")), "<b>On to B:</b> the impulse has reached B. At A, <b>K⁺ goes out</b> and the resting potential comes back."],
   [axon(7, 10, T(372, 24, "Na⁺ in") + `<path d="M372 38V66M362 56L372 68L382 56" stroke="#ff8a7a" stroke-width="5" fill="none"/>`), "<b>And on:</b> the same thing repeats along the whole axon. That is how the impulse is <b>conducted</b>."]]);
 
-const vesicle = (x, y) => `<circle cx="${x}" cy="${y}" r="15" fill="#3b2f70" stroke="#f2c14e" stroke-width="3"/>${[[-5, -3], [5, -2], [0, 6]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="3" fill="#f2c14e"/>`).join("")}`;
+const vesicle = (x, y) => `<circle cx="${x}" cy="${y}" r="15" fill="#fff0c4" stroke="#b87f14" stroke-width="2"/>${[[-5, -3], [5, -2], [0, 6]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="3.500" fill="#e8861e"/>`).join("")}`;
 const dots = (list) => list.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#f2c14e"/>`).join("");
-const syn = (inside, open) => `<path d="M180 4V60C130 70 120 100 124 140C126 160 140 166 160 166H300C320 166 334 160 336 140C340 100 330 70 280 60V4" fill="#2c2552" stroke="${V}" stroke-width="5"/><path d="M90 226H370V316H90Z" fill="#16352f" stroke="#62d08d" stroke-width="5"/>${[150, 230, 310].map((x) => `<path d="M${x - 14} 212V${open ? 246 : 238}M${x + 14} 212V${open ? 246 : 238}" stroke="#ff8a7a" stroke-width="7" stroke-linecap="round"/>${open ? `<path d="M${x} 236V268M${x - 7} 260L${x} 270L${x + 7} 260" stroke="#fff" stroke-width="3" fill="none"/>` : ""}`).join("")}` + T(60, 120, "Axon", 15) + T(60, 140, "terminal", 15) + T(400, 188, "Synaptic", 15) + T(400, 208, "cleft", 15) + T(230, 294, "Post-synaptic neuron", 15) + inside;
+const syn = (inside, open) => `<path d="M180 4V60C130 70 120 100 124 140C126 160 140 166 160 166H300C320 166 334 160 336 140C340 100 330 70 280 60V4" fill="#cdbcff" stroke="#7257c9" stroke-width="4"/><path d="M84 236Q84 226 96 226H364Q376 226 376 236V316H84Z" fill="#a5dfbd" stroke="#2f7d52" stroke-width="4"/>${[150, 230, 310].map((x) => `<path d="M${x - 14} 212V${open ? 246 : 238}M${x + 14} 212V${open ? 246 : 238}" stroke="#e5565f" stroke-width="9" stroke-linecap="round"/>${open ? `<path d="M${x} 236V268M${x - 7} 260L${x} 270L${x + 7} 260" stroke="#1c4a36" stroke-width="3" fill="none"/>` : ""}`).join("")}` + T(60, 120, "Axon", 15) + T(60, 140, "terminal", 15) + T(400, 188, "Synaptic", 15) + T(400, 208, "cleft", 15) + T(230, 294, "Post-synaptic neuron", 15, "fill:#2b2145") + inside;
 stepper("syn", [
-  [syn(vesicle(180, 100) + vesicle(230, 88) + vesicle(280, 102) + `<path d="M230 12V50M220 40L230 52L240 40" stroke="#ff8a7a" stroke-width="5" fill="none"/>`), "An impulse arrives at the <b>axon terminal</b>. Vesicles full of neurotransmitter are waiting there."],
+  [syn(vesicle(180, 100) + vesicle(230, 88) + vesicle(280, 102) + `<path d="M230 12V50M220 40L230 52L240 40" stroke="#c0282f" stroke-width="5" fill="none"/>`), "An impulse arrives at the <b>axon terminal</b>. Vesicles full of neurotransmitter are waiting there."],
   [syn(vesicle(170, 148) + vesicle(230, 148) + vesicle(290, 148)), "Synaptic <b>vesicles</b> move to the membrane and fuse with it."],
   [syn(dots([[160, 180], [174, 194], [146, 196], [224, 182], [238, 194], [216, 198], [300, 182], [314, 196], [290, 198]])), "<b>Neurotransmitters</b> are released into the synaptic cleft."],
   [syn(dots([[150, 212], [230, 212], [310, 212]]), true), "They bind to specific <b>receptors</b>. Ion channels open, ions enter, and a <b>new potential</b> forms."]]);

@@ -43,7 +43,7 @@ let introDone = Promise.resolve();
   function spot(i, open) {
     const tall = wide < 700, arrive = smooth(clamp(clock / 0.6));
     const along = ((Math.floor(i / 2) + 0.5) / (pages.length / 2) + clock * 0.07) % 1; // 0 is one end of the strand, 1 the other
-    const turn = along * Math.PI * 2.6 + clock * 1.7 + (i % 2) * Math.PI + open * 1.2;
+    const turn = along * Math.PI * 2.6 + clock * (light ? 2.4 : 1.7) + (i % 2) * Math.PI + open * 1.2;
     const far = (along - 0.5) * 1.25 * (tall ? high : wide);
     const side = Math.sin(turn) * (tall ? wide * 0.33 : high * 0.3) * arrive * (1 + open * open * 2.6);
     return {
@@ -119,6 +119,46 @@ let introDone = Promise.resolve();
     opening = clock;
     planFlights();
     finished();
+    if (light) openLight();
+  }
+
+  // ---------- On a phone ----------
+  // The same twist. Every move is worked out before it starts and given to the browser as a whole,
+  // so it stays smooth while the phone is still busy loading the main page.
+  const light = matchMedia("(pointer: coarse)").matches || innerWidth < 700;
+
+  function twistLight() {
+    const STEPS = 60;
+    pages.forEach((page, i) => {
+      const frames = [];
+      let was = null;
+      for (let n = 0; n <= STEPS; n++) {
+        clock = (FLOW + OPEN) * n / STEPS;
+        const p = spot(i, clamp((clock - FLOW) / OPEN));
+        const away = Math.hypot(p.x / (wide * 0.36), p.y / (high * 0.24));
+        const frame = {
+          offset: n / STEPS,
+          transform: `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, ${p.z.toFixed(1)}px) rotateY(${p.turn.toFixed(3)}rad) scale(0.66)`,
+          opacity: +(p.show * mix(0.34, 1, smooth(clamp((away - 0.45) / 0.75))) * mix(1, 0.5, p.back)).toFixed(3),
+        };
+        // A page that reaches one end goes on at the other end: it jumps there while nobody can see it
+        if (was && Math.abs(p.y - was.y) > high * 0.5) frames.push({ ...was.frame, offset: frame.offset, opacity: 0 }, { ...frame, opacity: 0 });
+        else frames.push(frame);
+        was = { y: p.y, frame };
+      }
+      page.style.visibility = "visible";
+      page.animate(frames, { duration: (FLOW + OPEN) * 1000, fill: "both" });
+    });
+    clock = 0;
+    setTimeout(startOpening, FLOW * 1000);
+  }
+
+  function openLight() {
+    const time = { duration: OPEN * 1000, easing: "ease-in-out", fill: "both" };
+    intro.animate([{ opacity: 1 }, { opacity: 0 }], time);
+    flights.forEach(({ word, from, to }) => word.animate([{ transform: `translate(${from.x}px, ${from.y}px) scale(1)` }, { transform: `translate(${to.x}px, ${to.y}px) scale(${to.size})` }], time));
+    setTimeout(() => heading?.parentElement.classList.remove("waiting"), OPEN * 700);
+    setTimeout(end, OPEN * 1000);
   }
 
   function end() {
@@ -152,9 +192,11 @@ let introDone = Promise.resolve();
 
   // A different mix every time: a name page, then a diagram page, and so on
   const shuffle = (list) => list.map((item) => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
-  const EACH = 11;
+  const EACH = light ? 10 : 11;
   const names = shuffle(PAGE_PICTURES.names).slice(0, EACH), inside = shuffle(PAGE_PICTURES.inside).slice(0, EACH);
   const files = names.flatMap((id, i) => (inside[i] ? [id, inside[i] + "-inside"] : [id]));
+
+  if (light) words.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, fill: "both" }); // the words come first
 
   // Wait for the pictures, but never for long. One that doesn't arrive is left out.
   const ready = [];
@@ -164,11 +206,12 @@ let introDone = Promise.resolve();
     ready[i] = document.createElement("div");
     ready[i].append(picture);
   });
-  Promise.race([Promise.all(loading), new Promise((done) => setTimeout(done, 2500))]).then(() => {
+  Promise.race([Promise.all(loading), new Promise((done) => setTimeout(done, light ? 2000 : 2500))]).then(() => {
     if (over) return;
     pages = ready.filter(Boolean);
     if (!pages.length) return end();
     stage.append(...pages);
+    if (light) { intro.classList.add("light-work"); setTimeout(end, 6000); return opening === null ? requestAnimationFrame(twistLight) : undefined; }
     before = performance.now();
     requestAnimationFrame(step);
     setTimeout(end, 12000); // in case the browser stops drawing, the main page must still open

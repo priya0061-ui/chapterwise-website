@@ -148,3 +148,5 @@ html:not(.lt) :is(.ph,.cc-ph):not(.zz) h3{font-size:21px;line-height:1.3}
 .tag.same{display:none!important}
 @media (max-width:600px){.qtop:has(.tag.same){grid-template-columns:auto minmax(0,1fr) auto}.qtop:has(.tag.same) .qn{grid-area:1/1}.qtop:has(.tag.same) .qt{grid-area:1/2;min-width:0}.qtop:has(.tag.same) .say-btn{grid-area:1/3!important;justify-self:end}}
 @media (max-width:600px){html:not(.lt) :is(.practice,.cc-practice):not(.zz){padding:20px 16px!important}}
+/* Phones colour everything you tap blue: not here. And a moving drawing that is not on the screen rests (see modes.js) */
+html{-webkit-tap-highlight-color:transparent}.resting,.resting *{animation-play-state:paused!important}

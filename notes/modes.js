@@ -19,6 +19,28 @@
   add("link", { rel: "stylesheet", href: `${folder}light-drawings.css?${version}` });
   add("link", { rel: "stylesheet", href: `${folder}evening.css?${version}` });
   add("script", { src: `${folder}phone.js?${version}` });
+  // On a phone, moving dots take small steps, not one at every frame, so the phone has less to draw
+  if (matchMedia("(pointer: coarse)").matches) add("style", { textContent: ".a-flow.a-flow{animation-timing-function:steps(150)}" });
+  if (root.dataset.subject === "biology") add("script", { src: `${folder}soft.js?${version}` }); // soft shading for the drawings
+
+  // Only drawings on the screen move. Before, all the drawings of a chapter moved at the same time, and phones became slow
+  addEventListener("DOMContentLoaded", () => {
+    const known = new WeakSet(), awake = new Set(), moves = "animate,animateTransform,animateMotion", touch = matchMedia("(pointer: coarse)").matches;
+    const rest = (svg, on) => { svg.classList.toggle("resting", on); try { if (on || touch && svg.querySelector(moves)) svg.pauseAnimations(); else svg.unpauseAnimations(); } catch { /* not drawn yet */ } };
+    const eye = new IntersectionObserver((list) => list.forEach(({ target: svg, isIntersecting: seen }) => { if (seen) awake.add(svg); else awake.delete(svg); svg.style.willChange = seen && svg.querySelector(moves) ? "transform" : ""; rest(svg, !seen); }), { rootMargin: "80px" });
+    // On a phone they also wait while the page is being scrolled
+    let timer = 0, before = 0;
+    // On a phone, moving dots take 24 steps a second. Drawing them at every frame keeps a small phone busy all the time
+    if (touch) setInterval(() => {
+      const now = performance.now(), passed = Math.min(now - before, 100) / 1000; before = now;
+      if (!timer && !document.hidden) awake.forEach((svg) => { if (svg.isConnected && svg.querySelector(moves)) svg.setCurrentTime(svg.getCurrentTime() + passed); });
+    }, 42);
+    if (touch) addEventListener("scroll", () => { if (!timer) awake.forEach((svg) => rest(svg, true)); clearTimeout(timer); timer = setTimeout(() => { timer = 0; awake.forEach((svg) => rest(svg, false)); }, 180); }, { passive: true });
+    const look = () => document.querySelectorAll("svg").forEach((svg) => { if (known.has(svg) || svg.ownerSVGElement) return; known.add(svg); eye.observe(svg); });
+    let wait = 0;
+    new MutationObserver(() => { if (!wait) wait = setTimeout(() => { wait = 0; look(); }, 200); }).observe(document.body, { childList: true, subtree: true });
+    look();
+  });
 
   // A chapter is put into its final form after it has loaded (same-format.js, the saved place, the PYQ counts).
   // Until then only the plain background shows. Before, the old layout flashed for a moment
@@ -29,7 +51,7 @@
   addEventListener("DOMContentLoaded", () => setTimeout(show, 2500)); // a slow connection: do not wait for the letters any longer
   setTimeout(show, 6000);
 
-  // Every Listen button speaks through here (the voice "is breaking a lot").
+  // Every Listen button speaks through here.
   // The most natural voice of this browser is taken, at nearly normal speed (a slowed-down voice sounds broken),
   // signs are read as words, and long texts go sentence by sentence, because Chrome stops an online voice after about 15 seconds.
   const sy = window.speechSynthesis;
