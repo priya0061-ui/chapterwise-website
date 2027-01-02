@@ -201,7 +201,7 @@ function readyCard(r) {
 function drawReader({ subject, group, chapter, reading }) {
   classShown = group; // so going back shows the same class
   if (reading.kind === "notes") localStorage.setItem("last-read", reading.id);
-  const file = `notes/${reading.id}.html?v=124`; // raise the number after changing the notes, so browsers load the new ones
+  const file = `notes/${reading.id}.html?v=125`; // raise the number after changing the notes, so browsers load the new ones
   // The bar on top shows only the way back and the chapter's name
   const hasTests = readyIn(subject, group, chapter, "test").length > 0;
   $("open-chapter").replaceChildren(
